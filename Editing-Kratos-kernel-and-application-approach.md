@@ -6,7 +6,7 @@ An object-oriented structure has been designed to maximize the reusability and e
 
 Kratos uses a multi-layer approach in its design which reduces the dependency between different parts of program. It helps in maintenance of the code and also helps developers in understanding the code. These layers are defined in a way such as each user has to work in the smallest number of layers as possible. In this way the amount of code that each users has to be familiar with is minimized and the chance of conflict between users of different categories is reduced. The implementation difficulties needed for each layer is also tuned for the knowledge of users working in it. For example the finite element layer uses only basic to average features of C++ programming but the main developer layer use advanced language features in order to provide desired performance.
 
-[[http://kratos-wiki.cimne.upc.edu/index.php/File:LayersKratosintro.jpg]]
+[[http://kratos-wiki.cimne.upc.edu/images/2/20/LayersKratosintro.jpg]]
 
 == Basic Tools ==
 
