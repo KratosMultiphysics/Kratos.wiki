@@ -12,11 +12,11 @@ If you have not visited the general [CIMNE _Kratos_ Website](http://www.cimne.co
 
 Some potential users of _Kratos_ are:
 
-* Finite Element Developers: These developers are considered to be more expert in **FEM**, from the physical and mathematical points of view, than C++ programming. For this reason, _Kratos_ provides their requirements without involving them in advanced programming concepts. 
+* _Finite Element Developers_: These developers are considered to be more expert in **FEM**, from the physical and mathematical points of view, than C++ programming. For this reason, _Kratos_ provides their requirements without involving them in advanced programming concepts. 
 
-* Application Developers: These users are less interested in finite element programming and their programming knowledge may vary from very expert to higher than basic. They may use not only _Kratos_ itself but also any other applications provided by finite element developers, or other application developers. Developers of optimization programs or design tools are the typical users of this kind. 
+* _Application Developers_: These users are less interested in finite element programming and their programming knowledge may vary from very expert to higher than basic. They may use not only _Kratos_ itself but also any other applications provided by finite element developers, or other application developers. Developers of optimization programs or design tools are the typical users of this kind. 
 
-* Package Users Engineers: and designers are other users of _Kratos_. They use the complete package of _Kratos_ and its applications to model and solve their problem without getting involved in internal programming of this package. For these users _Kratos_ has to provide a flexible external interface to enable them use different features of _Kratos_ without changing its implementation. 
+* _Package Users Engineers_: and designers are other users of _Kratos_. They use the complete package of _Kratos_ and its applications to model and solve their problem without getting involved in internal programming of this package. For these users _Kratos_ has to provide a flexible external interface to enable them use different features of _Kratos_ without changing its implementation. 
 
 #Who is _Kratos_?
 
