@@ -16,4 +16,4 @@
 [macosinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-Install
 [kernelappapr]: https://github.com/KratosMultiphysics/Kratos/wiki/Editing-Kratos-kernel-and-application-approach
 [licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
-[generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General Structure
+[generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
