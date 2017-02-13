@@ -4,8 +4,13 @@
     * [Linux Install][linuxinstall]
     * [Windows Install][windowsinstall]
     * [MacOS Install][macosinstall]
+* About Kratos
+    * [Kratos kernel and application approach][kernelappapr]
+    * [Copyright and license][licence]
 
 [home]: https://github.com/KratosMultiphysics/Kratos/wiki/Home
 [linuxinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install
 [windowsinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install
 [macosinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-Install
+[kernelappapr]: https://github.com/KratosMultiphysics/Kratos/wiki/Editing-Kratos-kernel-and-application-approach
+[licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
