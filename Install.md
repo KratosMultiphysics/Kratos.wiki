@@ -1,3 +1,3 @@
-*Ubuntu GNU/Linux install
-*Windows
-*MacOS
+* Ubuntu GNU/Linux install
+* Windows
+* MacOS
