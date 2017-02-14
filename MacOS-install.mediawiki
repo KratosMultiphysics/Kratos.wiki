@@ -52,7 +52,7 @@ Open the downloaded file "boost_1_62_0.tar.bz2" to obtain a folder named "boost_
 
 Open a Terminal and navigate to the Boost folder, i.e.
 
- cd /full/path/to/boost_1_62_0/
+ cd /full/path/to/boost_1_62_0
 
 Then execute the following command:
 
@@ -166,7 +166,7 @@ In the end, the configuration file could look like this:
  -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib"           \
  -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib"                          \
  -DCMAKE_BUILD_TYPE=Release  							             \
- -DBOOST_ROOT="/full/path/to/boost_1_62_0/"                        \
+ -DBOOST_ROOT="/full/path/to/boost_1_62_0"                        \
  -DBOOST_LIBRARYDIR="/full/path/to/boost_1_62_0/stage/lib"        \
  -DPYTHON_LIBRARY="/Library/Frameworks/Python.framework/Versions/3.5/Python"                  \
  -DPYTHON_INCLUDE_DIR="/Library/Frameworks/Python.framework/Versions/3.5/include/python3.5m"  \
