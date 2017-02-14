@@ -32,15 +32,11 @@ Agree if you are asked to download necessary additional packages and, after a wh
 
 == Download Kratos  ==
 
-Next we must download the Kratos Multiphysics source code by means of a subversion manager. The Command Line Tools installed with Xcode already include Apache Subverison, thus we just need to open a Terminal and use the following command:
+Next we must download the Kratos Multiphysics source code by means of a git manager. The Command Line Tools installed with Xcode already include git, thus we just need to open a Terminal and use the following command:
 
- svn co https://svn.cimne.upc.edu/p/kratos/kratos
+ git clone https://github.com/KratosMultiphysics/Kratos Kratos
 
-It is possible that you get an error message in the validation of the server certificate, for which you will be asked to either reject, accept temporarily or accept permanently the certificate. You need to accept it permanently, thus write ''p'' and then press ''enter''. If the download does not start, use again the command "svn co https://svn.cimne.upc.edu/p/kratos/kratos" and wait until you see a message like 
-
- Checked out revision 17106.
-
-with the latest revision number. After that, you should have the latest revision of Kratos in the folder "/Users/''youruser''/kratos".
+After a while, you should have the latest revision of Kratos in the folder "/Users/''youruser''/Kratos".
 
 == Install Python  ==
 
@@ -52,12 +48,12 @@ Download the latest version of Python 3 compatible with your mac from https://ww
 
 Kratos Multiphysics needs Boost libraries to support some of its functions. Download the latest compatible version of Boost from its official website http://www.boost.org/users/history/ . This tutorial has been tested with version 1.62.0. You can use any version from 1.54 onward '''except for 1.60'''. 
 
-Open the downloaded file "boost_1_62_0.tar.bz2" to obtain a folder named "boost_1_62_0". You can then erase the compressed file and move the resulting folder into "/Users/''youruser''/kratos/external_libraries/".
+Open the downloaded file "boost_1_62_0.tar.bz2" to obtain a folder named "boost_1_62_0". You can then erase the compressed file and move the resulting folder into "/Users/''youruser''/Kratos/external_libraries/".
 
 Open a Terminal and navigate to the Boost folder, i.e.
 
  cd
- cd kratos/external_libraries/boost_1_62_0/
+ cd Kratos/external_libraries/boost_1_62_0/
 
 Then execute the following command:
 
@@ -109,7 +105,7 @@ and modify the Python configuration section substituting the line in red by the 
  # Stop on first error
  option.set keep-going : false ;
 
-Finally we will compile Boost in "/Users/''youruser''/kratos/external_libraries/boost_1_62_0/stage". Being inside "/Users/''youruser''/kratos/external_libraries/boost_1_62_0" in the Terminal, run the following command
+Finally we will compile Boost in "/Users/''youruser''/Kratos/external_libraries/boost_1_62_0/stage". Being inside "/Users/''youruser''/Kratos/external_libraries/boost_1_62_0" in the Terminal, run the following command
 
  ./b2 stage --with-python --with-serialization cxxflags="-std=c++11" link=shared,static
 
@@ -125,10 +121,10 @@ Finally go to your Applications folder and right-click CMake.app to open it. The
 
 == Configure Kratos ==
 
-When compiling Kratos for the first time, one needs to properly customise the configuration file. Open a Terminal, navigate to your "kratos/cmake_build" folder and make a copy of the template file:
+When compiling Kratos for the first time, one needs to properly customise the configuration file. Open a Terminal, navigate to your "Kratos/cmake_build" folder and make a copy of the template file:
 
  cd
- cd kratos/cmake_build/
+ cd Kratos/cmake_build/
  cp example_configure.sh.do_not_touch release_configure.sh
 
 Open "release_configure.sh" file with any text editor and modify it like follows.  First, indicate the full path of CMake:
@@ -154,8 +150,8 @@ In order to detect OpenMP_FLAG during the compilation, it is necessary to specif
 
 Now, provide the path of Boost and Python 3 directories, and the location of Lapack and Blas libraries. If you followed the steps in this tutorial, just add the following lines <span style="color:red">changing "''youruser''" by the name of your home folder</span>:
 
- -DBOOST_ROOT="/Users/<span style="color:red">''youruser''</span>/kratos/external_libraries/boost_1_62_0"                        \
- -DBOOST_LIBRARYDIR="/Users/<span style="color:red">''youruser''</span>/kratos/external_libraries/boost_1_62_0/stage/lib"        \
+ -DBOOST_ROOT="/Users/<span style="color:red">''youruser''</span>/Kratos/external_libraries/boost_1_62_0"                        \
+ -DBOOST_LIBRARYDIR="/Users/<span style="color:red">''youruser''</span>/Kratos/external_libraries/boost_1_62_0/stage/lib"        \
  -DPYTHON_LIBRARY="/Library/Frameworks/Python.framework/Versions/3.5/Python"                  \
  -DPYTHON_INCLUDE_DIR="/Library/Frameworks/Python.framework/Versions/3.5/include/python3.5m"  \
  -DLAPACK_LIBRARIES="/usr/lib/liblapack.dylib"                                                \
@@ -171,14 +167,14 @@ In the end, the configuration file could look like this:
 
  /Applications/CMake.app/Contents/bin/cmake ..                                                \
  -DCMAKE_C_COMPILER=/usr/local/opt/llvm/bin/clang	   	  		             \
- -DCMAKE_INSTALL_RPATH="/Users/<span style="color:red">''youruser''</span>/kratos/libs"                                          \
+ -DCMAKE_INSTALL_RPATH="/Users/<span style="color:red">''youruser''</span>/Kratos/libs"                                          \
  -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                                     \
  -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++                                         \
  -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib"           \
  -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib"                          \
  -DCMAKE_BUILD_TYPE=Release  							             \
- -DBOOST_ROOT="/Users/<span style="color:red">''youruser''</span>/kratos/external_libraries/boost_1_62_0"                        \
- -DBOOST_LIBRARYDIR="/Users/<span style="color:red">''youruser''</span>/kratos/external_libraries/boost_1_62_0/stage/lib"        \
+ -DBOOST_ROOT="/Users/<span style="color:red">''youruser''</span>/Kratos/external_libraries/boost_1_62_0"                        \
+ -DBOOST_LIBRARYDIR="/Users/<span style="color:red">''youruser''</span>/Kratos/external_libraries/boost_1_62_0/stage/lib"        \
  -DPYTHON_LIBRARY="/Library/Frameworks/Python.framework/Versions/3.5/Python"                  \
  -DPYTHON_INCLUDE_DIR="/Library/Frameworks/Python.framework/Versions/3.5/include/python3.5m"  \
  -DLAPACK_LIBRARIES="/usr/lib/liblapack.dylib"                                                \
@@ -198,7 +194,7 @@ In the end, the configuration file could look like this:
 
 == Compile Kratos ==
 
-In order to compile Kratos, you just need to run the following command from the same "kratos/cmake_build/" folder:
+In order to compile Kratos, you just need to run the following command from the same "Kratos/cmake_build/" folder:
 
  sh release_configure.sh
 
@@ -232,10 +228,10 @@ After compiling Kratos, you need to tell macOS where to find the libraries by ad
  cd
  nano .bash_profile
 
-Now add the following two lines containing the path to your kratos folder and the path to the compiled libraries. If you followed the steps in this tutorial they are:
+Now add the following two lines containing the path to your Kratos folder and the path to the compiled libraries. If you followed the steps in this tutorial they are:
 
- export PYTHONPATH="/Users/<span style="color:red">''youruser''</span>/kratos:$PYTHONPATH"
- export DYLD_LIBRARY_PATH="/Users/<span style="color:red">''youruser''</span>/kratos/libs:/Users/<span style="color:red">''youruser''</span>/kratos/external_libraries/boost_1_62_0/stage/lib:$DYLD_LIBRARY_PATH"
+ export PYTHONPATH="/Users/<span style="color:red">''youruser''</span>/Kratos:$PYTHONPATH"
+ export DYLD_LIBRARY_PATH="/Users/<span style="color:red">''youruser''</span>/Kratos/libs:/Users/<span style="color:red">''youruser''</span>/Kratos/external_libraries/boost_1_62_0/stage/lib:$DYLD_LIBRARY_PATH"
 
 Save the file by pressing ''ctrl+o'' and then hitting ''enter'', exit nano with ''ctrl+x'', and quit the Terminal with ''cmd+q''. After this, every time you open a new Terminal window, the paths will be set automatically.
 
@@ -247,7 +243,7 @@ The easiest way to test if Kratos is properly installed is to reproduce the Krat
 
 Once you are in Python 3, execute the following line:
 
- from KratosMultiphysics import *
+ import KratosMultiphysics
 
 If everything is properly installed you should see this message:
 
