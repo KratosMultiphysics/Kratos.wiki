@@ -1,16 +1,20 @@
 # Main menu
 * [Home][home]
-* Install
-    * [Linux Install][linuxinstall]
-    * [Windows Install][windowsinstall]
-    * [MacOS Install][macosinstall]
-* Data structure
-    * [General Structure][generalstructure]
-* Utilities
-    * [MMG utility][mmgutility]
-* About Kratos
-    * [Kratos kernel and application approach][kernelappapr]
-    * [Copyright and license][licence]
+* User information
+* Developer information
+    * Install
+        * [Linux Install][linuxinstall]
+        * [Windows Install][windowsinstall]
+        * [MacOS Install][macosinstall]
+    * Data structure
+        * [General Structure][generalstructure]
+    * HOW TOs
+        * [Kratos For Dummies][kratosdummies]
+    * Utilities
+        * [MMG utility][mmgutility]
+    * About Kratos
+        * [Kratos kernel and application approach][kernelappapr]
+        * [Copyright and license][licence]
 
 [home]: https://github.com/KratosMultiphysics/Kratos/wiki/Home
 [linuxinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install
@@ -20,3 +24,4 @@
 [licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
 [mmgutility]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility
+[kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility
