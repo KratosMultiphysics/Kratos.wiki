@@ -6,6 +6,8 @@
     * [MacOS Install][macosinstall]
 * Data structure
     * [General Structure][generalstructure]
+* Utilities
+    * [MMG utility][mmgutility]
 * About Kratos
     * [Kratos kernel and application approach][kernelappapr]
     * [Copyright and license][licence]
@@ -17,3 +19,4 @@
 [kernelappapr]: https://github.com/KratosMultiphysics/Kratos/wiki/Editing-Kratos-kernel-and-application-approach
 [licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
+[mmgutility]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility
