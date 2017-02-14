@@ -1,6 +1,7 @@
 # Main menu
 * [Home][home]
 * User information
+    * Install
 * Developer information
     * Install
         * [Linux Install][linuxinstall]
