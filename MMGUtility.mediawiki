@@ -1,6 +1,6 @@
 = What is MMG? =
 
-Mmg is an open source software for simplicial remeshing. MMG main page[http://www.mmgtools.org/], and you can download the code in GitHub[https://github.com/MmgTools/mmg]
+Mmg is an open source software for simplicial remeshing. [http://www.mmgtools.org/ MMG main page], and you can download the code in [https://github.com/MmgTools/mmg GitHub]
 
 * It provides 3 applications and 4 libraries:
 **  The mmg2d application and the libmmg2d library: adaptation and optimization of a two-dimensional triangulation and generation of a triangulation from a set of points or from given boundary edges
@@ -8,14 +8,14 @@ Mmg is an open source software for simplicial remeshing. MMG main page[http://ww
 **  The mmg3d application and the libmmg3d library: adaptation and optimization of a tetrahedral mesh and implicit domain meshing
 **  The libmmg library gathering the libmmg2d, libmmgs and libmmg3d libraries
 
-* It uses a LGPL[https://www.gnu.org/licenses/lgpl-3.0.en.html] license and it has been integrated in Kratos via the mmg_utility.h in the MeshingApplication. 
+* It uses a [https://www.gnu.org/licenses/lgpl-3.0.en.html LGPL] license and it has been integrated in Kratos via the mmg_utility.h in the MeshingApplication. 
 <span style="color:red">Important: For use it you need to download first (look in the installation section)</span>
 * It is used like a process, using the mmg_process.py in the MeshingApplication.
 * There are basically two different types of re-meshing strategies (both of them compatibles with an anisotropic re-meshing):
 ** '''Level-Set''': This re-meshing technique is based in the gradient of the '''DISTANCE''' function, and can be used to re-mesh when you are getting closer to the reference geometry. 
 ** '''Hessian''': This re-meshing technique is based in the computation of the Hessian of any variable, in the case of more than one variable or a variable by components is considered them the intersection of the corresponding tensors is computed.
 
-[[http://kratos-wiki.cimne.upc.edu/images/0/07/Screenshot_20170208_161730.jpeg]]
+[[http://kratos-wiki.cimne.upc.edu/images/8/82/Bunny.png]]
 
 = How can I install this library? =
 
@@ -65,7 +65,7 @@ You should get an OK, if you don't get an OK there is something wrong:
 
 == Manually ==
 
-Taking for example the following mesh: [[File:Remesh sphere.tar.gz]], and using the following python script (included in the previous compressed file) it is possible to re-mesh a very coarsed mesh of a sphere into a fine an anisotropic sphere.
+Taking for example the following [http://kratos-wiki.cimne.upc.edu/images/c/ca/Remesh_sphere.tar.gz mesh], and using the following python script (included in the previous compressed file) it is possible to re-mesh a very coarsed mesh of a sphere into a fine an anisotropic sphere.
     
     # We import the libraies
     from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
@@ -328,13 +328,12 @@ The meaning of each of the parameters is the following one:
 *'''max_number_of_searchs''': This is the max. number of search that can be done in the value interpolation process (when values are interpolated from the old mesh to the new mesh)
 *'''echo_level''': This sets the ''echo_level'', 0 for no output at all, 3 for standard output, 4 for awesome output.
  
-Can you show us a little example? Of course, in the [[File:http://kratos-wiki.cimne.upc.edu/index.php/File:Sphere_remeshed.gid.tar.gz]] you can find an example using the process that you can run in your machine. This problem consists in a continuous re-meshing using the Hessian of the velocity as reference.
+Can you show us a little example? Of course, in the [http://kratos-wiki.cimne.upc.edu/images/c/ca/Remesh_sphere.tar.gz file] you can find an example using the process that you can run in your machine. This problem consists in a continuous re-meshing using the Hessian of the velocity as reference.
 
-The resulting output should look something similar to the following[https://www.youtube.com/watch?v=nBzDFqxLnxE&feature=youtu.be].
+The resulting output should look something similar to the [https://www.youtube.com/watch?v=nBzDFqxLnxE&feature=youtu.be following].
 
-[[http://kratos-wiki.cimne.upc.edu/images/thumb/8/83/1.jpeg/500px-1.jpeg|500px]]
-[[http://kratos-wiki.cimne.upc.edu/images/thumb/e/ea/2.jpeg/500px-2.jpeg|500px]]
-[[http://kratos-wiki.cimne.upc.edu/images/thumb/e/ea/2.jpeg/500px-2.jpeg|500px]]
-
+[[http://kratos-wiki.cimne.upc.edu/images/e/e4/500px-1.png]]
+[[http://kratos-wiki.cimne.upc.edu/images/5/57/500px-2.png]]
+[[http://kratos-wiki.cimne.upc.edu/images/7/78/500px-3.png]]
 
 The problems presented in the tests can be used as reference too.
