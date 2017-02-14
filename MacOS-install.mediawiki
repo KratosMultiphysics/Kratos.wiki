@@ -144,8 +144,8 @@ In order to detect OpenMP_FLAG during the compilation, it is necessary to specif
 
 Now, provide the path of Boost and Python 3 directories, and the location of Lapack and Blas libraries. If you followed the steps in this tutorial, just add the following lines changing "''youruser''" by the name of your home folder:
 
- -DBOOST_ROOT="/Users/''youruser''/Kratos/external_libraries/boost_1_62_0"                        \
- -DBOOST_LIBRARYDIR="/Users/''youruser''/Kratos/external_libraries/boost_1_62_0/stage/lib"        \
+ -DBOOST_ROOT="/Users/youruser/Kratos/external_libraries/boost_1_62_0"                        \
+ -DBOOST_LIBRARYDIR="/Users/youruser/Kratos/external_libraries/boost_1_62_0/stage/lib"        \
  -DPYTHON_LIBRARY="/Library/Frameworks/Python.framework/Versions/3.5/Python"                  \
  -DPYTHON_INCLUDE_DIR="/Library/Frameworks/Python.framework/Versions/3.5/include/python3.5m"  \
  -DLAPACK_LIBRARIES="/usr/lib/liblapack.dylib"                                                \
@@ -161,14 +161,14 @@ In the end, the configuration file could look like this:
 
  /Applications/CMake.app/Contents/bin/cmake ..                                                \
  -DCMAKE_C_COMPILER=/usr/local/opt/llvm/bin/clang	   	  		             \
- -DCMAKE_INSTALL_RPATH="/Users/''youruser''/Kratos/libs"                                          \
+ -DCMAKE_INSTALL_RPATH="/Users/youruser/Kratos/libs"                                          \
  -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                                     \
  -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++                                         \
  -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib"           \
  -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib"                          \
  -DCMAKE_BUILD_TYPE=Release  							             \
- -DBOOST_ROOT="/Users/''youruser''/Kratos/external_libraries/boost_1_62_0"                        \
- -DBOOST_LIBRARYDIR="/Users/''youruser''/Kratos/external_libraries/boost_1_62_0/stage/lib"        \
+ -DBOOST_ROOT="/Users/youruser/Kratos/external_libraries/boost_1_62_0"                        \
+ -DBOOST_LIBRARYDIR="/Users/youruser/Kratos/external_libraries/boost_1_62_0/stage/lib"        \
  -DPYTHON_LIBRARY="/Library/Frameworks/Python.framework/Versions/3.5/Python"                  \
  -DPYTHON_INCLUDE_DIR="/Library/Frameworks/Python.framework/Versions/3.5/include/python3.5m"  \
  -DLAPACK_LIBRARIES="/usr/lib/liblapack.dylib"                                                \
@@ -222,8 +222,8 @@ After compiling Kratos, you need to tell macOS where to find the libraries by ad
 
 Now add the following two lines containing the path to your Kratos folder and the path to the compiled libraries. If you followed the steps in this tutorial they are:
 
- export PYTHONPATH="/Users/''youruser''/Kratos:$PYTHONPATH"
- export DYLD_LIBRARY_PATH="/Users/''youruser''/Kratos/libs:/Users/''youruser''/Kratos/external_libraries/boost_1_62_0/stage/lib:$DYLD_LIBRARY_PATH"
+ export PYTHONPATH="/Users/youruser/Kratos:$PYTHONPATH"
+ export DYLD_LIBRARY_PATH="/Users/youruser/Kratos/libs:/Users/youruser/Kratos/external_libraries/boost_1_62_0/stage/lib:$DYLD_LIBRARY_PATH"
 
 Save the file by pressing ''ctrl+o'' and then hitting ''enter'', exit nano with ''ctrl+x'', and quit the Terminal with ''cmd+q''. After this, every time you open a new Terminal window, the paths will be set automatically.
 
