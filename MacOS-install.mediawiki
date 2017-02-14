@@ -141,7 +141,7 @@ In order to detect OpenMP_FLAG during the compilation, it is necessary to specif
 
  -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib"                          \
 
-Now, provide the path of Boost and Python 3 directories, and the location of Lapack and Blas libraries. If you followed the steps in this tutorial, just add the following lines changing "''youruser''" by the name of your home folder:
+Now, provide the path of Boost and Python 3 directories, and the location of Lapack and Blas libraries. If you followed the steps in this tutorial, just add the following lines '''setting the path to Boost properly''':
 
  -DBOOST_ROOT="/full/path/to/boost_1_62_0"                        \
  -DBOOST_LIBRARYDIR="/full/path/to/boost_1_62_0/stage/lib"        \
