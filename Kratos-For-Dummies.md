@@ -33,8 +33,14 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 [dummies3ca]: link_here
 [dummies3cb]: link_here
 
-## Basic description of the problem and main tools of Kratos used:
+## Basic description of the problem and main tools of _Kratos_ used:
 
-We'll create the simplest possible finite element formulation. For that porpuose we'll create an application that solves a stationary heat conduction problem for 2D. This is a difussion only problem with only one degree of freedom (DoF) per node. 
+We'll create the simplest possible finite element formulation. For that purpose we'll create an application that solves a stationary heat conduction problem for 2D. This is a diffusion only problem with only one degree of freedom (DoF) per node. 
 
-\\( 1/x^{2} \\)
+![](http://kratos-wiki.cimne.upc.edu/images/a/a4/CodeCogsEqn.png)
+
+![](http://kratos-wiki.cimne.upc.edu/images/a/af/Our_example_results.jpg)
+
+In this problem we're going to use a **residualbased** formulation. _Kratos_ already has a solver so we won't have to program it.
+
+As seen in the previous section, our problem consists of a simple rigidity matrix **K** , that depends only on the geometry and the scalar permittivity (a closer look reveals that is simply the Laplacian matrix multiplied by this scalar). The other components of our problem are **boundary conditions**, which we'll assume fixed or free, and **thermal loads**. 
