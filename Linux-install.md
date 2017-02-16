@@ -117,7 +117,7 @@ Cmake is the tool used to compile kratos. To install it, the first option is to 
 sudo apt-get install cmake
 ```
 
-:warning: **If you use CMake 2.8 or earlier please refer to http://kratoswiki.cimne.upc.edu/index.php/LinuxInstall#Old_version_of_CMake**
+:warning: **If you use CMake 2.8 or earlier please refer to [old verions of CMake](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-install#old-version-of-cmake)**
 
 ## Configure
 
@@ -144,7 +144,7 @@ Kratos has moved to C++11 recently, Please mind to add the "-std=c++11" to your 
 
 For example, in ubuntu it will look something like:
 
-```CMake
+```Shell
 cmake ..                                                                            \
 -DCMAKE_C_COMPILER=/usr/bin/gcc                                                     \
 -DCMAKE_INSTALL_RPATH="/home/example/kratos/libs"                                   \
@@ -307,12 +307,14 @@ SET(_PYTHON2_VERSIONS 2.7 2.6 2.5 2.4 2.3 2.2 2.1 2.0)
 SET(_PYTHON3_VERSIONS 3.4 3.3 3.2 3.1 3.0)
 ```
 
-## I am getting lots of warnings when I compile Kratos ===
+## I am getting lots of warnings when I compile Kratos
 
 It is known that in some cases warnings appear while including boost files due to the fact that the flag '''"-Wunused-local-typedefs"'''
 is set by default in gcc.
 
 This does not have any impact on the final code, but if you want a cleaner output you can add the flag '''"-Wno-unused-local-typedefs"''' to the configuration files:
 
-    -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs" 		\
-    -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs" 		\
+```CMake
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"        \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs" 		\
+```
