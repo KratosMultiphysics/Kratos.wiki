@@ -47,7 +47,7 @@ As seen in the previous section, our problem consists of a simple rigidity matri
 
 ### Components
 
-The **rigidity matrix ** will be calculated element by element, adding the rigidity of each element K to the global matrix. This reveals the first tool needed in our problemtype: an element.
+The **rigidity matrix** will be calculated element by element, adding the rigidity of each element K to the global matrix. This reveals the first tool needed in our problemtype: an element.
 
 For the **_Dirichlet_ conditions**, since we're using a residual-based calculation we'll have to multiply our boundary conditions by the K matrix. This can be done both element-wise once we have K or at the end of the problem. We chose to do it element-wise.
 
