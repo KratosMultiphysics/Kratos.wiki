@@ -1,7 +1,7 @@
 = How to compile Kratos: Windows Automatic =
 
 If you already have VisualStudio 2010 or 2012 in your system, there are a couple of automatic compiler/installer both for 32 and 64 bits that will set up all the libraries required by Kratos and perform the compilation process automatically. The process is fully automated and you will only have to specify the install directory and click "next" You can found the installers here:
-  
+
 '''For 32 Bits:'''
   https://web.cimne.upc.edu/users/croig/data/kratos-3.3.dev-win-32.exe
 
@@ -52,7 +52,7 @@ Please notice that:
 
 * Since Visual Studio is a multi-language IDE, some distributions come without C++ compiler. Please, make sure that you can create a C++ project before continue, in case C++ packages were missing you will be prompt to download them.
 
-* <span style="color:red;">'''Avoid installing the Update 3 of Visual Studio 2015 Community'''</span>, it cannot compile Kratos. If you have already updated it, you should uninstall Visual Studio and install it without the updates. Uninstalling just the update through Control Panel (through the Updates manager) does not work.
+* <span style="color:red;">'''Avoid installing the Update 3 of Visual Studio 2015 Community'''</span>, it cannot compile Kratos. If you have already updated it, you should uninstall Visual Studio and reinstall it without the updates. Uninstalling just the update through Control Panel (through the Updates manager) does not work.
 
 * When installing VisualStudio 2015 Community, it is advisable to '''download the ISO file''' (vs2015.com_enu.iso) instead of the web installer (vs_community.exe) so as to prevent update 3 from being installed.
 
@@ -128,7 +128,7 @@ Additionally, you will need some extra dependencies for these libs. The easiest 
 ** Compile boost libraries
 
 
-The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.54''' onwards, please note that <span style="color:red">'''versions 1.60 and 1.63 are not supported'''</span> due to a bug with python wrappers. It's very important to add the correct path to the boost library in the configure.bat, see more below. You can download boost from its official website:
+The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.54''' onward, please note that <span style="color:red">'''versions 1.60 and 1.63 are not supported'''</span> due to a bug with python wrappers. It's very important to add the correct path to the boost library in the configure.bat, see more below. You can download boost from its official website:
 
 * [http://www.boost.org/users/download/ Boost]
 
