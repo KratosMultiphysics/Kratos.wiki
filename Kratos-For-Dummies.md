@@ -37,4 +37,4 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 
 We'll create the simplest possible finite element formulation. For that porpuose we'll create an application that solves a stationary heat conduction problem for 2D. This is a difussion only problem with only one degree of freedom (DoF) per node. 
 
-
+\\( 1/x^{2} \\)
