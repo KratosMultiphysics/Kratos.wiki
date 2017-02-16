@@ -32,3 +32,9 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 [dummies3c]: link_here
 [dummies3ca]: link_here
 [dummies3cb]: link_here
+
+## Basic description of the problem and main tools of Kratos used:
+
+We'll create the simplest possible finite element formulation. For that porpuose we'll create an application that solves a stationary heat conduction problem for 2D. This is a difussion only problem with only one degree of freedom (DoF) per node. 
+
+
