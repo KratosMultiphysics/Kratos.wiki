@@ -20,7 +20,7 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
         2. [Using the GiD problemtype:][dummies3cb]
 
 [dummies1]: link_here
-[dummies1a]: link_here
+[dummies1a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies###Components
 [dummies1b]: link_here
 [dummies2]: link_here
 [dummies2a]: link_here
