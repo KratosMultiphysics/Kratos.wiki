@@ -4,5 +4,31 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 
 (it must be noted that the framework is completely flexible and we could create a problemtype without even creating an element that does something, for example in edge based formulations) 
 
+# Contents
+1. [Basic description of the problem and main tools of Kratos used:][dummies1]
+    1. [Components:][dummies1a]
+    2. [Residual-based builder and solver:][dummies1b]
+2. [Structure of the problemtype and other components:][dummies2]
+    1. [Python Scripts:][dummies2a]
+    2. [Basic Structure of Conditions and Elements:][dummies2b]
+    3. [Files needed in our application:][dummies2c]
+3. [Sections of this tutorial:][dummies3]
+    1. [Creating our application: PureDiffussion:][dummies3a]
+    2. [Editing the main files of the application and creating elements and conditions:][dummies3b]
+    3. [Creating a first problem to be solved:][dummies3c]
+        1. [Launching and viewing the postprocess file:][dummies3ca]
+        2. [Using the GiD problemtype:][dummies3cb]
 
-
+[dummies1]: link_here
+[dummies1a]: link_here
+[dummies1b]: link_here
+[dummies2]: link_here
+[dummies2a]: link_here
+[dummies2b]: link_here
+[dummies2c]: link_here
+[dummies3]: link_here
+[dummies3a]: link_here
+[dummies3b]: link_here
+[dummies3c]: link_here
+[dummies3ca]: link_here
+[dummies3cb]: link_here
