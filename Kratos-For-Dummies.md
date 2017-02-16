@@ -44,3 +44,23 @@ We'll create the simplest possible finite element formulation. For that purpose 
 In this problem we're going to use a **residualbased** formulation. _Kratos_ already has a solver so we won't have to program it.
 
 As seen in the previous section, our problem consists of a simple rigidity matrix **K** , that depends only on the geometry and the scalar permittivity (a closer look reveals that is simply the Laplacian matrix multiplied by this scalar). The other components of our problem are **boundary conditions**, which we'll assume fixed or free, and **thermal loads**. 
+
+### Components
+
+The **rigidity matrix ** will be calculated element by element, adding the rigidity of each element K to the global matrix. This reveals the first tool needed in our problemtype: an element.
+
+For the **_Dirichlet_ conditions**, since we're using a residual-based calculation we'll have to multiply our boundary conditions by the K matrix. This can be done both element-wise once we have K or at the end of the problem. We chose to do it element-wise.
+
+Finally, for the **nodal thermal loads** we have to add them node by node and add it to the right hand side vector of the system of equations (**RHS**). To do so we'll use a tool in _Kratos_ called Condition.
+
+As you can see, we now have our main components:
+
+* **A solver**
+* **An element** (loop in elements, including K and _Dirichlet_ conditions)
+* **A condition** (loop in nodes)
+
+### Residualbased builder and solver
+
+What is missing is a tool to assemble all these components. We could do it "by hand", but it is much simpler if we just use a builder and solver. _Kratos_ include a residual-based builder and solver. This way we only have to declare in our problem-type that we'll be using this tool and which are the elements and conditions. And that's it. We won't even need to tell the builder to loop the nodes or elements, just declaring them and then initializing the solver is enough and the process will be done.
+
+Of course, to do so we'll have to respect the structure for both the element and conditions, but this is achieved by simply copying an existing one and modifying it to suit our needs, as will be seen below. 
