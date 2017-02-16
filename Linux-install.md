@@ -117,7 +117,7 @@ Cmake is the tool used to compile kratos. To install it, the first option is to 
 sudo apt-get install cmake
 ```
 
-:warning: **If you use CMake 2.8 or earlier please refer to http://kratoswiki.cimne.upc.edu/index.php/LinuxInstall#Old_version_of_CMake
+:warning: **If you use CMake 2.8 or earlier please refer to http://kratoswiki.cimne.upc.edu/index.php/LinuxInstall#Old_version_of_CMake**
 
 ## Configure
 
@@ -150,8 +150,8 @@ cmake ..                                                                        
 -DCMAKE_INSTALL_RPATH="/home/example/kratos/libs"                                   \
 -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                            \
 -DCMAKE_CXX_COMPILER=/usr/bin/g++                                                   \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3" 		                               \
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 '''-std=c++11'''" 		               \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3" 		                            \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11" 		            \
 -DBOOST_ROOT="~/compiled_libraries/boost_1_57_0"                                    \
 -DPYTHON_LIBRARY="/usr/lib/python3.4/config-3.4m-x86_64-linux-gnu/libpython3.4m.so" \
 -DPYTHON_INCLUDE_DIR="/usr/include/python3.4"                                       \
@@ -170,10 +170,10 @@ Note that the "\" must be the last character in the line. Even an space will cau
 Notice that you can also turn ON/OFF parts of the code according to your necessities:
 
 ```CMake
-    -DSTRUCTURAL_APPLICATION=ON/OFF                           
+-DSTRUCTURAL_APPLICATION=ON/OFF                           
 ```
 
-:Warning: Cmake requires all definitions in a single line! The line concatenation character '\' therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below
+:warning: **Cmake requires all definitions in a single line! The line concatenation character '\' therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below**
 
 ## Compile 
 
@@ -286,7 +286,7 @@ It has been observed that compiling with IDE's ( QTCreator, Netbeans, ...) somet
 If you are experiencing this problem, try to modify the configure.sh script and replace '''cmake''' by the absolute path of CMake 3.0.2:
 
     /path/to/correct/cmake ..                                               \
-    -DCMAKE_C_COMPILER=/usr/bin/gcc					   \
+    -DCMAKE_C_COMPILER=/usr/bin/gcc					    \
     ...
 
 <!-- -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                \ -->
@@ -294,14 +294,18 @@ If you are experiencing this problem, try to modify the configure.sh script and 
 
 If for some reason you have to use an older version of CMake you can manually add support for python 3.4 by adding the version to these files:
 
-    /usr/share/cmake-2.8/Modules/FindPythonLibs.cmake (line 41)
-    /usr/share/cmake-2.8/Modules/FindPythonInterp.cmake (line 36)
+```
+/usr/share/cmake-2.8/Modules/FindPythonLibs.cmake (line 41)
+/usr/share/cmake-2.8/Modules/FindPythonInterp.cmake (line 36)
+```
 
 Please add the version at the begining of the list:
 
-    SET(_PYTHON1_VERSIONS 1.6 1.5)
-    SET(_PYTHON2_VERSIONS 2.7 2.6 2.5 2.4 2.3 2.2 2.1 2.0)
-    SET(_PYTHON3_VERSIONS 3.4 3.3 3.2 3.1 3.0)
+```CMake
+SET(_PYTHON1_VERSIONS 1.6 1.5)
+SET(_PYTHON2_VERSIONS 2.7 2.6 2.5 2.4 2.3 2.2 2.1 2.0)
+SET(_PYTHON3_VERSIONS 3.4 3.3 3.2 3.1 3.0)
+```
 
 ## I am getting lots of warnings when I compile Kratos ===
 
