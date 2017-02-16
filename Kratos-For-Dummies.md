@@ -19,9 +19,9 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
         1. [Launching and viewing the postprocess file:][dummies3ca]
         2. [Using the GiD problemtype:][dummies3cb]
 
-[dummies1]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/_edit#basic-description-of-the-problem-and-main-tools-of-kratos-used
+[dummies1]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#basic-description-of-the-problem-and-main-tools-of-kratos-used
 [dummies1a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#components
-[dummies1b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/_edit#residualbased-builder-and-solver
+[dummies1b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#residualbased-builder-and-solver
 [dummies2]: link_here
 [dummies2a]: link_here
 [dummies2b]: link_here
