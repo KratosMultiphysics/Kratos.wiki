@@ -145,18 +145,18 @@ Kratos has moved to C++11 recently, Please mind to add the "-std=c++11" to your 
 For example, in ubuntu it will look something like:
 
 ```
-cmake ..                                                                            \
--DCMAKE_C_COMPILER=/usr/bin/gcc                                                     \
--DCMAKE_INSTALL_RPATH="/home/example/kratos/libs"                                   \
--DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                            \
--DCMAKE_CXX_COMPILER=/usr/bin/g++                                                   \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3"                                           \
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11"                            \
--DBOOST_ROOT="~/compiled_libraries/boost_1_57_0"                                    \
+cmake ..                                                                      \
+-DCMAKE_C_COMPILER=/usr/bin/gcc                                               \
+-DCMAKE_INSTALL_RPATH="/home/example/kratos/libs"                             \
+-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                      \
+-DCMAKE_CXX_COMPILER=/usr/bin/g++                                             \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3"                                     \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11"                      \
+-DBOOST_ROOT="~/compiled_libraries/boost_1_59_0"                              \
 -DPYTHON_LIBRARY="/usr/lib/python3.4/config-3.4m-x86_64-linux-gnu/libpython3.4m.so" \
--DPYTHON_INCLUDE_DIR="/usr/include/python3.4"                                       \
--DMESHING_APPLICATION=ON                                                            \
--DEXTERNAL_SOLVERS_APPLICATION=ON                                                   \
+-DPYTHON_INCLUDE_DIR="/usr/include/python3.4"                                 \
+-DMESHING_APPLICATION=ON                                                      \
+-DEXTERNAL_SOLVERS_APPLICATION=ON                                             \
     
 // More options ( do not include this line )
 ```
@@ -288,8 +288,8 @@ It has been observed that compiling with IDE's ( QTCreator, Netbeans, ...) somet
 If you are experiencing this problem, try to modify the configure.sh script and replace '''cmake''' by the absolute path of CMake 3.0.2:
 
 ```
-/path/to/correct/cmake ..                                                           \
--DCMAKE_C_COMPILER=/usr/bin/gcc                                                     \
+/path/to/correct/cmake ..                                                     \
+-DCMAKE_C_COMPILER=/usr/bin/gcc                                               \
 ...
 ```
 
@@ -315,6 +315,6 @@ It is known that in some cases warnings appear while including boost files due t
 This does not have any impact on the final code, but if you want a cleaner output you can add the flag '''"-Wno-unused-local-typedefs"''' to the configuration files:
 
 ```CMake
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"            \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs"                \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"      \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs"          \
 ```
