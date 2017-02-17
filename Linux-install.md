@@ -312,7 +312,7 @@ SET(_PYTHON3_VERSIONS 3.4 3.3 3.2 3.1 3.0)
 
 It is known that in some cases warnings appear while including boost files due to the fact that the flag **"-Wunused-local-typedefs"** is set by default in gcc.
 
-This does not have any impact on the final code, but if you want a cleaner output you can add the flag '''"-Wno-unused-local-typedefs"''' to the configuration files:
+This does not have any impact on the final code, but if you want a cleaner output you can add the flag **"-Wno-unused-local-typedefs"** to the configuration files:
 
 ```CMake
 -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"      \
