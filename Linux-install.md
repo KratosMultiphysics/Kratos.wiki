@@ -1,5 +1,7 @@
 In this section we are going to go through the process of compiling a basic version of Kratos Multiphysics under linux environments. Specifically, we explain how to compile in the current Ubuntu LTS (16.04 at this moment), with the latest checked libraries. A basic knowledge of Linux is assumed ( execute commands, create directories, etc...).
 
+_Please notice that this guide is introductory and many of the steps and software used here can be customized. The only hard restriction is to use a C++11 compatible compiler._
+
 ## Git
 
 * Objectives: 
@@ -39,7 +41,7 @@ sudo apt-get install python-dev python3-dev gcc g++ gfortran libblas-dev liblapa
 
 :warning: **Version 1.60 and 1.63 are not compatible with Kratos**
 
-The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60, which is not supported due to a bug with python wrappers. This bug has been fixed in version 1.61.
+The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60 and 1.63, which is not supported due to a bug with python wrappers. This bug has been fixed in version 1.61.
 
 It's very important to add the correct path to the boost library in the configure.sh, see more below. You can download boost from its official website:
 
@@ -53,7 +55,7 @@ sh bootstrap.sh
 
 Some additional files will be generated.
 
-By default, boost will try to link with python 2.7. '''It is important to manually specify that we want to use python 3 by adding “using python : 3.4 : /usr ;”''' to the file project-config.jam. It will look like this:
+By default, boost will try to link with python 2.7. '''It is important to manually specify that we want to use python 3 by adding “using python : 3.5 : /usr ;”''' to the file project-config.jam. It will look like this:
 
 ```
 # Boost.Build Configuration
@@ -73,7 +75,7 @@ if ! gcc in [ feature.values <toolset> ]
 project : default-build <toolset>gcc ;
 
 # Python configuration
-using python : 3.4 : /usr ;
+using python : 3.5 : /usr ;
 
 # List of --with-<library> and --without-<library>
 # options. If left empty, all libraries will be built.
@@ -131,13 +133,6 @@ cp example_configure.sh.do_not_touch configure.sh
 Then, open configure.sh with any text editor and modify the lines that tell cmake where some components are located.
 You will need to provide at least '''BOOST_ROOT''', '''PYTHON_LIBRARY''' and '''PYTHON_INCLUDE_DIR'''. 
 
-<!-- It is also recommended to change '''KRATOS_INSTALL_PREFIX''' -->
-Option:
-* BOOST_ROOT: Directory where you have compiled boost
-* PYTHON_LIBRARY: Location of the python librarie used to compile boost
-* PYTHON_INCLUDE_DIR: Location of the python headers
-<!-- ** KRATOS_INSTALL_PREFIX: Sets the install directory -->
-
 Kratos has moved to C++11 recently, Please mind to add the "-std=c++11" to your compiler of choice. If you follow the example below, it is already present ( notice the flag in CMAKE_CXX_FLAGS, highlighted in bold)
 
 For example, in ubuntu it will look something like:
@@ -151,8 +146,8 @@ cmake ..                                                                      \
 -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3"                                     \
 -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11"                      \
 -DBOOST_ROOT="~/compiled_libraries/boost_1_59_0"                              \
--DPYTHON_LIBRARY="/usr/lib/python3.4/config-3.4m-x86_64-linux-gnu/libpython3.4m.so" \
--DPYTHON_INCLUDE_DIR="/usr/include/python3.4"                                 \
+-DPYTHON_LIBRARY="/usr/lib/python3.5/config-3.5m-x86_64-linux-gnu/libpython3.5m.so" \
+-DPYTHON_INCLUDE_DIR="/usr/include/python3.5"                                 \
 -DMESHING_APPLICATION=ON                                                      \
 -DEXTERNAL_SOLVERS_APPLICATION=ON                                             \
     
@@ -174,7 +169,7 @@ Notice that you can also turn ON/OFF parts of the code according to your necessi
 * Objectives:
  * Compile kratos.
 
-If you followed all the steps correctly, compile kratos should be as easy as executing the configure script:
+If you followed all the steps correctly, compiling kratos should be as easy as executing the configure script:
 
 ```Shell
 sh configure.sh
