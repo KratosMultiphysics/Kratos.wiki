@@ -144,14 +144,14 @@ Kratos has moved to C++11 recently, Please mind to add the "-std=c++11" to your 
 
 For example, in ubuntu it will look something like:
 
-```Shell
+```
 cmake ..                                                                            \
 -DCMAKE_C_COMPILER=/usr/bin/gcc                                                     \
 -DCMAKE_INSTALL_RPATH="/home/example/kratos/libs"                                   \
 -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                            \
 -DCMAKE_CXX_COMPILER=/usr/bin/g++                                                   \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3" 		                            \
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11" 		            \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3"                                           \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11"                            \
 -DBOOST_ROOT="~/compiled_libraries/boost_1_57_0"                                    \
 -DPYTHON_LIBRARY="/usr/lib/python3.4/config-3.4m-x86_64-linux-gnu/libpython3.4m.so" \
 -DPYTHON_INCLUDE_DIR="/usr/include/python3.4"                                       \
@@ -160,11 +160,7 @@ cmake ..                                                                        
     
 // More options ( do not include this line )
 ```
-<!-- It is also recomended that you specify the directory where kratos is goin to be installed. You can do that by changing 
-the path in '''-DKRATOS_INSTALL_PREFIX'''. If the variable is not set, the installation will be done in the source directory.
 
-    -DKRATOS_INSTALL_PREFIX="/path/to/my/kratos/installation"                           \
--->
 Note that the "\" must be the last character in the line. Even an space will cause an error! (and the returned message is completely misleading, so be careful with this!!)
 
 Notice that you can also turn ON/OFF parts of the code according to your necessities:
@@ -173,7 +169,7 @@ Notice that you can also turn ON/OFF parts of the code according to your necessi
 -DSTRUCTURAL_APPLICATION=ON/OFF                           
 ```
 
-:warning: **Cmake requires all definitions in a single line! The line concatenation character '\' therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below**
+:warning: Cmake requires all definitions in a single line! The line concatenation character '\' therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below
 
 ## Compile 
 
@@ -249,24 +245,30 @@ In this section we provide will try to provide solutions to the most common prob
 
 ## Cannot find KratosMultiphysics
 
-Usually this happens when some environment variables are set wrong, or Kratos was not compiled. Make sure you compiled Kratos with no errors and you followed all the steps in the section [http://kratos-wiki.cimne.upc.edu/index.php/LinuxInstall#Setting_up_your_enviroment Setting up your environment].
+Make sure that ```LD_LIBRARY_PATH``` and ```PYTHONPATH``` are pointing to your kratos folder.
 To make sure that the variables are set correctly, you can always print their value from the terminal by typing:
- echo $LD_LIBRARY_PATH
-or
- echo $PYTHONPATH
-or
- echo $PATH
+```Shell
+echo $LD_LIBRARY_PATH
+```
+```Shell
+echo $PYTHONPATH
+```
+```Shell
+echo $PATH
+```
 
 Some shell interpreters have issues with the separator token. If environment variables above listed are correctly set, try to remove the ":" if kratos is the only path there.
 
- # This may cause problem
- echo $PYTHONPATH
- :path/to/kratos
+```Shell
+# This may cause problem
+echo $PYTHONPATH
+:path/to/kratos
 
- # Should be
- export PYTHONPATH=path/to/kratos
- echo $PYTHONPATH
- path/to/kratos
+# Should be
+export PYTHONPATH=path/to/kratos
+echo $PYTHONPATH
+path/to/kratos
+```
 
 ## I am getting Python link errors
 
@@ -280,17 +282,16 @@ The most provable reason for this error to happend is a missmatch between the py
 
 ### Old version of CMake
 If the error remains, please check that CMake version is 3.0.2 or newer. If it is not, it will be unable to load python 3.4.
-To solve the error please '''upgrade to CMake 3.0.2'''.
+To solve the error please **upgrade to CMake 3.0.2**.
 
 It has been observed that compiling with IDE's ( QTCreator, Netbeans, ...) sometimes causes this error as well.
 If you are experiencing this problem, try to modify the configure.sh script and replace '''cmake''' by the absolute path of CMake 3.0.2:
 
-    /path/to/correct/cmake ..                                               \
-    -DCMAKE_C_COMPILER=/usr/bin/gcc					    \
+```
+    /path/to/correct/cmake ..             \
+    -DCMAKE_C_COMPILER=/usr/bin/gcc       \
     ...
-
-<!-- -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                \ -->
-<!-- -DCMAKE_INSTALL_RPATH="/home/youruser/kratos/kratos/libs" -->
+```
 
 If for some reason you have to use an older version of CMake you can manually add support for python 3.4 by adding the version to these files:
 
@@ -309,12 +310,11 @@ SET(_PYTHON3_VERSIONS 3.4 3.3 3.2 3.1 3.0)
 
 ## I am getting lots of warnings when I compile Kratos
 
-It is known that in some cases warnings appear while including boost files due to the fact that the flag '''"-Wunused-local-typedefs"'''
-is set by default in gcc.
+It is known that in some cases warnings appear while including boost files due to the fact that the flag **"-Wunused-local-typedefs"** is set by default in gcc.
 
 This does not have any impact on the final code, but if you want a cleaner output you can add the flag '''"-Wno-unused-local-typedefs"''' to the configuration files:
 
 ```CMake
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"        \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs" 		\
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"    \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs"        \
 ```
