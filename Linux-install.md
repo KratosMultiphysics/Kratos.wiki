@@ -288,9 +288,9 @@ It has been observed that compiling with IDE's ( QTCreator, Netbeans, ...) somet
 If you are experiencing this problem, try to modify the configure.sh script and replace '''cmake''' by the absolute path of CMake 3.0.2:
 
 ```
-    /path/to/correct/cmake ..             \
-    -DCMAKE_C_COMPILER=/usr/bin/gcc       \
-    ...
+/path/to/correct/cmake ..                                                           \
+-DCMAKE_C_COMPILER=/usr/bin/gcc                                                     \
+...
 ```
 
 If for some reason you have to use an older version of CMake you can manually add support for python 3.4 by adding the version to these files:
@@ -315,6 +315,6 @@ It is known that in some cases warnings appear while including boost files due t
 This does not have any impact on the final code, but if you want a cleaner output you can add the flag '''"-Wno-unused-local-typedefs"''' to the configuration files:
 
 ```CMake
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"    \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs"        \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"            \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs"                \
 ```
