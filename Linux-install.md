@@ -26,6 +26,8 @@ git clone https://github.com/KratosMultiphysics/Kratos Kratos
  * Get Fortran compiler
  * Get LIBBLAS and LIBLAPACK 
 
+You will need to install a series of packages with some kratos dependencies
+
 You will need python dev files in order to compile kratos and some of its dependent libraries. Whether you wish to use python 3 ( recommended ) or python 2, you will need to install its dev files. This guide will show the process to install python 3.4 dev files, as is its recommended version. Additionally you will need a G++ and fortran compiler, which are not present in Ubuntu 16.04 by default. Finally it will be also need an implementation of blas and lapack. You can obtain all these dependencies by running this command:
 
 ```Shell
