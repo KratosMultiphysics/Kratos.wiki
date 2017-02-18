@@ -101,3 +101,17 @@ class mycondition
 * **Extra files** such as a **.py** in the folder of the problem and a **cmake** so that our files are compiled.
 
 Now you should have an idea of the components we'll need in our code. So hands at work with C++ and [Python](http://www.youtube.com/watch?v=4vuW6tQ0218) !!, oops sorry, this is the link: [Python](http://www.python.org/) 
+
+## Sections of this tutorial 
+
+### Creating our application: PureDiffussion 
+
+To begin with we must create a new application. Using cmake this is a straightforward task. Since we have a pure diffusion problem we'll name it PureDiffusion. To do so follow the steps in the How to Create a New Application using cmake page. Therefore we'll set in the prepare_cmake.sh: 
+
+~~~sh
+NEW_NAME_LOWERCASE=purediffusion
+NEW_NAME_MIXED=PureDiffusion
+NEW_NAME_UPPERCASE=PUREDIFFUSION
+~~~
+
+Once you've followed all the steps in the how to you should be able to import your newly created application, although it is not able to do anything for the moment. 
