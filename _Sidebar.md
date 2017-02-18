@@ -11,6 +11,7 @@
         * [General Structure][generalstructure]
     * HOW TOs
         * [Kratos For Dummies][kratosdummies]
+        * [How to Create a New Application using cmake][newapp]
     * Utilities
         * [MMG utility][mmgutility]
     * About Kratos
