@@ -64,3 +64,40 @@ As you can see, we now have our main components:
 What is missing is a tool to assemble all these components. We could do it "by hand", but it is much simpler if we just use a builder and solver. _Kratos_ include a residual-based builder and solver. This way we only have to declare in our problem-type that we'll be using this tool and which are the elements and conditions. And that's it. We won't even need to tell the builder to loop the nodes or elements, just declaring them and then initializing the solver is enough and the process will be done.
 
 Of course, to do so we'll have to respect the structure for both the element and conditions, but this is achieved by simply copying an existing one and modifying it to suit our needs, as will be seen below. 
+
+## Structure of the problemtype and other components 
+
+### Python Scripts 
+
+In the previous section we explained the code needed inside Kratos to solve a Poisson problem. However no information regarding loading the model or telling Kratos that we want to execute our problemtype was given. All these tasks are not compiled in the Kratos, they're simply executed by python scripts. Some of them will belong to our problemtype itself and other will be contained inside the folder of the specific problem (mesh) to be solved.
+
+The big advantage of using these scripts over compiled code is that changes can be done really quicky, for example changing the tolerance of a solver or even changing boundary conditions. Of course, since it's interpreted languange it will be slower; so it's better to limit its use to simple, non iterative tasks as much as possible.
+
+In this sense, the python scripts do the following tasks: 
+
+* **Load Kratos and import our application**
+* **Read the problem data and create the model part in Kratos** : Mesh, elements, materials, variables, degrees of freedom
+* **Define the Builder&Solver used**
+* **Call the solver**
+* **Write a file with the mesh and results**
+
+### Basic Structure of Conditions and Elements 
+
+Elements and Conditions are both classes in C++ tha include a series of subroutines required by the builder and solver. they both share the following structure. In pseudo code: 
+
+~~~c
+class mycondition
+           void CalculateLocalSystem
+           void CalculateRightHandSide
+           void EquationIdVector
+           void GetDofList
+~~~
+### Files needed in our application
+
+* **static_poisson_solver.py** : Our python code
+* **kPoisson.h** and **kPoisson.cpp** to define our application
+* **poisson_2d.h** and **poisson_2d.cpp** to define our element
+* **pointsource.h** and **pointsource.cpp** to define our condition (thermal load)
+* **Extra files** such as a **.py** in the folder of the problem and a **cmake** so that our files are compiled.
+
+Now you should have an idea of the components we'll need in our code. So hands at work with C++ and [Python](http://www.youtube.com/watch?v=4vuW6tQ0218) !!, oops sorry, this is the link: [Python](http://www.python.org/) 
