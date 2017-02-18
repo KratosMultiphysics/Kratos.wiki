@@ -27,3 +27,4 @@
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
 [mmgutility]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility
 [kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies
+[newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
