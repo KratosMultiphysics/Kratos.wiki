@@ -1,8 +1,22 @@
 # Overview
 
 Using Cmake the creation of new application is a straightforward task. As an example we will create here an app that is empty. 
-
 # Content
+* [Downloading the 'TESTAPPLICATION.zip files to create your standard directories][link1]
+* [Modifying and renaming the test_files into the desired name][link2]
+    * [Understanding what is automatically performed][link3]
+* [Editing other files to include the test application][link4]
+    * [applications/CMakeLists.txt][link5]
+    * [cmake_build/configure.sh (configure.bat in Windows)][link6]
+* [Importing the new application from the scripts ( .py files)][link7]
+
+[link1]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake#downloading-the-testapplicationzip-files-to-create-your-standard-directories
+[link2]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake#modifying-and-renaming-the-test_files-into-the-desired-name
+[link3]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake#understanding-what-is-automatically-performed
+[link4]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake#editing-other-files-to-include-the-test-application
+[link5]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake#applicationscmakeliststxt
+[link6]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake#cmake_buildconfiguresh-configurebat-in-windows
+[link7]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake#importing-the-new-application-from-the-scripts--py-files
 
 ## Downloading the 'TESTAPPLICATION.zip files to create your standard directories 
 
