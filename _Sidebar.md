@@ -5,8 +5,8 @@
 * Developer information
     * Install
         * [Linux Installation][linuxinstall]
-        * [Windows Install][windowsinstall]
-        * [MacOS Install][macosinstall]
+        * [Windows Installation][windowsinstall]
+        * [MacOS Installation][macosinstall]
     * Data structure
         * [General Structure][generalstructure]
     * HOW TOs
