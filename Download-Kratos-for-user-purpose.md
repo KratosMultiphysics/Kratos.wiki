@@ -8,4 +8,8 @@ Once we are in the download section we select the corresponding stable version t
 
 ![](http://kratos-wiki.cimne.upc.edu/images/2/22/Snap14.png) 
 
-We install the GiD version, and once is installed we initialize the GiD. After activation (TODO: Finish this!!)
+We install the GiD version, and once is installed we initialize the GiD. After activation we select the _Kratos_ problemtype as seen in the following image:
+
+![](http://kratos-wiki.cimne.upc.edu/images/b/b3/Snap16.png) 
+
+A download menu will appear, we select to download the _Kratos_ problemtype, after installation we will be able to use the _Kratos_ problemtype and compute cases.
