@@ -118,7 +118,7 @@ Once you've followed all the steps in the how to you should be able to import yo
 
 ### Editing the main files of the application and creating elements and conditions 
 
-1. Tutorial:Editing the main files
+1. [Tutorial:Editing the main files](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Editing-the-main-files)
 2. Tutorial:Creating the Element
 3. Tutorial:Creating the Conditions
 4. Modify the purediffusion_python_application.cpp file in the folder /custom_python so that we can add our new variable from python (the others are included in the Kernel so we only need to add POINT_HEAT_SOURCE: 
