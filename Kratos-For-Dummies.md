@@ -123,7 +123,7 @@ Once you've followed all the steps in the how to you should be able to import yo
 3. [Tutorial:Creating the Conditions](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Creating-the-Conditions)
 4. Modify the purediffusion_python_application.cpp file in the folder /custom_python so that we can add our new variable from python (the others are included in the Kernel so we only need to add POINT_HEAT_SOURCE: 
 5. [Tutorial:Creating an Utility (optional)](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Creating-an-Utility): Once you've completed these 4/5 first steps and compiled the kratos you have all the c++ code necessary for your application. So compile the Kratos and the rest of the tasks can be managed using python, which has the advantages mentioned above. So now we proceed with the python scripts required. 
-6. Tutorial:Creating the Python Solver file: After you've finished these 6 steps your new application is ready. what is left is creating the particular files of our problem. 
+6. [Tutorial:Creating the Python Solver file](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Creating-the-Python-Solver-file): After you've finished these 6 steps your new application is ready. what is left is creating the particular files of our problem. 
 
 ~~~sh
 //registering variables in python 
