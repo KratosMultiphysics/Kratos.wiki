@@ -1,7 +1,7 @@
 # Main menu
 * [Home][home]
 * User information
-    * Install Kratos
+    * [Install Kratos][userinstall]
 * Developer information
     * Install Kratos
         * [Linux Installation][linuxinstall]
@@ -19,6 +19,7 @@
         * [Copyright and license][licence]
 
 [home]: https://github.com/KratosMultiphysics/Kratos/wiki/Home
+[userinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Download-Kratos-for-user-purpose
 [linuxinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install
 [windowsinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install
 [macosinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-Install
