@@ -1,9 +1,9 @@
 # Main menu
 * [Home][home]
 * User information
-    * Install
+    * Install Kratos
 * Developer information
-    * Install
+    * Install Kratos
         * [Linux Installation][linuxinstall]
         * [Windows Installation][windowsinstall]
         * [MacOS Installation][macosinstall]
