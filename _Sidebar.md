@@ -4,7 +4,7 @@
     * Install
 * Developer information
     * Install
-        * [Linux Install][linuxinstall]
+        * [Linux Installation][linuxinstall]
         * [Windows Install][windowsinstall]
         * [MacOS Install][macosinstall]
     * Data structure
