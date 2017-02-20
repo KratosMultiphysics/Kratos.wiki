@@ -12,6 +12,7 @@
     * HOW TOs
         * [Kratos For Dummies][kratosdummies]
         * [How to Create a New Application using cmake][newapp]
+        * [How to create unitary tests][unittest]
         * [Configure .gitignore][gitignore]
     * Utilities
         * [MMG utility][mmgutility]
@@ -31,3 +32,4 @@
 [kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies
 [newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
 [gitignore]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
+[unittest]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests
