@@ -1,10 +1,17 @@
 # Content
-* [What is MMG?][]
-* [How can I install this library?][]
-* [Once it is compiled][]
-* [How can I used this library?][]
-	* [Manually][]
-	* [Using the process][]
+* [What is MMG?][what]
+* [How can I install this library?][lib]
+* [Once it is compiled][comp]
+* [How can I used this library?][use]
+	* [Manually][man]
+	* [Using the process][pro]
+
+[what]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#what-is-mmg
+[lib]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#how-can-i-install-this-library
+[comp]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#once-it-is-compiled
+[use]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#how-can-i-used-this-library
+[man]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#manually
+[pro]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#using-the-process
 
 # What is MMG? 
 
