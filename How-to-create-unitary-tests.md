@@ -11,13 +11,13 @@
 [strucexamples]:
 [unittestscommon]:
 
-## Overview
+# Overview
 
-_Kratos_ Multiphysics has a mechanism to automatically test your code called "KratosUnittest". If you are familiar with Python, this module is basically an extension of [Unittest](https://docs.python.org/2/library/unittest.html)  and you can expect to find every functionality that exists there in KratosUnittest as well.
+Kratos Multiphysics has a mechanism to automatically test your code called "KratosUnittest". If you are familiar with Python, this module is basically an extension of [Unittest](https://docs.python.org/2/library/unittest.html)  and you can expect to find every functionality that exists there in KratosUnittest as well.
 
 In order for your application to be robust, it is recommended to add unittests to it. Here we present some guidelines on how to do it. 
 
-## How to run tests 
+# How to run tests 
 
 Kratos unittest are executed using the "run_tests.py" script located in the "kratos/kratos/python_scripts" folder.
 
@@ -36,7 +36,7 @@ you can specify the following options:
                    All applications compiled are run by default.
 ~~~
 
-## Basic structure
+# Basic structure
 
 Tests are defined in a python script. To keep tests organized we recommend you to create the tests in your "application/tests/" directory.
 
@@ -59,7 +59,7 @@ for example:
 kratos/applications/example_application/tests/test_example_application.py
 ~~~
 
-## General structure
+# General structure
 
 This file will define the suites to run the tests. We define three different levels of suites in kratos:
 
@@ -126,7 +126,7 @@ if __name__ == '__main__':
     KratosUnittest.runTests(AssembleTestSuites())
 ~~~
 
-## Structure for examples
+# Structure for examples
 
 Examples are cases that test your code/application, but are more complex than the unitary tests, take longer and involve many functionalities. A typical example is a Finite Element calculation of few time steps and a few elements. In order to compute some examples (the examples that used to be located in the folder "test_examples") some additional considerations must to be taken into account. These considerations can be observed in the following example that is located in the StructuralMechanicsApplication/tests. In order to compute a dynamic test (Bossak and Newmark) and a patch test (with bending and membrane behaviours), the following files has been considered, first the main file, which will be the one launched. 
 
@@ -665,7 +665,7 @@ Important additional comments:
     "imports" should be at the beginning of the file to avoid conflicts.
 * **NO PRINTS**: please don't print anything on screen by calling the print() function. It is not necessary, the unittest already prints all the necessary information. 
 
-## Some common commands in Unittest
+# Some common commands in Unittest
 
 The [link](https://docs.python.org/2/library/unittest.html)  contents the commands that can be used with the original Unittest from Python, not all the commands from the python Unittest are available in Kratos right now, but they will be available in a near future. The following are the most common and essential commands in Kratos Unittest:
 
