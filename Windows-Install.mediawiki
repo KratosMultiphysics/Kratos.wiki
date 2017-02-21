@@ -160,12 +160,12 @@ Visual studio 2015: <span style="color:red">--toolset=msvc-14.0</span><br>
   b2 <span style="color:red">--toolset=msvc-14.0</span> --build-type=complete architecture=x86 stage --with-python --with-serialization variant=release link=shared,static
 
 '''For 64 bits:'''
-  b2 <span style="color:red">--toolset=msvc-14.0</span> --build-type=complete architecture=x86 address-model=64 stage --with-python --with-serialization variant=release link=shared,static
+  b2 --toolset=msvc-14.0 --build-type=complete architecture=x86 address-model=64 stage --with-python --with-serialization variant=release link=shared,static
 
 If you intend to debug please remove the '''variant=release''' option.
 
 '''Ej: For Debug (x64)'''
-  b2 <span style="color:red">--toolset=msvc-14.0</span> --build-type=complete architecture=x86 address-model=64 stage --with-python --with-serialization link=shared,static
+  b2 --toolset=msvc-14.0 --build-type=complete architecture=x86 address-model=64 stage --with-python --with-serialization link=shared,static
 
 == Compiling Kratos ==
 
@@ -212,7 +212,7 @@ It is possible that if you have multiple python versions in your system CMake de
 
 Now, you can enable and  disable the applications you may want to compile or not. For instance:
 
-  -DSTRUCTURAL_APPLICATION=<span style="color:green">'''ON'''</span>/<span style="color:red">'''OFF'''</span>                 
+  -DSTRUCTURAL_APPLICATION=ON/OFF ^              
 
 We recommend you to enable:
 
@@ -231,14 +231,14 @@ Here we present a full example using these assumptions:
  
   del CMakeCache.txt
   
-  <span style="color:red">cmake -G "Visual Studio 14 2015 Win64"                                              ^</span>
+  cmake -G "Visual Studio 14 2015 Win64"                                              ^
   -DCMAKE_BUILD_TYPE=Release                                                          ^
   -DCMAKE_CXX_FLAGS=" -D_SCL_SECURE_NO_WARNINGS "                                     ^
-  <span style="color:red">-DBOOST_ROOT="C:\boost_1_59_0"                                                      ^</span>
-  <span style="color:red">-DPYTHON_LIBRARY="C:\Python33\libs\python33.lib"                                    ^</span>
-  <span style="color:red">-DPYTHON_INCLUDE_PATH="C:\Python33\include"                                         ^</span>
-  <span style="color:red">-DLAPACK_LIBRARIES="C:\external_libraries\liblapack.lib"                            ^</span>
-  <span style="color:red">-DBLAS_LIBRARIES="C:\external_libraries\libblas.lib"                                ^</span>
+  -DBOOST_ROOT="C:\boost_1_59_0"                                                      ^
+  -DPYTHON_LIBRARY="C:\Python33\libs\python33.lib"                                    ^
+  -DPYTHON_INCLUDE_PATH="C:\Python33\include"                                         ^
+  -DLAPACK_LIBRARIES="C:\external_libraries\liblapack.lib"                            ^
+  -DBLAS_LIBRARIES="C:\external_libraries\libblas.lib"                                ^
   -DMESHING_APPLICATION=ON                                                            ^
   -DEXTERNAL_SOLVERS_APPLICATION=ON                                                   ^
   -DPFEM_APPLICATION=ON                                                               ^
@@ -250,11 +250,10 @@ Here we present a full example using these assumptions:
   -DDEM_APPLICATION=OFF                                                               ^
   -DSWIMMING_DEM_APPLICATION=OFF                                                      ^
   -DINSTALL_PYTHON_FILES=ON                                                           ^
-  <span style="color:blue">-DINSTALL_EMBEDDED_PYTHON=ON                                                        ^</span>
+  -DINSTALL_EMBEDDED_PYTHON=ON                                                        ^
   -DEXCLUDE_ITSOL=ON                                                                  ^
-  -DSOLID_MECHANICS_APPLICATION=ON                                                    
+  -DSOLID_MECHANICS_APPLICATION=ON                                                    ^
   ..
-
 
 '''Warning:''' All these options must be written in the same line, the symbol '^' tells the cmake to read the following line as if it was the same. If you add new options, like the ones in red, do not forget to put this symbol at the end of every line and do not write spaces after this symbol.
 
