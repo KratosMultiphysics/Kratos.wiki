@@ -46,7 +46,7 @@ Download the latest version of Python 3 compatible with your mac from https://ww
 
 == Install Boost  ==
 
-Kratos Multiphysics needs Boost libraries to support some of its functions. Download the latest compatible version of Boost from its official website http://www.boost.org/users/history/ . This tutorial has been tested with version 1.62.0. You can use any version from 1.54 onward '''except for 1.60'''. 
+Kratos Multiphysics needs Boost libraries to support some of its functions. Download the latest compatible version of Boost from its official website http://www.boost.org/users/history/ . This tutorial has been tested with version 1.62.0. You can use any version from 1.54 onward '''except for 1.60 and 1.63'''. 
 
 Open the downloaded file "boost_1_62_0.tar.bz2" to obtain a folder named "boost_1_62_0". You can then erase the compressed file and move the resulting folder to the desired location for Boost.
 
