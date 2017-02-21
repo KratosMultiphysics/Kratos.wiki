@@ -22,14 +22,14 @@ This Debug version of the code contains the majority of the code in its pure Deb
    -DDO_NOT_DEFINE_NDEBUG=ON     \
 ~~~
 
-but keep in mind that these options are not necessary in general, and make Kratos be really slow!
+but keep in mind that these options are not necessary in general, and make _Kratos_ be really slow!
 
 
 Exceptionally, in Linux you can also add the compilation flag -D_GLIBCXX_DEBUG. This flag will define the variable _GLIBCXX_DEBUG, which activates many verifications in the STL libraries. Run the code normally and it will crash when it finds some error. This also makes your code very slow. To find out the call stack, it is recommended to use a debugger, because the code crashes and tells you the type of error, but not the location in the code. 
 
-## Keeping both a Release and a Debug version of Kratos at the same time:
+## Keeping both a Release and a Debug version of _Kratos_ at the same time
 
-You will notice that switching from one compilation to another takes long, since all the source code is completely re-compiled when you change the compilation mode. A solution to this problem is to compile the code in different folders. This can be done by creating folders similar to the **cmake_build** folder. For instance, you can create an extra folder called 'cmake_build_debug' by doing this from the main kratos folder: 
+You will notice that switching from one compilation to another takes long, since all the source code is completely re-compiled when you change the compilation mode. A solution to this problem is to compile the code in different folders. This can be done by creating folders similar to the **cmake_build** folder. For instance, you can create an extra folder called 'cmake_build_debug' by doing this from the main _Kratos_ folder: 
 
 ~~~sh
    mkdir cmake_build_debug
@@ -42,7 +42,7 @@ Then, **edit** 'configure_debug.sh' by setting the **Debug mode** with:
    -DCMAKE_BUILD_TYPE=Debug     \
 ~~~
 
-Now you can compile the debug version of Kratos by doing: 
+Now you can compile the debug version of _Kratos_ by doing: 
 
 ~~~sh
    cd cmake_build_debug
@@ -51,4 +51,4 @@ Now you can compile the debug version of Kratos by doing:
 
 Now, both versions coexist.
 
-When you run a Python script that calls the Kratos library, it will call **the last one you compiled**. 
+When you run a Python script that calls the _Kratos_ library, it will call **the last one you compiled**. 
