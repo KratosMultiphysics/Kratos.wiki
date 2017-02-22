@@ -2,15 +2,15 @@ In the case you just want to use _Kratos_ just to compute cases, without any mod
 
 In this case the we just go to the download section in the [GiD](http://www.gidhome.com/)  page and go to the download section, as seen in the following image:
 
-![](http://kratos-wiki.cimne.upc.edu/images/b/be/Snap13.png) 
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Download_Kratos_for_user_purpose/user1.png) 
 
 Once we are in the download section we select the corresponding stable version to our operative system:
 
-![](http://kratos-wiki.cimne.upc.edu/images/2/22/Snap14.png) 
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Download_Kratos_for_user_purpose/user2.png) 
 
 We install the GiD version, and once is installed we initialize the GiD. After activation we select the _Kratos_ problemtype as seen in the following image:
 
-![](http://kratos-wiki.cimne.upc.edu/images/b/b3/Snap16.png) 
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Download_Kratos_for_user_purpose/user3.png) 
 
 A download menu will appear, we select to download the _Kratos_ problemtype, after installation we will be able to use the _Kratos_ problemtype and compute cases.
 
