@@ -14,4 +14,4 @@ We install the GiD version, and once is installed we initialize the GiD. After a
 
 A download menu will appear, we select to download the _Kratos_ problemtype, after installation we will be able to use the _Kratos_ problemtype and compute cases.
 
-The following [video](https://youtu.be/Ov1RQNUIJ9Y) resumes the process.
+The following [video](https://youtu.be/IT0HfOOhZDk) resumes the process.
