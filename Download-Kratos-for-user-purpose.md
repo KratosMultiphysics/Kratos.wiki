@@ -1,6 +1,6 @@
-The following [video](https://youtu.be/uo0mfqBlc4Y) resumes the process.
+The following video resumes the process.
 
-
+[![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Download_Kratos_for_user_purpose/video.png)](https://youtu.be/uo0mfqBlc4Y)
 
 In the case you just want to use _Kratos_ just to compute cases, without any modification of the code, the easiest way to install it is considering the binaries available in the [GiD](http://www.gidhome.com/)  pre and post-processor.
 
