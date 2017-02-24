@@ -53,9 +53,11 @@ Please notice that:
 
 * Since Visual Studio is a multi-language IDE, some distributions come without C++ compiler. Please, make sure that you can create a C++ project before continue, in case C++ packages were missing you will be prompt to download them.
 
-* <span style="color:red;">'''Avoid installing the Update 3 of Visual Studio 2015 Community'''</span>, it cannot compile Kratos. If you have already updated it, you should uninstall Visual Studio and reinstall it without the updates. Uninstalling just the update through Control Panel (through the Updates manager) does not work.
+* '''Avoid installing the Update 3 of Visual Studio 2015 Community''', it cannot compile Kratos. '''You must use Update 2''' If you have already updated it, you should uninstall Visual Studio and reinstall it without the updates. Uninstalling just the update through Control Panel (through the Updates manager) does not work.
 
 * When installing VisualStudio 2015 Community, it is advisable to '''download the ISO file''' (vs2015.com_enu.iso) instead of the web installer (vs_community.exe) so as to prevent update 3 from being installed.
+
+Note that using update 1 it is also posible but due tu a bug with ```#pragma atomic``` you will need to replace some parts of the code.
 
 == Git ==
 
