@@ -16,6 +16,7 @@
         * [Configure .gitignore][gitignore]
         * [How to compile Kratos in debug mode][debug]
         * [How to write a JSON configuration file][json]
+        * [How to use smart pointer in Kratos][smart_ptr]
     * Utilities
         * [MMG utility][mmgutility]
     * About Kratos
@@ -37,3 +38,4 @@
 [unittest]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests
 [json]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file
 [debug]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Compile-Kratos-in-Debug-mode
+[smart_ptr]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-%22Smart-Pointers%22-within-Kratos
