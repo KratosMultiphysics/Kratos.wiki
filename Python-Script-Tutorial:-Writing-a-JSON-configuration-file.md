@@ -11,7 +11,7 @@ Some requirements for this configuration are:
 
 In order to meet such requirements Kratos introduces a ``Parameters`` object, which provides a thin wrapper to JSON strings.
 
-# What is JSON?
+## What is JSON?
 
 ![](https://upload.wikimedia.org/wikipedia/commons/c/c9/JSON_vector_logo.svg)  
 
