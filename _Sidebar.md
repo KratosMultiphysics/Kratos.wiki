@@ -14,6 +14,7 @@
         * [How to Create a New Application using cmake][newapp]
         * [How to create unitary tests][unittest]
         * [Configure .gitignore][gitignore]
+        * [How to write a JSON configuration file][json]
     * Utilities
         * [MMG utility][mmgutility]
     * About Kratos
@@ -33,3 +34,4 @@
 [newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
 [gitignore]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
 [unittest]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests
+[json]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file
