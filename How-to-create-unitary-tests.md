@@ -8,7 +8,7 @@
    * [Some common commands in Unittests][unittestscommon]
 * [C++][cpp]:
    * [How to run test][runtestscpp] 
-   * [General structure][generalstructurecpp]
+   * [Basic structure][basicstructurecpp]
    * [Some common commands][unittestscommoncpp]
 
 [python]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#python
