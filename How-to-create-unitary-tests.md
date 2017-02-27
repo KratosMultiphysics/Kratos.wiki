@@ -1,10 +1,16 @@
 # Content
 * [Overview][overview]
-* [How to run test][runtests]
-* [Basic structure][basicstructure]
-* [General structure][generalstructure]
-* [Structure for examples][strucexamples]
-* [Some common commands in Unittests][unittestscommon]
+* Python:
+   * [How to run test][runtests] 
+   * [Basic structure][basicstructure]
+   * [General structure][generalstructure]
+   * [Structure for examples][strucexamples]
+   * [Some common commands in Unittests][unittestscommon]
+* C++:
+   * [How to run test][runtestscpp] 
+   * [Basic structure][basicstructurecpp]
+   * [General structure][generalstructurecpp]
+   * [Some common commands in Unittests][unittestscommoncpp]
 
 [overview]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#overview
 [runtests]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#how-to-run-tests
@@ -13,13 +19,21 @@
 [strucexamples]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#structure-for-examples
 [unittestscommon]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#some-common-commands-in-unittest
 
+[runtests]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#how-to-run-tests
+[basicstructure]:  https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#basic-structure
+[generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#general-structure
+[strucexamples]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#structure-for-examples
+[unittestscommon]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#some-common-commands-in-unittest
+
 # Overview
 
-Kratos Multiphysics has a mechanism to automatically test your code called "KratosUnittest". If you are familiar with Python, this module is basically an extension of [Unittest](https://docs.python.org/2/library/unittest.html)  and you can expect to find every functionality that exists there in KratosUnittest as well.
+_Kratos Multiphysics_ has a mechanism to automatically test your code called `KratosUnittest`. If you are familiar with Python, this module is basically an extension of [Unittest](https://docs.python.org/2/library/unittest.html)  and you can expect to find every functionality that exists there in `KratosUnittest` as well.
 
-In order for your application to be robust, it is recommended to add unittests to it. Here we present some guidelines on how to do it. 
+In order for your application to be robust, it is recommended to add Unittests to it. Here we present some guidelines on how to do it. 
 
-# How to run tests 
+# Python
+
+## How to run tests 
 
 Kratos unittest are executed using the "run_tests.py" script located in the "kratos/kratos/python_scripts" folder.
 
@@ -38,18 +52,18 @@ you can specify the following options:
                    All applications compiled are run by default.
 ~~~
 
-# Basic structure
+## Basic structure
 
 Tests are defined in a python script. To keep tests organized we recommend you to create the tests in your "application/tests/" directory.
 
-Tests are organized in suites. Suites are a collection of tests that will be run together as a package. In Kratos, we define three basic suites:
+Tests are organized in suites. Suites are a collection of tests that will be run together as a package. In _Kratos_, we define three basic suites:
 
-* All: which should contain all the tests
- * Nightly: which should contain a set of tests that could be executed in less than 10 min
- * Small: which should contain a set of tests that could be executed in less than 1 min 
+* `All`: which should contain all the tests
+* `Nightly`: which should contain a set of tests that could be executed in less than 10 min
+* `Small`: which should contain a set of tests that could be executed in less than 1 min 
 
 
-All applications should implement those packages as they can be automatically run, for example in the "nightly" runs. In order to add tests you should create at least a couple of files, one to define the tests and one to define the suites: 
+All applications should implement those packages as they can be automatically run, for example in the `Nightly` runs. In order to add tests you should create at least a couple of files, one to define the tests and one to define the suites: 
 
 ~~~sh
 "application/tests/test_NAME_OF_OUR_APPLICATION.py"
@@ -61,7 +75,7 @@ for example:
 kratos/applications/example_application/tests/test_example_application.py
 ~~~
 
-# General structure
+## General structure
 
 This file will define the suites to run the tests. We define three different levels of suites in kratos:
 
@@ -128,9 +142,9 @@ if __name__ == '__main__':
     KratosUnittest.runTests(AssembleTestSuites())
 ~~~
 
-# Structure for examples
+## Structure for examples
 
-Examples are cases that test your code/application, but are more complex than the unitary tests, take longer and involve many functionalities. A typical example is a Finite Element calculation of few time steps and a few elements. In order to compute some examples (the examples that used to be located in the folder "test_examples") some additional considerations must to be taken into account. These considerations can be observed in the following example that is located in the StructuralMechanicsApplication/tests. In order to compute a dynamic test (Bossak and Newmark) and a patch test (with bending and membrane behaviours), the following files has been considered, first the main file, which will be the one launched. 
+Examples are cases that test your code/application, but are more complex than the unitary tests, take longer and involve many functionalities. A typical example is a Finite Element calculation of few time steps and a few elements. In order to compute some examples (the examples that used to be located in the folder `test_examples`) some additional considerations must to be taken into account. These considerations can be observed in the following example that is located in the StructuralMechanicsApplication/tests. In order to compute a dynamic test (_Bossak_ and _Newmark_) and a patch test (with bending and membrane behaviours), the following files has been considered, first the main file, which will be the one launched. 
 
 ~~~py
 # import Kratos
@@ -234,7 +248,7 @@ if __name__ == '__main__':
 
 The following can be added as commentary to clarify what the script is doing:
 
-* The tests are added using the string 'test_nametest' from the imported class.
+* The tests are added using the string `test_nametest` from the imported class.
 * Nightly should consider at least all the small tests, in the same way all should consider all the nightly tests. 
 
 The following corresponds to the script that contains the test examples: 
@@ -249,7 +263,7 @@ from KratosMultiphysics import *
 import KratosMultiphysics.KratosUnittest as KratosUnittest
 import Kratos_Execute_Solid_Test as Execute_Test
 
-# This utiltiy will control the execution scope in case we need to acces files or we depend
+# This utility will control the execution scope in case we need to acces files or we depend
 # on specific relative locations of the files.
 
 # TODO: Should we move this to KratosUnittest?
@@ -458,7 +472,7 @@ class Kratos_Execute_Test:
             process.ExecuteFinalize()
 ~~~
 
-The main is always the same, just the processes from the project parameters inside the json are changed, look for example the json that corresponds to the Bossak dynamic test: 
+The main is always the same, just the processes from the project parameters inside the `.json` are changed, look for example the `.json` that corresponds to the Bossak dynamic test: 
 
 ~~~json
 {
@@ -588,7 +602,7 @@ The main is always the same, just the processes from the project parameters insi
 
 ~~~
 
-In the previous example the tests can be checked both analitycally with "_check_analytic_results_process_" or numerically with "_check_json_results_process_" (for that check you need to generate first the _.json_ results file with the "_print_output_process_").
+In the previous example the tests can be checked both analitycally with `check_analytic_results_process` or numerically with `check_json_results_process` (for that check you need to generate first the `.json` results file with the `print_output_process`).
 
 For some specific problems, where the common processes are not enough to define your test, you can define a local process, like the following one, where the displacement is imposed in the boundary and after solving the displacements they are checked in all the domain with 'AssertAlmostEqual': 
 
@@ -662,15 +676,15 @@ Important additional comments:
 
 * The solver, constitutive laws, etc..., everything is created from the main file, that should be **ALWAYS** the same, and just change the processes, or even include your local processes, but never change the main.
  * You can create a json with data from previous simulations for future benchmarking using the process json_output_process.py and check it with from_json_check_result_process.py.
-* In order to be recognized automatically, all tests need to have the name "test_" at the beginning of the definition ("test_MembranePatch" and "test_BendingPatch" in this example).
-* The "tearDown" doesn't do anything, it just closes files, clears memory...
-    "imports" should be at the beginning of the file to avoid conflicts.
-* **NO PRINTS**: please don't print anything on screen by calling the print() function. It is not necessary, the unittest already prints all the necessary information. 
+* In order to be recognized automatically, all tests need to have the name "test_" at the beginning of the definition (`test_MembranePatch` and `test_BendingPatch` in this example).
+* The `tearDown` doesn't do anything, it just closes files, clears memory...
+    `imports` should be at the beginning of the file to avoid conflicts.
+* **NO PRINTS**: please don't print anything on screen by calling the `print()` function. It is not necessary, the unittest already prints all the necessary information. 
 
-# Some common commands in Unittest
+## Some common commands in Unittest
 
 The [link](https://docs.python.org/2/library/unittest.html)  contents the commands that can be used with the original Unittest from Python, not all the commands from the python Unittest are available in Kratos right now, but they will be available in a near future. The following are the most common and essential commands in Kratos Unittest:
 
-* _assertTrue/assertFalse_:They check if the two inputs are true or false respectively.
-* _assertEqual_: Check if the two inputs are exactly equal, if the inputs are doubles it is recommended to use the next assert, in order to avoid precision errors.
-* _assertAlmostEqual_: Check if the solution is almost equal in the two inputs, with a certain precision (check the unittest python wiki for more details [link](https://docs.python.org/2/library/unittest.html#unittest.TestCase.assertAlmostEqual)) 
+* `assertTrue/assertFalse`:They check if the two inputs are true or false respectively.
+* `assertEqual`: Check if the two inputs are exactly equal, if the inputs are doubles it is recommended to use the next assert, in order to avoid precision errors.
+* `assertAlmostEqual`: Check if the solution is almost equal in the two inputs, with a certain precision (check the unittest python wiki for more details [link](https://docs.python.org/2/library/unittest.html#unittest.TestCase.assertAlmostEqual)) 
