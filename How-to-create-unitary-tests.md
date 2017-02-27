@@ -8,7 +8,6 @@
    * [Some common commands in Unittests][unittestscommon]
 * C++:
    * [How to run test][runtestscpp] 
-   * [Basic structure][basicstructurecpp]
    * [General structure][generalstructurecpp]
    * [Some common commands in Unittests][unittestscommoncpp]
 
@@ -35,7 +34,7 @@ In order for your application to be robust, it is recommended to add Unittests t
 
 ## How to run tests 
 
-Kratos unittest are executed using the "run_tests.py" script located in the "kratos/kratos/python_scripts" folder.
+Kratos unittest are executed using the `run_tests.py` script located in the `kratos/kratos/python_scripts` folder.
 
 Usage is the following: 
 
@@ -688,3 +687,133 @@ The [link](https://docs.python.org/2/library/unittest.html)  contents the comman
 * `assertTrue/assertFalse`:They check if the two inputs are true or false respectively.
 * `assertEqual`: Check if the two inputs are exactly equal, if the inputs are doubles it is recommended to use the next assert, in order to avoid precision errors.
 * `assertAlmostEqual`: Check if the solution is almost equal in the two inputs, with a certain precision (check the unittest python wiki for more details [link](https://docs.python.org/2/library/unittest.html#unittest.TestCase.assertAlmostEqual)) 
+
+
+# C++
+
+## How to run tests 
+
+For the tests defined in C++ it is necessary to call the `Tester` from `KratosMultiPhysics`. Usage is the following: 
+
+~~~py
+from KratosMultiphysics import *
+
+Tester.RunAllTests() #Test all cases
+
+Tester.RunTestSuite("Suite_name_here") #Test a whole suite
+
+Tester.RunTestCases("Test_name_here") #Test a specific case
+~~~
+
+But can consult the functioning of the C++ cases looking at the [code](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python/add_testing_to_python.cpp). In general the main arguements are:
+
+*  `SetVerbosity()` : To set the verbosity level. You can choose between:
+    * `QUITE`:
+    * `PROGRESS`:
+    * `TESTS_LIST`:
+    * `FAILED_TESTS_OUTPUTS`:
+    * `TESTS_OUTPUTS`:
+* `ProfileAllTestCases()`:
+* `ProfileTestSuite()`:
+* `ProfileAllTestCases()`:
+* `NumberOfFailedTestCases()`: it returns the number of testcases failed.
+* `ResetAllTestCasesResults()`: 
+* `ListOfAllTestCases()`: It lists all the avalaible test cases
+
+## General structure
+
+In order to add a test to some of these suites, one can do it as shown in this example: 
+
+~~~c
+// System includes
+
+// External includes
+
+// Project includes
+#include "testing/testing.h"
+
+namespace Kratos {
+namespace Testing {
+
+	KRATOS_TEST_CASE_IN_SUITE(TestSuite, KratosCoreFastSuite)
+	{
+	  Tester::CreateTestSuite("MyTestSuite")
+	  {
+	  }
+	}
+}
+} // namespace Kratos.
+~~~
+
+This was the simplest example, tests with more complexity can be created, as the following one:
+
+~~~c
+// System includes
+#include <limits>
+
+// External includes
+
+
+// Project includes
+#include "testing/testing.h"
+
+// Utility includes
+#include "utilities/math_utils.h"
+
+namespace Kratos 
+{
+    namespace Testing 
+    {
+        constexpr double EPSILON = std::numeric_limits<double>::epsilon();
+        constexpr double TOLERANCE = 1e-6;
+        
+        /// Tests
+      
+        /** Checks if the area of the triangle is calculated correctly using Heron equation.
+         * Checks if the area of the triangle is calculated correctly using Heron equation.
+         */
+        
+        KRATOS_TEST_CASE_IN_SUITE(MathUtilsHeronTest, KratosCoreMathUtilsFastSuite) 
+        {
+            const double area = MathUtils<double>::Heron<false>(std::sqrt(2.0), 1.0, 1.0);
+
+            KRATOS_CHECK_NEAR(area, 0.5, TOLERANCE);
+        }
+        
+        /** Checks if it gives you the absolute value of a given value
+         * Checks if It gives you the absolute value of a given value
+         */
+        
+        KRATOS_TEST_CASE_IN_SUITE(MathUtilsAbsTest, KratosCoreMathUtilsFastSuite) 
+        {
+            const double absolute = MathUtils<double>::Abs(-1.0);
+
+            KRATOS_CHECK_EQUAL(absolute, 1.0);
+        }
+        
+        /** Checks if it gives you the minimum value of a given value
+         * Checks if It gives you the minimum value of a given value
+         */
+        
+        KRATOS_TEST_CASE_IN_SUITE(MathUtilsMinTest, KratosCoreMathUtilsFastSuite) 
+        {
+            const double min = MathUtils<double>::Min(0.0,1.0);
+
+            KRATOS_CHECK_EQUAL(min, 0.0);
+        }
+    } // namespace Testing
+}  // namespace Kratos.
+
+
+~~~
+
+## Some common commands
+
+The following are the most common and essential commands in Kratos Unittest:
+
+* `KRATOS_CHECK`/`KRATOS_CHECK_IS_FALSE`:They check if the input is true or false
+* `KRATOS_CHECK_EXCEPTION_RAISED`: Check if an exception is raised
+* `KRATOS_CHECK_C_STRING_EQUAL`/`KRATOS_CHECK_C_STRING__NOT_EQUAL`/`KRATOS_CHECK_STRING_CONTAIN_SUB_STRING`: Check if the string is the same, or not, or a substring
+* `KRATOS_CHECK_EQUAL`: Check if the two inputs are exactly equal, if the inputs are doubles it is recommended to use the next assert, in order to avoid precision errors.
+* `KRATOS_CHECK_NEAR`: Check if the solution is almost equal in the two inputs, with a certain precision 
+* `KRATOS_CHECK_LESS`/`KRATOS_CHECK_GREATER`/`KRATOS_CHECK_LESS_EQUAL`/`KRATOS_CHECK_GREATER_EQUAL`:  It checks if the value is <, <=, > or >= than the other 
