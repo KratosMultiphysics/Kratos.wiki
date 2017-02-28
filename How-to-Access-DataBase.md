@@ -2,17 +2,17 @@
 
 Accessing to the database is one of the most frequent operations in a Finite Element context.
 
-In a Finite Element context we often need to store information on the `Nodes` and on the `Elements`. This data may take different forms (scalars, vectors, matrices ... ) and needs to be widely accessible inside a finite element program. In the Kratos, this data is stored direcly in the objecect from which it will be accessed, meaning that the nodes will contain the nodal data, and the elements the elemental data.
+In a Finite Element context we often need to store information on the `Nodes` and on the `Elements`. This data may take different forms (scalars, vectors, matrices ... ) and needs to be widely accessible inside a finite element program. In the _Kratos_, this data is stored directly in the object from which it will be accessed, meaning that the nodes will contain the nodal data, and the elements the elemental data.
 
-The Kratos provides both a nodal and elemental `Variable Database`, which allows to store in a flexible way `VARIABLES` of different type. A detailed description of the design concepts together with a study of the perfomance issues can be found in [Pooyan's Thesis](https://scholar.google.es/citations?view_op=view_citation&hl=es&user=Z3lsvS8AAAAJ&citation_for_view=Z3lsvS8AAAAJ:hqOjcs7Dif8C) . The aim of current "How To" is just to provide a brief introduction on the usage of the `C++` interface. 
+The _Kratos_ provides both a nodal and elemental `Variable Database`, which allows to store in a flexible way `VARIABLES` of different type. A detailed description of the design concepts together with a study of the performance issues can be found in [Pooyan's Thesis](https://scholar.google.es/citations?view_op=view_citation&hl=es&user=Z3lsvS8AAAAJ&citation_for_view=Z3lsvS8AAAAJ:hqOjcs7Dif8C) . The aim of current "How To" is just to provide a brief introduction on the usage of the `C++` interface. 
 
 # Nodal database
 
 The `Nodes` constitute one of the building blocks of the _Kratos_ interface and provide the richest database structure. Conceptually each nodes allocates a portion of memory sufficient to contain a database with all of its data. In the practice the memory needed is defined by the user which at the beginning of the program has to select and add to the model part the list of variables that will be needed during the analysis.
 
-As a concept we should also note that for some variables a "_history_" (the value of this variables in the past steps) will be needed, while for others only the current value will be necessary. In order to make this possible the Kratos provides two different implementations for the "_Historical Database_" and for the "_Non-Historical one_".
+As a concept we should also note that for some variables a "_history_" (the value of this variables in the past steps) will be needed, while for others only the current value will be necessary. In order to make this possible the _Kratos_ provides two different implementations for the "_Historical Database_" and for the "_Non-Historical one_".
 
-The two databases are independent from each other and are **not syncronized**. 
+The two databases are independent from each other and are **not synchronized**. 
 
 ## Historical database
 
@@ -34,7 +34,7 @@ The list of the variables to be stored and the buffer size needs to be known in 
 
 In the practice each solver provides the list of its variables through the function `AddVariables(...)` (examples of this can be found in any of the `tests`). Note that trying to access for example to `PRESSURE` will lead to an error as the database did not allocate any memory to hold the variable `PRESSURE`
 
-Once this preliminary operations are performed, the memory for the Kratos is allocated and can be used efficiently. Two Functions exist to access to the solution step data: 
+Once this preliminary operations are performed, the memory for the _Kratos_ is allocated and can be used efficiently. Two Functions exist to access to the solution step data: 
 
 * `GetSolutionStepData `
 *  `FastGetSolutionStepData` 
