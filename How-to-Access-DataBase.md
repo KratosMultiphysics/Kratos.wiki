@@ -6,11 +6,11 @@
 * [Nodal database][nodal]
    * [Non-Historial Database][nonhistoricalelem]
 
-[overview]: 
-[nodal]:
-[historical]:
-[nonhistorical]:
-[nonhistoricalelem]:
+[overview]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#overview
+[nodal]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#nodal-database
+[historical]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#historical-database
+[nonhistorical]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#non-historical-database
+[nonhistoricalelem]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#elemental-database
 
 # Overview
 
