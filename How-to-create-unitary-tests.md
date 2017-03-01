@@ -698,6 +698,8 @@ For the tests defined in C++ it is necessary to call the `Tester` from `KratosMu
 ~~~py
 from KratosMultiphysics import *
 
+Tester.SetVerbosity(Tester.Verbosity.TESTS_OUTPUTS) # Set the verbosity level
+
 Tester.RunAllTests() #Test all cases
 
 Tester.RunTestSuite("Suite_name_here") #Test a whole suite
