@@ -5,10 +5,17 @@ Settings for auto-formatting in Kratos are summarized according to the clang-for
 ## Visual Studio Code
 Install the C/C++ extension and customize settings.json to include:
 
-    "C_Cpp.clang_format_path": "/path/to/clang-format",
+    "C_Cpp.clang_format_path": "/path/to/<clang-format-executable>",
     "C_Cpp.clang_format_style": "file",
     "C_Cpp.clang_format_fallbackStyle": "none"
- 
+
+## Emacs
+Add the line
+
+ (load "/path/to/clang-format.el")
+
+to ~/.emacs.d/init.el.
+
 # .clang-format
 ## Version 3.5 
 \---  
