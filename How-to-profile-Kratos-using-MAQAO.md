@@ -15,12 +15,18 @@ For MPI run
 `mpirun -np 4 maqao lprof -ldi=on xp=lprof_output -- /usr/bin/python3 MainKratos.py`
 
 ## Analyzing Results
-To print a summary of results in the terminal run
+To print a summary of results in the terminal run `maqao lprof -df xp=lprof_output`
 
-`maqao lprof -df xp=lprof_output`
+To generate html files run `maqao lprof -df xp=lprof_output of=html`
 
-To generate html files run
+# Code Quality Analysis
 
-`maqao lprof -df xp=lprof_output of=html`
+Code quality analysis can be applied to binary code in the Kratos libraries. Function bodies and function loops can be analyzed.
 
+## Analyzing Function Bodies
 
+Run `maqao cqa Kratos.so fct-body="factorize"` to analyze all functions with names containing _factorize_ in Kratos.so.
+
+## Analyzing Function Loops
+
+Run `maqao cqa Kratos.so fct-loops="factorize"`.
