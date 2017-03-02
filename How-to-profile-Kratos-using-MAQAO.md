@@ -15,9 +15,9 @@ For MPI run
 `mpirun -np 4 maqao lprof -ldi=on xp=lprof_output -- /usr/bin/python3 MainKratos.py`
 
 ## Analyzing Results
-To print a summary of results in the terminal run `maqao lprof -df xp=lprof_output`
+To print a summary of results in the terminal run `maqao lprof -df xp=lprof_output`.
 
-To generate html files run `maqao lprof -df xp=lprof_output of=html`
+To generate html files run `maqao lprof -df xp=lprof_output of=html`.
 
 # Code Quality Analysis
 
