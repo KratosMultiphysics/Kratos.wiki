@@ -1,5 +1,5 @@
 # Version 3.5
----  
+\---  
 Language: Cpp  
 AccessModifierOffset: -4  
 AlignEscapedNewlinesLeft: true  
