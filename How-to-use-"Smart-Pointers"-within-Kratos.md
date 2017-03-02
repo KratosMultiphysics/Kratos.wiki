@@ -11,7 +11,7 @@ In the practice when using Shared Pointers within Kratos one should be aware of 
 
 The use of an existing pointer does not imply any performance penalty with respect to a traditional pointer, **HOWEVER** while creating and destroying a traditional "_c-style_" pointer is a cheap operation, the creation or destruction of a shared point is relatively time consuming. This is so, as at the moment of creating/destructing a Shared Pointer the number of references to the object should be incremented or decremented, which implies an atomic operation if **OpenMP** parallelism is employed.
 
-Within Kratos the great majority of shaered_ptrs is stored in vectors, typically in the classes:
+Within Kratos the great majority of shared_ptrs is stored in vectors, typically in the classes:
 
 ~~~c
 - PointerVector (used as a basis for the "geometry" class)
