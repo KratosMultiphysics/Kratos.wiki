@@ -42,4 +42,4 @@
 [debug]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Compile-Kratos-in-Debug-mode
 [smart_ptr]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-%22Smart-Pointers%22-within-Kratos
 [database]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase
-[clangformat]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-configure-auto%E2%80%90formatting-in-.clang%E2%80%90format
+[clangformat]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-configure-clang%E2%80%90format
