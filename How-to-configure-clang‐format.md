@@ -12,7 +12,7 @@ Install the C/C++ extension and customize settings.json to include:
 ## Emacs
 Add the line
 
- (load "/path/to/clang-format.el")
+    (load "/path/to/clang-format.el")
 
 to ~/.emacs.d/init.el.
 
