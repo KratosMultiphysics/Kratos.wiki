@@ -1,4 +1,4 @@
-# clang-format 3.5
+# Version 3.5
 ---  
 Language: Cpp  
 AccessModifierOffset: -4  
