@@ -1,3 +1,6 @@
+# Overview
+Settings for auto-formatting in Kratos are summarized according to the clang-format version below.
+ 
 # Version 3.5
 \---  
 Language: Cpp  
