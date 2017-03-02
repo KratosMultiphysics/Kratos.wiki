@@ -1,5 +1,13 @@
 # Overview
 Settings for auto-formatting in Kratos are summarized according to the clang-format version below. The settings should be saved in .clang-format in the Kratos parent directory.
+
+# Configuring Editors
+## Visual Studio Code
+Install the C/C++ extension and customize settings.json to include:
+
+    "C_Cpp.clang_format_path": "/path/to/clang-format",
+    "C_Cpp.clang_format_style": "file",
+    "C_Cpp.clang_format_fallbackStyle": "None"
  
 # .clang-format
 ## Version 3.5 
