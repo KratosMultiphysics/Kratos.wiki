@@ -51,5 +51,5 @@ Massiftool can read a Massif output file and displays a graphical version of its
 
 A typical massif output, displayed using massiftool, can be seen in the following screenshot:
 
- 
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Checking_memory_use_with_Valgrind/massif.png)
  
