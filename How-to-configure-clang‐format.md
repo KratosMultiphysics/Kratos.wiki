@@ -7,7 +7,7 @@ Install the C/C++ extension and customize settings.json to include:
 
     "C_Cpp.clang_format_path": "/path/to/clang-format",
     "C_Cpp.clang_format_style": "file",
-    "C_Cpp.clang_format_fallbackStyle": "None"
+    "C_Cpp.clang_format_fallbackStyle": "none"
  
 # .clang-format
 ## Version 3.5 
