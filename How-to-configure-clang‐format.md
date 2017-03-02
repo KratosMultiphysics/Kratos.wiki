@@ -1,5 +1,5 @@
 # Overview
-Settings for auto-formatting of C++ source files in Kratos are summarized according to the clang-format version below. The settings are chosen to closely match the formatting style used in Kratos and should be saved in .clang-format in the Kratos parent directory.
+Settings for auto-formatting of C++ source files in Kratos are summarized according to the clang-format version below. The settings are chosen to closely match the formatting style used in Kratos and should be saved in .clang-format in the Kratos root directory.
 
 # Configuring Editors
 ## Visual Studio Code
