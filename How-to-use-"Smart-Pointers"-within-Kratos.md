@@ -1,6 +1,6 @@
 # Overview
 
-All the memory management within Kratos is done through "Shared Pointers". Essentially a shared pointer _is an entity which holds a counter with the number of estisting instances of an object_. **EVERY TIME** a new Shared Pointer is created such counter is incremented or decremented to represent the number of living instances of the object pointed to.
+All the memory management within Kratos is done through "Shared Pointers". Essentially a shared pointer _is an entity which holds a counter with the number of existing instances of an object_. **EVERY TIME** a new Shared Pointer is created such counter is incremented or decremented to represent the number of living instances of the object pointed to.
 
 A good description of the design and behaviour of `shared_ptr` can be found at the links:
 
