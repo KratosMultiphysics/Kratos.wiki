@@ -14,7 +14,7 @@ Add the line
 
     (load "/path/to/clang-format.el")
 
-to ~/.emacs.d/init.el.
+to ~/.emacs.d/init.el. Format a source file with `M-x clang-format-region`.
 
 # .clang-format
 ## Version 3.5 
