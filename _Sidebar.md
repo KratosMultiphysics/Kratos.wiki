@@ -19,6 +19,7 @@
         * [How to use smart pointer in Kratos][smart_ptr]
         * [How to Access DataBase][database]
         * [How to configure clang-format][clangformat]
+        * [How to profile Kratos using MAQAO][maqao]
     * Utilities
         * [MMG utility][mmgutility]
     * About Kratos
@@ -43,3 +44,4 @@
 [smart_ptr]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-%22Smart-Pointers%22-within-Kratos
 [database]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase
 [clangformat]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-configure-clang%E2%80%90format
+[maqao]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-profile-Kratos-using-MAQAO
