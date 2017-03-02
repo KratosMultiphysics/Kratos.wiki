@@ -1,5 +1,5 @@
 # Overview
-Settings for auto-formatting in Kratos are summarized according to the clang-format version below.
+Settings for auto-formatting in Kratos are summarized according to the clang-format version below. The settings should be saved in .clang-format in the Kratos parent directory.
  
 # Version 3.5
 \---  
