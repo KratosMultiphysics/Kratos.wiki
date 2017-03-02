@@ -1,6 +1,7 @@
-
-> ---
-> Language:        Cpp
+`
+---
+Language:        Cpp
+`
 AccessModifierOffset: -4
 AlignEscapedNewlinesLeft: true
 AlignTrailingComments: true
