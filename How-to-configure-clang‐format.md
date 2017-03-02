@@ -54,7 +54,7 @@ PenaltyBreakBeforeFirstCallParameter: 1
 PenaltyBreakComment: 300  
 PenaltyBreakString: 1000  
 PenaltyBreakFirstLessLess: 120  
-PenaltyExcessCharacter: 100  
+PenaltyExcessCharacter: 1  
 PenaltyReturnTypeOnItsOwnLine: 1000  
 PointerAlignment: Left  
 SpaceBeforeAssignmentOperators: true  
