@@ -1,11 +1,11 @@
-# Project information
+## Project information
 * [Home][home]
 * [Copyright and license][licence]
 
-# Users
+## Users
 * [Install Kratos][userinstall]
 
-# Developers
+## Developers
 * Build Kratos
     * [Linux Build][linuxinstall]
     * [Windows Build][windowsinstall]
