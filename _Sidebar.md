@@ -1,16 +1,15 @@
-[Project Home][home]
-
-**Project information**
+# Project information
+* [Home][home]
 * [Copyright and license][licence]
 
-**User information**
+# Users
 * [Install Kratos][userinstall]
 
-**Developer information**
-* Install Kratos
-    * [Linux Installation][linuxinstall]
-    * [Windows Installation][windowsinstall]
-    * [MacOS Installation][macosinstall]
+# Developers
+* Build Kratos
+    * [Linux Build][linuxinstall]
+    * [Windows Build][windowsinstall]
+    * [MacOS Build][macosinstall]
 * Data structure
     * [General Structure][generalstructure]
 * HOW TOs
