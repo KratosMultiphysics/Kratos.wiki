@@ -6,10 +6,12 @@
 * [Install Kratos][userinstall]
 
 ## Developers
+**Getting Started**
 * Build Kratos
     * [Linux Build][linuxinstall]
     * [Windows Build][windowsinstall]
     * [MacOS Build][macosinstall]
+* [Style Guide](Style-Guide)
 * Data structure
     * [General Structure][generalstructure]
 * HOW TOs
