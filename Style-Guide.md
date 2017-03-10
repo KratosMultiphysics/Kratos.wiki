@@ -81,13 +81,13 @@ Here are some basic hints to keep in mind while developing inside Kratos:
 ## Doxygen 
 
 Commenting for classes consist of a brief description and a detailed one as follow:
-```
+```C++
  /// Brief description.
  /** Detailed description. 
  */
 ```
 which must be placed just befor the class definition. for example in Geometry.h:
-```
+```C++
  ///Geometry base class.
  /** As a base class Geometry has all the common
      interface of Kratos' geometries. Also it contains array of
@@ -114,7 +114,7 @@ which must be placed just befor the class definition. for example in Geometry.h:
 It is very recommended to use the @see command which appears as see also with a link to indicate some related classes.
 
 For methods of the class the same structure can be used but with information about parameters and return value if there is:
-```
+```C++
  /** Jacobian in specific integration point of given integration
      method. This method calculate jacobian matrix in given
      integration point of given integration method.
@@ -146,7 +146,7 @@ The following commands can be used in documentation of methods and functions:
 * `\f[ \f]` for creating a centered latex formula
 
 Here is an example:
-```
+```C++
  /** Calculates center of this geometry by a simple averaging algorithm.
      Each center point component calculated using:
      \f[
