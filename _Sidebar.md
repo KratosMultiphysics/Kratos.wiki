@@ -12,23 +12,27 @@
     * [Windows Build][windowsinstall]
     * [MacOS Build][macosinstall]
 * [Style Guide](Style-Guide)
-* Data structure
-    * [General Structure][generalstructure]
-* HOW TOs
-    * [Kratos For Dummies][kratosdummies]
-    * [How to Create a New Application using cmake][newapp]
-    * [How to create unitary tests][unittest]
-    * [Configure .gitignore][gitignore]
-    * [How to compile Kratos in debug mode][debug]
-    * [How to write a JSON configuration file][json]
-    * [How to use smart pointer in Kratos][smart_ptr]
-    * [How to Access DataBase][database]
-    * [How to configure clang-format][clangformat]
-    * [How to profile Kratos using MAQAO][maqao]
- * Utilities
-    * [MMG utility][mmgutility]
-* About Kratos
-    * [Kratos kernel and application approach][kernelappapr]
+
+**Kratos structure**
+* [General Structure][generalstructure]
+* [Kratos kernel and application approach][kernelappapr]
+
+**HOW TOs**
+* [Kratos For Dummies][kratosdummies]
+* [How to Create a New Application using cmake][newapp]
+* [How to create unitary tests][unittest]
+* [Configure .gitignore][gitignore]
+* [How to compile Kratos in debug mode][debug]
+* [How to write a JSON configuration file][json]
+* [How to use smart pointer in Kratos][smart_ptr]
+* [How to Access DataBase][database]
+* [How to configure clang-format][clangformat]
+* [How to profile Kratos using MAQAO][maqao]
+
+**Utilities**
+* [MMG utility][mmgutility]
+
+   
     
 
 [home]: https://github.com/KratosMultiphysics/Kratos/wiki/Home
