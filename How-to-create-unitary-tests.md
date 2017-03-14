@@ -805,8 +805,14 @@ namespace Kratos
         }
     } // namespace Testing
 }  // namespace Kratos.
+~~~
 
+Remember to add the following to the CmakeLists.txt of 
 
+~~~sh
+if(${KRATOS_BUILD_TESTING} MATCHES ON)
+	file(GLOB_RECURSE KRATOS_TESTING_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp)
+endif(${KRATOS_BUILD_TESTING} MATCHES ON)
 ~~~
 
 ## Some common commands
