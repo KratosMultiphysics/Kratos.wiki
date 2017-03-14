@@ -1,5 +1,14 @@
 # Repository
 
+## Workflow
+
+The [Feature Branch](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow) workflow has been adopted for this project. So the standard procedure would be:
+* create a branch for any feature we want to develop or bug we want to fix
+* Work on the branch and commit/push changes to the branch
+* Make a pull request when it is time to merge
+* Interact with other developers and comments
+* After approval merge and close the branch.
+  
 # Project Structure
 
 # Coding Convention
