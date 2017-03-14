@@ -693,6 +693,12 @@ The [link](https://docs.python.org/2/library/unittest.html)  contents the comman
 
 ## How to run tests 
 
+First remember to add the following to your 'configure.sh':
+
+~~~sh
+-DKRATOS_BUILD_TESTING=ON                                                                                   \
+~~~
+
 For the tests defined in C++ it is necessary to call the `Tester` from `KratosMultiPhysics`. Usage is the following: 
 
 ~~~py
