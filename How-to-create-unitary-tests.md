@@ -817,8 +817,14 @@ Remember to add the following to the CmakeLists.txt of
 
 ~~~sh
 if(${KRATOS_BUILD_TESTING} MATCHES ON)
-	file(GLOB_RECURSE KRATOS_TESTING_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp)
+	file(GLOB_RECURSE KRATOS_NAME_YOUR_APPLICATION_TESTING_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp)
 endif(${KRATOS_BUILD_TESTING} MATCHES ON)
+~~~
+
+You need to add your `KRATOS_NAME_YOUR_APPLICATION_TESTING_SOURCES` to your library, for example:
+
+~~~sh
+add_library(KratosYourApplicationApplication SHARED ${KRATOS_NAME_YOUR_APPLICATION_SOURCES} ${KRATOS_NAME_YOUR_APPLICATION_TESTING_SOURCES})
 ~~~
 
 ## Some common commands
