@@ -38,6 +38,15 @@ The community members (regardless of being developer or not) are highly encourag
 
   
 # Project Structure
+The root directory of Kratos has following main folders:
+* **applications** all the applications are here
+* **cmake_build** The default build directory
+* **kratos** The core of the Kratos
+* **libs** The output dlls of the kratos 
+
+It is very important to avoid adding new folders to the root.
+
+
 
 # Coding Convention
 Imposing a standard usually is restrictive and annoying. But having a coding convention can help in understanding better and faster the code written by a team or even by only one programmer. The coding convection used in Kratos are described briefly in following sections.
