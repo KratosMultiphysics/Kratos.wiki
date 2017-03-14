@@ -7,7 +7,35 @@ The [Feature Branch](https://www.atlassian.com/git/tutorials/comparing-workflows
 * Work on the branch and commit/push changes to the branch
 * Make a pull request when it is time to merge
 * Interact with other developers and comments
-* After approval merge and close the branch.
+* After approval, merge and **delete** the branch.
+
+## Branch 
+
+Clear definition and correct management of the branches are very important in order to successfully apply the feature branch workflow. Some hints for good practice are:
+* Choose descriptive but not too long names like `feature-io-write-element` but **not** `feature-writing-the-element-block-in-model-part-io`
+* Use dash "-" for separating words
+* use standard prefixes:
+    * `issue` for changes related to a given issue (#123) usually for small tasks. (like `issue-123`)
+    * `test`  for experimental branch will won’t be merged. (like `test-my-stupid-idea`)
+    * `feature` for new developments or enhancements. Or when deals with different issues. (like `feature-necessary-and-requested`)
+
+* **Delete** the branch if there is no specific reason to keep it
+
+## Community tasks
+
+The community members (regardless of being developer or not) are highly encouraged to actively participate in the community tasks in order to improve the overall experience of the project. Following actions are welcomed:
+* Frequently check for issues and pull requests
+    * Comments are welcomed 
+    * Avoid unnecessary noise. If everything is going well just leave it going well!
+* Participate in code review of pull requests
+    * It is very educative
+    * Be constructive!
+
+* Use the issue system for report a bug or propose a new feature/enhancement
+    * Self assigning an issue is a way of announcing your ongoing work and get feedback.
+
+
+
   
 # Project Structure
 
