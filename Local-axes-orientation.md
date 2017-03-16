@@ -24,5 +24,10 @@ It shall be assigned to the element employing the `GetValue`/`SetValue` method, 
 
 By default, `LOCAL_AXIS_2` is initialized to the global y-axis when `abs(LOCAL_AXIS_1[2]) > cos(5)`, otherwise it is initialized to the global z-axis. It will be made orthogonal and normalized as a very first step.
  
+## Orthonormalization of `LOCAL_AXIS_2`
 
+After `LOCAL_AXIS_2` has been initialized by either case 1 or case 2, it is make orthonormal according the following steps:
+
+1. It is projected onto the plane defined by LOCAL_AXIS_1.
+2. It is normalized.
 
