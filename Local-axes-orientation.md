@@ -32,3 +32,8 @@ The problem consists in decompose the tensor using the eigendecomposition, being
 
 Then the resulting eigenvectors will define the main axis of the beam. Then the `LOCAL_AXIS_2` and `LOCAL_AXIS_3` can be calculated automatically using the following formulas:
 
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/principals_axis.png" width="250">
+
+
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/principals_moments.png" width="550">
