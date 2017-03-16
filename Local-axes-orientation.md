@@ -1,3 +1,5 @@
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Local_axes_orientation/local_axis_convention.png)
+
 The purpose of current page is to describe the convention employed in the definition of local axes within Kratos.
 This is designed in particular for the "structural" case, consisting in Beams, Shells and Solid elements, however the same conventions shall be employed in other fields when applicable
 
