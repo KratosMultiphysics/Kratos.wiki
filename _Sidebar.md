@@ -18,7 +18,7 @@
 * [Kratos kernel and application approach][kernelappapr]
 
 **Conventions**
-* [Local Axes Orientation][localaxes]
+* [Local Axes Orientation](Local-axes-orientation)
 
 **HOW TOs**
 * [Kratos For Dummies][kratosdummies]
