@@ -22,6 +22,12 @@ It shall be assigned to the element employing the `GetValue`/`SetValue` method, 
 
 ## CASE 2 - Axis not prescribed 
 
+HERE WE NEED TO DESCRIBE THE FORMULA THAT WE DECIDE FOR AUTOMATICALLY ASSIGNING v2 
+
+
+
+
+
 In this case, `LOCAL_AXIS_2` is computed from the inertia moment (second moment of area), remembering the definition of the inertia tensor for a beam:
 
  <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/inertia_definition.png" width="450">
