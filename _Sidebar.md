@@ -29,6 +29,7 @@
 * [How to Access DataBase][database]
 * [How to configure clang-format][clangformat]
 * [How to profile Kratos using MAQAO][maqao]
+* [How to use the FEAST Solver in Kratos?][feast]
 
 **Utilities**
 * [MMG utility][mmgutility]
@@ -56,3 +57,4 @@
 [database]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase
 [clangformat]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-configure-clang%E2%80%90format
 [maqao]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-profile-Kratos-using-MAQAO
+[feast]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-FEAST-Solver-in-Kratos%3F
