@@ -26,5 +26,5 @@ By default, `LOCAL_AXIS_2` is initialized to the global y-axis when `abs(LOCAL_A
  
 ## Orthonormalization of `LOCAL_AXIS_2`
 
-After `LOCAL_AXIS_2` has been initialized by either case 1 or case 2, it is projected onto the plane defined by LOCAL_AXIS_1 and then normalized.
+After `LOCAL_AXIS_2` has been initialized by either case 1 or case 2, it is projected onto the plane defined by `LOCAL_AXIS_1` and then normalized.
 
