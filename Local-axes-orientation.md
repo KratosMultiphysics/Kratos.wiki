@@ -18,7 +18,7 @@ LOCAL_AXIS_2 is expected to be orthogonal to the direction identified by `LOCAL_
 ## CASE 1 - Axis is user prescribed
 
 In this case, `LOCAL_AXIS_2` is assumed to be _approximatevely_ orthogonal to the beam axis. It will be made orhogonal and normalized as a very first step.
-It shall be assigned to the element employing the `GetValue`/`SetValue` method, so that it is possible to query whether it was prescribed or not by employing the function "Has".
+It shall be assigned to the element employing the `GetValue`/`SetValue` method, so that it is possible to query whether it was prescribed or not by employing the function `Has()`.
 
 ## CASE 2 - Axis not prescribed 
 
