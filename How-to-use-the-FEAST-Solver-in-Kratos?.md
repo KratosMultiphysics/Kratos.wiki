@@ -11,7 +11,7 @@ In order to compile the FEAST Library, following lines must be added in the conf
 -DINCLUDE_FEAST=ON                                                \
 ~~~
 
-Once these lines are included, it is just needed the exucution of the configure.sh file. Regarding the warnings during the compilation, dont worry about it because it is normal, this is due to the lack of the OMPT Library, but it does not affect the proper working of the FEAST Solver.
+Once these lines are included, it is just needed the execution of the configure.sh file. Regarding the warnings during the compilation, do not worry about it because it is normal, this is due to the lack of the OMPT Library, but it does not affect the proper working of the FEAST Solver.
 
 ### How can be used the FEAST Solver?
 
