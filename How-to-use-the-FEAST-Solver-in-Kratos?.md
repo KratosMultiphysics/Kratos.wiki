@@ -1,6 +1,6 @@
-The FEAST Solver is used for solving an eigenvalue problem. It is based on a new algorithm which deviates fundamentally from the Krylov subspace based techniques (Arnoldi and Lanczos algorithms), Davidson- Jacobi techniques or other traditional subspace iteration techniques
+The [FEAST Solver](http://www.ecs.umass.edu/~polizzi/feast/) is used for solving an eigenvalue problem. It is based on a new algorithm which deviates fundamentally from the _Krylov_ subspace based techniques (_Arnoldi_ and _Lanczos _algorithms), Davidson- Jacobi techniques or other traditional subspace iteration techniques
 
-   E. Polizzi, Density-Matrix-Based Algorithms for Solving Eigenvalue Problems, Phys. Rev. B. Vol. 79, 115112 (2009)
+   > E. Polizzi, Density-Matrix-Based Algorithms for Solving Eigenvalue Problems, Phys. Rev. B. Vol. 79, 115112 (2009)
 
 ### Compilation of the FEAST Library
 
@@ -11,11 +11,11 @@ In order to compile the FEAST Library, following lines must be added in the conf
 -DINCLUDE_FEAST=ON                                                \
 ~~~
 
-Once these lines are included, it is just needed the execution of the configure.sh file. Regarding the warnings during the compilation, do not worry about it because it is normal, this is due to the lack of the OMPT Library, but it does not affect the proper working of the FEAST Solver.
+Once these lines are included, it is just needed the execution of the `configure.sh` file. Regarding the warnings during the compilation, do not worry about it because it is normal, this is due to the lack of the 'OMPT Library', but it does not affect the proper working of the _FEAST Solver_.
 
-### How can be used the FEAST Solver?
+### How can be used the _FEAST Solver_?
 
-In the Structural Mechanics Application there is an example about how to use the FEAST Solver as linear solver, as well as a specific scheme and strategy for solving this problem. In the following lines it is possible to see the declaration of them;
+In the `StructuralMechanicsApplication` there is an example about how to use the _FEAST Solver_ as linear solver, as well as a specific scheme and strategy for solving this problem. In the following lines it is possible to see the declaration of them;
 
 ~~~c
  def Initialize(self):
@@ -56,15 +56,16 @@ The typical input parameters are the following ones;
 	},
 ~~~
 
-Lambda states the range of frequencies in which the search is performed and search_dimension states the maximum number of required modal vibrations.  A bad combination of lambda ranges and required number of modal vibrations can lead to non convergence results.
+`Lambda` states the range of frequencies in which the search is performed and search_dimension states the maximum number of required modal vibrations.  A bad combination of lambda ranges and required number of modal vibrations can lead to non convergence results.
 
 ### Printing Results
 
-In the structural Mechanics Application there are two possibilities of postprocessing.
+In the StructuralMechanicsApplication there are two possibilities of postprocessing.
 
 **EigenvectorToSolutionStepVariableTransferUtility**
 
 This utility is written in C++ but can be called through the main script of python using the following command lines: 
+
 ~~~c
 eigen_utility = KratosStructural.EigenvectorToSolutionStepVariableTransferUtility()
 ~~~
@@ -82,7 +83,7 @@ for step in range(len(eigen_values)):
 ~~~
 Using this utility it is possible to obtain a vibrational mode in each step.
 
-Also there is a process for animating the vibration modes that can be found in the following file inside of the Structural Mechanics Application
+Also there is a process for animating the vibration modes that can be found in the following file inside of the `StructuralMechanicsApplication`
 
 **PostProcessEigenvaluesProcess**
 
@@ -92,8 +93,8 @@ For using this process previously it is necessary to declare the following line 
 list_of_processes += process_factory.KratosProcessFactory(SolidModel).ConstructListOfProcesses( ProjectParameters["post_eigen_values"] )
 ~~~
 
+and the corresponding output_configuration in the `.json` parameters;
 
-and the corresponding output_configuration in the .json parameters;
 ~~~c
     "post_eigen_values" : [{
         "python_module"   : "postprocess_eigenvalues_process",
@@ -108,9 +109,8 @@ and the corresponding output_configuration in the .json parameters;
     }]
 ~~~
 
-Using this process  a .post.bin for each vibrational mode is obtained.
+Using this process  a `.post.bin` for each vibrational mode is obtained.
 
-A documentation about how FEAST solver works internally is available, this file can be found in the following directory;
-~~~
-Kratos/applications/ExternalSolversApplication/custom_external_libraries/FEAST/3.0/doc
-~~~
+A documentation about how _FEAST solver _works internally is available, this file can be found in the following directory or [link](https://arxiv.org/abs/1203.4031):
+
+_Kratos/applications/ExternalSolversApplication/custom_external_libraries/FEAST/3.0/doc_
