@@ -1,7 +1,7 @@
 The purpose of current page is to describe the convention employed in the definition of local axes within _Kratos_.
 This is designed in particular for the "structural" case, consisting in Beams, Shells and Solid elements, however the same conventions shall be employed in other fields when applicable.
 
-The following variables, of type 'array_1d<double,3>` are defined within the _Kratos_ core, and shall be used in naming the axis of choice.
+The following variables, of type `array_1d<double,3>` are defined within the _Kratos_ core, and shall be used in naming the axis of choice.
 
 * `LOCAL_AXIS_1`
 * `LOCAL_AXIS_2`
@@ -11,7 +11,7 @@ The following variables, of type 'array_1d<double,3>` are defined within the _Kr
 
 For the case of a Beam, the axis `LOCAL_AXIS_1` is chosen as tangent to the beam axis, oriented following the beam natural numbering (for a 2 noded beam, from node 0 towards node 1).
 
-LOCAL_AXIS_2 is expected to be orthogonal to the direction identified by `LOCAL_AXIS_1`. Such axis can either be provided by the user or computed automatically. `LOCAL_AXIS_3` is then computed to form an orthonormal basis with the first 2.
+`LOCAL_AXIS_2` is expected to be orthogonal to the direction identified by `LOCAL_AXIS_1`. Such axis can either be provided by the user or computed automatically. `LOCAL_AXIS_3` is then computed to form an orthonormal basis with the first 2.
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Local_axes_orientation/local_axis_convention.png)
 
