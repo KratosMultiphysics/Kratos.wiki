@@ -34,5 +34,5 @@ Then the resulting eigenvectors will define the main axis of the beam. Then the 
 
  <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/principals_moments.png" width="450">
 
- <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/principals_axis.png" width="450">
+ <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/principals_axis.png" width="350">
 
