@@ -17,6 +17,9 @@
 * [General Structure][generalstructure]
 * [Kratos kernel and application approach][kernelappapr]
 
+**Conventions**
+* [Local Axes Orientation][localaxes]
+
 **HOW TOs**
 * [Kratos For Dummies][kratosdummies]
 * [How to Create a New Application using cmake][newapp]
