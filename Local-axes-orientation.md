@@ -22,5 +22,17 @@ It shall be assigned to the element employing the `GetValue`/`SetValue` method, 
 
 ## CASE 2 - Axis not prescribed 
 
-In this case, `LOCAL_AXIS_2` is computed automatically using the following formula:
+In this case, `LOCAL_AXIS_2` is computed from the inertia moment (second moment of area), remembering the definition of the inertia tensor for a beam:
+
+ <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/inertia_definition.png" width="450">
+
+The problem consists in decompose the tensor using the eigendecomposition, being the moments of inertia in the diagonal matrix the corresponding to the main moments of inertia, which in this case we will short by value. This is because we will assume that the highest one is the `LOCAL_AXIS_3`, because in engineering it is common for the beam to have the highest inertia moment in this direction:
+
+ <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/BeamDiagram.png" width="450">
+
+Then the resulting eigenvectors will define the main axis of the beam. Then the `LOCAL_AXIS_2` and `LOCAL_AXIS_3` can be calculated automatically using the following formulas:
+
+ <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/principals_moments.png" width="450">
+
+ <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Local_axes_orientation/principals_axis.png" width="450">
 
