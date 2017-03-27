@@ -34,6 +34,7 @@
 * [How to profile Kratos using MAQAO][maqao]
 * [How to use the FEAST Solver in Kratos?][feast]
 * [How to use quaternions in Kratos][quaternion]
+* [How to use ThreadSanitizer to detect OMP data race bugs][data_race]
 
 **Utilities**
 * [MMG utility][mmgutility]
@@ -63,3 +64,4 @@
 [maqao]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-profile-Kratos-using-MAQAO
 [feast]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-FEAST-Solver-in-Kratos%3F
 [quaternion]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-quaternions-in-Kratos
+[data_race]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-ThreadSanitizer-to-detect-OMP-data-race-bugs
