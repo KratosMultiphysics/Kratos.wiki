@@ -9,3 +9,5 @@ First, modify the CMAKE_CXX_FLAGS in your configure.sh with '''-fsanitize=thread
 Once the compilation finishes, test examples must be run by '''pre-loading the ThreadSanitizer library''' of your compiler. For instance, in our case it was:
 
  LD_PRELOAD=/path/to/gcc-6.3.0/lib64/libtsan.so python3 MainKratos.py
+
+Visit https://github.com/google/sanitizers/wiki/ThreadSanitizerReportFormat for explanation of reports format.
