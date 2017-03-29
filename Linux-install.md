@@ -41,7 +41,7 @@ sudo apt-get install python-dev python3-dev gcc g++ gfortran libblas-dev liblapa
 
 :warning: **Version 1.60 and 1.63 are not compatible with Kratos**
 
-The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60 and 1.63, which is not supported due to a bug with python wrappers. This bug has been fixed in version 1.61.
+The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60 and 1.63, which are not supported.
 
 It's very important to add the correct path to the boost library in the configure.sh, see more below. You can download boost from its official website:
 
@@ -100,7 +100,7 @@ After modifying it you will have to compile the required boost libraries using t
 ./b2 stage --with-python --with-serialization cxxflags="-std=c++11" link=shared,static
 ```
 
-If you don't intend to debug your code you may want to compile with the `variant=release` option which will reduce approximately 20% the compilation time:
+If you don't intend to debug your code you may want to compile with the `variant=release` option which will significantly reduce the compilation time:
 
 ```Shell
 ./b2 stage --with-python --with-serialization cxxflags="-std=c++11" variant=release link=shared,static
@@ -111,13 +111,13 @@ If you don't intend to debug your code you may want to compile with the `variant
 * Objectives:
  * Install CMake
 
-Cmake is the tool used to compile kratos. To install it, the first option is to execute the following command (but '''check the version that will be installed''', not all versions work, so see the warnings after these lines):
+CMake is the tool used to compile kratos. To install it, the first option is to execute the following command. Please ensure that you '''use CMake 3.4 or higher''':
 
 ```
 sudo apt-get install cmake
 ```
 
-:warning: **If you use CMake 2.8 or earlier please refer to [old verions of CMake](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-install#old-version-of-cmake)**
+:warning: **If there is no other alternative but CMake 2.8 or earlier please refer to [old verions of CMake](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-install#old-version-of-cmake)**
 
 ## Configure
 
