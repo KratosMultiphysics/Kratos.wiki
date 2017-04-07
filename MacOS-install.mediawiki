@@ -30,14 +30,6 @@ Once the installation is completed, type this command:
 
 Agree if you are asked to download necessary additional packages and, after a while, you should have LLVM installed in "/usr/local/opt/llvm" and the Clang version compatible with OMP in "/usr/local/opt/llvm/bin".
 
-== Download Kratos  ==
-
-Next we must download the Kratos Multiphysics source code by means of a git manager. The Command Line Tools installed with Xcode already include git, thus we just need to open a Terminal and use the following command:
-
- git clone https://github.com/KratosMultiphysics/Kratos Kratos
-
-After a while, you should have the latest revision of Kratos in the folder "/Users/''youruser''/Kratos".
-
 == Install Python  ==
 
 Download the latest version of Python 3 compatible with your mac from https://www.python.org/downloads/mac-osx/ . In the moment of writing this text the latest version was Python 3.5.2. Right-click on the downloaded file, e.g. "python-3.5.2-macosx10.6.pkg", and open it to initialise the installation wizard of Python. Once Python 3 is installed, you can erase the downloaded package to save space. Moreover, to check that Python 3 is properly configured, open a Terminal and run the following command to see the version 
@@ -116,6 +108,14 @@ In the end you should see a message like:
 CMake is the tool used to compile Kratos. Download the CMake latest release for your Mac version in https://cmake.org/download/ . In our case it was CMake 3.7.1. Open the downloaded file, e.g. "cmake-3.7.1-Darwin-x86_64.dmg", and agree the License Agreement terms. Then drag and drop the CMake application into your Applications folder.  After that you can eject "cmake-3.7.1-Darwin-x86_64" and erase it to save space.
 
 Finally go to your Applications folder and right-click CMake.app to open it. Then you can quit CMake (''cmd+q'').
+
+== Download Kratos  ==
+
+Next we must download the Kratos Multiphysics source code by means of a git manager. The Command Line Tools installed with Xcode already include git, thus we just need to open a Terminal and use the following command:
+
+ git clone https://github.com/KratosMultiphysics/Kratos Kratos
+
+After a while, you should have the latest revision of Kratos in the folder "/Users/''youruser''/Kratos".
 
 == Configure Kratos ==
 
