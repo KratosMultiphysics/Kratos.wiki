@@ -17,7 +17,7 @@ Some users of the technologies developed in Kratos are:
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/siemens_logo.png" width="128"></td>
 </tr>
 <tr>
-  <td>Defence and Space<br>Stress Methods & Optimisation department</td>
+  <td>Airbus Defence and Space<br>Stress Methods & Optimisation department</td>
   <td>Siemens AG<br>
 Corporate Technology
 </td>
