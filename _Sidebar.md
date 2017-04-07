@@ -1,6 +1,6 @@
 ## Project information
 * [Home][home]
-* [Overview][overview]
+* [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
 * [Copyright and license][licence]
 
 ## Users
