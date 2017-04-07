@@ -11,5 +11,17 @@ The main organisations who contribute to Kratos are:
 
 Some users of the technologies developed in Kratos are:
 
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/AIRBUS_logo.png" width="128"> <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/siemens_logo.png" width="128"> 
+<table>
+<tr>
+  <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/AIRBUS_logo.png" width="128"></td>
+  <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/siemens_logo.png" width="128"></td>
+</tr>
+<tr>
+  <td>Defence and Space<br>Stress Methods & Optimisation department</td>
+  <td>Siemens AG<br>
+Corporate Technology
+</td>
+</tr>
+</table>
+ 
 
