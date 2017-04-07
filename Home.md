@@ -23,5 +23,6 @@ Corporate Technology
 </td>
 </tr>
 </table>
- 
+
+We hope to see your logos here! 
 
