@@ -1,6 +1,6 @@
 ## Project information
 * [Home][home]
-* [Overview][Overview]
+* [Overview][overview]
 * [Copyright and license][licence]
 
 ## Users
