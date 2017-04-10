@@ -6,8 +6,20 @@ Kratos Multiphysics (A.K.A Kratos) is a framework for building parallel multi-di
 
 # Contributions
 The main organisations who contribute to Kratos are: 
+<table>
+<tr>
+  <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/CIMNE_logo.png" width="128"></td>
+  <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/TUM_Logo.png" width="128"></td>
+</tr>
+<tr>
+  <td>International Center for Numerical Methods in Engineering</td>
+  <td>Chair of Structural Analysis<br>
+Technical University of Munich
+</td>
+</tr>
+</table>
 
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/CIMNE_logo.png" width="128"> <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/TUM_Logo.png" width="128"> 
+  
 
 Some users of the technologies developed in Kratos are:
 
