@@ -22,16 +22,16 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 [dummies1]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#basic-description-of-the-problem-and-main-tools-of-kratos-used
 [dummies1a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#components
 [dummies1b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#residualbased-builder-and-solver
-[dummies2]: link_here
-[dummies2a]: link_here
-[dummies2b]: link_here
-[dummies2c]: link_here
-[dummies3]: link_here
-[dummies3a]: link_here
-[dummies3b]: link_here
-[dummies3c]: link_here
-[dummies3ca]: link_here
-[dummies3cb]: link_here
+[dummies2]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#structure-of-the-problemtype-and-other-components
+[dummies2a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#python-scripts
+[dummies2b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#basic-structure-of-conditions-and-elements
+[dummies2c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#files-needed-in-our-application
+[dummies3]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#sections-of-this-tutorial
+[dummies3a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-our-application-purediffussion
+[dummies3b]:https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
+[dummies3c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-a-first-problem-to-be-solved
+[dummies3ca]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#launching-and-viewing-the-postprocess-file
+[dummies3cb]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#using-the-gid-problemtype
 
 ## Basic description of the problem and main tools of _Kratos_ used:
 
