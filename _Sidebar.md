@@ -36,6 +36,7 @@
 * [How to use the FEAST Solver in Kratos?][feast]
 * [How to use quaternions in Kratos][quaternion]
 * [How to use ThreadSanitizer to detect OMP data race bugs][data_race]
+* [How to use the PaStiX solver in Kratos][pastix]
 
 **Utilities**
 * [MMG utility][mmgutility]
@@ -66,3 +67,4 @@
 [feast]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-FEAST-Solver-in-Kratos%3F
 [quaternion]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-quaternions-in-Kratos
 [data_race]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-ThreadSanitizer-to-detect-OMP-data-race-bugs
+[pastix]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos
