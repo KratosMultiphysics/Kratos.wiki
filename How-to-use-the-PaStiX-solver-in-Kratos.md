@@ -11,17 +11,17 @@
 
 # How to use the PaStiX solver in Kratos 
 
-The PaStiX (Parallel Sparse matriX package) is a open-source scientific library that provides a high performance parallel solver for very large sparse linear systems based on direct methods. Numerical algorithms are implemented in single or double precision (real or complex) using LLt, LDLt and LU with static pivoting (for non symmetric matrices having a symmetric pattern). This solver provides also an adaptive blockwise iLU(k) factorization that can be used as a parallel preconditioner using approximated supernodes to build a coarser block structure of the incomplete factors ([1]).
+The **PaStiX (Parallel Sparse matriX package)** is a open-source scientific library that provides a high performance parallel solver for very large sparse linear systems based on direct methods. Numerical algorithms are implemented in single or double precision (real or complex) using *LLt*, *LDLt* and *LU* with static pivoting (for non symmetric matrices having a symmetric pattern). This solver provides also an adaptive blockwise *iLU(k)* factorization that can be used as a parallel preconditioner using approximated supernodes to build a coarser block structure of the incomplete factors ([link](http://pastix.gforge.inria.fr/files/README-txt.html)).
 
-It can be linked to the Kratos by the ExternalSolversApplication. The following steps have to be made in order to use be able to use it in Ubuntu version 14.04 LTS 64 bit or 16.04 LTS 64 bit. 
+It can be linked to the Kratos by the **ExternalSolversApplication**. The following steps have to be made in order to use be able to use it in *Ubuntu* version 14.04 LTS 64 bit or 16.04 LTS 64 bit. 
 
 ## Compile the Scotch library (shared memory parallelism)
 
-PaStiX needs the Scotch library as a prerequisite to work.
+*PaStiX* needs the *Scotch* library as a prerequisite to work.
 
 You can download version 6.0.4 here: [http://gforge.inria.fr/projects/scotch/](http://gforge.inria.fr/projects/scotch/) 
 
-Copy it to a folder of your choice. In the following we are using "~/compiled_libraries" as a reference.
+Copy it to a folder of your choice. In the following we are using `~/compiled_libraries` as a reference.
 
 Extract the files by the command: 
 
@@ -35,7 +35,7 @@ Navigate into the source directory by:
 cd scotch_6.0.4/src
 ~~~
 
-Copy the correct MakeFile.inc for the version of your system to the source directory. Ín the case of the Ubuntu versions mentioned above it is the **Makefile.inc.x86-64_linux2**:  (**NOTE**: if you want to use shared libraries ***.so** you will copy the )
+Copy the correct **MakeFile.inc** for the version of your system to the source directory. Ín the case of the *Ubuntu* versions mentioned above it is the **Makefile.inc.x86-64_linux2**:  (**NOTE**: if you want to use shared libraries **.so** you will copy the **Makefile.inc.x86-64_pc_linux2.shlib**)
 
 ~~~sh
 cp ./Make.inc/Makefile.inc.x86-64_linux2 Makefile.inc
@@ -47,7 +47,7 @@ Additional libraries are necessary, which can be installed by:
 sudo apt-get install flex bison zlib1g-dev
 ~~~
 
-In order to install Scotch locally the install path has to be set. Since the "prefix" command is not working this has to be done manually in the **Makefile**, which is also located in the `/src` folder. You can see an example for the part of the file to be modified below: 
+In order to install *Scotch* locally the install path has to be set. Since the `prefix` command is not working this has to be done manually in the **Makefile**, which is also located in the `/src` folder. You can see an example for the part of the file to be modified below: 
 
 ~~~sh
 ...some code...
@@ -61,13 +61,13 @@ mandir		?= $(datarootdir)/man
 ...some code...
 ~~~
 
-Now Scotch can be compiled by (we are still in the /src directory): 
+Now *Scotch* can be compiled by (we are still in the `/src` directory): 
 
 ~~~sh
 make scotch
 ~~~
 
-And can be installed to the directory specified in the MakeFile by: 
+And can be installed to the directory specified in the **MakeFile** by: 
 
 ~~~sh
 make install
@@ -75,9 +75,9 @@ make install
 
 ## Compile the PaStiX library (shared memory parallelism)
 
-Download the PaStiX version 5.2.3 from:  [https://gforge.inria.fr/frs/?group_id=186](https://gforge.inria.fr/frs/?group_id=186) 
+Download the *PaStiX* version 5.2.3 from:  [https://gforge.inria.fr/frs/?group_id=186](https://gforge.inria.fr/frs/?group_id=186) 
 
-Copy it to a folder of your choice. In the following we are using "~/compiled_libraries" as a reference.
+Copy it to a folder of your choice. In the following we are using `~/compiled_libraries` as a reference.
 
 Extract the files by the command: 
 
@@ -91,13 +91,13 @@ Navigate into the source directory by:
 cd pastix_5.2.3/src
 ~~~
 
-The different config files can be found in the config folder. You have to copy the one fitting to your system to the /src folder. In the case of the systems mentioned above it ist the LINUX-GNU.in file. Copy it to the source directory as config.in by: 
+The different config files can be found in the config folder. You have to copy the one fitting to your system to the `/src` folder. In the case of the systems mentioned above it ist the **LINUX-GNU.in** file. Copy it to the source directory as **config.in** by: 
 
 ~~~sh
 cp ./config/LINUX-GNU.in config.in
 ~~~
 
-You have to edit the following blocks of the config.in file: 
+You have to edit the following blocks of the **config.in** file: 
 
 ~~~sh
 ###################################################################
@@ -178,19 +178,33 @@ EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lptscotch -lscotch -lptscotcherrexit
 #EXTRALIB   := $(EXTRALIB) -L$(HWLOC_LIB) -lhwloc
 ~~~
 
-Now you can compile the PaStiX library (we are still in the /src directory): 
+**NOTE**: Inorder to compilte the shared libraries **.so** instead of the static ones, you will need to modify:
+
+~~~sh
+###################################################################
+#                  SHARED LIBRARY GENERATION                      #
+###################################################################
+SHARED=1
+SOEXT=.so
+SHARED_FLAGS =  -shared -Wl,-soname,__SO_NAME__
+CCFDEB       := ${CCFDEB} -fPIC
+CCFOPT       := ${CCFOPT} -fPIC
+CFPROG       := ${CFPROG} -fPIC
+~~~
+
+Now you can compile the *PaStiX* library (we are still in the /src directory): 
 
 ~~~sh
 make
 ~~~
 
-You can install it to the directory defined in the config.in file by: 
+You can install it to the directory defined in the **config.in** file by: 
 
 ~~~sh
 make install
 ~~~
 
-In order to be able to compile the Kratos with PaStiX now, you have to fix a little bug in one of the header files in the installation directory. In the header file pastix_int32_double_real.h you have to add: 
+In order to be able to compile the *Kratos* with *PaStiX* now, you have to fix a little bug in one of the header files in the installation directory. In the header file `pastix_int32_double_real.h` you have to add: 
 
 ~~~c
 #include <stdint.h>
@@ -198,7 +212,7 @@ In order to be able to compile the Kratos with PaStiX now, you have to fix a lit
 
 ## Compile the Kratos with PaStiX (shared memory parallelism)
 
-Finally we can compile the Kratos with the PaStiX library. In order to do this, you have to add the following lines to you configure.sh file: 
+Finally we can compile the Kratos with the *PaStiX* library. In order to do this, you have to add the following lines to you ' configure.sh` file: 
 
 ~~~sh
 -DINCLUDE_PASTIX=ON                                       \
@@ -206,7 +220,21 @@ Finally we can compile the Kratos with the PaStiX library. In order to do this, 
 -DSCOTCH_INSTALL_DIR= "/path/to/your/scotch/installation" \ (e.g. "~/software/scotch_6.0.4-install/lib")
 ~~~
 
-You can now use the direct and iterative PaStiX solver by adding the following block to your **ProjectParameters.json** file: 
+**NOTE**: Be careful, if you already installed the **Scotch** libraries using the packages avalaible in *Ubuntu* maybe you can have some problems to compile *Kratos*, in that case we recommend to install **Scotch** directly in the system, changing the **Makefile**, and running `sudo make install` instead of `make install`:
+
+~~~sh
+...some code...
+include Makefile.inc
+prefix      ?= /usr/local
+bindir      ?= $(prefix)/bin
+includedir  ?= $(prefix)/include
+libdir      ?= $(prefix)/lib
+datarootdir ?= $(prefix)/share
+mandir      ?= $(datarootdir)/man
+...some code...
+~~~ 
+
+You can now use the direct and iterative *PaStiX* solver by adding the following block to your **ProjectParameters.json** file: 
 
 ~~~json
 "solver_type": "PastixSolver",
