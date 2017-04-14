@@ -4,10 +4,10 @@
     2. [Compile the PaStiX library (shared memory parallelism)][pastix1b]
     3. [Compile the Kratos with PaStiX (shared memory parallelism)][pastix1c]
 
-[pastix1]: link_1
-[pastix1a]: link_2
-[pastix1b]: link_3
-[pastix1c]: link_4
+[pastix1]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#how-to-use-the-pastix-solver-in-kratos
+[pastix1a]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-scotch-library-shared-memory-parallelism
+[pastix1b]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-pastix-library-shared-memory-parallelism
+[pastix1c]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-kratos-with-pastix-shared-memory-parallelism
 
 # How to use the PaStiX solver in Kratos 
 
