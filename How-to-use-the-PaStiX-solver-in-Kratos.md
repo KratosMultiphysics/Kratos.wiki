@@ -41,6 +41,8 @@ Copy the correct **MakeFile.inc** for the version of your system to the source d
 cp ./Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
 ~~~
 
+Next, we need to append the `-fPIC` flag to CFLAGS in Makefile.inc.
+
 Optional libraries may be installed (see scotch_6.0.4/INSTALL.txt): 
 
 ~~~sh
@@ -50,7 +52,7 @@ sudo apt-get install flex bison zlib1g-dev
 Now *Scotch* can be compiled by (we are still in the `/src` directory): 
 
 ~~~sh
-make prefix=~/software/scotch_6.0.4-install scotch
+make prefix=~/path-to-local-scotch-install-dir scotch
 ~~~
 
 And can be installed to the directory specified in the **MakeFile** by: 
