@@ -38,7 +38,7 @@ cd scotch_6.0.4/src
 Copy the correct **MakeFile.inc** for the version of your system to the source directory. Ín the case of the *Ubuntu* versions mentioned above it is the **Makefile.inc.x86-64_pc_linux2**:  (**NOTE**: if you want to use shared libraries **.so** you will copy the **Makefile.inc.x86-64_pc_linux2.shlib**)
 
 ~~~sh
-cp ./Make.inc/Makefile.inc.x86-64_linux2 Makefile.inc
+cp ./Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
 ~~~
 
 Additional libraries are necessary, which can be installed by: 
