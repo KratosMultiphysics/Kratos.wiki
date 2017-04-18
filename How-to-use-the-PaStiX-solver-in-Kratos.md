@@ -172,7 +172,7 @@ make install
 
 In order to be able to compile the *Kratos* with *PaStiX* now, you have to fix a little bug in one of the header files in the installation directory. In the header file `pastix_int32_double_real.h` you have to add: 
 
-~~~sh
+~~~c
 #include <stdint.h>
 ~~~
 
