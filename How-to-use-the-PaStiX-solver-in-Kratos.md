@@ -88,29 +88,15 @@ cp ./config/LINUX-GNU.in config.in
 You have to edit the following blocks of the **config.in** file: 
 
 ~~~sh
-###################################################################
-#                  SETTING INSTALL DIRECTORIES                    #
-###################################################################
-ROOT          = /your/pastix/installation/path
-INCLUDEDIR    = ${ROOT}/include
-LIBDIR        = ${ROOT}/lib
-BINDIR        = ${ROOT}/bin
-PYTHON_PREFIX = ${ROOT}
-~~~
-
-~~~sh
-###################################################################
-#                          INTEGER TYPE                           #
-###################################################################
-# Uncomment the following lines for integer type support (Only 1)
-#VERSIONINT  = _long
-#CCTYPES     = -DFORCE_LONG -DINTSIZELONG
-#---------------------------
-VERSIONINT  = _int32
-CCTYPES     = -DINTSIZE32
-#---------------------------
-#VERSIONINT  = _int64
-#CCTYPES     = -DINTSSIZE64
+###################################################################                             
+#                  SHARED LIBRARY GENERATION                      #                             
+###################################################################                             
+#SHARED=1                                                                                       
+#SOEXT=.so                                                                                      
+#SHARED_FLAGS =  -shared -Wl,-soname,__SO_NAME__                                                
+CCFDEB       := ${CCFDEB} -fPIC
+CCFOPT       := ${CCFOPT} -fPIC
+CFPROG       := ${CFPROG} -fPIC
 ~~~
 
 ~~~sh
@@ -129,18 +115,10 @@ MPCXXPROG   = $(CXXPROG)
 ~~~
 
 ~~~sh
+###################################################################                             
+#                      GRAPH PARTITIONING                         #                             
 ###################################################################
-#                      GRAPH PARTITIONING                         #
-###################################################################
-# Uncomment the following lines for using metis ordering
-#VERSIONORD  = _metis
-#METIS_HOME  = ${HOME}/metis-4.0
-#CCPASTIX   := $(CCPASTIX) -DMETIS -I$(METIS_HOME)/Lib
-#EXTRALIB   := $(EXTRALIB) -L$(METIS_HOME) -lmetis
-# Scotch always needed to compile
-SCOTCH_HOME = ${HOME}/compiled_libraries/scotch_6.0.4
-SCOTCH_INC = $(SCOTCH_HOME)/include
-SCOTCH_LIB = $(SCOTCH_HOME)/lib
+...some code...
 # Uncomment on of this blocks
 #scotch
 CCPASTIX   := $(CCPASTIX) -I$(SCOTCH_INC) -DWITH_SCOTCH
@@ -148,7 +126,7 @@ EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lscotch -lscotcherrexit
 #ptscotch
 #CCPASTIX   := $(CCPASTIX) -I$(SCOTCH_INC) -DDISTRIBUTED -DWITH_SCOTCH
 #if scotch >= 6.0
-EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lptscotch -lscotch -lptscotcherrexit
+#EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lptscotch -lscotch -lptscotcherrexit
 #else
 #EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lptscotch -lptscotcherrexit
 ~~~
@@ -166,7 +144,7 @@ EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lptscotch -lscotch -lptscotcherrexit
 #EXTRALIB   := $(EXTRALIB) -L$(HWLOC_LIB) -lhwloc
 ~~~
 
-**NOTE**: Inorder to compilte the shared libraries **.so** instead of the static ones, you will need to modify:
+**NOTE**: In order to compile the shared libraries **.so** instead of the static ones with `-fPIC` as above, you will need to modify:
 
 ~~~sh
 ###################################################################
@@ -183,20 +161,10 @@ CFPROG       := ${CFPROG} -fPIC
 Now you can compile the *PaStiX* library (we are still in the /src directory): 
 
 ~~~sh
-make
+make SCOTCH_HOME=~/path-to-local-scotch-install-dir
 ~~~
 
-You can install it to the directory defined in the **config.in** file by: 
-
-~~~sh
-make install
-~~~
-
-In order to be able to compile the *Kratos* with *PaStiX* now, you have to fix a little bug in one of the header files in the installation directory. In the header file `pastix_int32_double_real.h` you have to add: 
-
-~~~c
-#include <stdint.h>
-~~~
+Note: we don't need to install it since the CMakeLists.txt in kratos needs the folder `pastix_5.2.3/install`.
 
 ## Compile the Kratos with PaStiX (shared memory parallelism)
 
@@ -208,7 +176,7 @@ Finally we can compile the Kratos with the *PaStiX* library. In order to do this
 -DSCOTCH_INSTALL_DIR= "/path/to/your/scotch/installation" \ (e.g. "~/software/scotch_6.0.4-install/lib")
 ~~~
 
-**NOTE**: Be careful, if you already installed the **Scotch** libraries using the packages avalaible in *Ubuntu* maybe you can have some problems to compile *Kratos*, in that case we recommend to install **Scotch** directly in the system, changing the **Makefile**, and running `sudo make install` instead of `make install`:
+**NOTE**: Be careful, if you already installed the **Scotch** libraries using the packages available in *Ubuntu* maybe you can have some problems to compile *Kratos*, in that case we recommend to install **Scotch** directly in the system, changing the **Makefile**, and running `sudo make install` instead of `make install`:
 
 ~~~sh
 ...some code...
