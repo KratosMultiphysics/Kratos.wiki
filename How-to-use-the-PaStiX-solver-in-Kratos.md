@@ -176,19 +176,7 @@ Finally we can compile the Kratos with the *PaStiX* library. In order to do this
 -DSCOTCH_INSTALL_DIR= "/path/to/your/scotch/installation" \ (e.g. "~/software/scotch_6.0.4-install/lib")
 ~~~
 
-**NOTE**: Be careful, if you already installed the **Scotch** libraries using the packages available in *Ubuntu* maybe you can have some problems to compile *Kratos*, in that case we recommend to install **Scotch** directly in the system, changing the **Makefile**, and running `sudo make install` instead of `make install`:
-
-~~~sh
-...some code...
-include Makefile.inc
-prefix      ?= /usr/local
-bindir      ?= $(prefix)/bin
-includedir  ?= $(prefix)/include
-libdir      ?= $(prefix)/lib
-datarootdir ?= $(prefix)/share
-mandir      ?= $(datarootdir)/man
-...some code...
-~~~ 
+**NOTE**: Be careful, if you already installed the **Scotch** libraries using the packages available in *Ubuntu* maybe you can have some problems to compile *Kratos*, in that case we recommend to install **Scotch** directly in the system by running `sudo make install`.
 
 You can now use the direct and iterative *PaStiX* solver by adding the following block to your **ProjectParameters.json** file: 
 
