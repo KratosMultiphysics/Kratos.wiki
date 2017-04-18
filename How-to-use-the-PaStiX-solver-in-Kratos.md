@@ -41,30 +41,16 @@ Copy the correct **MakeFile.inc** for the version of your system to the source d
 cp ./Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
 ~~~
 
-Additional libraries are necessary, which can be installed by: 
+Optional libraries may be installed (see scotch_6.0.4/INSTALL.txt): 
 
 ~~~sh
 sudo apt-get install flex bison zlib1g-dev
 ~~~
 
-In order to install *Scotch* locally the install path has to be set. Since the `prefix` command is not working this has to be done manually in the **Makefile**, which is also located in the `/src` folder. You can see an example for the part of the file to be modified below: 
-
-~~~sh
-...some code...
-include Makefile.inc
-prefix		?= ~/software/scotch_6.0.4-install
-bindir		?= $(prefix)/bin
-includedir	?= $(prefix)/include
-libdir		?= $(prefix)/lib
-datarootdir	?= $(prefix)/share
-mandir		?= $(datarootdir)/man
-...some code...
-~~~
-
 Now *Scotch* can be compiled by (we are still in the `/src` directory): 
 
 ~~~sh
-make scotch
+make prefix=~/software/scotch_6.0.4-install scotch
 ~~~
 
 And can be installed to the directory specified in the **MakeFile** by: 
