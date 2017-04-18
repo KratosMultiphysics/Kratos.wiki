@@ -161,10 +161,20 @@ CFPROG       := ${CFPROG} -fPIC
 Now you can compile the *PaStiX* library (we are still in the /src directory): 
 
 ~~~sh
-make SCOTCH_HOME=~/path-to-local-scotch-install-dir
+make
 ~~~
 
-Note: we don't need to install it since the CMakeLists.txt in kratos needs the folder `pastix_5.2.3/install`.
+You can install it to the directory defined in the config.in file by: 
+
+~~~sh
+make install
+~~~
+
+In order to be able to compile the *Kratos* with *PaStiX* now, you have to fix a little bug in one of the header files in the installation directory. In the header file `pastix_int32_double_real.h` you have to add: 
+
+~~~sh
+#include <stdint.h>
+~~~
 
 ## Compile the Kratos with PaStiX (shared memory parallelism)
 
