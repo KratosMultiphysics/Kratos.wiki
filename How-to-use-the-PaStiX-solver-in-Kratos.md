@@ -52,13 +52,13 @@ sudo apt-get install flex bison zlib1g-dev
 Now *Scotch* can be compiled by (we are still in the `/src` directory): 
 
 ~~~sh
-make prefix=~/path-to-local-scotch-install-dir scotch
+make scotch
 ~~~
 
-And can be installed to the directory specified in the **MakeFile** by: 
+And can be installed by: 
 
 ~~~sh
-make install
+make prefix=~/path-to-local-scotch-install-dir install
 ~~~
 
 ## Compile the PaStiX library (shared memory parallelism)
