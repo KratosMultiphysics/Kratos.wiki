@@ -173,7 +173,7 @@ Finally we can compile the Kratos with the *PaStiX* library. In order to do this
 ~~~sh
 -DINCLUDE_PASTIX=ON                                       \
 -DPASTIX_INSTALL_DIR= "/path/to/your/pastix/installation" \ (e.g. "~/software/pastix_5.2.3-install/install") 
--DSCOTCH_INSTALL_DIR= "/path/to/your/scotch/installation" \ (e.g. "~/software/scotch_6.0.4-install/lib")
+-DSCOTCH_INSTALL_DIR= "~/path-to-local-scotch-install-dir/lib" \ (e.g. "~/software/scotch_6.0.4-install/lib")
 ~~~
 
 **NOTE**: Be careful, if you already installed the **Scotch** libraries using the packages available in *Ubuntu* maybe you can have some problems to compile *Kratos*, in that case we recommend to install **Scotch** directly in the system by running `sudo make install`.
