@@ -3,11 +3,13 @@
     1. [Compile the Scotch library (shared memory parallelism)][pastix1a]
     2. [Compile the PaStiX library (shared memory parallelism)][pastix1b]
     3. [Compile the Kratos with PaStiX (shared memory parallelism)][pastix1c]
+    4. [Additional hints][pastix1d]
 
 [pastix1]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#how-to-use-the-pastix-solver-in-kratos
 [pastix1a]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-scotch-library-shared-memory-parallelism
 [pastix1b]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-pastix-library-shared-memory-parallelism
 [pastix1c]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-kratos-with-pastix-shared-memory-parallelism
+[pastix1d]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-kratos-with-pastix-shared-memory-parallelism
 
 # How to use the PaStiX solver in Kratos 
 
@@ -202,4 +204,61 @@ You can now use the direct and iterative *PaStiX* solver by adding the following
 "scaling": false,
 "block_size": 1,
 "use_block_matrices_if_possible": true
+~~~
+
+## Additional hints
+
+Sometimes you can find additional issues with the PasTiX compilation. These hints define some possible solution to these problems.
+
+### Compile OpenBLAS
+
+Some solver can became slower once you compile PaStiX, this is due to the incompatibilty of the [BLAS](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms) BLAS spaces and the OpenMP. One alternative is to compile OpenBLAS in order to tackle this problem.
+
+First we go the OpenBLAS [webpage](http://www.openblas.net/) webpage, and download the last version. 
+
+Extract the files by the command: 
+
+~~~sh
+ tar -xf v0.2.19.tar.gz
+~~~
+
+We can download it too using git:
+
+~~~sh
+git clone https://github.com/xianyi/OpenBLAS.git
+~~~
+
+Now we go the folder:
+
+~~~sh
+cd OpenBLAS
+~~~
+
+And we compile the library using the following command:
+
+~~~sh
+make -j8  USE_OPENMP=1 OPENBLAS_NUM_THREADS=1
+make install
+~~~
+
+We just need to modify the `config.in` and we recompile PasTiX again: 
+
+~~~sh
+###################################################################
+#                              BLAS                               #
+###################################################################
+
+# Choose Blas library (Only 1)
+# Do not forget to set BLAS_HOME if it is not in your environnement
+BLAS_HOME=/your_directory/OpenBLAS/
+#----  Blas    ----
+BLASLIB  = -L${BLAS_HOME} -lopenblas
+#---- Gotoblas ----
+#BLASLIB  = -L${BLAS_HOME} -lgoto
+#----  MKL     ----
+#Uncomment the correct line
+#BLASLIB  = -L$(BLAS_HOME) -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
+#BLASLIB  = -L$(BLAS_HOME) -lmkl_intel -lmkl_sequential -lmkl_core
+#----  Acml    ----
+#BLASLIB  = -L$(BLAS_HOME) -lacml
 ~~~
