@@ -282,12 +282,22 @@ As said before, the re-meshing is based in a process structure, in this case the
 ## Settings string in json format
 default_parameters = KratosMultiphysics.Parameters("""
 {
-    "output_file_name"                 : "out",
+    "mesh_id"                          : 0,
+    "filename"                         : "out",
     "model_part_name"                  : "MainModelPart",
     "strategy"                         : "LevelSet",
     "level_set_strategy_parameters"              :{
         "scalar_variable"                  : "DISTANCE",
         "gradient_variable"                : "DISTANCE_GRADIENT"
+    },
+    "framework"                            : "Eulerian",
+    "internal_variables_parameters"        :
+    {
+        "allocation_size"                      : 1000, 
+        "bucket_size"                          : 4, 
+        "search_factor"                        : 2, 
+        "interpolation_type"                   : "LST",
+        "internal_variable_interpolation_list" :[]
     },
     "hessian_strategy_parameters"              :{
         "metric_variable"                  : ["DISTANCE"],
@@ -326,38 +336,48 @@ default_parameters = KratosMultiphysics.Parameters("""
 
 The meaning of each of the parameters is the following one:
 
-* "output_file_name": This is the name of ''*.sol'' and ''*.mesh'' generated in the case you chose to activate "save_external_files".
-* "model_part_name": This is important, it should correspond with the name of your actual main model part.
-* "strategy": The type of strategy to chose, or "LevelSet" or "Hessian".
-* If you chose the "LevelSet" strategy:
-	* "scalar_variable":The scalar variable used to calculate the gradient and remesh.
-	* "gradient_variable": The variable where this gradient will be stored.
-* If you chose the "Hessian" strategy:
-	* "metric_variable": The list of variables that can be considered to calculate the metrics of re-meshing.
-	* "interpolation_error": The interpolation error considered in the re-mesh.
-	* "mesh_dependent_constant": This value is automatically calculated if set to 0, but many definitions can be found in the literature.
-* "enforce_current": If the current size will be enforce as minimum.
-* "initial_step": The first step to consider to count for the re-meshing.
-* "step_frequency": The re-mesh will be performed each this number of steps.
-* "automatic_remesh": If to re-mesh according ratios or manually.
-	* "automatic_remesh_type": If the automatic re-meshed is performed according a ratio or statistically
-	* "min_size_ratio": The proportional ratio of the minimum respect the mean or median "NODAL_H"
-	* "max_size_ratio": The proportional ratio of the maximum respect the mean or median "NODAL_H"
-	* "refer_type": This can be chosen between the mean or the median, the mean is the default value.
-	* "min_size_current_percentage": When the minimum size is defined statistically, this is the minimum size percentile
-	* "max_size_current_percentage": When the maximum size is defined statistically, this is the maximum size percentile
-* "initial_remeshing": If to perform some remeshing in the initialization process
-* "fix_contour_model_parts": This is a list with the submodelparts of the contour where you desire to fix the nodes.
-* "minimal_size": When the minimum size is specified manually
-* "maximal_size": When the maximum size is specified manually
-* "anisotropy_remeshing": If the anisotropy should be considered in the computation of the remeshing
-	*"hmin_over_hmax_anisotropic_ratio": The minimal anisotropic ratio considered (NOTE: 0 is the maximum value of anisotropy, 1  is not anisotropic at all)
-	* "boundary_layer_max_distance": When the threshold value is specified manually
-	* "boundary_layer_min_size_ratio": When the threshold value is specified using a ratio of reference
-	* "interpolation": The interpolation algorithm used in the anisotropic area. By default is linear, which means that is increasing until the value to the reference is zero.
-* "save_external_files": This activates the saving of the resulting meshes (in ''*.mesh'' and ''*.sol'' files)
-* "max_number_of_searchs": This is the max. number of search that can be done in the value interpolation process (when values are interpolated from the old mesh to the new mesh)
-* "echo_level": This sets the ''echo_level'', 0 for no output at all, 3 for standard output, 4 for awesome output.
+* `output_file_name`: This is the name of `*.sol` and `*.mesh` generated in the case you chose to activate `save_external_files`.
+* `model_part_name`: This is important, it should correspond with the name of your actual main model part.
+* `strategy`: The type of strategy to chose, or `LevelSet` or `Hessian`.
+* If you chose the `LevelSet` strategy:
+	* `scalar_variable`:The scalar variable used to calculate the gradient and remesh.
+	* `gradient_variable`: The variable where this gradient will be stored.
+* If you chose the `Hessian` strategy:
+	* `metric_variable`: The list of variables that can be considered to calculate the metrics of re-meshing.
+	* `interpolation_error`: The interpolation error considered in the re-mesh.
+	* `mesh_dependent_constant`: This value is automatically calculated if set to 0, but many definitions can be found in the literature.
+	
+* `framework`: Whatever you want to work "fluids" using `Eulerian` or "solids" using `Lagrangian`. If you choose `Lagrangian` you will need to interpolate the internal variables if you are considering any constitutive model with history (damage or plasticity).
+	* `bucket_size`: The size of the bucket used in the tree search.
+	* `allocation_size`: The maximum size to allocate the GP used in the search.
+	* `search_factor`: The factor that will be used to search near GP, will take the radius of the current element and multiply by this factor.
+	* `internal_variable_interpolation_list` : The list containing the internal variables that will be interpolated.
+	* `interpolation_type`: There are mainly two ways to interpolate the internal variables (there are three, but just two are behave correctly):
+			* `CPT`: Closest point transfer. It transfer the values from the closest GP
+			* `LST`: Least-square projection transfer. It transfers from the closest GP from the old mesh
+			* `SFT`: It transfer GP values to the nodes in the old mesh and then interpolate to the new mesh using the sahpe functions all the time (NOTE: THIS DOESN'T WORK, AND REQUIRES EXTRA STORE)
+* `enforce_current`: If the current size will be enforce as minimum.
+* `initial_step`: The first step to consider to count for the re-meshing.
+* `step_frequency`: The re-mesh will be performed each this number of steps.
+* `automatic_remesh`: If to re-mesh according ratios or manually.
+	* `automatic_remesh_type`: If the automatic re-meshed is performed according a ratio or statistically
+	* `min_size_ratio`: The proportional ratio of the minimum respect the mean or median `NODAL_H`
+	* `max_size_ratio`: The proportional ratio of the maximum respect the mean or median `NODAL_H`
+	* `refer_type`: This can be chosen between the mean or the median, the mean is the default value.
+	* `min_size_current_percentage`: When the minimum size is defined statistically, this is the minimum size percentile
+	* `max_size_current_percentage`: When the maximum size is defined statistically, this is the maximum size percentile
+* `initial_remeshing`: If to perform some remeshing in the initialization process
+* `fix_contour_model_parts`: This is a list with the submodelparts of the contour where you desire to fix the nodes.
+* `minimal_size`: When the minimum size is specified manually
+* `maximal_size`: When the maximum size is specified manually
+* `anisotropy_remeshing`: If the anisotropy should be considered in the computation of the remeshing
+	*`hmin_over_hmax_anisotropic_ratio`: The minimal anisotropic ratio considered (NOTE: 0 is the maximum value of anisotropy, 1  is not anisotropic at all)
+	* `boundary_layer_max_distance`: When the threshold value is specified manually
+	* `boundary_layer_min_size_ratio`: When the threshold value is specified using a ratio of reference
+	* `interpolation`: The interpolation algorithm used in the anisotropic area. By default is linear, which means that is increasing until the value to the reference is zero.
+* `save_external_files`: This activates the saving of the resulting meshes (in ''*.mesh'' and ''*.sol'' files)
+* `max_number_of_searchs`: This is the max. number of search that can be done in the value interpolation process (when values are interpolated from the old mesh to the new mesh)
+* `echo_level`: This sets the `echo_level`, 0 for no output at all, 3 for standard output, 4 for awesome output.
  
 Can you show us a little example? Of course, in the [http://kratos-wiki.cimne.upc.edu/images/c/ca/Remesh_sphere.tar.gz file] you can find an example using the process that you can run in your machine. This problem consists in a continuous re-meshing using the Hessian of the velocity as reference.
 
