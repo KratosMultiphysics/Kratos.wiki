@@ -20,7 +20,7 @@ Technical University of Munich
 </table>
 
   
-
+# Known Users
 Some users of the technologies developed in Kratos are:
 
 <table>
