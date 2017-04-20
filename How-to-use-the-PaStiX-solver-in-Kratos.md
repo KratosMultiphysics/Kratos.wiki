@@ -9,7 +9,7 @@
 [pastix1a]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-scotch-library-shared-memory-parallelism
 [pastix1b]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-pastix-library-shared-memory-parallelism
 [pastix1c]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-kratos-with-pastix-shared-memory-parallelism
-[pastix1d]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#compile-the-kratos-with-pastix-shared-memory-parallelism
+[pastix1d]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#additional-hints
 
 # How to use the PaStiX solver in Kratos 
 
