@@ -43,8 +43,6 @@ Copy the correct **MakeFile.inc** for the version of your system to the source d
 cp ./Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
 ~~~
 
-Next, we need to append the `-fPIC` flag to CFLAGS in Makefile.inc.
-
 Optional libraries may be installed (see scotch_6.0.4/INSTALL.txt): 
 
 ~~~sh
