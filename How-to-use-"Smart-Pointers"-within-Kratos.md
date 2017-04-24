@@ -19,16 +19,14 @@ Within Kratos the great majority of shared_ptrs is stored in vectors, typically 
 - PointerVectorMap
 ~~~ 
 
-All of such objects provide two distinct operators: 
+All of such objects provide two distinct operators, [] and (). 
 
 ## OPERATOR [] 
 
-This returns a reference to the object pointed by the underlying pointer. This is **FAST**, and is the way it should be used.
+It returns a _reference_ to the object pointed by the underlying pointer. This operator should be used in most cases.
 
 ## OPERATOR () 
 
-this returns a pointer to the object, which will often require creating a copy of the pointer. **THIS IS OFTEN SLOW**, only use it if your **REALLY** need a pointer.
+It returns a _pointer_ to the object, which will often require creating a copy of the pointer. This is often **slow**, only use it if you **really** need a pointer.
 
-It is normally wise to use the operator `[]` instead of `()`!
-
-Similarly, make an attempt of **NOT** using GetGeometry().pGetNode(...) unless you really need a pointer, since this will imply allocating a new pointer and is hence an expensive operation.  
+Similarly, **avoid** using GetGeometry().pGetNode(...) unless you really need a pointer, since this will imply allocating a new pointer and is hence an expensive operation.  
