@@ -41,5 +41,5 @@ Applied Aerodynamics Department
 </tr>
 </table>
 
-Looking forward to seeing your logos here! 
+Looking forward to seeing your logo here! 
 
