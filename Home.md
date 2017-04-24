@@ -2,10 +2,10 @@
 
 # What is Kratos?
 
-Kratos Multiphysics (A.K.A Kratos) is a framework for building parallel multi-disciplinary simulation software. Modularity, extensibility and HPC are the main objectives. Kratos has BSD [license](https://github.com/KratosMultiphysics/Kratos/wiki/Licence) and is written in C++ with extensive Python interface. More in [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
+_KRATOS Multiphysics_ ("Kratos") is a framework for building parallel, multi-disciplinary simulation software, aiming at modularity, extensibility, and high performance. Kratos has BSD [license](https://github.com/KratosMultiphysics/Kratos/wiki/Licence) and is written in C++, and counts with an extensive Python interface. More in [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
 
 # Contributions
-The main organisations who contribute to Kratos are: 
+Organizations contributing to Kratos: 
 <table>
 <tr>
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/CIMNE_logo.png" width="128"></td>
@@ -30,7 +30,7 @@ Some users of the technologies developed in Kratos are:
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/onera_logo.png" width="128"></td>
 </tr>
 <tr>
-  <td>Airbus Defence and Space<br>Stress Methods & Optimisation department</td>
+  <td>Airbus Defence and Space<br>Stress Methods & Optimisation Department</td>
   <td>Siemens AG<br>
 Corporate Technology
 </td>
@@ -41,5 +41,5 @@ Applied Aerodynamics Department
 </tr>
 </table>
 
-We hope to see your logos here! 
+We looking forward to seeing your logos here! 
 
