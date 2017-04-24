@@ -4,7 +4,7 @@
 
 _KRATOS Multiphysics_ ("Kratos") is a framework for building parallel, multi-disciplinary simulation software, aiming at modularity, extensibility, and high performance. Kratos has BSD [license](https://github.com/KratosMultiphysics/Kratos/wiki/Licence) and is written in C++, and counts with an extensive Python interface. More in [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
 
-# Contributions
+# Contributors
 Organizations contributing to Kratos: 
 <table>
 <tr>
