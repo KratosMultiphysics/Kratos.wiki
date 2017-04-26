@@ -26,57 +26,57 @@ Working directory: $FileDir$
 
 Now, with your file open, you can go to Tools->External tools and run the config above. It basically calls clang-format and does inplace formatting using the style define in the first .clang-format file found in a parent directory.
 
-# .clang-format
-## Version 3.5 
-\---  
-Language: Cpp  
-AccessModifierOffset: -4  
-AlignEscapedNewlinesLeft: true  
-AlignTrailingComments: true  
-AllowAllParametersOfDeclarationOnNextLine: true  
-AllowShortBlocksOnASingleLine: false  
-AllowShortFunctionsOnASingleLine: None  
-AllowShortIfStatementsOnASingleLine: false  
-AllowShortLoopsOnASingleLine: false  
-AlwaysBreakBeforeMultilineStrings: true  
-AlwaysBreakTemplateDeclarations: true  
-BinPackParameters: false  
-BreakBeforeBinaryOperators: false  
-BreakBeforeBraces: Allman  
-BreakBeforeTernaryOperators: true  
-BreakConstructorInitializersBeforeComma: false  
-ColumnLimit: 80  
-CommentPragmas: ''  
-ConstructorInitializerAllOnOneLineOrOnePerLine: true  
-ConstructorInitializerIndentWidth: 4  
-ContinuationIndentWidth: 4  
-DerivePointerAlignment: false  
-DisableFormat: false  
-ExperimentalAutoDetectBinPacking: false  
-IndentCaseLabels: false  
-IndentWidth: 4  
-IndentWrappedFunctionNames: false  
-IndentFunctionDeclarationAfterType: false  
-MaxEmptyLinesToKeep: 1  
-KeepEmptyLinesAtTheStartOfBlocks: false  
-NamespaceIndentation: None  
-PenaltyBreakBeforeFirstCallParameter: 1  
-PenaltyBreakComment: 300  
-PenaltyBreakString: 1000  
-PenaltyBreakFirstLessLess: 120  
-PenaltyExcessCharacter: 1  
-PenaltyReturnTypeOnItsOwnLine: 1000  
-PointerAlignment: Left  
-SpaceBeforeAssignmentOperators: true  
-SpaceBeforeParens: ControlStatements  
-SpaceInEmptyParentheses: false  
-SpacesBeforeTrailingComments: 1  
-SpacesInAngles: false  
-SpacesInCStyleCastParentheses: false  
-SpacesInContainerLiterals: true  
-SpacesInParentheses: false  
-Cpp11BracedListStyle: true  
-Standard: Cpp11  
-TabWidth: 4  
-UseTab: Never  
-...  
+# .clang-format file
+(tested with clang-format version 3.5, 3.8)
+
+    Language: Cpp  
+    AccessModifierOffset: -4  
+    AlignEscapedNewlinesLeft: true  
+    AlignTrailingComments: true  
+    AllowAllParametersOfDeclarationOnNextLine: true  
+    AllowShortBlocksOnASingleLine: false  
+    AllowShortFunctionsOnASingleLine: None  
+    AllowShortIfStatementsOnASingleLine: false  
+    AllowShortLoopsOnASingleLine: false  
+    AlwaysBreakBeforeMultilineStrings: true  
+    AlwaysBreakTemplateDeclarations: true  
+    BinPackParameters: false  
+    BreakBeforeBinaryOperators: false  
+    BreakBeforeBraces: Allman  
+    BreakBeforeTernaryOperators: true  
+    BreakConstructorInitializersBeforeComma: false  
+    ColumnLimit: 80  
+    CommentPragmas: ''  
+    ConstructorInitializerAllOnOneLineOrOnePerLine: true  
+    ConstructorInitializerIndentWidth: 4  
+    ContinuationIndentWidth: 4  
+    DerivePointerAlignment: false  
+    DisableFormat: false  
+    ExperimentalAutoDetectBinPacking: false  
+    IndentCaseLabels: false  
+    IndentWidth: 4  
+    IndentWrappedFunctionNames: false  
+    IndentFunctionDeclarationAfterType: false  
+    MaxEmptyLinesToKeep: 1  
+    KeepEmptyLinesAtTheStartOfBlocks: false  
+    NamespaceIndentation: None  
+    PenaltyBreakBeforeFirstCallParameter: 1  
+    PenaltyBreakComment: 300  
+    PenaltyBreakString: 1000  
+    PenaltyBreakFirstLessLess: 120  
+    PenaltyExcessCharacter: 1  
+    PenaltyReturnTypeOnItsOwnLine: 1000  
+    PointerAlignment: Left  
+    SpaceBeforeAssignmentOperators: true  
+    SpaceBeforeParens: ControlStatements  
+    SpaceInEmptyParentheses: false  
+    SpacesBeforeTrailingComments: 1  
+    SpacesInAngles: false  
+    SpacesInCStyleCastParentheses: false  
+    SpacesInContainerLiterals: true  
+    SpacesInParentheses: false  
+    Cpp11BracedListStyle: true  
+    Standard: Cpp11  
+    TabWidth: 4  
+    UseTab: Never 
+
