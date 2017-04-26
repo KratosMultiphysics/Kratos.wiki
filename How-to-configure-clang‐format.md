@@ -1,5 +1,6 @@
 # Overview
-Settings for auto-formatting of C++ source files in Kratos are summarized according to the clang-format version below. The settings are chosen to closely match the formatting style used in Kratos and should be saved in .clang-format in the Kratos root directory.
+_clang-format_ is an utility to format source code in several languages accordin to a predefined settings.
+Settings for auto-formatting of C++ source files in Kratos are summarized below, and should be saved in _.clang-format_ file in the Kratos root directory. These settings are chosen to closely match the formatting style used in Kratos.
 
 # Configuring Editors
 ## Visual Studio Code
@@ -9,10 +10,12 @@ Install the C/C++ extension and customize settings.json to include:
     "C_Cpp.clang_format_style": "file",
     "C_Cpp.clang_format_fallbackStyle": "none"
 
+
 ## Emacs
 Add the line
 
     (load "/path/to/clang-format.el")
+
 
 to ~/.emacs.d/init.el. Format a source file with `M-x clang-format-region`.
 
@@ -20,9 +23,10 @@ to ~/.emacs.d/init.el. Format a source file with `M-x clang-format-region`.
 - Add the .clang-format file to the Kratos root directory as explained above
 - Go to File->Settings->Tools->External Tools and click on the plus sign. A window should pop up. Choose a name, for example "clang-format"
 - For the Tool settings tab I'm using this configuration:
-Program: clang-format (you should use the name of your executable here)
-Parameters: --style=file -i $FileName$
-Working directory: $FileDir$
+
+    Program: clang-format (you should use the name of your executable here)
+    Parameters: --style=file -i $FileName$
+    Working directory: $FileDir$
 
 Now, with your file open, you can go to Tools->External tools and run the config above. It basically calls clang-format and does inplace formatting using the style define in the first .clang-format file found in a parent directory.
 
