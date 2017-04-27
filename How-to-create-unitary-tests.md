@@ -19,7 +19,7 @@
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#general-structure
 [strucexamples]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#structure-for-examples
 [unittestscommon]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#some-common-commands-in-unittest
-[unittestexternaldependency] https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#skipping-tests-with-external-dependencies
+[unittestexternaldependency]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#skipping-tests-with-external-dependencies
 
 [cpp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#c
 [runtestscpp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#how-to-run-tests-1
