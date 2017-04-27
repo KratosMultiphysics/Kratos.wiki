@@ -6,6 +6,7 @@
    * [General structure][generalstructure]
    * [Structure for examples][strucexamples]
    * [Some common commands in Unittests][unittestscommon]
+   * [Skipping tests with external dependencies] [unittestsexternaldependency]
 * [C++][cpp]:
    * [How to run test][runtestscpp] 
    * [Basic structure][basicstructurecpp]
@@ -18,6 +19,7 @@
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#general-structure
 [strucexamples]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#structure-for-examples
 [unittestscommon]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#some-common-commands-in-unittest
+[unittestexternaldependency] https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#skipping-tests-with-external-dependencies
 
 [cpp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#c
 [runtestscpp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#how-to-run-tests-1
@@ -837,3 +839,7 @@ The following are the most common and essential commands in Kratos Unittest:
 * `KRATOS_CHECK_EQUAL`: Check if the two inputs are exactly equal, if the inputs are doubles it is recommended to use the next assert, in order to avoid precision errors.
 * `KRATOS_CHECK_NEAR`: Check if the solution is almost equal in the two inputs, with a certain precision 
 * `KRATOS_CHECK_LESS`/`KRATOS_CHECK_GREATER`/`KRATOS_CHECK_LESS_EQUAL`/`KRATOS_CHECK_GREATER_EQUAL`:  It checks if the value is <, <=, > or >= than the other 
+
+## Skipping tests with external dependencies
+
+Blah
