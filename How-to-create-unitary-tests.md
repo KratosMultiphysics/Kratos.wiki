@@ -1,16 +1,16 @@
 # Content
 * [Overview][overview]
 * [Python][python]:
-   * [How to run test][runtests] 
-   * [Basic structure][basicstructure]
-   * [General structure][generalstructure]
-   * [Structure for examples][strucexamples]
-   * [Some common commands in Unittests][unittestscommon]
-   * [Skipping tests with external dependencies][unittestexternaldependency]
+    * [How to run test][runtests] 
+    * [Basic structure][basicstructure]
+    * [General structure][generalstructure]
+    * [Structure for examples][strucexamples]
+    * [Some common commands in Unittests][unittestscommon]
+    * [Skipping tests with external dependencies][unittestexternaldependency]
 * [C++][cpp]:
-   * [How to run test][runtestscpp] 
-   * [Basic structure][basicstructurecpp]
-   * [Some common commands][unittestscommoncpp]
+    * [How to run test][runtestscpp] 
+    * [Basic structure][basicstructurecpp]
+    * [Some common commands][unittestscommoncpp]
 
 [python]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#python
 [overview]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests#overview
@@ -690,6 +690,47 @@ The [link](https://docs.python.org/2/library/unittest.html)  contents the comman
 * `assertEqual`: Check if the two inputs are exactly equal, if the inputs are doubles it is recommended to use the next assert, in order to avoid precision errors.
 * `assertAlmostEqual`: Check if the solution is almost equal in the two inputs, with a certain precision (check the unittest python wiki for more details [link](https://docs.python.org/2/library/unittest.html#unittest.TestCase.assertAlmostEqual)) 
 
+## Skipping tests with external dependencies
+
+In general, tests for classes and functions defined in the Kratos Core should only use core objects and tests for classes and functions defined in an application should only use objects from the core or that application. However, in some cases it might be necessary to import something (an element, an utility,...) that belongs to a different application. When that happens, we have to account for the fact that our end user might not be compiling that extra application, causing the test to fail.
+
+One way to solve this problem is to skip tests that require different applications if that application could not be found at runtime. This section shows how to do so. For the following example, assume that we are defining a new test for the FSI Applicaiton, which will test a new tool to do a coupled FSI simulation using features from the Solid Mechanics Applicaiton and the Fluid Dynamics Application. 
+
+When we define our test case, we use a `try`/`except` block to import other applications:
+
+~~~py
+from KratosMultiphysics import *
+from KratosMultiphysics.FSIApplication import *
+try:
+  from KratosMultiphysics.SolidMechanicsApplication import *
+  from KratosMultiphysics.FluidDynamicsApplication import *
+  missing_external_applications = False
+except ImportError as e:
+    missing_external_dependencies = True
+    # extract name of the missing application from the error message
+    import re
+    missing_application = re.search(r'''.*'KratosMultiphysics\.(.*)'.*''','{0}'.format(e)).group(1)
+~~~
+
+This will allow the script to run even if the applications are not available. If the applicaitons could not be found, it will set `missing_external_dependencies`  to `True` and will record the name of the _first_ missing applicaiton for future reference. Note that code execution will still fail if we try to use anything from a missing application.
+
+Next, when we define a test that needs something from the external applications, we specify that it should be skipped if either the Solid Mechanics Applicaiton or the Fluid Dynamics Application imports failed. This can be done using the `skipIf` decorator:
+
+~~~py
+@KratosUnittest.skipIf(missing_external_dependencies, "Missing required application: {0}".format(missing_application))
+class FSIProblemEmulatorTest(FSIProblemEmulatorTestFactory):
+    # Define the test as normal
+~~~
+
+Now, if we try to run the tests but we have not compiled one of the extra applicaitons, the test will be skipped. If we set the verbosity level to `2`, the test script will tell us why it was skipped.
+
+~~~
+$ python run_tests.py -v 2 -a 'FSIApplication'
+...
+test_execution (SmallTests.FSIProblemEmulatorTest) ... skipped 'Missing required application: SolidMechanicsApplication'
+~~~
+
+Note that, if the test uses auxiliary python script files, the `import` statement for the extra applications should be placed in a `try`/`except` block in these files too, otherwise it will produce a runtime error.
 
 # C++
 
@@ -839,7 +880,3 @@ The following are the most common and essential commands in Kratos Unittest:
 * `KRATOS_CHECK_EQUAL`: Check if the two inputs are exactly equal, if the inputs are doubles it is recommended to use the next assert, in order to avoid precision errors.
 * `KRATOS_CHECK_NEAR`: Check if the solution is almost equal in the two inputs, with a certain precision 
 * `KRATOS_CHECK_LESS`/`KRATOS_CHECK_GREATER`/`KRATOS_CHECK_LESS_EQUAL`/`KRATOS_CHECK_GREATER_EQUAL`:  It checks if the value is <, <=, > or >= than the other 
-
-## Skipping tests with external dependencies
-
-Blah
