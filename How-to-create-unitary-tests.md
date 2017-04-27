@@ -6,7 +6,7 @@
    * [General structure][generalstructure]
    * [Structure for examples][strucexamples]
    * [Some common commands in Unittests][unittestscommon]
-   * [Skipping tests with external dependencies] [unittestsexternaldependency]
+   * [Skipping tests with external dependencies] [unittestexternaldependency]
 * [C++][cpp]:
    * [How to run test][runtestscpp] 
    * [Basic structure][basicstructurecpp]
