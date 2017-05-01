@@ -151,8 +151,8 @@ EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lscotch -lscotcherrexit
 #                  SHARED LIBRARY GENERATION                      #
 ###################################################################
 SHARED=1
-SOEXT=.so
-SHARED_FLAGS =  -shared -Wl,-soname,__SO_NAME__
+#SOEXT=.so
+#SHARED_FLAGS =  -shared -Wl,-soname,__SO_NAME__
 CCFDEB       := ${CCFDEB} -fPIC
 CCFOPT       := ${CCFOPT} -fPIC
 CFPROG       := ${CFPROG} -fPIC
