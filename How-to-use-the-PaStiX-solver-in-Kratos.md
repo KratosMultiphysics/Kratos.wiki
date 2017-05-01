@@ -235,7 +235,7 @@ cd OpenBLAS
 And we compile the library using the following command:
 
 ~~~sh
-make -j8  USE_OPENMP=1 OPENBLAS_NUM_THREADS=1
+make -j8  USE_THREAD=0 OPENBLAS_NUM_THREADS=1
 make install
 ~~~
 
