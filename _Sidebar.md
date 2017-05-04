@@ -28,6 +28,7 @@
 **Debugging, profiling and testing**
 * [Compiling Kratos in debug mode][debug]
 * [Cross-debugging Kratos under Windows][crossdebug]
+* [Checking memory usage with Valgind](https://github.com/KratosMultiphysics/Kratos/wiki/Checking-memory-use-with-Valgrind)
 * [Profiling Kratos with MAQAO][maqao]
 * [Creating unitary tests][unittest]
 * [Using ThreadSanitizer to detect OMP data race bugs][data_race]
