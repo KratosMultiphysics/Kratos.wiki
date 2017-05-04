@@ -5,6 +5,7 @@
 
 ## Users
 * [Install Kratos][userinstall]
+* [Getting Kratos binaries (via Gid)](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
 
 ## Developers
 **Getting Started**
