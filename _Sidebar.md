@@ -29,8 +29,8 @@
 * [Compiling Kratos in debug mode][debug]
 * [Cross-debugging Kratos under Windows][crossdebug]
 * [Profiling Kratos with MAQAO][maqao]
-* [How to create unitary tests][unittest]
-* [How to use ThreadSanitizer to detect OMP data race bugs][data_race]
+* [Creating unitary tests][unittest]
+* [Using ThreadSanitizer to detect OMP data race bugs][data_race]
 
 **HOW TOs**
 * [Kratos For Dummies][kratosdummies]
@@ -43,7 +43,7 @@
 * [How to use quaternions in Kratos][quaternion]
 
 **Utilities**
-* [MMG utility][mmgutility]
+* [MMG mesh utility][mmgutility]
 
    
     
