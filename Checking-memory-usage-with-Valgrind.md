@@ -1,11 +1,11 @@
 
 ## Introduction
 
-This page describes the basic use of Valgrind, a debugging and profiling tool that keeps track of the memory used by your code. Valgrind runs on Linux systems and, in Ubuntu, can be obtained from the repository. Its official documentation can be found in http://valgrind.org/
+This page describes the basic usage of _Valgrind_, a debugging and profiling tool that keeps track of the memory used by your code. Valgrind runs on Linux systems, and can be obtained from the repository of some distributions (e.g. Ubuntu). Its official documentation can be found in http://valgrind.org/
 
 ##  Finding memory errors with Memcheck 
 
-Valgrind's Memcheck tool is useful to look for unexpected access to the memory, which are likely related to bugs in your code. Typical examples of bugs that produce memory errors are witting past the end of an std::vector or wrong uses of pointers. To use Memcheck on your code, compile it (preferably in debug, as the output will be more detailed) and run it using 
+Valgrind's Memcheck tool is useful to look for unexpected access to the memory, which are likely related to bugs in your code. Typical examples of bugs that produce memory errors are writing past the end of an std::vector or wrong uses of pointers. To use Memcheck on your code, compile it (preferably in debug, as the output will be more detailed) and run it using 
 
 ~~~sh 
  valgrind python your_script.py
