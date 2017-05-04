@@ -21,6 +21,10 @@
 **Conventions**
 * [Local Axes Orientation](Local-axes-orientation)
 
+**Solvers**
+* [FEAST Solver][feast]
+* [PaStiX Solver][pastix]
+
 **HOW TOs**
 * [Kratos For Dummies][kratosdummies]
 * [How to Create a New Application using cmake][newapp]
@@ -33,10 +37,8 @@
 * [How to Access DataBase][database]
 * [How to configure clang-format][clangformat]
 * [How to profile Kratos using MAQAO][maqao]
-* [How to use the FEAST Solver in Kratos?][feast]
 * [How to use quaternions in Kratos][quaternion]
 * [How to use ThreadSanitizer to detect OMP data race bugs][data_race]
-* [How to use the PaStiX solver in Kratos][pastix]
 
 **Utilities**
 * [MMG utility][mmgutility]
