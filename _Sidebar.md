@@ -3,17 +3,19 @@
 * [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
 * [Copyright and license][licence]
 
-## Users
-* [Install Kratos][userinstall]
-* [Getting Kratos binaries (via GiD)](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
-
-## Developers
-**Getting Started**
-* Build Kratos
+## Getting Started
+* Building Kratos
     * [Linux Build][linuxinstall]
     * [Windows Build][windowsinstall]
     * [MacOS Build][macosinstall]
+* [Getting Kratos binaries (via GiD)](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
+* [Kratos For Dummies][kratosdummies]
+
+## Developers
 * [Style Guide](Style-Guide)
+* [Configure .gitignore][gitignore]
+* [How to configure clang-format][clangformat]
+* [How to use smart pointer in Kratos][smart_ptr]
 
 **Kratos structure**
 * [General Structure][generalstructure]
@@ -35,13 +37,9 @@
 * [Using ThreadSanitizer to detect OMP data race bugs][data_race]
 
 **HOW TOs**
-* [Kratos For Dummies][kratosdummies]
 * [How to Create a New Application using cmake][newapp]
-* [Configure .gitignore][gitignore]
 * [How to write a JSON configuration file][json]
-* [How to use smart pointer in Kratos][smart_ptr]
 * [How to Access DataBase][database]
-* [How to configure clang-format][clangformat]
 * [How to use quaternions in Kratos][quaternion]
 
 **Utilities**
