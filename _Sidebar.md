@@ -25,20 +25,22 @@
 * [FEAST Solver][feast]
 * [PaStiX Solver][pastix]
 
+**Debugging, profiling and testing**
+* [Compiling Kratos in debug mode][debug]
+* [Cross-debugging Kratos under Windows][crossdebug]
+* [Profiling Kratos with MAQAO][maqao]
+* [How to create unitary tests][unittest]
+* [How to use ThreadSanitizer to detect OMP data race bugs][data_race]
+
 **HOW TOs**
 * [Kratos For Dummies][kratosdummies]
 * [How to Create a New Application using cmake][newapp]
-* [How to create unitary tests][unittest]
 * [Configure .gitignore][gitignore]
-* [How to compile Kratos in debug mode][debug]
-* [How to cross debug Kratos under Windows][crossdebug]
 * [How to write a JSON configuration file][json]
 * [How to use smart pointer in Kratos][smart_ptr]
 * [How to Access DataBase][database]
 * [How to configure clang-format][clangformat]
-* [How to profile Kratos using MAQAO][maqao]
 * [How to use quaternions in Kratos][quaternion]
-* [How to use ThreadSanitizer to detect OMP data race bugs][data_race]
 
 **Utilities**
 * [MMG utility][mmgutility]
