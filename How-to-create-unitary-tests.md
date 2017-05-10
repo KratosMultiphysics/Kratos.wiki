@@ -705,6 +705,7 @@ try:
   from KratosMultiphysics.SolidMechanicsApplication import *
   from KratosMultiphysics.FluidDynamicsApplication import *
   missing_external_applications = False
+  missing_application = ''
 except ImportError as e:
     missing_external_dependencies = True
     # extract name of the missing application from the error message
