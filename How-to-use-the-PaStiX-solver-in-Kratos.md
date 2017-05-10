@@ -232,7 +232,7 @@ Now we go the folder:
 cd OpenBLAS
 ~~~
 
-And we compile the library using the following command:
+And we compile the library using the following command (`make install` might require `sudo`)
 
 ~~~sh
 make -j8  USE_THREAD=0 OPENBLAS_NUM_THREADS=1
