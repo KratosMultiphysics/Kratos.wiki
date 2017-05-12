@@ -182,4 +182,4 @@ settings.WriteJsonString()
 ~~~ 
 
 ## Style Conventions for JSON
-Information about style conventions for the JSON file can be found in the [Style Guide](https://github.com/KratosMultiphysics/Kratos/wiki/Style-Guide)
+Information about style conventions for the JSON file can be found in the [Style Guide](https://github.com/KratosMultiphysics/Kratos/wiki/Style-Guide).
