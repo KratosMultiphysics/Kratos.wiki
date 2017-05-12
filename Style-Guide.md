@@ -114,6 +114,35 @@ Local variables in Kratos must be written in lowercase, with underscores between
 
  `const unsigned int vector_of_neighbours_size = mVectorOfNeighbours.size();`
 
+## JSON Configuration File
+The [JSON configuration file](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file) must follow certain style conventions. These are based on the [Google coding style](https://google.github.io/styleguide/jsoncstyleguide.xml), adapted for Kratos. The following notation is used :
+
+~~~json
+A property consists of name and value:
+{
+  "property_name": "property_value"
+}
+~~~
+* NO comments, use descriptive names
+* The name of the property should be written in lowercase with underscores "_" in between words if necessary
+* Use only double quotes for property names. Same applies if the property value is a string. Other property values such as integers or booleans should not be surrounded by quotes
+* Indent Sub-Properties with 4 Spaces
+* Singular vs Plural Property Names: Array types should have plural property names. All other property names should be singular.
+* Enum values should be represented as strings. 
+* Use Flattened Data over Structured Data:
+~~~json
+Flattened:
+{
+   "prop_1" : 1.5,
+   "property_with_long_name" : "this_name_is_also_long"
+}
+Structured:
+{
+                    "prop_1" : 1.5,
+   "property_with_long_name" : "this_name_is_also_long"
+}
+~~~
+
 ## Good Hints in programming
 Here are some basic hints to keep in mind while developing inside Kratos:
 * Performance is really important but modularity is a must.
