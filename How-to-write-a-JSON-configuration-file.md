@@ -181,3 +181,5 @@ A compact version, without any extra character (useful for example for serializa
 settings.WriteJsonString()
 ~~~ 
 
+## Style Conventions for JSON
+Information about style conventions for the JSON file can be found in the [Style Guide](https://github.com/KratosMultiphysics/Kratos/wiki/Style-Guide)
