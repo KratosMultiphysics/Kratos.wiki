@@ -129,19 +129,7 @@ A property consists of name and value:
 * Indent Sub-Properties with 4 Spaces
 * Singular vs Plural Property Names: Array types should have plural property names. All other property names should be singular.
 * Enum values should be represented as strings. 
-* Use Flattened Data over Structured Data:
-~~~json
-Flattened:
-{
-   "prop_1" : 1.5,
-   "property_with_long_name" : "this_name_is_also_long"
-}
-Structured:
-{
-                    "prop_1" : 1.5,
-   "property_with_long_name" : "this_name_is_also_long"
-}
-~~~
+
 
 ## Good Hints in programming
 Here are some basic hints to keep in mind while developing inside Kratos:
