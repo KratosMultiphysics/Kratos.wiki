@@ -1,16 +1,26 @@
 This guide explains how to use the MappingApplication for exchanging Variable Data on an interface of nonmatching grids. The data is exchanged between an _origin_ and a _destination_ SubModelPart. These SubModelParts can, but don't have to, be in separate ModelParts.
 The Application works in serial as well as fully MPI-parallel. The usage does not change if executed in parallel.
 
-## Compiling:
+In order to use the Application, the following steps have to be performed:
+* [Compilation][compilation_link]
+* [Setting up a JSON file for the mapper][json_setting_link]
+* [Importing the Application in Python][importing_link]
+* [Initializing the mapper][initializing_link]
+* [Mapping][mapping_link]
+
+And [example][example_link] is provided at the end of this page.
+
+[compilation_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##compiling
+[json_setting_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##settings-in-the-json-file
+[importing_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##importing
+[initializing_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##initializing-the-mapper
+[mapping_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##using-the-mapping-functions
+[example_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes#example
+
+## Compiling
 Compiling the MappingApplication is done by setting `DMAPPING_APPLICATION=ON` in the `configure` script used for the compilation of Kratos (in "cmake_build" folder)
 
-## Importing:
-Import the Application by using:
-~~~py
-import KratosMultiphysics.MappingApplication as KratosMapping
-~~~
-
-## Settings in the JSON file:
+## Settings in the JSON file
 The settings for a mapper are saved under `mapper_settings` in a list.
 ### Basic Usage
 The following settings are MANDATORY for a mapper:
@@ -31,7 +41,13 @@ These settings are for advanced users. It is recommended to not interfere with t
 
 The default values are saved in the `m_default_settings` in the _MapperFactory_
 
-## Initializing the mapper:
+## Importing
+Import the Application by using:
+~~~py
+import KratosMultiphysics.MappingApplication as KratosMapping
+~~~
+
+## Initializing the mapper
 The mapper takes the full model parts of origin and destination as well as some parameters from
 a JSON file as input.
 
@@ -40,7 +56,7 @@ mapper = KratosMapping.MapperFactory(model_part_origin,
 				     model_part_destination, 
 				     project_parameters_mapper_1)
 ~~~
-## Using the mapping functions:
+## Using the mapping functions
 ### Basic Usage
 * **Map** (variable_origin, variable_destination, _options_): This function maps from the origin side of the interface to the destination side of the interface
 * **InverseMap** (variable_origin, variable_destination, _options_): This function maps from the destination side of the interface to the origin side of the interface
@@ -67,7 +83,7 @@ i.e. ``add_values = KratosMapping.MapperFactory.ADD_VALUES``
 If several flags are to be used, then they have to be separated by a vertical bar ("|")
 i.e. ``(ADD_VALUES | SWAP_SIGN)``
 
-## Example
+# Example
 **JSON file**
 ~~~json
 {
