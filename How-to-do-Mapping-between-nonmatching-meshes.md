@@ -11,7 +11,7 @@ In order to use the Application, the following steps have to be performed:
 And [example][example_link] is provided at the end of this page.
 
 [compilation_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##compiling
-[json_setting_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes(##settings-in-the-json-file)
+[json_setting_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes#settings-in-the-json-file
 [importing_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##importing
 [initializing_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##initializing-the-mapper
 [mapping_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes##using-the-mapping-functions
