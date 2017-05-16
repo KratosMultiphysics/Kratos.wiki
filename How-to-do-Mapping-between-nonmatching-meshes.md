@@ -71,16 +71,16 @@ Currently the following flags are implemented, for the respective functions:
 * _Map/InverseMap_ **ADD_VALUES**: Instead of overwriting the nodal values with the mapped values, the mapped values are added to the existing ones (useful if for example several loads act on the interface, not only the mapped loads)
 * _Map/InverseMap_ **SWAP_SIGN**: The sign of the mapped values is swapped
 
-The flags have to be used with referring to their namespace:
+The flags have to be used with referring to their namespace:  
 ``KratosMapping.MapperFactory.FLAGNAME``
 
-Alternatively they can also be addressed with the name of their mapper:
+Alternatively they can also be addressed with the name of their mapper:  
 i.e. ``mapper.SWAP_SIGN``
 
-Moreover their names can be redefined in python:
+Moreover their names can be redefined in python:  
 i.e. ``add_values = KratosMapping.MapperFactory.ADD_VALUES``
 
-If several flags are to be used, then they have to be separated by a vertical bar ("|")
+If several flags are to be used, then they have to be separated by a vertical bar ("|")  
 i.e. ``(ADD_VALUES | SWAP_SIGN)``
 
 # Example
