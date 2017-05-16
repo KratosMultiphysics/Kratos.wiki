@@ -1,5 +1,14 @@
-This guide explains how to use the MappingApplication for exchanging Variable Data on an interface of nonmatching grids. The data is exchanged between an _origin_ and a _destination_ SubModelPart. These SubModelParts can, but don't have to, be in separate ModelParts.
+This guide explains how to use the MappingApplication for exchanging Variable Data on an interface of nonmatching grids. 
+
+The data is exchanged between an _origin_ and a _destination_ SubModelPart. These SubModelParts can, but don't have to, be in separate ModelParts. 
+
 The Application works in **serial** as well as **fully MPI-parallel**. The usage does not change if executed in parallel.
+
+The Application works in 1D (edges), 2D (surfaces) and 3D (volumes).
+
+Currently the following mappers are implemented:
+* **Nearest Neighbor**: Each node in the destination gets the value of the closest node in the origin
+* **Nearest Element**: Each node in the destination gets an interpolated value from the origin. (more accurate)
 
 In order to use the Application, the following steps have to be performed:
 * [Compilation][compilation_link]
