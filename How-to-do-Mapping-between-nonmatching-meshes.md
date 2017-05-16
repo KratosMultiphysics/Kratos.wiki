@@ -1,5 +1,5 @@
 This guide explains how to use the MappingApplication for exchanging Variable Data on an interface of nonmatching grids. The data is exchanged between an _origin_ and a _destination_ SubModelPart. These SubModelParts can, but don't have to, be in separate ModelParts.
-The Application works in serial as well as fully MPI-parallel. The usage does not change if executed in parallel.
+The Application works in **serial** as well as **fully MPI-parallel**. The usage does not change if executed in parallel.
 
 In order to use the Application, the following steps have to be performed:
 * [Compilation][compilation_link]
@@ -57,10 +57,11 @@ mapper = KratosMapping.MapperFactory(model_part_origin,
 				     project_parameters_mapper_1)
 ~~~
 ## Using the mapping functions
+The mapper has three functions, with some _optional_ arguments.
 ### Basic Usage
 * **Map** (variable_origin, variable_destination, _options_): This function maps from the origin side of the interface to the destination side of the interface
 * **InverseMap** (variable_origin, variable_destination, _options_): This function maps from the destination side of the interface to the origin side of the interface
-* **UpdateInterface** (_search radius_): This function updates the interface in case of relative motion (e.g. sliding), it recomputes the neighboring pairs.
+* **UpdateInterface** (_search_radius_): This function updates the interface in case of relative motion (e.g. sliding), it recomputes the neighboring pairs.
 
 ### Extended functionalities
 Besides the basic functionality of the mapper, extended functionalities are implemented to increase the usability.
