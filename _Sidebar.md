@@ -41,6 +41,7 @@
 * [How to write a JSON configuration file][json]
 * [How to Access DataBase][database]
 * [How to use quaternions in Kratos][quaternion]
+* [How to do Mapping between nonmatching meshes][mapping]
 
 **Utilities**
 * [MMG mesh utility][mmgutility]
@@ -72,3 +73,4 @@
 [quaternion]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-quaternions-in-Kratos
 [data_race]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-ThreadSanitizer-to-detect-OMP-data-race-bugs
 [pastix]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos
+[mapping]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes
