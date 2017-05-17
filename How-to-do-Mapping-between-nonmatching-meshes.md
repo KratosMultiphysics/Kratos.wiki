@@ -90,7 +90,7 @@ i.e. ``mapper.SWAP_SIGN``
 Moreover their names can be redefined in python:  
 i.e. ``add_values = KratosMapping.MapperFactory.ADD_VALUES``
 
-To set multiple flags at the same time, combine them using the bitwise or operator (a vertical bar `|`)
+To set multiple flags at the same time, combine them using the bitwise or operator (vertical bar `|`)
 i.e. ``(ADD_VALUES | SWAP_SIGN)``
 
 # Example
