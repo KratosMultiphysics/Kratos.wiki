@@ -84,12 +84,6 @@ Currently the following flags are implemented, for the respective functions:
 The flags have to be used with referring to their namespace:  
 ``KratosMapping.MapperFactory.FLAGNAME``
 
-Alternatively they can also be addressed with the name of their mapper:  
-i.e. ``mapper.SWAP_SIGN``
-
-Moreover their names can be redefined in python:  
-i.e. ``add_values = KratosMapping.MapperFactory.ADD_VALUES``
-
 To set multiple flags at the same time, combine them using the bitwise or operator (vertical bar `|`)
 i.e. ``(ADD_VALUES | SWAP_SIGN)``
 
@@ -134,9 +128,8 @@ nearest_neighbor_mapper.Map(PRESSURE, PRESSURE)
 
 nearest_element_mapper.InverseMap(VELOCITY, VELOCITY, KratosMapping.MapperFactory.ADD_VALUES)
 
-swap_sign = KratosMapping.MapperFactory.SWAP_SIGN
-
-nearest_element_mapper.Map(REACTION, POINT_LOAD, nearest_element_mapper.ADD_VALUES | swap_sign)
+nearest_element_mapper.Map(REACTION, POINT_LOAD, 
+                           KratosMapping.MapperFactory.ADD_VALUES | KratosMapping.MapperFactory.SWAP_SIGN)
 
 nearest_neighbor_mapper.UpdateInterface()
 ~~~
