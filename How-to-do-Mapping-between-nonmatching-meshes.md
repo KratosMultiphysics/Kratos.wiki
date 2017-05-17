@@ -27,7 +27,7 @@ And [example][example_link] is provided at the end of this page.
 [example_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes#example
 
 ## Compiling
-Compiling the MappingApplication is done by setting `DMAPPING_APPLICATION=ON` in the `configure` script used for the compilation of Kratos (in "cmake_build" folder)
+To compile the MappingApplication, set the `MAPPING_APPLICATION` flag by adding the line `-DMAPPING_APPLICATION=ON` to the CMake configuration script (by default, `configure` in the `cmake_build` folder)
 
 ## Settings in the JSON file
 The settings for a mapper are saved under `mapper_settings` in a list.
@@ -90,7 +90,7 @@ i.e. ``mapper.SWAP_SIGN``
 Moreover their names can be redefined in python:  
 i.e. ``add_values = KratosMapping.MapperFactory.ADD_VALUES``
 
-If several flags are to be used, then they have to be separated by a vertical bar ("|")  
+To set multiple flags at the same time, combine them using the bitwise or operator (a vertical bar `|`)
 i.e. ``(ADD_VALUES | SWAP_SIGN)``
 
 # Example
