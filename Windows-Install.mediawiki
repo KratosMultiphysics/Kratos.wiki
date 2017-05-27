@@ -131,7 +131,7 @@ Additionally, you will need some extra dependencies for these libs. The easiest 
 ** Compile boost libraries
 
 
-The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.54''' onward, please note that <span style="color:red">'''versions 1.60 and 1.63 are not supported'''</span> due to a bug with python wrappers. It's very important to add the correct path to the boost library in the configure.bat, see more below. You can download boost from its official website:
+The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.54''' onward, please note that <span style="color:red">'''versions 1.60, 1.63 and 1.64 are not supported'''</span> due to a bug with python wrappers. It's very important to add the correct path to the boost library in the configure.bat, see more below. You can download boost from its official website:
 
 * [http://www.boost.org/users/download/ Boost]
 
