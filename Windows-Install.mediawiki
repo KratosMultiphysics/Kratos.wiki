@@ -46,7 +46,7 @@ A basic knowledge of Windows is assumed ( execute commands in cmd, create direct
 Visual studio is the only compiler officially supported to build Kratos under Windows.
 Since the adoption of C++11 we support versions 2015 onwards. The complete list of known working versions is presented here (other variants like 'Professional ' also work):
 
-* [https://www.microsoft.com/en-US/download/details.aspx?id=48146 '''VisualStudio 2015 Community''']
+* [https://imagine.microsoft.com/en-us/Catalog/Product/101 '''VisualStudio 2015 Community''']
 
 Please notice that:
 * If you want OpenMP support you must download a '''Community''' or '''Professional''' variant. '''Express variant do not have support for OpenMP'''
