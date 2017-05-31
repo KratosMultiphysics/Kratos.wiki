@@ -51,6 +51,12 @@ It is very important to avoid adding new folders to the root.
 # Coding Convention
 Imposing a standard usually is restrictive and annoying. But having a coding convention can help in understanding better and faster the code written by a team or even by only one programmer. The coding convection used in Kratos are described briefly in following sections.
 
+## Common style conventions
+
+### Character encoding standard
+
+In general it is a good practice to write codes that only use [`ASCII`](https://en.wikipedia.org/wiki/ASCII) (not extended) characters, since some compilers may be likely to experience problems trying to compile those files, specially if the encoding of the source code is not supported.
+
 ## Classes
 
 Class names must be in lower case except the first letter of each word in upper case as separator. This format is called **UpperCamelCase**. For example:
