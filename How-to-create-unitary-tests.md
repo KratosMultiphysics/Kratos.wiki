@@ -694,7 +694,7 @@ The [link](https://docs.python.org/2/library/unittest.html)  contents the comman
 
 In general, tests for classes and functions defined in the Kratos Core should only use core objects and tests for classes and functions defined in an application should only use objects from the core or that application. However, in some cases it might be necessary to import something (an element, an utility,...) that belongs to a different application. When that happens, we have to account for the fact that our end user might not be compiling that extra application, causing the test to fail.
 
-One way to solve this problem is to skip tests that require different applications if that application could not be found at runtime. This section shows how to do so. For the following example, assume that we are defining a new test for the FSI Applicaiton, which will test a new tool to do a coupled FSI simulation using features from the Solid Mechanics Applicaiton and the Fluid Dynamics Application. 
+One way to solve this problem is to skip tests that require different applications if that application could not be found at runtime. This section shows how to do so. For the following example, assume that we are defining a new test for the FSI Application, which will test a new tool to do a coupled FSI simulation using features from the Solid Mechanics Application and the Fluid Dynamics Application. 
 
 When we define our test case, we use a `try`/`except` block to import other applications:
 
@@ -713,9 +713,9 @@ except ImportError as e:
     missing_application = re.search(r'''.*'KratosMultiphysics\.(.*)'.*''','{0}'.format(e)).group(1)
 ~~~
 
-This will allow the script to run even if the applications are not available. If the applicaitons could not be found, it will set `missing_external_dependencies`  to `True` and will record the name of the _first_ missing applicaiton for future reference. Note that code execution will still fail if we try to use anything from a missing application.
+This will allow the script to run even if the applications are not available. If the applications could not be found, it will set `missing_external_dependencies`  to `True` and will record the name of the _first_ missing application for future reference. Note that code execution will still fail if we try to use anything from a missing application.
 
-Next, when we define a test that needs something from the external applications, we specify that it should be skipped if either the Solid Mechanics Applicaiton or the Fluid Dynamics Application imports failed. This can be done using the `skipIf` decorator:
+Next, when we define a test that needs something from the external applications, we specify that it should be skipped if either the Solid Mechanics Application or the Fluid Dynamics Application imports failed. This can be done using the `skipIf` decorator:
 
 ~~~py
 @KratosUnittest.skipIf(missing_external_dependencies, "Missing required application: {0}".format(missing_application))
@@ -723,7 +723,7 @@ class FSIProblemEmulatorTest(FSIProblemEmulatorTestFactory):
     # Define the test as normal
 ~~~
 
-Now, if we try to run the tests but we have not compiled one of the extra applicaitons, the test will be skipped. If we set the verbosity level to `2`, the test script will tell us why it was skipped.
+Now, if we try to run the tests but we have not compiled one of the extra applications, the test will be skipped. If we set the verbosity level to `2`, the test script will tell us why it was skipped.
 
 ~~~
 $ python run_tests.py -v 2 -a 'FSIApplication'
