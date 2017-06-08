@@ -133,7 +133,7 @@ A property consists of name and value:
 * The name of the property should be written in lowercase with underscores "_" in between words if necessary
 * Use only double quotes for property names. Same applies if the property value is a string. Other property values such as integers or booleans should not be surrounded by quotes
 * Indent Sub-Properties with 4 Spaces
-* Singular vs Plural Property Names: Array types should have plural property names. All other property names should be singular.
+* Singular vs Plural Property Names: Properties that are not array types (numbers, strings, booleans) should have singular names. Array types should have singular names if they define a physical vector maginitude or plural property names if they define a generic list of items.
 * Enum values should be represented as strings. 
 
 
