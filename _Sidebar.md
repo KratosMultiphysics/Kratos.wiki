@@ -75,4 +75,4 @@
 [data_race]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-ThreadSanitizer-to-detect-OMP-data-race-bugs
 [pastix]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos
 [mapping]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes
-[tidyclang]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-tidy-clang-to-automatically-correct-code
+[tidyclang]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Clang-Tidy-to-automatically-correct-code
