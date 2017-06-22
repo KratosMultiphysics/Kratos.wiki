@@ -43,6 +43,7 @@
 * [How to use quaternions in Kratos][quaternion]
 * [How to do Mapping between nonmatching meshes][mapping]
 * [How to use Clang-Tidy to automatically correct code][tidyclang]
+* [How to use the Constitutive Law class][constitutive_law]
 
 **Utilities**
 * [MMG mesh utility][mmgutility]
@@ -76,3 +77,4 @@
 [pastix]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos
 [mapping]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes
 [tidyclang]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Clang-Tidy-to-automatically-correct-code
+[constitutive_law]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-Constitutive-Law-class
