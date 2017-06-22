@@ -51,7 +51,7 @@ The parameters data structure should be initialized using the following construc
 Thus allowing to encapsulate the pointer to the elemental properties, to the element geometry and to the process info.
 
 The data structure '''does not contain any internal storage''' and should be initialized with pointers to memory ''owned by the caller element''. 
-Full documentation of the code can be found in the file [https://kratos.cimne.upc.es/projects/kratos/repository/entry/kratos/kratos/includes/constitutive_law.h constitutive_law.h].
+Full documentation of the code can be found in the file constitutive_law.h (https://github.com/KratosMultiphysics/Kratos/blob/feature-clean-claw-flags/kratos/includes/constitutive_law.h).
 For ease, the getter interface, ''returning a reference to the encapsulated data'', is reported here
 
       GetOptions() //returns a reference to a flag container, to be employed in passing options to the CL
@@ -65,8 +65,6 @@ For ease, the getter interface, ''returning a reference to the encapsulated data
       GetProcessInfo() 
       GetMaterialProperties() 
       GetElementGeometry()
-
-'''TODO''': work in progress.
 
 The "Options" flag represents the fundamental tool in steering the control of the constitutive law behaviour. The interface provides a number of boolean flags that can be passed to the constitutive law:
 
@@ -82,11 +80,19 @@ asks the constitutive law to compute the strain energy, elastic or plastic, afte
 
     ISOCHORIC_TENSOR_ONLY      
     VOLUMETRIC_TENSOR_ONLY     
-    TOTAL_TENSOR                
-    FINALIZE_MATERIAL_RESPONSE
+    INCREMENTAL_STRAIN_MEASURE
 
 these flags are used internally in the constitutive law to set the type of calculation needed depending on the law and the particular time sequence.
 
+    MECHANICAL_RESPONSE_ONLY
+    THERMAL_RESPONSE_ONLY
+
+can be used, for instance, in a thermomechanical analysis to compute the mechanical or thermal component of the stress or strain tensor.
+
+    INITIALIZE_MATERIAL_RESPONSE
+    FINALIZE_MATERIAL_RESPONSE
+
+Finally, the latter two flags are typically used to compute or update internal variables of the constitutive law. For example, in a non-local damage model we use INITIALIZE_MATERIAL_RESPONSE before each iteration to compute the local state variable at each Gauss point so that we can then obtain its non-local counterpart (be means of a weighted spatial average) before calculating the non-local LHS and RHS. On the other hand, the FINALIZE_MATERIAL_RESPONSE flag can be used also in a damage model to update the value of the damage variable at the end of each step.
 
 A fundamental feature of the constitutive law is to implement internally the transformations between different stress measures. 
 When a user writes an element he should decide what
