@@ -1,6 +1,6 @@
 # Overview
 
-This page describes the API for adjoint-based sensitivities in Kratos.
+This page describes the API for adjoint-based sensitivities in Kratos. It is the reference for developers creating new adjoint elements and objective functions.
 
 # Adjoint Variables
 
