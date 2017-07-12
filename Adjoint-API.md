@@ -88,7 +88,6 @@ CalculateSecondDerivativesGradient(const Element& rElem, const Matrix& rLHS, Vec
 Calculates the gradient of the response function with respect to second derivatives of the primal variable (e.g., ACCELERATION).
 
 ```
-CalculateSensitivityContribution(const Element& rElem, const Variable<double>& rDesignVariable, Vector& rOutput, ProcessInfo& rProcessInfo)
-CalculateSensitivityContribution(const Element& rElem, const Variable<array_1d<double,3>>& rDesignVariable, Vector& rOutput, ProcessInfo& rProcessInfo)
+UpdateSensitivities()
 ```
-Calculates the sensitivity contribution for this element.
+Updates the sensitivities for the design variables based on the most recent adjoint solution. The design variables are specified in the json parameters of the response function.
