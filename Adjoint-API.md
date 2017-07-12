@@ -54,8 +54,8 @@ Gets the vector of adjoint values for second derivatives of primal variable (e.g
 The following functions are used after the solution of the adjoint problem to calculate sensitivities:
 
 ```
-CalculateAdjointSensitivityMatrix(const Variable<double>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
-CalculateAdjointSensitivityMatrix(const Variable<array_1d<double,3>>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
+CalculateSensitivityMatrix(const Variable<double>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
+CalculateSensitivityMatrix(const Variable<array_1d<double,3>>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
 ```
 Calculates the transpose of the gradient of the element residual with respect to the design variable. (These functions must be added to the element base class).
 
@@ -73,17 +73,22 @@ CalculateValue()
 Calculates the scalar value of the response function.
 
 ```
-CalculateRightHandSide(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
+CalculateGradient(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
 ```
 Calculates the gradient of the response function with respect to the primal variable (e.g., DISPLACEMENT).
 
 ```
-CalculateFirstDerivativesRHS(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
+CalculateFirstDerivativesGradient(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
 ```
 Calculates the gradient of the response function with respect to first derivatives of the primal variable (e.g., VELOCITY).
 
 ```
-CalculateSecondDerivativesRHS(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
+CalculateSecondDerivativesGradient(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
 ```
 Calculates the gradient of the response function with respect to second derivatives of the primal variable (e.g., ACCELERATION).
 
+```
+CalculateSensitivityGradient(const Variable<double>& rVariable, const Element& rElem, const Matrix& rSensitivityMatrix, Vector& rOutput, ProcessInfo& rProcessInfo)
+CalculateSensitivityGradient(const Variable<array_1d<double,3>>& rVariable, const Element& rElem, const Matrix& rSensitivityMatrix, Vector& rOutput, ProcessInfo& rProcessInfo)
+```
+Calculates the gradient of the response function with respect to design parameters.
