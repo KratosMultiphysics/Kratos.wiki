@@ -18,6 +18,7 @@
 * [Configure .gitignore][gitignore]
 * [How to configure clang-format][clangformat]
 * [How to use smart pointer in Kratos][smart_ptr]
+* [How to define adjoint elements and response functions][adjoint_api]
 
 **Kratos structure**
 * [General Structure][generalstructure]
@@ -80,3 +81,4 @@
 [mapping]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes
 [tidyclang]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Clang-Tidy-to-automatically-correct-code
 [constitutive_law]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-Constitutive-Law-class
+[adjoint_api]: https://github.com/KratosMultiphysics/Kratos/wiki/Adjoint-API
