@@ -2,7 +2,7 @@
 * [Home][home]
 * [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
 * [Copyright and license][licence]
-* [Application cases][application-cases]
+* [Application cases][applicationcases]
 
 ## Getting Started
 * Building Kratos
