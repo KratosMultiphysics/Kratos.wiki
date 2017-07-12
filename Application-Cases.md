@@ -1,6 +1,6 @@
 # 2D Cavity
-This is a CFD simultaion of a cavity based on paper. The following applications of Kratos are used:
-* FluidDynamciApplication
+This is a CFD simulation of the well known cavity flow problem. The following applications of Kratos are used:
+* FluidDynamycsApplication
 
 ## Case Specification
 
