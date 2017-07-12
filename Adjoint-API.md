@@ -8,7 +8,7 @@ An adjoint variable is defined for each primal variable by prefixing the variabl
 
 # Adjoint Elements and Conditions
 
-Adjoint elements are created in the same way as regular elements. The element functions and their meaning for the adjoint problem are given below.
+Adjoint elements are created in the same way as regular elements. The adjoint element should be a separate class from the primal element. For applications with a relatively large number of linear elements like structural mechanics, the primal element type can be given as a template argument to a single generic adjoint element which stores the element internally and uses the element's public member functions to produce the adjoint matrices. Inheritance can also be used to minimize code duplication between primal and adjoint elements. The element functions and their meaning for the adjoint problem are given below.
 
 ## Solving the adjoint problem
 
