@@ -167,3 +167,12 @@ for the 3D case.
 The interest of this, is to allow using a large deformation law within a small deformation element.
 
 == Check Features ==
+The Constitutive Law provides extensive facilities to check for compatibility between the element and the CL.
+
+The element can ask to the CL for available features. for example
+
+    //getting the struct containing the features
+    ConstitutiveLaw::Features LawFeatures = cl->GetLawFeatures(LawFeatures);
+
+    //check if the law is plane strain (for example)
+    LawFeatures.mOptions.Is(ConstitutiveLaw::PLANE_STRAIN_LAW)
