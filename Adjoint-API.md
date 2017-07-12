@@ -54,8 +54,8 @@ Gets the vector of adjoint values for second derivatives of primal variable (e.g
 The following functions are used after the solution of the adjoint problem to calculate sensitivities:
 
 ```
-CalculateSensitivityMatrix(const Variable<double>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
-CalculateSensitivityMatrix(const Variable<array_1d<double,3>>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
+CalculateSensitivityMatrix(const Variable<double>& rDesignVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
+CalculateSensitivityMatrix(const Variable<array_1d<double,3>>& rDesignVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
 ```
 Calculates the transpose of the gradient of the element residual with respect to the design variable. (These functions must be added to the element base class).
 
