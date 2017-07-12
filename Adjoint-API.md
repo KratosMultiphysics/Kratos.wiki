@@ -75,7 +75,7 @@ Calculates the scalar value of the response function.
 ```
 CalculateGradient(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
 ```
-Calculates the gradient of the response function with respect to the primal variable (e.g., DISPLACEMENT).
+Calculates the gradient of the response function with respect to the primal variable (e.g., DISPLACEMENT). The rLHS matrix is the left hand side matrix of the corresponding adjoint equation.
 
 ```
 CalculateFirstDerivativesGradient(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
