@@ -63,7 +63,7 @@ The sensitivities depend on the design variable which may be a `double` (e.g., T
 
 # Response Functions
 
-The response function defines a scalar quantity of interest (e.g., drag), its gradients with respect to primal variables and their derivatives and its gradient with respect to design variables.
+The response function defines a scalar quantity of interest (e.g., drag), its gradients with respect to primal variables and their derivatives and its gradient with respect to design variables. The set of design variables is stored in the response function.
 
 The following functions should be defined for each response function:
 
