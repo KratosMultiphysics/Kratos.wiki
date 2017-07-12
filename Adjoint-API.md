@@ -8,6 +8,20 @@ An adjoint variable is defined for each primal variable by prefixing the variabl
 
 # Adjoint Elements
 
-Adjoint elements are created in the same way as regular elements. The function GetDofList returns the list of adjoint dofs. 
+Adjoint elements are created in the same way as regular elements. The following element functions are used:
 
-CalculateFirstDerivativesLHS -> The adjoint matrix obtained from the gradient of the residual with respect to first derivatives of the primal variable.
+GetDofList
+The list of adjoint dofs.
+
+CalculateLeftHandSide
+The adjoint matrix obtained from the gradient of the residual with respect to the primal variable (e.g., DISPLACEMENT). This is zero if the primal variable is a rate (e.g., VELOCITY).
+
+CalculateFirstDerivativesLHS
+The adjoint matrix obtained from the gradient of the residual with respect to first derivatives of the primal variable (e.g., VELOCITY).
+
+CalculateSecondDerivativesLHS
+The adjoint matrix obtained from the gradient of the residual with respect to second derivatives of the primal variable (e.,g., ACCELERATION).
+
+Calculate(const Variable<double>& rVariable, double& rOutput, const ProcessInfo& rCurrentProcessInfo)
+Calculate(const Variable<array_1d<double, 3>>& rVariable, array_1d<double, 3>& rOutput, const ProcessInfo& rCurrentProcessInfo)
+
