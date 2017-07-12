@@ -6,7 +6,7 @@ This page describes the API for adjoint-based sensitivities in Kratos. It is the
 
 An adjoint variable is defined for each primal variable by prefixing the variable name with ADJOINT. For example, the adjoint variable of `DISPLACEMENT` is `ADJOINT_DISPLACEMENT`.
 
-# Adjoint Elements / Conditions
+# Adjoint Elements and Conditions
 
 Adjoint elements are created in the same way as regular elements. The element functions and their meaning for the adjoint problem are given below.
 
@@ -22,17 +22,17 @@ The list of adjoint dofs.
 ```
 CalculateLeftHandSide(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
-The adjoint matrix obtained from the gradient of the residual with respect to the primal variable (e.g., DISPLACEMENT). For structural mechanics, this is the negative transpose of the stiffness matrix. This is zero if the primal variable is a rate (e.g., VELOCITY for fluid mechanics).
+The adjoint matrix obtained from the gradient of the negative residual with respect to the primal variable (e.g., DISPLACEMENT). For structural mechanics, this is the transpose of the stiffness matrix. This is zero if the primal variable is a rate (e.g., VELOCITY for fluid mechanics).
 
 ```
 CalculateFirstDerivativesLHS(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
-The adjoint matrix obtained from the gradient of the residual with respect to first derivatives of the primal variable (e.g., VELOCITY). For structural mechanics, this is the negative transpose of the damping matrix. 
+The adjoint matrix obtained from the gradient of the negative residual with respect to first derivatives of the primal variable (e.g., VELOCITY). For structural mechanics, this is the transpose of the damping matrix. 
 
 ```
 CalculateSecondDerivativesLHS(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
-The adjoint matrix obtained from the gradient of the residual with respect to second derivatives of the primal variable (e.g., ACCELERATION). This is normally the negative transpose of the mass matrix.
+The adjoint matrix obtained from the gradient of the negative residual with respect to second derivatives of the primal variable (e.g., ACCELERATION). This is normally the transpose of the mass matrix.
 
 ```
 GetValuesVector(Vector& values, int Step = 0)
