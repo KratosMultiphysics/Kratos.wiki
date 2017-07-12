@@ -17,7 +17,7 @@ The following functions are used in the solution of the adjoint problem:
 ```
 GetDofList(DofsVectorType& rElementalDofList, ProcessInfo& rCurrentProcessInfo)
 ```
-Gets the list of adjoint dofs.
+Gets the list of adjoint dofs. This is the analog of the list of primal dofs.
 
 ```
 CalculateLeftHandSide(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
