@@ -11,22 +11,22 @@ An adjoint variable is defined for each primal variable by prefixing the variabl
 Adjoint elements are created in the same way as regular elements. The following element functions are used:
 
 ```
-GetDofList
+GetDofList(DofsVectorType& rElementalDofList, ProcessInfo& rCurrentProcessInfo)
 ```
 The list of adjoint dofs.
 
 ```
-CalculateLeftHandSide
+CalculateLeftHandSide(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
 The adjoint matrix obtained from the gradient of the residual with respect to the primal variable (e.g., DISPLACEMENT). This is zero if the primal variable is a rate (e.g., VELOCITY).
 
 ```
-CalculateFirstDerivativesLHS
+CalculateFirstDerivativesLHS(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
 The adjoint matrix obtained from the gradient of the residual with respect to first derivatives of the primal variable (e.g., VELOCITY).
 
 ```
-CalculateSecondDerivativesLHS
+CalculateSecondDerivativesLHS(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
 The adjoint matrix obtained from the gradient of the residual with respect to second derivatives of the primal variable (e.,g., ACCELERATION).
 
