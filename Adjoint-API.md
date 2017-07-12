@@ -17,37 +17,37 @@ The following functions are used in the solution of the adjoint problem:
 ```
 GetDofList(DofsVectorType& rElementalDofList, ProcessInfo& rCurrentProcessInfo)
 ```
-The list of adjoint dofs.
+Gets the list of adjoint dofs.
 
 ```
 CalculateLeftHandSide(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
-The adjoint matrix obtained from the gradient of the negative residual with respect to the primal variable (e.g., DISPLACEMENT). For structural mechanics, this is the transpose of the stiffness matrix. This is zero if the primal variable is a rate (e.g., VELOCITY for fluid mechanics).
+Calculates adjoint matrix as the gradient of the negative residual with respect to the primal variable (e.g., DISPLACEMENT). For structural mechanics, this is the transpose of the stiffness matrix. This is zero if the primal variable is a rate (e.g., VELOCITY for fluid mechanics).
 
 ```
 CalculateFirstDerivativesLHS(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
-The adjoint matrix obtained from the gradient of the negative residual with respect to first derivatives of the primal variable (e.g., VELOCITY). For structural mechanics, this is the transpose of the damping matrix. 
+Calculates the adjoint matrix as the gradient of the negative residual with respect to first derivatives of the primal variable (e.g., VELOCITY). For structural mechanics, this is the transpose of the damping matrix. 
 
 ```
 CalculateSecondDerivativesLHS(MatrixType& rLeftHandSideMatrix, ProcessInfo& rCurrentProcessInfo)
 ```
-The adjoint matrix obtained from the gradient of the negative residual with respect to second derivatives of the primal variable (e.g., ACCELERATION). This is normally the transpose of the mass matrix.
+Calculates the adjoint matrix as the gradient of the negative residual with respect to second derivatives of the primal variable (e.g., ACCELERATION). This is normally the transpose of the mass matrix.
 
 ```
 GetValuesVector(Vector& values, int Step = 0)
 ```
-Get the vector of adjoint values for the primal variable (e.g., ADJOINT_DISPLACEMENT).
+Gets the vector of adjoint values for the primal variable (e.g., ADJOINT_DISPLACEMENT).
 
 ```
 GetFirstDerivativesVector(Vector& values, int Step = 0)
 ```
-Get the vector of adjoint values for first derivatives of primal variable (e.g., ADJOINT_VELOCITY).
+Gets the vector of adjoint values for first derivatives of primal variable (e.g., ADJOINT_VELOCITY).
 
 ```
 GetSecondDerivativesVector(Vector& values, int Step = 0)
 ```
-Get the vector of adjoint values for second derivatives of primal variable (e.g., ADJOINT_ACCELERATION).
+Gets the vector of adjoint values for second derivatives of primal variable (e.g., ADJOINT_ACCELERATION).
 
 ## Calculating sensitivities
 
@@ -57,7 +57,7 @@ The following functions are used after the solution of the adjoint problem to ca
 Calculate(const Variable<double>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
 Calculate(const Variable<array_1d<double,3>>& rVariable, Matrix& Output, const ProcessInfo& rCurrentProcessInfo)
 ```
-The transpose of the gradient of the element residual with respect to the design variable. (These functions must be added to the element base class).
+Calculates the transpose of the gradient of the element residual with respect to the design variable. (These functions must be added to the element base class).
 
 The sensitivities depend on the design variable which may be a `double` (e.g., THICKNESS) or `array_1d<double,3>` (e.g., NODAL_COORDINATES). The row dimension of the output is determined from the dimension of design variable (scalar or array_1d) and its storage type (nodal or elemental).
 
@@ -75,15 +75,15 @@ Calculates the scalar value of the response function.
 ```
 CalculateRightHandSide(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
 ```
-The gradient of the response function with respect to the primal variable (e.g., DISPLACEMENT).
+Calculates the gradient of the response function with respect to the primal variable (e.g., DISPLACEMENT).
 
 ```
 CalculateFirstDerivativesRHS(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
 ```
-The gradient of the response function with respect to first derivatives of the primal variable (e.g., VELOCITY).
+Calculates the gradient of the response function with respect to first derivatives of the primal variable (e.g., VELOCITY).
 
 ```
 CalculateSecondDerivativesRHS(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
 ```
-The gradient of the response function with respect to second derivatives of the primal variable (e.g., ACCELERATION).
+Calculates the gradient of the response function with respect to second derivatives of the primal variable (e.g., ACCELERATION).
 
