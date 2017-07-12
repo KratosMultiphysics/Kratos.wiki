@@ -1,4 +1,4 @@
-# 2D Cavity
+# 2D Cavity flow problem
 This is a CFD simulation of the well known cavity flow problem. The following applications of Kratos are used: 
 * FluidDynamicsApplication
 
