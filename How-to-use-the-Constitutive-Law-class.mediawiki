@@ -68,31 +68,31 @@ For ease, the getter interface, ''returning a reference to the encapsulated data
 
 The "Options" flag represents the fundamental tool in steering the control of the constitutive law behaviour. The interface provides a number of boolean flags that can be passed to the constitutive law:
 
-    COMPUTE_STRAIN
+'''fundamental flags'''
+
+    USE_ELEMENT_PROVIDED_STRAIN (only valid in small strain or for rate form 
+                                - note that when employed large strain CLs can not be used)
     COMPUTE_STRESS
     COMPUTE_CONSTITUTIVE_TENSOR
 
-ask the constitutive law to compute these magnitudes and will be returned in the variables of the Data structure GetStrainVector(), GetStressVector() and GetConstitutiveMatrix() respectively.
+The results of the computations done employing such flags is returned through the data, and can be calling the functions GetStressVector() and GetConstitutiveMatrix() respectively.
 
-    COMPUTE_STRAIN_ENERGY
-
-asks the constitutive law to compute the strain energy, elastic or plastic, after that you can get it using a GetValue(kratos<variable>,double).
+'''optional flags'''
+These are flags that provide fine tuning in the expected behaviour of the CL. However they are '''strictly optional''', in the sense that '''many constitutive laws may not implement them.'''
 
     ISOCHORIC_TENSOR_ONLY      
-    VOLUMETRIC_TENSOR_ONLY     
-    INCREMENTAL_STRAIN_MEASURE
-
-these flags are used internally in the constitutive law to set the type of calculation needed depending on the law and the particular time sequence.
-
+    VOLUMETRIC_TENSOR_ONLY 
     MECHANICAL_RESPONSE_ONLY
-    THERMAL_RESPONSE_ONLY
+    THERMAL_RESPONSE_ONLY   
 
-can be used, for instance, in a thermomechanical analysis to compute the mechanical or thermal component of the stress or strain tensor.
-
+The element should check if the feature is available (that is, if the CL provides the feature) in the Check function
+    
+'''internal flags'''
+These are flags that are useful for computation internally to the CL. '''they should NOT be used by the element'''
     INITIALIZE_MATERIAL_RESPONSE
     FINALIZE_MATERIAL_RESPONSE
 
-Finally, the latter two flags are typically used to compute or update internal variables of the constitutive law. For example, in a non-local damage model we use INITIALIZE_MATERIAL_RESPONSE before each iteration to compute the local state variable at each Gauss point so that we can then obtain its non-local counterpart (be means of a weighted spatial average) before calculating the non-local LHS and RHS. On the other hand, the FINALIZE_MATERIAL_RESPONSE flag can be used also in a damage model to update the value of the damage variable at the end of each step.
+== STRESS/STRAIN MEASURES ==
 
 A fundamental feature of the constitutive law is to implement internally the transformations between different stress measures. 
 When a user writes an element he should decide what
@@ -112,7 +112,7 @@ one of the functions:
     CalculateMaterialResponseKirchhoff( parameters )
     CalculateMaterialResponseCauchy( parameters )
 
-the elasticity tensor and the corresponding stresses will be stored in the "parameters" and shall be accessed by the Getter funtions described above.
+the elasticity tensor and the corresponding stresses will be stored in the "parameters" and shall be accessed by the Getter functions described above.
 
 At the end of a given solution step (typically in the FinalizeSolutionStep function of the element), internal variables should be updated by calling the function
     FinalizeMaterialResponsePK1( parameters )
@@ -164,3 +164,6 @@ In the case of small deformation kinematics, is is not customary to define the d
    F(2,0) = 0.5*strain(5);   F(2,1) = 0.5*strain(4); F(2,2) = 1+strain(2)
 
 for the 3D case.
+The interest of this, is to allow using a large deformation law within a small deformation element.
+
+== Check Features ==
