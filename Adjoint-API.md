@@ -61,9 +61,29 @@ The transpose of the gradient of the element residual with respect to the design
 
 The sensitivities depend on the design variable which may be a `double` (e.g., THICKNESS) or `array_1d<double,3>` (e.g., NODAL_COORDINATES). The row dimension of the output is determined from the dimension of design variable (scalar or array_1d) and its storage type (nodal or elemental).
 
-# Response functions
+# Response Functions
 
-A response function is defined for a scalar quantity of interest (e.g., drag). The following functions are used:
+The response function defines a scalar quantity of interest (e.g., drag), its gradients with respect to primal variables and their derivatives and its gradient with respect to design variables.
 
+The following functions should be defined for each response function:
 
+```
+CalculateValue()
+```
+Calculates the scalar value of the response function.
+
+```
+CalculateRightHandSide(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
+```
+The gradient of the response function with respect to the primal variable (e.g., DISPLACEMENT).
+
+```
+CalculateFirstDerivativesRHS(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
+```
+The gradient of the response function with respect to first derivatives of the primal variable (e.g., VELOCITY).
+
+```
+CalculateSecondDerivativesRHS(const Element& rElem, const Matrix& rLHS, Vector& rOutput, ProcessInfo& rProcessInfo)
+```
+The gradient of the response function with respect to second derivatives of the primal variable (e.g., ACCELERATION).
 
