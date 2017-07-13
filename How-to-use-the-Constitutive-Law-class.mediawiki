@@ -166,7 +166,7 @@ In the case of small deformation kinematics, is is not customary to define the d
 for the 3D case.
 The interest of this, is to allow using a large deformation law within a small deformation element.
 
-== Check Features ==
+== Compatibility Check Features ==
 The Constitutive Law provides extensive facilities to check for compatibility between the element and the CL.
 
 The element can ask to the CL for available features (one of the local flags of the CL). for example
