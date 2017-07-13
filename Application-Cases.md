@@ -19,7 +19,7 @@ The boundary conditions are:
 ## Results
 The problem stated above has been solved with a structured mesh with 200x200 divisions composed by linear triangular elements. The obtained velocity field as well as a centred vertical cross section, comparing the reference solution (solved with a 1024x1024 grid) against the obtained one, are shown below.
 
-![Obtained velocity field.](https://github.com/KratosMultiphysics/Documentation/Wiki_files/Application_cases/2D_cavity_flow_problem/velocity_field.png)
+![Obtained velocity field.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/velocity_field.png)
 ![Cross section at _x = 0.5_ solution.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/vx_vertical_cut_ref2.png)
 
 ## References
