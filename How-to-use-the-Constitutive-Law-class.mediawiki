@@ -68,7 +68,7 @@ For ease, the getter interface, ''returning a reference to the encapsulated data
 
 The "Options" flag represents the fundamental tool in steering the control of the constitutive law behaviour. The interface provides a number of boolean flags that can be passed to the constitutive law:
 
-'''fundamental flags'''
+'''fundamental flags''': these are flags that most users will need to employ in everydays usage
 
     USE_ELEMENT_PROVIDED_STRAIN (only valid in small strain or for rate form 
                                 - note that when employed large strain CLs can not be used)
@@ -77,15 +77,15 @@ The "Options" flag represents the fundamental tool in steering the control of th
 
 The results of the computations done employing such flags is returned through the data, and can be calling the functions GetStressVector() and GetConstitutiveMatrix() respectively.
 
-'''optional flags'''
-These are flags that provide fine tuning in the expected behaviour of the CL. However they are '''strictly optional''', in the sense that '''many constitutive laws may not implement them.'''
+'''optional flags''':
+these are flags that provide fine tuning in the expected behaviour of the CL. However they are '''strictly optional''', in the sense that '''many constitutive laws may not implement them.'''
 
     ISOCHORIC_TENSOR_ONLY      
     VOLUMETRIC_TENSOR_ONLY 
     MECHANICAL_RESPONSE_ONLY
     THERMAL_RESPONSE_ONLY   
 
-The element should check if the feature is available (that is, if the CL provides the feature) in the Check function
+The element should check if the feature is available (that is, if the CL provides the feature) in the Check function of the element
     
 '''internal flags'''
 These are flags that are useful for computation internally to the CL. '''they should NOT be used by the element'''
@@ -221,4 +221,45 @@ additionally each constitutive law provides a '''"Check"''' method, which verifi
      
      return 0;
      }
+
+== Conversion between different stress measures ==
+The CL implements pull_back and push_forward mechanism for both the output stress and for the constitutive tensor.
+An exampe of use is the following:
+
+    ... could anyone fill this ?? ...
+
+== Input Output features ==
+The CL provides a GetValue/SetValue interface which allows setting providing or getting output from the CL.
+It should be noted however that in order to keep the CL object as lightweight an automatic databas was not provided, meaning that the user needs to provide its own storage. To make an example let's consider a damage law which stores the variable "mDamage" as a class variable. It is possible to give access both in reading and in writing to this variable by implementing
+     
+      double& GetValue(const Variable<double>& rThisVariable, double& rValue)
+      {
+         if(rThisVariable == DAMAGE)
+         {
+             rValue = mDamage;
+             return rValue;
+         }
+         else
+             KRATOS_ERROR << "sorry attempting to do a GetValue for the variable " << rThisVariable << " which is not available in the CL"; 
+      }
+
+or
+
+      double& GetValue(const Variable<double>& rThisVariable, double& rValue)
+      {
+         if(rThisVariable == DAMAGE)
+         {
+             rValue = mDamage;
+             return rValue;
+         }
+         else
+             KRATOS_ERROR << "sorry attempting to do a GetValue for the variable " << rThisVariable << " which is not available in the CL"; 
+      }
+
+the CL also provides a function "CalculateValue" to allow accessing to variables that need to be calculated on the flight. For example to calculate and get the  STRAIN_ENERGY one may do
+      
+      ... here set the options ...
+      double energy = 0.0
+      energy = CalculateValue(rParameterValues, STRAIN_ENERGY, energy);
+
 
