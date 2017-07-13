@@ -224,9 +224,25 @@ additionally each constitutive law provides a '''"Check"''' method, which verifi
 
 == Conversion between different stress measures ==
 The CL implements pull_back and push_forward mechanism for both the output stress and for the constitutive tensor.
-An exampe of use is the following:
+An exampe of use is the following: let's consider one had a PK2 stress stored in the value PK2_stress_value, and wants to transform it to Cauchy
 
-    ... could anyone fill this ?? ...
+     Matrix stress_value = ... here let's suppose that as input we have PK2 stress
+     stress_value = cl->TransformStresses(stress_value, 
+                          F, 
+                          detF, 
+                          ConstitutiveLawType::StressMeasure::StressMeasure_PK2,
+                          ConstitutiveLawType::StressMeasure::StressMeasure_Cauchy
+                          );
+
+the function implemented in the base class will do internally the necessary transformations so that on output "stress_value" we will get the corresponding Cauchy stress
+
+The base class CL also implements the operations needed to do a pull back and push forward of the constitutive tensor, through the functions 
+
+* PullBackConstitutiveMatrix
+* PushForwardConstitutiveMatrix 
+
+     ... here it would be good an example of usage ...
+
 
 == Input Output features ==
 The CL provides a GetValue/SetValue interface which allows setting providing or getting output from the CL.
