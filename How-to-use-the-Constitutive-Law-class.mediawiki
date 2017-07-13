@@ -169,10 +169,36 @@ The interest of this, is to allow using a large deformation law within a small d
 == Check Features ==
 The Constitutive Law provides extensive facilities to check for compatibility between the element and the CL.
 
-The element can ask to the CL for available features. for example
+The element can ask to the CL for available features (one of the local flags of the CL). for example
 
     //getting the struct containing the features
     ConstitutiveLaw::Features LawFeatures = cl->GetLawFeatures(LawFeatures);
 
     //check if the law is plane strain (for example)
     LawFeatures.mOptions.Is(ConstitutiveLaw::PLANE_STRAIN_LAW)
+
+    //
+    unsigned int expected_strain_size = LawFeatures.GetStrainSize();
+    unsigned int working_space_dimension = LawFeatures.GetSpaceDimension();
+
+this relies on the CL being called implementing the function "GetLawFeatures", to make an example
+
+     void MyLaw::GetLawFeatures(Features& rFeatures)
+     {
+        //Set the type of law
+        rFeatures.mOptions.Set( PLANE_STRAIN_LAW );
+        rFeatures.mOptions.Set( FINITE_STRAINS );
+        rFeatures.mOptions.Set( ISOTROPIC );
+        
+        //Set strain measure required by the consitutive law
+        rFeatures.mStrainMeasures.push_back(StrainMeasure_Deformation_Gradient);
+        
+        //Set the strain size
+        rFeatures.mStrainSize = GetStrainSize();
+        
+        //Set the spacedimension
+        rFeatures.mSpaceDimension = WorkingSpaceDimension();
+     }
+
+additionally each constitutive law provides a '''"Check"''' method, which verifies if the parameters needed are correctly set and if they are in the correct range (for example it may check that the poisson ratio does not exceed 0.5)
+
