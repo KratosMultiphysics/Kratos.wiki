@@ -6,8 +6,8 @@ This is a 2D CFD simulation of the well known lid-driven cavity flow problem. Th
 
 ## Case Specification
 A one meter square-shaped domain is considered. The fluid parameters are set such that the Reynolds number is 100, thus:
-* Density (&rho;): 1.0 _Kg/m^3^_
-* Kinematic viscosity (&nu;): 0.01 _m^2^/s_
+* Density (&rho;): 1.0 _Kg/m ^3^_
+* Kinematic viscosity (&nu;): 0.01 _m ^2^ /s_
 
 The boundary conditions are:
 
