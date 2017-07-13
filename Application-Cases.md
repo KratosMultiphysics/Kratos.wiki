@@ -1,26 +1,9 @@
-# 2D Cavity flow problem
-This is a 2D CFD simulation of the well known lid-driven cavity flow problem. The reference solution has been taken from  Marchi et. al. (2009), The following applications of Kratos are used:
-* MeshingApplication
-* ExternalSolversApplication 
-* FluidDynamicsApplication
+# Application cases
+In this page some common benchmark cases solved with Kratos Multiphysics are collected. In each one of the links below a short description of the test together with the obtained results, compared against the reference solution if it is available, can be found.
 
-## Case Specification
-A one meter square-shaped domain is considered. The fluid parameters are set such that the Reynolds number is 100, thus:
-* Density (&rho;): 1.0 _Kg/m<sup>3</sup>_
-* Kinematic viscosity (&nu;): 0.01 _m<sup>2</sup>/s_
+## Computational Fluid Dynamics
+[2D Cavity flow problem](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Cavity-flow-problem)
 
-The boundary conditions are:
-* Bottom, left and right boundaries: No-slip
-* Top boundary: _v = [1.0,0.0] m/s_
-* Top left corner: _v = [0.0,0.0] m/s_
-* Top right corner: _v = [1.0,0.0] m/s_
-* Bottom left corner: _p = 0.0 Pa_
+## Computational Structural Mechanics
 
-## Results
-The problem stated above has been solved with a structured mesh with 200x200 divisions composed by linear triangular elements. The obtained velocity field as well as a centred vertical cross section, comparing the reference solution (solved with a 1024x1024 grid) against the obtained one, are shown below.
-
-![Obtained velocity field.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/velocity_field.png)
-![Cross section at _x = 0.5_ solution.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/vx_vertical_cut_ref2.png)
-
-## References
-Marchi, Carlos Henrique, Suero, Roberta, & Araki, Luciano Kiyoshi. (2009). The lid-driven square cavity flow: numerical solution with a 1024 x 1024 grid. Journal of the Brazilian Society of Mechanical Sciences and Engineering, 31(3), 186-198. [https://dx.doi.org/10.1590/S1678-58782009000300004](https://dx.doi.org/10.1590/S1678-58782009000300004)
+## Fluid-Structure Interaction
