@@ -17,7 +17,6 @@ The boundary conditions are:
 * Bottom left corner: _p = 0.0 Pa_
 
 ## Results
-![Obtained velocity field.]( Documentation/Wiki_files/Application_cases/2D_cavity_flow_problem/velocity_field.png )
 
 
 ## References
