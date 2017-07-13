@@ -17,6 +17,8 @@ The boundary conditions are:
 * Bottom left corner: _p = 0.0 Pa_
 
 ## Results
+![Obtained velocity field.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/velocity_field.png)
+![Cross section at _x = 0.5_ solution.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/vx_vertical_cut_ref2.png)
 
 
 ## References
