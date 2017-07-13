@@ -10,8 +10,14 @@ A one meter square-shaped domain is considered. The fluid parameters are set suc
 * Kinematic viscosity (&nu;): 0.01 _m<sup>2</sup>/s_
 
 The boundary conditions are:
+* Bottom, left and right boundaries: No-slip
+* Top boundary: _v=[1.0,0.0] m/s_
+* Top left corner: _v=[0.0,0.0] m/s_
+* Top right corner: _v=[1.0,0.0] m/s_
+* Bottom left corner: _p=0.0 Pa_
 
 ## Results
+
 
 ## References
 Marchi, Carlos Henrique, Suero, Roberta, & Araki, Luciano Kiyoshi. (2009). The lid-driven square cavity flow: numerical solution with a 1024 x 1024 grid. Journal of the Brazilian Society of Mechanical Sciences and Engineering, 31(3), 186-198. [https://dx.doi.org/10.1590/S1678-58782009000300004](https://dx.doi.org/10.1590/S1678-58782009000300004)
