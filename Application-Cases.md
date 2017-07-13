@@ -18,7 +18,7 @@ The boundary conditions are:
 
 ## Results
 ![Obtained velocity field.]( Documentation/Wiki_files/Application_cases/2D_cavity_flow_problem/velocity_field.png )
-![Vertical cross section at _x = 0.5_ velocity profile. ]( Documentation/Wiki_files/Application_cases/2D_cavity_flow_problem/vx_vertical_cut_ref2.png )
+
 
 ## References
 Marchi, Carlos Henrique, Suero, Roberta, & Araki, Luciano Kiyoshi. (2009). The lid-driven square cavity flow: numerical solution with a 1024 x 1024 grid. Journal of the Brazilian Society of Mechanical Sciences and Engineering, 31(3), 186-198. [https://dx.doi.org/10.1590/S1678-58782009000300004](https://dx.doi.org/10.1590/S1678-58782009000300004)
