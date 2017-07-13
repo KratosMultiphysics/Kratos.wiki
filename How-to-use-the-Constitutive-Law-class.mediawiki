@@ -150,9 +150,9 @@ depending on the kinematics chosen.
 
 === Option 1 -- Provide strain as input parameter ===
 This option is chosen by selecting 
-    flags.Set(COMPUTE_STRAIN, false)
+    flags.Set(USE_ELEMENT_PROVIDED_STRAIN, true)
 
-in this case the constitutive law reads the value of "StrainVector" and uses it as a basis for the computations of the stresses
+in this case the constitutive law reads the value of "StrainVector" and uses it as a basis for the computations of the stresses. Note that this will be implemented only by some of the constitutive laws. The user should hence check if this feature is implemented
 
 === Option 2 -- Provide F as input parameter ===
 The idea in this case is to provide a DeformationGradient '''F''' as an input parameter.
@@ -173,16 +173,17 @@ The element can ask to the CL for available features (one of the local flags of 
 
     //getting the struct containing the features
     ConstitutiveLaw::Features LawFeatures = cl->GetLawFeatures(LawFeatures);
-
+    
     //check if the law is plane strain (for example)
     LawFeatures.mOptions.Is(ConstitutiveLaw::PLANE_STRAIN_LAW)
-
-    //
+    
+    //here we get the strain size and the space in which the CL lives
     unsigned int expected_strain_size = LawFeatures.GetStrainSize();
     unsigned int working_space_dimension = LawFeatures.GetSpaceDimension();
+    
 
 this relies on the CL being called implementing the function "GetLawFeatures", to make an example
-
+     
      void MyLaw::GetLawFeatures(Features& rFeatures)
      {
         //Set the type of law
@@ -200,5 +201,24 @@ this relies on the CL being called implementing the function "GetLawFeatures", t
         rFeatures.mSpaceDimension = WorkingSpaceDimension();
      }
 
-additionally each constitutive law provides a '''"Check"''' method, which verifies if the parameters needed are correctly set and if they are in the correct range (for example it may check that the poisson ratio does not exceed 0.5)
+additionally each constitutive law provides a '''"Check"''' method, which verifies if the parameters needed are correctly set and if they are in the correct range (for example it may check that the poisson ratio does not exceed 0.5). An example of this could be
+     
+     int HyperElasticPlastic3DLaw::Check(const Properties& rMaterialProperties,
+                                       const GeometryType& rElementGeometry,
+                                       const ProcessInfo& rCurrentProcessInfo)
+     {
+     
+         if(YOUNG_MODULUS.Key() == 0 || rMaterialProperties[YOUNG_MODULUS]<= 0.00)
+              KRATOS_ERROR << "YOUNG_MODULUS has Key zero or invalid value " << std::endl;
+      
+         const double& nu = rMaterialProperties[POISSON_RATIO];
+         const bool check = bool( (nu >0.499 && nu<0.501 ) || (nu < -0.999 && nu > -1.01 ) );
+         if(POISSON_RATIO.Key() == 0 || check==true)
+             KRATOS_ERROR << "POISSON_RATIO has Key zero invalid value " << std::endl;
+      
+         if(DENSITY.Key() == 0 || rMaterialProperties[DENSITY]<0.00)
+           KRATOS_ERROR << "DENSITY has Key zero or invalid value " << std::endl;
+     
+     return 0;
+     }
 
