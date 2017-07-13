@@ -261,15 +261,16 @@ It should be noted however that in order to keep the CL object as lightweight an
 
 or
 
-      double& GetValue(const Variable<double>& rThisVariable, double& rValue)
+      void SetValue(const Variable<double>& rVariable,
+                    const double& rValue,
+                    const ProcessInfo& rCurrentProcessInfo);
       {
          if(rThisVariable == DAMAGE)
          {
-             rValue = mDamage;
-             return rValue;
+             mDamage = rValue;
          }
          else
-             KRATOS_ERROR << "sorry attempting to do a GetValue for the variable " << rThisVariable << " which is not available in the CL"; 
+             KRATOS_ERROR << "sorry attempting to do a SetValue for the variable " << rThisVariable << " which is not available in the CL"; 
       }
 
 the CL also provides a function "CalculateValue" to allow accessing to variables that need to be calculated on the flight. For example to calculate and get the  STRAIN_ENERGY one may do
