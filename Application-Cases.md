@@ -11,10 +11,10 @@ A one meter square-shaped domain is considered. The fluid parameters are set suc
 
 The boundary conditions are:
 * Bottom, left and right boundaries: No-slip
-* Top boundary: _v=[1.0,0.0] m/s_
-* Top left corner: _v=[0.0,0.0] m/s_
-* Top right corner: _v=[1.0,0.0] m/s_
-* Bottom left corner: _p=0.0 Pa_
+* Top boundary: _v = [1.0,0.0] m/s_
+* Top left corner: _v = [0.0,0.0] m/s_
+* Top right corner: _v = [1.0,0.0] m/s_
+* Bottom left corner: _p = 0.0 Pa_
 
 ## Results
 
