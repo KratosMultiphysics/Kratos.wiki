@@ -39,7 +39,7 @@ sudo apt-get install python-dev python3-dev gcc g++ gfortran libblas-dev liblapa
 * Objectives:
  * Compile boost libraries
 
-:warning: **Version 1.60 and 1.63 are not compatible with Kratos**
+:warning: **Version 1.60, 1.63 and 1.64 are not compatible with Kratos**
 
 The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60 and 1.63, which are not supported.
 
