@@ -34,7 +34,7 @@
 **Debugging, profiling and testing**
 * [Compiling Kratos in debug mode][debug]
 * [Cross-debugging Kratos under Windows][crossdebug]
-* [Checking memory usage with Valgind](https://github.com/KratosMultiphysics/Kratos/wiki/Checking-memory-use-with-Valgrind)
+* [Checking memory usage with Valgind][valgrind]
 * [Profiling Kratos with MAQAO][maqao]
 * [Creating unitary tests][unittest]
 * [Using ThreadSanitizer to detect OMP data race bugs][data_race]
@@ -55,6 +55,7 @@
     
 
 [home]: https://github.com/KratosMultiphysics/Kratos/wiki/Home
+[valgrind]: https://github.com/KratosMultiphysics/Kratos/wiki/Checking-memory-usage-with-Valgrind
 [userinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Download-Kratos-for-user-purpose
 [linuxinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install
 [windowsinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install
