@@ -1,4 +1,4 @@
-# 2D Cavity flow problem
+
 This is a 2D CFD simulation of the well known lid-driven cavity flow problem. The reference solution has been taken from  Marchi et. al. (2009), The following applications of Kratos are used:
 * MeshingApplication
 * ExternalSolversApplication 
