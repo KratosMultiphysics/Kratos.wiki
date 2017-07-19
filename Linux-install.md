@@ -41,7 +41,7 @@ sudo apt-get install python-dev python3-dev gcc g++ gfortran libblas-dev liblapa
 
 :warning: **Version 1.60, 1.63 and 1.64 are not compatible with Kratos**
 
-The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60 and 1.63, which are not supported.
+The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60, 1.63 and 1.64, which are not supported.
 
 It's very important to add the correct path to the boost library in the configure.sh, see more below. You can download boost from its official website:
 
@@ -311,3 +311,177 @@ This does not have any impact on the final code, but if you want a cleaner outpu
 -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -Wno-unused-local-typedefs"      \
 -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -Wno-unused-local-typedefs"          \
 ```
+
+# Compiling with MPI
+If you want to compile the MPI-version of Kratos, you need to 
+* Have a MPI installation (e.g. [OpenMPI](http://www.open-mpi.de/) or [Intel MPI](https://software.intel.com/en-us/intel-mpi-library))
+* compile boost with MPI-support
+* Install [ParMETIS](http://glaros.dtc.umn.edu/gkhome/metis/parmetis/overview)
+* Install [Trilinos](https://trilinos.org/)
+### OpenMPI
+The latest version testet is 2.1.1
+### Boost with MPI-support
+For general information about the usable version, see the [beginning of this page](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install#boost). Use the following three commands to compile boost with MPI-support. You might have to adjust the version of python that you are using
+
+1. `./bootstrap.sh --with-python-version=3.5 --with-libraries=python,mpi,serialization`
+
+Add "using mpi ;" at the end of "project-configure.jam" ([Source and more Info](http://www.boost.org/doc/libs/1_61_0/doc/html/mpi/getting_started.html))
+
+2. `./b2 stage --with-python --with-serialization --with-mpi variant=release cxxflags="-std=c++11" link=shared`
+3. `./b2 install`
+
+### ParMETIS
+The latest version working with Kratos is 3.2.0. Edit the makefile `Makefile.in` to look like this:
+```
+# Which compiler to use
+CC = mpicc
+
+
+# What optimization level to use
+#OPTFLAGS = -g
+OPTFLAGS = -O3 
+
+# Include directories for the compiler
+INCDIR = 
+
+# What options to be used by the compiler
+#COPTIONS = -g 
+COPTIONS = -fPIC
+
+# Which loader to use
+LD = mpicc
+
+# In which directories to look for any additional libraries
+LIBDIR = 
+
+# What additional libraries to link the programs with (eg., -lmpi)
+#XTRALIBS = -lefence
+#XTRALIBS = -ldmalloc
+
+# What archiving to use
+AR = ar rv
+
+# What to use for indexing the archive
+#RANLIB = ranlib
+RANLIB = ar -ts
+
+VERNUM = 3.2.0
+```
+
+Build ParMETIS with:
+
+`make lib`
+
+### Trilinos
+The latest version tested with Kratos is 12.10.1. 
+
+It is recommended to create a build directory in the root folder of Trilinos. Inside this folder, create a `do-configure.sh` to compile Trilinos.
+
+If you use LAPACK 3.6 or newer, then you have to apply the following fixes: (sources: ​[1](https://github.com/gahansen/Albany/wiki/ALCF-Vesta), [​2](https://www.dealii.org/developer/external-libs/trilinos.html)):
+
+In `trilinos-12.10.1-Source/packages/epetra/src/Epetra_LAPACK_wrappers.h`
+
+Change
+```
+#define DGGSVD_F77  F77_BLAS_MANGLE(dggsvd,DGGSVD)
+#define SGGSVD_F77  F77_BLAS_MANGLE(sggsvd,SGGSVD)
+```
+to
+```
+#define DGGSVD_F77  F77_BLAS_MANGLE(dggsvd3,DGGSVD3)
+#define SGGSVD_F77  F77_BLAS_MANGLE(sggsvd3,SGGSVD3)
+```
+
+This is an example for a `do-configure.sh`. Of course, the paths have to be adjusted
+```
+TRILINOS_ROOT="${HOME}/software/kratos/trilinos"
+EXTRA_LINK_FLAGS=""
+EXTRA_ARGS=$@
+MPI_ROOT="${HOME}/software/ompi"
+METIS_ROOT="{HOME}/software/kratos/parmetis/ParMetis-3.2.0"
+LAPACK_ROOT="${HOME}/software/kratos/lapack/lapack-3.7.0"
+
+rm CMakeCache.txt
+rm -rf CMakeFiles
+rm *.cmake
+
+cmake \
+  -D CMAKE_INSTALL_PREFIX:FILEPATH="${TRILINOS_ROOT}" \
+  -D CMAKE_BUILD_TYPE:STRING=RELEASE \
+  -D Trilinos_SOURCE_DIR="${TRILINOS_SOURCE}" \
+  -D CMAKE_CXX_COMPILER=mpicxx \
+  -D CMAKE_C_COMPILER=mpicc \
+  -D CMAKE_Fortran_COMPILER=mpif90 \
+  -D TPL_ENABLE_MPI:BOOL=ON \
+  -D Trilinos_ENABLE_CXX11=ON\
+  -D MPI_BASE_DIR="${MPI_ROOT}" \
+  -D MPI_INCLUDE_DIRS:PATH="${MPI_ROOT}/include" \
+  -D BUILD_SHARED_LIBS:BOOL=ON \
+  -D BLAS_LIBRARY_DIRS:FILEPATH="${LAPACK_ROOT}" \
+  -D BLAS_LIBRARY_NAMES:STRING="librefblas.a" \
+  -D LAPACK_LIBRARY_DIRS:FILEPATH="${LAPACK_ROOT}" \
+  -D LAPACK_LIBRARY_NAMES:STRING="liblapack.a" \
+  -D TPL_ENABLE_ParMETIS:BOOL=ON \
+  -D ParMETIS_INCLUDE_DIRS:PATH="${METIS_ROOT}" \
+  -D ParMETIS_LIBRARY_NAMES:STRING="parmetis" \
+  -D ParMETIS_LIBRARY_DIRS:PATH="${METIS_ROOT}" \
+  -D TPL_ENABLE_METIS:BOOL=ON \
+  -D METIS_INCLUDE_DIRS:PATH="${METIS_ROOT}/METISLib" \
+  -D METIS_LIBRARY_NAMES:STRING="metis" \
+  -D METIS_LIBRARY_DIRS:PATH="${METIS_ROOT}" \
+  -D Trilinos_EXTRA_LINK_FLAGS:STRING="$EXTRA_LINK_FLAGS" \
+  -D Trilinos_ENABLE_Amesos:BOOL=ON \
+  -D Amesos_ENABLE_SuperLUDist:BOOL=ON \
+  -D Trilinos_ENABLE_Anasazi:BOOL=ON \
+  -D Trilinos_ENABLE_AztecOO:BOOL=ON \
+  -D AztecOO_ENABLE_Teuchos:BOOL=ON \
+  -D Trilinos_ENABLE_Didasko:BOOL=ON \
+  -D Trilinos_ENABLE_Epetra:BOOL=ON \
+  -D Trilinos_ENABLE_EpetraExt:BOOL=ON \
+  -D Trilinos_ENABLE_Galeri:BOOL=ON \
+  -D Trilinos_ENABLE_Ifpack:BOOL=ON \
+  -D Trilinos_ENABLE_ML:BOOL=ON \
+  -D Trilinos_ENABLE_PyTrilinos:BOOL=OFF \
+  -D Trilinos_ENABLE_Teuchos:BOOL=ON \
+  -D Trilinos_ENABLE_Triutils:BOOL=ON \
+  -D DART_TESTING_TIMEOUT:STRING=600 \
+  -D CMAKE_Fortran_FLAGS:STRING="-O5 -funroll-all-loops -fPIC" \
+  -D CMAKE_C_FLAGS:STRING="-O3 -fPIC -funroll-loops -march=native" \
+  -D CMAKE_CXX_FLAGS:STRING="-O3 -fPIC -funroll-loops -ffast-math -march=native -DMPICH_IGNORE_CXX_SEEK" \
+ $EXTRA_ARGS \
+ ${TRILINOS_SOURCE}
+```
+Build Trilinos with:
+```
+sh do-configure.sh 
+make
+make install
+```
+
+### Kratos
+Add the following lines to your `configure.sh`:
+```
+-DPARMETIS_ROOT_DIR="/path/to/parmetis/ParMetis-3.2.0"       \
+-DMETIS_APPLICATION=ON                                       \
+-DTRILINOS_ROOT="/path/to/trilinos/trilinos-12.10.1-Source"  \
+-DTRILINOS_APPLICATION=ON                                    \
+```
+
+Now Kratos will be compiled with MPI-support.
+
+### Testing MPI compilation
+To to tests the compilation, you can execute a simple python script containing these lines:
+
+```
+from KratosMultiphysics import *
+from KratosMultiphysics.mpi import *
+from KratosMultiphysics.MetisApplication import *
+from KratosMultiphysics.TrilinosApplication import *
+```
+
+### Running Kratos in MPI
+To execute Kratos in parallel, you can for example use the `mpiexec` command (running with 4 processes):
+
+`mpiexec -np 4 python3 MainKratos.py`
+
+Additional information regarding the compilation can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/cmake_build/README.txt)
