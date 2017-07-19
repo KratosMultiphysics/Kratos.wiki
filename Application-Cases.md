@@ -7,3 +7,4 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 ## Computational Structural Mechanics
 
 ## Fluid-Structure Interaction
+[2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
