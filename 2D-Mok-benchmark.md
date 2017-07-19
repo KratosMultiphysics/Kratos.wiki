@@ -18,21 +18,16 @@ in where the time dependent reference velocity is defined as
 
 ![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_mok_benchmark/Mok_inlet_formula_2.png)
 
-A Newtonian constitutive law is considered in the fluid domain. The fluid parameters are:
-* Density (&rho;):  _Kg/m<sup>3</sup>_
-* Kinematic viscosity (&nu;):  _m<sup>2</sup>/s_
+A Newtonian constitutive law is considered in the fluid domain. The fluid characteristic parameters are:
+* Density (&rho;): 956 _Kg/m<sup>3</sup>_
+* Kinematic viscosity (&nu;): 1.51670E-04 _m<sup>2</sup>/s_
 
-On the other hand, a 
+On the other hand, a linear elastic plane stress constitutive law with unit thickness is considered in the structure domain. The structure characteristic parameters are
+* Density (&rho;): 1500 _Kg/m<sup>3</sup>_
+* Kinematic viscosity (E): 2.30000E+06 _Pa_
+* Poisson ratio (&nu;): 0.45 
 
-
-The boundary conditions are:
-* Bottom, left and right boundaries: No-slip
-* Top boundary: _v = [1.0,0.0] m/s_
-* Top left corner: _v = [0.0,0.0] m/s_
-* Top right corner: _v = [1.0,0.0] m/s_
-* Bottom left corner: _p = 0.0 Pa_
-
-The time step has been set to 0.1 seconds. Regarding the total time, 10 seconds has been proved to be enough to reach a stationary solution.
+The time step has been set to 0.1 seconds, while the total simulation time is 25.0 seconds.
 
 ## Results
 The problem stated above has been solved with a structured mesh with 200x200 divisions composed by linear triangular elements. The obtained velocity field as well as a centred vertical cross section, comparing the reference solution (solved with a 1024x1024 grid) against the obtained one, are shown below. 
