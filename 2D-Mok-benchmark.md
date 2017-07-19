@@ -1,8 +1,9 @@
 
-This is a 2D CFD simulation of the well known lid-driven cavity flow problem. The reference solution has been taken from  Marchi et. al. (2009), The following applications of Kratos are used:
-* MeshingApplication
-* ExternalSolversApplication 
+This is a 2D FSI simulation of the Mok benchmark test. It consists in a 2D convergent fluid channel that contains a flexible wall structure attached to its bottom wall. The main challenge of the test is that the densities of the fluid and the structure have similar order of magnitude, leading to a strongly coupled problem in where large interaction between the two fields appears. The reference solutions have been taken from  Mok (2001) and Valdés (2007). The following applications of Kratos are used:
+* ALEApplication
+* FSIApplication 
 * FluidDynamicsApplication
+* StructuralMechanicsApplication
 
 ## Case Specification
 A one meter square-shaped domain is considered. The fluid parameters are set such that the Reynolds number is 100, thus:
@@ -26,3 +27,5 @@ The problem stated above has been solved with a structured mesh with 200x200 div
 
 ## References
 D.P. Mok. Partitionierte Lösungsansätze in der Strukturdynamik und der Fluid−Struktur−Interaktion. PhD thesis: Institut für Baustatik, Universität Stuttgart, 2001. [https://www.ibb.uni-stuttgart.de/publikationen/fulltext_new/2001/mok_1-2001.pdf](https://www.ibb.uni-stuttgart.de/publikationen/fulltext_new/2001/mok_1-2001.pdf)
+
+G. Valdés. Nonlinear Analysis of Orthotropic Membrane and Shell Structures Including Fluid-Structure Interaction. PhD thesis: Universidad Politécnica de Cataluña, 2007. [http://www.tdx.cat/handle/10803/6866;jsessionid=C57E626E3B31269C5A968917A04B8723](http://www.tdx.cat/handle/10803/6866;jsessionid=C57E626E3B31269C5A968917A04B8723)
