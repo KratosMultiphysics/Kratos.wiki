@@ -30,9 +30,10 @@ On the other hand, a linear elastic plane stress constitutive law with unit thic
 The time step is 0.1 seconds, while the total simulation time is 25.0 seconds.
 
 ## Results
-The problem stated above has been solved with a structured mesh with 200x200 divisions composed by linear triangular elements. The obtained velocity field as well as a centred vertical cross section, comparing the reference solution (solved with a 1024x1024 grid) against the obtained one, are shown below. 
+The problem stated above has been solved with a structured mesh with 4x100 divisions composed by linear quadrilateral total Lagrangian elements in the structural domain. In the fluid domain, a mesh composed by around 7000 linear triangular elements has been used. The obtained velocity and pressure fields, together with the deformed geometry, are shown below. Besides, some comparisons with the reference solution are depicted as well. 
 
-![Obtained velocity field.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/velocity_field.png)
+![Obtained velocity field (t = 25.0).]()
+![Obtained pressure field (t = 25.0).]()
 ![Cross section at _x = 0.5_ solution.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/vx_vertical_cut_ref2.png)
 
 ## References
