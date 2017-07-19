@@ -32,9 +32,9 @@ The time step is 0.1 seconds, while the total simulation time is 25.0 seconds.
 ## Results
 The problem stated above has been solved with a structured mesh with 4x100 divisions composed by linear quadrilateral total Lagrangian elements in the structural domain. In the fluid domain, a mesh composed by around 7000 linear triangular elements has been used. The obtained velocity and pressure fields, together with the deformed geometry, are shown below. Besides, some comparisons with the reference solution are depicted as well. 
 
-![Obtained velocity field (t = 25.0).]()
-![Obtained pressure field (t = 25.0).]()
-![Cross section at _x = 0.5_ solution.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_cavity_flow_problem/vx_vertical_cut_ref2.png)
+![Obtained velocity field (t = 25.0).](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_mok_benchmark/Mok_velocity_field.png)
+![Obtained pressure field (t = 25.0).](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_mok_benchmark/Mok_pressure_field.png)
+![Cross section at _x = 0.5_ solution.]()
 
 ## References
 D.P. Mok. Partitionierte Lösungsansätze in der Strukturdynamik und der Fluid−Struktur−Interaktion. PhD thesis: Institut für Baustatik, Universität Stuttgart, 2001. [https://www.ibb.uni-stuttgart.de/publikationen/fulltext_new/2001/mok_1-2001.pdf](https://www.ibb.uni-stuttgart.de/publikationen/fulltext_new/2001/mok_1-2001.pdf)
