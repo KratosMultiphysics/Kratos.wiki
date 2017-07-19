@@ -27,7 +27,7 @@ On the other hand, a linear elastic plane stress constitutive law with unit thic
 * Kinematic viscosity (E):  2.30000E+06 _Pa_
 * Poisson ratio (&nu;): 0.45 
 
-The time step has been set to 0.1 seconds, while the total simulation time is 25.0 seconds.
+The time step is 0.1 seconds, while the total simulation time is 25.0 seconds.
 
 ## Results
 The problem stated above has been solved with a structured mesh with 200x200 divisions composed by linear triangular elements. The obtained velocity field as well as a centred vertical cross section, comparing the reference solution (solved with a 1024x1024 grid) against the obtained one, are shown below. 
