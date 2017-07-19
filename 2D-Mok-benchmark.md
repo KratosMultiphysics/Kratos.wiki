@@ -6,6 +6,12 @@ This is a 2D FSI simulation of the Mok benchmark test. It consists in a 2D conve
 * StructuralMechanicsApplication
 
 ## Case Specification
+The problem geometry is sketched in the image below. 
+
+![Mok benchmark geometry.]()
+
+
+
 A one meter square-shaped domain is considered. The fluid parameters are set such that the Reynolds number is 100, thus:
 * Density (&rho;): 1.0 _Kg/m<sup>3</sup>_
 * Kinematic viscosity (&nu;): 0.01 _m<sup>2</sup>/s_
