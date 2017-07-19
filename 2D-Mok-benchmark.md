@@ -24,7 +24,7 @@ A Newtonian constitutive law is considered in the fluid domain. The fluid charac
 
 On the other hand, a linear elastic plane stress constitutive law with unit thickness is considered in the structure domain. The structure characteristic parameters are
 * Density (&rho;): 1500 _Kg/m<sup>3</sup>_
-* Kinematic viscosity (E): 2.30000E+06 _Pa_
+* Kinematic viscosity (E):  2.30000E+06 _Pa_
 * Poisson ratio (&nu;): 0.45 
 
 The time step has been set to 0.1 seconds, while the total simulation time is 25.0 seconds.
