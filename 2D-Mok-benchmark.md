@@ -8,7 +8,7 @@ This is a 2D FSI simulation of the Mok benchmark test. It consists in a 2D conve
 ## Case Specification
 The problem geometry is sketched in the image below. 
 
-![Mok benchmark geometry.]()
+![Mok benchmark geometry.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_mok_benchmark/Mok_benchmark_geometry.png)
 
 
 
