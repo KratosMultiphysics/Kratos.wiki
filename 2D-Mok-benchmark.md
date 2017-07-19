@@ -12,7 +12,7 @@ The problem geometry as well as the boundary conditions are sketched below.
 
 
 
-A one meter square-shaped domain is considered. The fluid parameters are set such that the Reynolds number is 100, thus:
+The fluid parameters are set such that the Reynolds number is 100, thus:
 * Density (&rho;): 1.0 _Kg/m<sup>3</sup>_
 * Kinematic viscosity (&nu;): 0.01 _m<sup>2</sup>/s_
 
