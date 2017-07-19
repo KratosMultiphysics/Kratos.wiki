@@ -10,11 +10,20 @@ The problem geometry as well as the boundary conditions are sketched below.
 
 ![Mok benchmark geometry.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_mok_benchmark/Mok_benchmark_geometry.png)
 
+Regarding the inlet velocity, the next parabolic profile is imposed
 
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_mok_benchmark/Mok_inlet_formula_1.png)
 
-The fluid parameters are set such that the Reynolds number is 100, thus:
-* Density (&rho;): 1.0 _Kg/m<sup>3</sup>_
-* Kinematic viscosity (&nu;): 0.01 _m<sup>2</sup>/s_
+in where the time dependent reference velocity is defined as
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/2D_mok_benchmark/Mok_inlet_formula_2.png)
+
+A Newtonian constitutive law is considered in the fluid domain. The fluid parameters are:
+* Density (&rho;):  _Kg/m<sup>3</sup>_
+* Kinematic viscosity (&nu;):  _m<sup>2</sup>/s_
+
+On the other hand, a 
+
 
 The boundary conditions are:
 * Bottom, left and right boundaries: No-slip
