@@ -7,7 +7,7 @@
 
 ## Getting Started
 * Building Kratos
-    * [Linux Build][Linux-Build]
+    * [Linux Build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build)
     * [Windows Build][windowsinstall]
     * [MacOS Build][macosinstall]
 * [Getting Kratos binaries (via GiD)](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
