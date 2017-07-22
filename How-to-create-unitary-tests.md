@@ -750,7 +750,7 @@ from KratosMultiphysics import *
 
 Tester.SetVerbosity(Tester.Verbosity.TESTS_OUTPUTS) # Set the verbosity level
 
-Tester.RunAllTests() #Test all cases
+Tester.RunAllTestCases() #Test all cases
 
 Tester.RunTestSuite("Suite_name_here") #Test a whole suite
 
