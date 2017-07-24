@@ -12,7 +12,7 @@ TRI RESULTS
 The results of the test for the thin and thick quadrilateral Kratos shell elements are presented below.
 QUAD RESULTS
 
-Both graphs above indicate all Kratos triangular and quadrilateral shell agree with the reference solution. 
+Both graphs above indicate all Kratos triangular and quadrilateral shell elements agree with the reference solution. 
 
 ## References
 1. Ted Belytschko et al. “Stress projection for membrane and shear locking in shell finite elements”. In: Computer Methods in Applied Mechanics and Engineering 51.1-3 (1985), pp. 221–258.
