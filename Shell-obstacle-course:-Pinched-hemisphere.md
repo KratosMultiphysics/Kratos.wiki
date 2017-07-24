@@ -1,5 +1,5 @@
 ## Problem definition
-The pinched hemisphere test considers a hemispherical shell loaded with opposing point loads along it's equator. Isotropic material properties are as per the figure below. Due to symmetry only a quarter of the shell is modeled. 
+The linear static pinched hemisphere test considers a hemispherical shell loaded with opposing point loads along it's equator. Isotropic material properties are as per the figure below. Due to symmetry only a quarter of the shell is modeled. 
 
 SETUP IMAGE HERE
 
