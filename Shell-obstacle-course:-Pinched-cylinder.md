@@ -1,5 +1,5 @@
 ## Problem definition
-The pinched cylinder test considers a cylindrical shell fixed by rigid diaphragms at it's axial ends. The loading consists of two opposing compressive point loads at the center of the shell. Isotropic material properties are as per the figure below. Due to symmetry only an eighth of the shell is modeled. 
+The linear static pinched cylinder test considers a cylindrical shell fixed by rigid diaphragms at it's axial ends. The loading consists of two opposing compressive point loads at the center of the shell. Isotropic material properties are as per the figure below. Due to symmetry only an eighth of the shell is modeled. 
 
 SETUP IMAGE HERE
 
