@@ -5,11 +5,19 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 [2D Cavity flow problem](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Cavity-flow-problem)
 
 ## Computational Structural Mechanics
+
+### Linear static cases
+
 [Shell obstacle course: Scordelis-Lo roof](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Scordelis-Lo-roof)
 
 [Shell obstacle course: Pinched cylinder](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Pinched-cylinder)
 
 [Shell obstacle course: Pinched hemisphere](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Pinched-hemisphere)
+
+### Geometrically non-linear static cases
+
+[Hinged cyclindrical roof snapthrough](https://github.com/KratosMultiphysics/Kratos/wiki/Hinged-cylindrical-roof-snapthrough)
+
 
 ## Fluid-Structure Interaction
 [2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
