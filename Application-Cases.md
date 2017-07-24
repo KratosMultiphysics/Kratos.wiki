@@ -6,6 +6,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 ## Computational Structural Mechanics
 [Shell obstacle course: Scordelis-Lo roof](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Scordelis-Lo-roof)
+
 [Shell obstacle course: Pinched cylinder](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Pinched-cylinder)
 
 ## Fluid-Structure Interaction
