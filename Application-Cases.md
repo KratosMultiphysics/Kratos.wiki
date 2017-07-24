@@ -5,6 +5,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 [2D Cavity flow problem](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Cavity-flow-problem)
 
 ## Computational Structural Mechanics
+[Shell obstacle course: Scordelis-Lo roof](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Scordelis-Lo-roof)
 
 ## Fluid-Structure Interaction
 [2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
