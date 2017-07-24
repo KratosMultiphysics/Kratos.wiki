@@ -9,5 +9,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 [Shell obstacle course: Pinched cylinder](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Pinched-cylinder)
 
+[Shell obstacle course: Pinched hemisphere](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Pinched-hemisphere)
+
 ## Fluid-Structure Interaction
 [2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
