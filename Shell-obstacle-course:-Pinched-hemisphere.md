@@ -3,7 +3,7 @@ The pinched hemisphere test considers a hemispherical shell loaded with opposing
 
 SETUP IMAGE HERE
 
-The key result is the X-displacement along one of the point loads, denoted by "u" in the following diagram, for which the reference value is u_x =  0.0924 [2]. 
+The key result is the X-displacement along one of the point loads, denoted by "u" in the following diagram, for which the reference value is "u_x" =  0.0924 [2]. 
 
 ## Results
 The results of the test for the thin and thick triangle Kratos shell elements are presented below.
