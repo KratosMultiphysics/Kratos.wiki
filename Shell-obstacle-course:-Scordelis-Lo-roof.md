@@ -1,5 +1,5 @@
 ## Problem definition
-The Scordelis-Lo roof is a section of cylindrical shell fixed by rigid diaphragms at it's axial ends subject to a pseudo-gravity distributed load with a magnitude of 90. Isotropic material properties are as per the figure below. Due to symmetry, only a quarter of the shell is modeled. 
+The Scordelis-Lo roof is a section of cylindrical shell fixed by rigid diaphragms at it's axial ends subject to a pseudo-gravity distributed load of a magnitude 90. Isotropic material properties are as per the figure below. Due to symmetry, only a quarter of the shell is modeled. 
 
 SETUP IMAGE HERE
 
