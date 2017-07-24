@@ -1,17 +1,24 @@
 ## Problem definition
 The linear static Scordelis-Lo roof test considers a section of cylindrical shell fixed by rigid diaphragms at it's axial ends subject to a pseudo-gravity distributed load of a magnitude 90. Isotropic material properties are as per the figure below. Due to symmetry, only a quarter of the shell is modeled. 
 
-SETUP IMAGE HERE
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shell_obstacle_course_scordelis_lo_roof/scordelis_lo_problem_setup.PNG" width="600">
+
+_Problem definition [2]_
 
 The key result is the vertical displacement of the lateral side at the midpoint, denoted by "u_z" in the diagram above, for which the reference value is "u_z" = 0.3024 [2].
 
-
 ## Results
 The results of the test for the thin and thick triangle Kratos shell elements are presented below.
-TRI RESULTS
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shell_obstacle_course_scordelis_lo_roof/scordelis_structured_tri_results_kratos.png" width="600">
+
+_Scordelis-Lo roof results: triangle elements_
 
 The results of the test for the thin and thick quadrilateral Kratos shell elements are presented below.
-QUAD RESULTS
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shell_obstacle_course_scordelis_lo_roof/scordelis_structured_quad_results_kratos.png" width="600">
+
+_Scordelis-Lo roof results: quadrilateral elements_
 
 Both graphs above indicate all Kratos triangular and quadrilateral shell elements agree with the reference solution. 
 
