@@ -17,7 +17,7 @@ In order to use the Application, the following steps have to be performed:
 * [Initializing the mapper][initializing_link]
 * [Mapping][mapping_link]
 
-And [example][example_link] is provided at the end of this page.
+An [example][example_link] is provided at the end of this page.
 
 [compilation_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes#compiling
 [json_setting_link]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes#settings-in-the-json-file
@@ -32,23 +32,27 @@ To compile the MappingApplication, set the `MAPPING_APPLICATION` flag by adding 
 ## Settings in the JSON file
 The settings for a mapper are saved under `mapper_settings` in a list.
 ### Basic Usage
-The following settings are MANDATORY for a mapper:
+The following setting is MANDATORY for a mapper:
 * **mapper_type** _[string]_ Name of the mapper (Currently available options: `NearestNeighbor` and `NearestElement`)
+
+### Extended Settings
+You can use the main ModelPart or a SubModelPart to build the Mapper. If you want to use a SubModelPart, use one of the following settings. If you don't specify **interface_submodel_part***, the main Modelpart is used.
 * **interface_submodel_part_origin** _[string]_ Name of the interface submodelpart in the origin modelpart
 * **interface_submodel_part_destination** _[string]_ Name of the interface submodelpart in the destination modelpart
+* **echo_level** _[integer]_ specifies how much information the mapper prints (Description can also be found in the class description of the MapperCommunicator)
+0. Mute every output
+1. Print Timing Information
+2. Warnings are printed
+3. Basic Information, recommended for standard debugging
+4. Very detailed output (recommended for developing only)
 
 ### Extended functionalities
 These settings are for advanced users. It is recommended to not interfere with the search parameters.
-* **echo_level** _[integer]_ specifies how much information the mapper prints
-0. no output is printed
-1. timing information is printed
-2. warnings and basic output
-3. very detailed output 
 * **search_radius** _[double]_ (default: automatic computation) search radius for the neighbor search
 * **search_iterations** _[double]_ (default: 3) number of search iterations for the neighbor search, usually not needed
 * **approximation_tolerance** _[double]_ needed for element-based mapper if the the projection fails
 
-The default values are saved in the `m_default_settings` in the _MapperFactory_
+The default values are saved in the `m_default_settings` in the _MapperCommunicator_
 
 ## Importing
 Import the Application by using:
@@ -57,8 +61,8 @@ import KratosMultiphysics.MappingApplication as KratosMapping
 ~~~
 
 ## Initializing the mapper
-The mapper takes the full model parts of origin and destination as well as some parameters from
-a JSON file as input.
+The mapper takes the main _ModelPart_ of origin and destination as well as some parameters from
+a JSON file as input (if you want to use a _SubModelPart_, take a look at the [JSON file][json_setting_link] ).
 
 ~~~py
 mapper = KratosMapping.MapperFactory(model_part_origin, 
@@ -94,12 +98,10 @@ i.e. ``(ADD_VALUES | SWAP_SIGN)``
 "mapper_settings": [
 		{
 		"mapper_type": "NearestNeighbor",
-		"interface_submodel_part_origin": "Interface_Fluid",
-		"interface_submodel_part_destination": "Interface_Structure"
+		"interface_submodel_part_origin": "Interface_Fluid"
 		},
 		{
 		"mapper_type": "NearestElement",
-		"interface_submodel_part_origin": "SubModelPart_Interface_1",
 		"interface_submodel_part_destination": "SubModelPart_Interface_2",
 		"search_radius" : 1.34,
 		"search_iterations" : 10,
@@ -109,6 +111,8 @@ i.e. ``(ADD_VALUES | SWAP_SIGN)``
 	]
 }
 ~~~
+In this example, the first mapper uses a _SubModelPart_ (with name "Interface_Fluid") for the origin side, whereas the main _ModelPart_ is used for the destination.
+The second mapper uses the main _Modelpart_ for the origin and a _SubModelpart_ (with name "SubModelPart_Interface_2") for the destination.
 
 **Usage in MainKratos.py**
 ~~~py
