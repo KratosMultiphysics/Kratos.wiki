@@ -1,11 +1,11 @@
 ## Problem definition
-As the effect of bending on the shorting of the beam element is not included in the underlying co-rotational beam theory, the following example shows, how this effect can be modeled with the help of multiple beam elements. For that purpose the following shallow angled beam is investigated:
+To demonstrate the ability of the co-rotational beam element to handle very large deformation a cantilever with L = 2.00 and a linearly increased transverse load is investigated:
 
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/shallowbeamSystem.JPG" width="500">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Non_linear_cantilever_beam/beamnonlinearcantileverSys.jpg" width="500">
 
 _Statical System [1]_
 
-With L = 10, h = 0.24, E = 210E09, ν = 0.30, A = 0.01 and Iz=Iy=IT = 3.34E-05. Whereas the load F is linearly increased.
+With E = 210E09, ν = 0.30, A = 0.01 and Iz=Iy=IT = 3.34E-05. Whereas the load F is linearly increased.
 
 ## Results
 
