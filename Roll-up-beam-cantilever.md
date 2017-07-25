@@ -1,11 +1,9 @@
 ## Problem definition
-The problem considered is the static geometrically non-linear pull-out of an open cylinder with a load P = 40,000. The geometry of the cylinder is defined by: L= 10.35, R = 4.953 and h = 0.094, while the isotropic linear elastic material is characterized by E = 10.5E6 and ν = 0.3125. 
+To show the ability of the co-rotational beam element to handle large rotations the following example describes a roll up beam structure. For that purpose a cantilever of the length L = 1.00 is loaded with a linearly increased z-moment at its tip. The structure is discretized with 100 elements, E = 210E9, ν = 0.30, A = 0.01 and Iz=Iy=IT = 0.00001.
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Roll_up_beam_cantilever/RollUpSystem.JPG" width="600">
 
-_Problem definition [1]_
-
-The key displacement is the vertical deformation u_z at the point of load application as illustrated in the figure above, with the reference equilibrium path according to [1] included in the results below. 
+_Statical System_
 
 ## Results
 The following deformation (exaggerated) animation of the Kratos thin quad element (mesh = 192 elements) is provided for context.
