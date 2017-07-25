@@ -30,5 +30,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 [Non linear cantilever beam](https://github.com/KratosMultiphysics/Kratos/wiki/Non-linear-cantilever-beam)
 
+[Two bar truss - snap through](https://github.com/KratosMultiphysics/Kratos/wiki/Two-bar-truss---snap-through)
+
 ## Fluid-Structure Interaction
 [2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
