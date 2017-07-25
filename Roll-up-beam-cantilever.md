@@ -1,7 +1,7 @@
 ## Problem definition
 The problem considered is the static geometrically non-linear pull-out of an open cylinder with a load P = 40,000. The geometry of the cylinder is defined by: L= 10.35, R = 4.953 and h = 0.094, while the isotropic linear elastic material is characterized by E = 10.5E6 and ν = 0.3125. 
 
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Open_cylinder_pullout/open_cylinder_pullout_setup.png" width="600">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Roll_up_beam_cantilever/RollUpSystem.JPG" width="600">
 
 _Problem definition [1]_
 
