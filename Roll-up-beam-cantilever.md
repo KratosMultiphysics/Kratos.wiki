@@ -10,7 +10,7 @@ The key displacement is the vertical deformation u_z at the point of load applic
 ## Results
 The following deformation (exaggerated) animation of the Kratos thin quad element (mesh = 192 elements) is provided for context.
 
-![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Open_cylinder_pullout/open_cylinder_pullout_animation.gif)
+![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Roll_up_beam_cantilever/rollup.gif)
 
 _Open cylinder pullout: Deformation of Kratos thick quad element_
 
