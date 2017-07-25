@@ -24,7 +24,7 @@ The results of the test for the thin quadrilateral and thick triangle Kratos she
 
 _Hinged cylindrical roof snapthrough results: thin quadrilateral and thick triangle elements_
 
-The grpah above indicate the thick triangular and thin quadrilateral Kratos shell elements agree with the reference solution. 
+The graph above indicate the thick triangular and thin quadrilateral Kratos shell elements agree with the reference solution. 
 
 ## References
 1. K.Y. Sze, X.H. Liu, and S.H. Lo. “Popular benchmark problems for geometric nonlinear analysis of shells”. In: Finite Elements in Analysis and Design 40.11 (2004), pp. 1551 –1569.
