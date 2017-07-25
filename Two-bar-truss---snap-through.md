@@ -12,6 +12,7 @@ With E = 210E09 and A = 0.01.
 Two different approaches can be used to analyze the structure.
 
 By incrementally increasing the load and solving for the residual to be zero the first limit point can be found:
+
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Non_linear_truss_snap_through/LoadCont.PNG" width="500">
 
 _Non-linear snap through: Load-control_
