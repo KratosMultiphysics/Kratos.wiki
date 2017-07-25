@@ -8,7 +8,7 @@ _Problem definition [1]_
 The key result is the vertical point displacement under the point load P in the diagram above, for which the reference equilibrium path according to [1] is plot in the results below. 
 
 ## Results
-The following deformation (6.7x scale) animation of the Kratos thick quad element (mesh = 256 elements) is provided for context.
+The following deformation (exaggerated) animation of the Kratos thick quad element (mesh = 256 elements) is provided for context.
 
 ![Hinged roof snapthrough animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Hinged_cylindrical_roof_snapthrough/hinged_cylindrical_roof_deformation.gif)
 
