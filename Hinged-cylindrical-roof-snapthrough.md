@@ -18,13 +18,13 @@ The results of the test for the thin and thick triangle Kratos shell elements (m
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Hinged_cylindrical_roof_snapthrough/Load_displacement_curve_hinged_cylindrical_roof_tri.png" width="600">
 
-_Hinged cylindrical roof snapthrough: results: triangle elements_
+_Hinged cylindrical roof snapthrough results: triangle elements_
 
 The results of the test for the thin and thick quadrilateral Kratos shell elements (mesh  = 256 elements) are presented below.
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Hinged_cylindrical_roof_snapthrough/Load_displacement_curve_hinged_cylindrical_roof_quads.png" width="600">
 
-_Hinged cylindrical roof snapthrough: results: quadrilateral elements_
+_Hinged cylindrical roof snapthrough results: quadrilateral elements_
 
 Both graphs above indicate all Kratos triangular and quadrilateral shell elements agree with the reference solution. 
 
