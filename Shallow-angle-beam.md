@@ -9,9 +9,11 @@ With L = 10, h = 0.24, E = 210E09, ν = 0.30, A = 0.01 and Iz=Iy=IT = 3.34E-05. 
 
 ## Results
 
+The following deformation (exaggerated) animation of the Kratos is provided for context:
+
 ![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/shallowAngleBeam.gif)
 
-The result of the simulation is given in the following graph, where both the axes are scaled:
+The results of the simulation are given in the following graph, where both the axes are scaled:
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/ShallowAngledBeamResult.PNG" width="500">
 
