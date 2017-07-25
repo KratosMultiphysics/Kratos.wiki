@@ -7,7 +7,7 @@ _Statical System [1]_
 
 ## Results
 
-The beam will form one total circal as soon as the curvature is κ = 1/R = 2π/L = 6.289 and therefore the z-moment equals M_z = κ*EI = 1.32E7.
+The beam will form one total circal as soon as the curvature is κ = 1/R = 2π/L = 6.283 and therefore the z-moment equals M_z = κ*EI = 1.32E7.
 
 ![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Roll_up_beam_cantilever/rollup.gif)
 
