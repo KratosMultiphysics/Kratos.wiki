@@ -5,7 +5,7 @@ As the effect of bending on the shorting of the beam is not included in the unde
 
 _Statical System [1]_
 
-
+With 
 
 ## Results
 
@@ -17,4 +17,4 @@ _Roll-up beam struture: Z-Moment_
 
 ## References
 1. Steen Krenk. Non-linear modeling and analysis of solids and structures. Cambridge
-Univ. Press, 2009., pp. 114-115.
+Univ. Press, 2009., pp. 116-117.
