@@ -18,7 +18,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 ### Geometrically non-linear static cases
 
-[Hinged cyclindrical roof snapthrough](https://github.com/KratosMultiphysics/Kratos/wiki/Hinged-cylindrical-roof-snapthrough)
+[Hinged cylindrical roof snapthrough](https://github.com/KratosMultiphysics/Kratos/wiki/Hinged-cylindrical-roof-snapthrough)
 
 [Open cylinder pull-out](https://github.com/KratosMultiphysics/Kratos/wiki/Open-cylinder-pull-out)
 
