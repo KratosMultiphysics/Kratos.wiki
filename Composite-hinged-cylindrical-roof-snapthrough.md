@@ -22,7 +22,7 @@ The results of the test for the thin quadrilateral and thick triangle Kratos she
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Composite_hinged_cylindrical_roof_snapthrough/Load_displacement_curve_composite_hinged_cylindrical_roof.png" width="600">
 
-_Hinged cylindrical roof snapthrough results: thin quadrilateral and thick triangle elements_
+_Composite hinged cylindrical roof snapthrough results: thin quadrilateral and thick triangle elements_
 
 The graph above indicate the thick triangular and thin quadrilateral Kratos shell elements agree with the reference solution. 
 
