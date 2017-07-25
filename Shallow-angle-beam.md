@@ -13,7 +13,7 @@ The following deformation (exaggerated) animation of the Kratos is provided for 
 
 ![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/shallowAngleBeam.gif)
 
-The results of the simulation are given in the following graph, where both the axes are scaled:
+The results of the vertical deformation of the middle node are given in the following graph, where both the axes are scaled:
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/ShallowAngledBeamResult.PNG" width="500">
 
