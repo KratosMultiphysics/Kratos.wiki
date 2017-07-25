@@ -22,5 +22,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 [Open cylinder pull-out](https://github.com/KratosMultiphysics/Kratos/wiki/Open-cylinder-pull-out)
 
+[Composite hinged cyclindrical roof snapthrough](https://github.com/KratosMultiphysics/Kratos/wiki/Composite-hinged-cylindrical-roof-snapthrough)
+
 ## Fluid-Structure Interaction
 [2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
