@@ -14,6 +14,8 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 [Shell obstacle course: Pinched hemisphere](https://github.com/KratosMultiphysics/Kratos/wiki/Shell-obstacle-course:-Pinched-hemisphere)
 
+[Composite clamped cylinder](https://github.com/KratosMultiphysics/Kratos/wiki/Composite-clamped-cylinder)
+
 ### Geometrically non-linear static cases
 
 [Hinged cyclindrical roof snapthrough](https://github.com/KratosMultiphysics/Kratos/wiki/Hinged-cylindrical-roof-snapthrough)
