@@ -24,5 +24,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 [Composite hinged cylindrical roof snapthrough](https://github.com/KratosMultiphysics/Kratos/wiki/Composite-hinged-cylindrical-roof-snapthrough)
 
+[Roll up beam cantilever](https://github.com/KratosMultiphysics/Kratos/wiki/Roll-up-beam-cantilever)
+
 ## Fluid-Structure Interaction
 [2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
