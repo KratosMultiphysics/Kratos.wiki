@@ -12,6 +12,8 @@ The following Z-displacement contour of the Kratos thin quad element (mesh = 384
 
 ![Pinched cylinder displacement contour.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shell_obstacle_course_pinched_cylinder/pinched_cylinder_disp_contour_384elements.png)
 
+_Pinched cylinder results: Z-displacement contour of Kratos thin quad element_
+
 The results of the test for the thin and thick triangle Kratos shell elements are presented below.
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shell_obstacle_course_pinched_cylinder/pinched_cyl_structured_tri_results.png" width="600">
