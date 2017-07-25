@@ -3,28 +3,16 @@ To show the ability of the co-rotational beam element to handle large rotations 
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Roll_up_beam_cantilever/RollUpSystem.JPG" width="500">
 
-_Statical System_
+_Statical System [1]_
 
 ## Results
-The following deformation (exaggerated) animation of the Kratos thin quad element (mesh = 192 elements) is provided for context.
+
+The beam will form one total circal as soon as the curvature is κ = 1/R = 2π/L = 6.289 and therefore the z-moment equals M_z = κ*EI = 1.32E7.
 
 ![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Roll_up_beam_cantilever/rollup.gif)
 
-_Open cylinder pullout: Deformation of Kratos thick quad element_
-
-The results of the test for the thin and thick triangle Kratos shell elements (mesh = 3000 elements) are presented below.
-
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Open_cylinder_pullout/Load_displacement_curve_open_cylinder_pullout_tri.png" width="600">
-
-_Open cylinder pullout results: triangle elements_
-
-The results of the test for the thin and thick quadrilateral Kratos shell elements (mesh = 192 elements) are presented below.
-
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Open_cylinder_pullout/Load_displacement_curve_open_cylinder_pullout_quad.png" width="600">
-
-_Open cylinder pullout results: quadrilateral elements_
-
-Both graphs above indicate all Kratos triangular and quadrilateral shell elements agree with the reference solution. 
+_Roll-up beam struture: Z-Moment_
 
 ## References
-1. K.Y. Sze, X.H. Liu, and S.H. Lo. “Popular benchmark problems for geometric nonlinear analysis of shells”. In: Finite Elements in Analysis and Design 40.11 (2004), pp. 1551 –1569.
+1. Steen Krenk. Non-linear modeling and analysis of solids and structures. Cambridge
+Univ. Press, 2009., pp. 114-115.
