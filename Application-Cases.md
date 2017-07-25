@@ -28,5 +28,7 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 
 [Shallow angle beam](https://github.com/KratosMultiphysics/Kratos/wiki/Shallow-angle-beam)
 
+[Non linear cantilever](https://github.com/KratosMultiphysics/Kratos/wiki/Non-linear-cantilever-beam)
+
 ## Fluid-Structure Interaction
 [2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
