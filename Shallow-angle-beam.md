@@ -5,13 +5,16 @@ As the effect of bending on the shorting of the beam is not included in the unde
 
 _Statical System [1]_
 
-With 
+With L = 10, h = 0.24, E = 210E09, ν = 0.30, A = 0.01 and Iz=Iy=IT = 3.34E-05. Whereas the load F is linearly increased.
 
 ## Results
 
-The beam will form one total circal as soon as the curvature is κ = 1/R = 2π/L = 6.283 and therefore the z-moment equals M_z = κ*EI_z = 1.32E7.
+![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/shallowAngleBeam.gif)
 
-![Open cylinder pullout animation](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Roll_up_beam_cantilever/rollup.gif)
+The result of the simulation is given in the following graph, where both the axes are scaled:
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/ShallowAngledBeamResult.PNG" width="500">
+
 
 _Roll-up beam struture: Z-Moment_
 
