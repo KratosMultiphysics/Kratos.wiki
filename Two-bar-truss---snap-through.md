@@ -2,6 +2,7 @@
 To demonstrate the ability of the non-linear truss element to describe geometric non-linearities the following symmetry of a two bar truss is investigated:
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Non_linear_truss_snap_through/symmetryTrussSystem.jpg" width="300">
+
 _Statical System [1]_
 
 With E = 210E09 and A = 0.01.
