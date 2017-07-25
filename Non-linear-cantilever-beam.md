@@ -24,7 +24,14 @@ _Non-linear cantilever: Horizontal displacement (20 elements)_
 _Non-linear cantilever: z-rotation (20 elements)_
 
 
+A convergence study is done with respect to the horizontal dispalcement:
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Non_linear_cantilever_beam/uConverg.PNG" width="500">
+
+_Non-linear cantilever: Convergence study - horizontal displacement_
+
+
 
 ## References
 1. Steen Krenk. Non-linear modeling and analysis of solids and structures. Cambridge
-Univ. Press, 2009., pp. 116-117.
+Univ. Press, 2009., pp. 115-116.
