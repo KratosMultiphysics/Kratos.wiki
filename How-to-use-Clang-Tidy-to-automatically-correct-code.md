@@ -66,11 +66,17 @@ struct Derived : public Base  {
  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON                                                       \
  ~~~
  
- This will create a file named `compile_commands.json` that we will use with the following python script from the [LLVM project]( https://raw.githubusercontent.com/llvm-mirror/clang-tools-extra/master/clang-tidy/tool/run-clang-tidy.py)).
+ This will create a file named `compile_commands.json` that we will use with the following python script from the [LLVM project]( https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Resources_files/Clang-tidy%20modernize/run-clang-tidy.py)).
  
  Once we have the script and the json file we can check and fix the whole project by the following way:
  
  ~~~sh
  run-clang-tidy.py -header-filter='.*' -checks='-*,modernize-use-override' -fix
+ ~~~
+
+You can run simmultaneously all the possible modernize commands using the following [shell script]( https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Resources_files/Clang-tidy%20modernize/modernize.sh)).
+
+ ~~~sh
+sh modernize.sh
  ~~~
  
