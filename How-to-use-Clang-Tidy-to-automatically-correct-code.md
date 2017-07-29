@@ -74,7 +74,7 @@ struct Derived : public Base  {
  run-clang-tidy.py -header-filter='.*' -checks='-*,modernize-use-override' -fix
  ~~~
 
-You can run simmultaneously all the possible modernize commands using the following [shell script]( https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Resources_files/Clang-tidy%20modernize/modernize.sh)).
+You can run simmultaneously all the possible modernize commands using the following [shell script]( https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Resources_files/Clang-tidy%20modernize/modernize.sh).
 
  ~~~sh
 sh modernize.sh
