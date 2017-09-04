@@ -47,7 +47,7 @@
 * [How to do Mapping between nonmatching meshes][mapping]
 * [How to use Clang-Tidy to automatically correct code][tidyclang]
 * [How to use the Constitutive Law class][constitutive_law]
-* [How to do use Serialization][serialization]
+* [How to use Serialization][serialization]
 
 **Utilities**
 * [MMG mesh utility][mmgutility]
