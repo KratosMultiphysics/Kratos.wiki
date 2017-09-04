@@ -47,6 +47,7 @@
 * [How to do Mapping between nonmatching meshes][mapping]
 * [How to use Clang-Tidy to automatically correct code][tidyclang]
 * [How to use the Constitutive Law class][constitutive_law]
+* [How to do use Serialization][serialization]
 
 **Utilities**
 * [MMG mesh utility][mmgutility]
@@ -83,3 +84,4 @@
 [tidyclang]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Clang-Tidy-to-automatically-correct-code
 [constitutive_law]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-Constitutive-Law-class
 [adjoint_api]: https://github.com/KratosMultiphysics/Kratos/wiki/Adjoint-API
+[serialization]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization
