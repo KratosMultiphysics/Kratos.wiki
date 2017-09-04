@@ -8,11 +8,11 @@ The serialization consists of storing the state of an object into a storage form
 * [Debugging][debugging]
 * [Examples][examples]
 
-[preparing]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#overview
-[non-poly]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#nodal-database
-[poly]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#historical-database
-[debugging]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#non-historical-database
-[examples]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase#elemental-database
+[preparing]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization#preparing-a-class-for-serialization
+[non-poly]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization#serialization-of-a-non-polymorphic-class
+[poly]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization#serialization-of-a-polymorphic-class
+[debugging]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization#debugging
+[examples]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization#examples
 
 # Preparing a Class for Serialization
 
