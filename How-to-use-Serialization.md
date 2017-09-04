@@ -114,7 +114,7 @@ The following steps are necessary in order to prepare a class for serialization:
 </pre>
 
 # Serialization of a Non-polymorphic Class
-A non-polymorphic class is the one which is not belong to any inheritance. In other word it means a class which is not derived from other classes and is not the base for the other classes. Making the non-polymorphic classes consist in following steps: 
+A non-polymorphic class is a class that does not belong to any inheritance. In other words it means a class that is not derived from other classes and is not the base for other classes. Making non-polymorphic classes serializable  consists in the following steps: 
 * The first step is adding the serialization save and load methods as follow:
 <pre>
      ///@}
@@ -141,13 +141,13 @@ A non-polymorphic class is the one which is not belong to any inheritance. In ot
      ///@{
 </pre>
 
-* Now the class is ready for adding the serialization statements in order to serialize its data. There are two overloaded methods of Serializer which in charge of saving and loading the internal data of the class:
+* Now the class is ready for adding the serialization statements in order to serialize its data. There are two overloaded methods of Serializer which are in charge of saving and loading the internal data of the class:
 <pre>
  Serializer::save(std::string rTag, TDataType const& Data) const
  
  Serializer::load(std::string rTag, TDataType& Data)
 </pre>
-Where the Tag string is the tag given to the save or loaded data. This tag is only for text format and debugging purpose, and actually won't be written in binary format buffers and files. Here is an example of using these methods in a class with two member variables: 
+Where the Tag string is the tag given to the saved or loaded data. This tag is only for text format and debugging purpose, and actually won't be written in binary format buffers and files. Here is an example of using these methods in a class with two member variables: 
 <pre>
      ///@} 
      ///@name Member Variables 
@@ -191,7 +191,7 @@ It is **VERY IMPORTANT** to have the **SAME SEQUENCE** of variables in the save 
 ___
 
 # Serialization of a Polymorphic Class
-Serializing of a polymorphic class is similar to the non-polymorphic one with following two additional steps:
+Serializing of a polymorphic class is similar to the non-polymorphic one with the following two additional steps:
 
 ___
 ### WARNING. Please note that:
@@ -233,7 +233,7 @@ This is equivalent to write:
        Serializer::Register("TotalLagrangian", mTotalLagrangian);
 </pre>
 
-The above form can be used to register other polymorphic classes in Kratos if is necessary. 
+The above form can be used to register other polymorphic classes in Kratos if necessary. 
 
 # Debugging
 There is a trace option which helps debugging the serialization. The tracing option can be passed as an additional parameter to the constructor. Here is an example: 
@@ -242,8 +242,8 @@ serializer = Serializer("filename", SERIALIZER_TRACE_ERROR)
 </pre>
 
 The three options are:
-* **SERIALIZER_NO_TRACE** which disables the tracing. This is the default option and won't write any additional information to restart file to minimize the size of the file. 
-* **SERIALIZER_TRACE_ERROR** Which enables the tracing but only reports the errors. It will write the tags given in time of saving to the restart file and then in time of loading checks if the written one coincides with expected one. In case of error it will report it as follow: 
+* **SERIALIZER_NO_TRACE** disables the tracing. This is the default option and won't write any additional information to the restart file in order to minimize the size of the file. 
+* **SERIALIZER_TRACE_ERROR** enables the tracing but only reports the errors. It will write the tags given in time of saving to the restart file and then in time of loading checks if the written one coincides with expected one. In case of error it will report it as follow: 
 <pre>
  File "cantilever3dstatic.py", line 96, in <module>
    serializer.Load("StructureModelPart", loaded_model_part);
@@ -254,7 +254,7 @@ with subject    :  In ine 386 the trace tag is not the expected one:
    Tag given : Variables List
 </pre>
 
-* **SERIALIZER_TRACE_ALL** also enables the tracing and saves tags to check them in loading. The only difference with **SERIALIZER_TRACE_ERROR** is the additional messages which remarks the tags correctly loaded. VERY VERBOSE!!
+* **SERIALIZER_TRACE_ALL** also enables the tracing and saves tags to check them in loading. The only difference with **SERIALIZER_TRACE_ERROR** is the additional messages which remark the tags correctly loaded. VERY VERBOSE!!
 
 # Examples
 As an example we serialize the Isotropic3D class which is derived from ConstitutiveLaw: 
@@ -296,7 +296,7 @@ As an example we serialize the Isotropic3D class which is derived from Constitut
     }; // Class Isotropic3D
 </pre>
 
-Now we add the serialization comment block and make Serialzer the friend of this class:
+Now we add the serialization comment block and make Serializer a friend of this class:
 <pre>
   class Isotropic3D : public ConstitutiveLaw
    {
@@ -340,7 +340,7 @@ Now we add the serialization comment block and make Serialzer the friend of this
     }; // Class Isotropic3D
 </pre>
 
-Then add the save and load methods with serializing base classes 
+Then add the save and load methods with serializing the base classes 
 <pre>
   class Isotropic3D : public ConstitutiveLaw
    {
