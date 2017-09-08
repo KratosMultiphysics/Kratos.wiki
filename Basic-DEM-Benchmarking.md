@@ -46,5 +46,5 @@ The diagram shows the effect of different restitution coefficients on the dampin
 
 If total energy of the system is conserved, the restitution coefficient and the damping ratio values should be identical.
 
-_References: _
+_References:_
 Y.C.Chung, J.Y.Ooi. Benchmark tests for verifying discrete element modelling codes at particle impact level (2011).
