@@ -43,8 +43,9 @@ _Results_
 
 ![bench4](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark4_graph1_66.png)
 
-![bench4]
-(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark4_graph2_66.png)
+
+![bench4b](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark4_graph2_66.png)
+
 
 ### Benchmark 5: Oblique impact of a sphere with a rigid plane with constant normal velocity and different angular velocities
 The diagram shows the final linear and angular velocities of the sphere.
