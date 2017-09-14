@@ -8,7 +8,6 @@ The velocity after the impact depends on the coefficient of restitution value. F
 
 _Results_
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png" width="600">
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png">
 
 ![bench1](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png)
 
