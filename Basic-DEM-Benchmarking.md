@@ -42,6 +42,7 @@ The diagram shows the tangential restitution coefficient, final angular velocity
 _Results_
 
 ![bench4](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark4_graph1_66.png)
+
 ![bench4]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark4_graph2_66.png)
 
