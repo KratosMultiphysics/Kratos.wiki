@@ -54,6 +54,8 @@ The diagram shows the final linear and angular velocities of the sphere.
 
 _Results_
 
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark5_graph1_66.png">
+
 ![]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark5_graph1_66.png)
 
@@ -64,6 +66,8 @@ The diagram shows the final linear and angular velocities of the sphere.
 ![bench6](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_66.png)
 
 _Results_
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_graph1_66.png">
 
 ![]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_graph1_66.png)
@@ -78,6 +82,8 @@ By symmetry, the tangential final velocity of both spheres should be zero. Addit
 
 _Results_
 
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark7_graph1_66.png">
+
 ![]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark7_graph1_66.png)
 
@@ -91,6 +97,8 @@ In this case, it is interesting to note that, the bigger and/or denser the secon
 
 _Results_
 
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark8_graph1_66.png">
+
 ![]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark8_graph1_66.png)
 
@@ -103,6 +111,8 @@ The diagram shows the effect of different restitution coefficients on the dampin
 If total energy of the system is conserved, the restitution coefficient and the damping ratio values should be identical.
 
 _Results_
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark9_graph1_66.png">
 
 ![]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark9_graph1_66.png)
