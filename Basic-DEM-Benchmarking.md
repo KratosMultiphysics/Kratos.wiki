@@ -7,9 +7,10 @@ The diagram shows the time evolution of the elastic contact force between two id
 The velocity after the impact depends on the coefficient of restitution value. For COR=1 the module of the initial and final velocities should be the same. Furthermore, velocities should be equal for both spheres.
 
 _Results_
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png" width="600">
-
 ![bench1](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png)
+
+
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark_1.png" width="600">
 
 ### Benchmark 2: Elastic normal impact of a sphere against a rigid wall
 The diagram shows the time evolution of the elastic contact force between a discrete element and a finite element.
