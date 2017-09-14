@@ -54,7 +54,7 @@ The diagram shows the final linear and angular velocities of the sphere.
 
 _Results_
 
-![bench5]
+![bench5b]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark5_graph1_66.png)
 
 
@@ -65,7 +65,7 @@ The diagram shows the final linear and angular velocities of the sphere.
 
 _Results_
 
-![bench5]
+![bench6b]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_graph1_66.png)
 
 
@@ -78,7 +78,7 @@ By symmetry, the tangential final velocity of both spheres should be zero. Addit
 
 _Results_
 
-![bench7]
+![bench7b]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark7_graph1_66.png)
 
 
@@ -91,7 +91,7 @@ In this case, it is interesting to note that, the bigger and/or denser the secon
 
 _Results_
 
-![bench8]
+![bench8b]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark8_graph1_66.png)
 
 
@@ -104,7 +104,7 @@ If total energy of the system is conserved, the restitution coefficient and the 
 
 _Results_
 
-![bench9]
+![bench9b]
 (https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark9_graph1_66.png)
 
 
