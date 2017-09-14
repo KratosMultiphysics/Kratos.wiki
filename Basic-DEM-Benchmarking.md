@@ -50,7 +50,7 @@ _Results_
 ### Benchmark 5: Oblique impact of a sphere with a rigid plane with constant normal velocity and different angular velocities
 The diagram shows the final linear and angular velocities of the sphere.
 
-![bench5](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png)
+![bench5](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark5_66.png)
 
 _Results_
 
@@ -61,28 +61,52 @@ _Results_
 ### Benchmark 6: Oblique impact of a sphere with a rigid plane with constant normal velocity and different angular velocities
 The diagram shows the final linear and angular velocities of the sphere.
 
-![bench6](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png)
+![bench6](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_66.png)
+
+_Results_
+
+![bench5]
+(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_graph1_66.png)
+
 
 ### Benchmark 7: Impact of two identical spheres with a constant normal velocity and different angular velocities
 The diagram shows the final linear and angular velocities of both spheres.
 
-![bench7](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png)
+![bench7](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark7_66.png)
 
 By symmetry, the tangential final velocity of both spheres should be zero. Additionally, for a coefficient of restitution of 1, there should be no changes in the modules of both linear and angular velocities and their values should conserve symmetry.
+
+_Results_
+
+![bench7]
+(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark7_graph1_66.png)
+
 
 ### Benchmark 8: Impact of two differently sized spheres with a constant normal velocity and variable angular velocities
 The diagram shows the final linear and angular velocities of both spheres.
 
-![bench8](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png)
+![bench8](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark8_66.png)
 
 In this case, it is interesting to note that, the bigger and/or denser the second sphere is, the more this test resembles the sphere versus wall simulation.
+
+_Results_
+
+![bench8]
+(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark8_graph1_66.png)
+
 
 ### Benchmark 9: Impact of two identical spheres with a constant normal velocity and different coefficients of restitution
 The diagram shows the effect of different restitution coefficients on the damping ratio.
 
-![bench9](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark1_1.png)
+![bench9](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark9_66.png)
 
 If total energy of the system is conserved, the restitution coefficient and the damping ratio values should be identical.
+
+_Results_
+
+![bench9]
+(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark9_graph1_66.png)
+
 
 _References:_
 Y.C.Chung, J.Y.Ooi. Benchmark tests for verifying discrete element modelling codes at particle impact level (2011).
