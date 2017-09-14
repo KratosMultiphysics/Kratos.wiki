@@ -56,9 +56,6 @@ _Results_
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark5_graph1_66.png">
 
-![]
-(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark5_graph1_66.png)
-
 
 ### Benchmark 6: Oblique impact of a sphere with a rigid plane with constant normal velocity and different angular velocities
 The diagram shows the final linear and angular velocities of the sphere.
@@ -68,9 +65,6 @@ The diagram shows the final linear and angular velocities of the sphere.
 _Results_
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_graph1_66.png">
-
-![]
-(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark6_graph1_66.png)
 
 
 ### Benchmark 7: Impact of two identical spheres with a constant normal velocity and different angular velocities
@@ -84,10 +78,6 @@ _Results_
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark7_graph1_66.png">
 
-![]
-(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark7_graph1_66.png)
-
-
 ### Benchmark 8: Impact of two differently sized spheres with a constant normal velocity and variable angular velocities
 The diagram shows the final linear and angular velocities of both spheres.
 
@@ -98,10 +88,6 @@ In this case, it is interesting to note that, the bigger and/or denser the secon
 _Results_
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark8_graph1_66.png">
-
-![]
-(https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/DEM_benchmarks/Benchmark8_graph1_66.png)
-
 
 ### Benchmark 9: Impact of two identical spheres with a constant normal velocity and different coefficients of restitution
 The diagram shows the effect of different restitution coefficients on the damping ratio.
