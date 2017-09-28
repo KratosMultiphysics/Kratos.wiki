@@ -871,6 +871,10 @@ You need to add your `KRATOS_NAME_YOUR_APPLICATION_TESTING_SOURCES` to your libr
 add_library(KratosYourApplicationApplication SHARED ${KRATOS_NAME_YOUR_APPLICATION_SOURCES} ${KRATOS_NAME_YOUR_APPLICATION_TESTING_SOURCES})
 ~~~
 
+> **Please Note**
+>
+> To run tests (or suites) defined by an application, you need to import that application in the python script used to launch the tests.
+
 ## Some common commands
 
 The following are the most common and essential commands in Kratos Unittest:
