@@ -205,12 +205,12 @@ Furthermore, the introduction of the path to the libraries of Clang in the CMAKE
 
 One may suppress such warning by adding the flag '''"-Qunused-arguments"''' to the configuration file. 
 
-Moreover since the flags "-Wundefined-var-template" and "-Wexpansion-to-defined" are set by default in Clang 3.9.0, one may see many other warnings appearing during the compilation of Kratos. To disable them, one just needs to add the flags '''"-Wno-undefined-var-template"''' and '''"-Wno-expansion-to-defined"''' to the configuration file.
+Moreover since the flag "-Wundefined-var-template" is set by default in Clang, one may see many other warnings appearing during the compilation of Kratos. To disable them, one just needs to add the flag '''"-Wno-undefined-var-template"''' to the configuration file.
 
 Taking that into account, the CMAKE_CXX_FLAGS and CMAKE_C_FLAGS could be finally defined as follows:
 
- -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib -Qunused-arguments -Wno-undefined-var-template -Wno-expansion-to-defined" \
- -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib -Qunused-arguments -Wno-undefined-var-template -Wno-expansion-to-defined"                \
+ -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib -Qunused-arguments -Wno-undefined-var-template" \
+ -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib -Qunused-arguments -Wno-undefined-var-template"                \
 
 == Set up your shell environment ==
 
