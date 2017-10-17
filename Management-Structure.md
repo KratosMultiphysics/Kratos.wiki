@@ -1,0 +1,54 @@
+# Steering Committee
+It is the committee in charge of fostering the use and developement of Kratos in academia and industry. It is also in charge of indicting the electoral processes and of establishing the general project guidelines, both from the social and strategic point of view.
+### Composition
+* Pooyan Dadvand (CIMNE, UPC)
+* Riccardo Rossi (UPC, CIMNE)
+* Roland Wüchner (TUM, CIMNE)
+
+# Technical Committee
+The Kratos Technical Committee (TC) is the maximum technical organism of the Kratos project. It either acts on its own initiative or by
+request of any developer to help on the solution of technical issues or eventually in decision
+conflicts. The committee will attempt to find a consensus between the developers. In the case in
+which such a consensus cannot be reached, will ultimately take decisions.
+The TC will act whenever possible through online communication mechanisms, actively participating
+in discussions in which it is directly mentioned. Meetings, either in person or virtual will be organized
+as-needed.
+The committee has the following composition:
+- 2 native members
+- 3 elected members
+- Industry financed members
+
+### Native members
+The 2 native members are Pooyan Dadvand and Riccardo Rossi due to their long experience since
+the beginning of the project. This will help the stability and maintain the accumulated experience in
+the committee. This status will hold as long as they are actively contributing to the project. In case
+one of the native chairs leaves the position, a new elected member will take his place.
+### Elected members
+The 3 elected members will be renewed every 2 years.
+Candidates eligible for these chairs should have been responsible of an application which has been
+active more than one year in the repository.
+### Who can vote
+Any contributors to the open part of the project with any affiliation who have performed sustained
+contributions to the public part of the project during the year prior to the elections. Contribution
+includes:
+- Code developments
+- Documentation
+- Management
+- Formation
+- Dissemination
+### Financed members
+Industry financed chairs are named by institutions which finance the Kratos Multiphysics by the
+corresponding yearly membership fee. The membership should be approved by Steering Committee
+who will establish the conditions.
+
+### Current composition
+* Pooyan Dadvand (native member)
+* Riccardo Rossi (native member)
+* Miguel Angel Celigueta
+* Antonia Larese De Tetto
+* Josep Maria Carbonell
+
+# Census of Voters
+
+
+
