@@ -8,6 +8,8 @@ _Kratos_ is Parallelized for **Shared Memory Machines** (**SMM**s) and **Distrib
 
 If you have not visited the general [CIMNE _Kratos_ Website](http://www.cimne.com/kratos), you can do it to have an overview of the _Kratos_ capabilities.
 
+Follow Kratos on [Twitter](https://twitter.com/KratosMultiPhys)!
+
 # Who may use _Kratos_?
 
 Some potential users of _Kratos_ are:
