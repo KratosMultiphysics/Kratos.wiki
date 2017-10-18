@@ -1,5 +1,5 @@
 # Steering Committee
-It is the committee in charge of fostering the use and developement of Kratos in academia and industry. It is also in charge of indicting the electoral processes and of establishing the general project guidelines, both from the social and strategic point of view.
+It is the committee in charge of fostering the use and development of KratosMultiphysics in academia, research centers and industry. It is also in charge of organizing the electoral processes and of establishing and maintaining the general project guidelines. A special focus is on social, cooperative and strategic aspects.
 ### Composition
 * Pooyan Dadvand (CIMNE, UPC)
 * Riccardo Rossi (UPC, CIMNE)
