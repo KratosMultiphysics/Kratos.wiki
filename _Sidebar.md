@@ -3,7 +3,7 @@
 * [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
 * [Copyright and license][licence]
 * [Application Cases](https://github.com/KratosMultiphysics/Kratos/wiki/Application-Cases)
-* [Managment Structure](https://github.com/KratosMultiphysics/Kratos/wiki/Management-Structure)
+* [Management Structure](https://github.com/KratosMultiphysics/Kratos/wiki/Management-Structure)
 
 
 ## Getting Started
