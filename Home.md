@@ -43,3 +43,8 @@ Applied Aerodynamics Department
 
 Looking forward to seeing your logo here! 
 
+# Community
+
+Besides this GitHub project, anyone with @CIMNE.​upc.​edu or @TUM.​de email address can join the KRATOS workspace on Slack.
+
+https://join.slack.com/t/kratosmultiphysics/signup
