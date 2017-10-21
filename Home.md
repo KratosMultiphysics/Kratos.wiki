@@ -45,6 +45,6 @@ Looking forward to seeing your logo here!
 
 # Community
 
-Besides this GitHub project, anyone with @CIMNE.​upc.​edu or @TUM.​de email address can join the KRATOS workspace on Slack.
+Besides this GitHub project, anyone with _@CIMNE.​upc.​edu_ or _@TUM.​de_ email address can join the KRATOS workspace on Slack.
 
 https://join.slack.com/t/kratosmultiphysics/signup
