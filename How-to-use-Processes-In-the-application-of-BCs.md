@@ -116,4 +116,3 @@ This list shows which of the above processes replace deprecated processes:
 * ImposeVectorValueByComponentsProcess => AssignVectorVariableProcess
 * ImposeVectorValueByDirectionProcess => AssignVectorByDirectionProcess
 * ApplyConstantVectorValueProcess => AssignVectorByDirectionProcess
-* ApplyOutletProcess => AssignScalarVariableProcess
