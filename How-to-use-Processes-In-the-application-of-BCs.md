@@ -64,7 +64,7 @@ an important feature is that in the case in which "constrained"=True the value w
 
 **TODO** the possibility of considering input as a table will be added in the future
 
-# AssignScalarVariableProcess
+# AssignVectorVariableProcess
 Such process attempts to generalize the AssignScalarVariableProcess to the case of vector values. The process uses internally the scalar version and hence inherits all of its capabilities as well as, when possible, the same interface
 Some difference are however present in the application of the component values and fixity.
 
@@ -109,3 +109,11 @@ This is a process similar to the previous, in which however the 3 components are
 - **direction** indicates the orientation in which the variable should be applied. Note that such direction will be normalized internally, so its norm must be non zero.
 - **modulus** admits a function or a constant value and tells the modulus of the quantity to be applied
 - **constrained** only bool values are admissible. Constraints at once (or frees at once) all the components
+
+# Deprecated Processes
+This list shows which of the above processes replace deprecated processes:
+* ImposeScalarValueProcess => AssignScalarVariableProcess
+* ImposeVectorValueByComponentsProcess => AssignVectorVariableProcess
+* ImposeVectorValueByDirectionProcess => AssignVectorByDirectionProcess
+* ApplyConstantVectorValueProcess => AssignVectorByDirectionProcess
+* ApplyOutletProcess => AssignScalarVariableProcess
