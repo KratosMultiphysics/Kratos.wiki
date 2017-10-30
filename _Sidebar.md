@@ -50,6 +50,7 @@
 * [How to use the Constitutive Law class][constitutive_law]
 * [How to use Serialization][serialization]
 * [How to use processes for BCs](How-to-use-Processes-In-the-application-of-BCs)
+* [How to use Parallel Utilities in futureproofing the code](https://github.com/KratosMultiphysics/Kratos/wiki/Parallel-Utilities)
 
 **Utilities**
 * [MMG mesh utility][mmgutility]
