@@ -1,0 +1,74 @@
+WORK IN PROGRESS!! NOT READY!!
+
+# Parallel Utilities
+The landscape of parallelization within c++ is currently undergoing a change, as since c++11 the language is adquring a set of standard extensions which aim to rival with OpenMP.
+Even though OpenMP is working correctly, it is wise to start futureproofing the codebase so that in a future we can easily switch between different implementation.
+
+In order to make this possible the "parallel_utilities" class provides basic looping features, which we believe cover a great majority of the common OpenMP use cases.
+
+Such features are the following:
+
+## Basic, statically scheduled, for loop 
+This is implemented in the function
+
+   template<class InputIt, class UnaryFunction>
+   inline void parallel_for(InputIt first, const int n, UnaryFunction f)
+
+to make an example, making a parallel for loop to set the value of a variable to a prescribed value would look in the user code as
+
+   Kratos::Parallel::parallel_for(rNodes, [&](ModelPart::NodesContainerType::iterator it)
+        {
+            noalias(it->FastGetSolutionStepValue(rVariable)) = value;
+        }
+    );
+
+It is worth focusing on the use of the C++ lambda function: here everything is captured by reference (the [&]) thus emulating OpenMP's default shared
+A limitation of using C++11 is unfortunately that the type of iterator must be specified explicitly in the lambda function. Using c++14, we would have been able to write
+
+   Kratos::Parallel::parallel_for(rNodes, [&](auto it)
+        {
+            noalias(it->FastGetSolutionStepValue(rVariable)) = value;
+        }
+    );
+    
+This type of loops is good for implementing simple cases, in which no "firstprivate" or "private" functions are needed. The point here is that passing a private value to the lambda can be trivially achieved 
+by simply capturing the relevant call by argument. For example we could have made a local copy of value by doing (which would imply capturing by value the variable with the same name)
+
+   Kratos::Parallel::parallel_for(rNodes, [value](auto it)
+        {
+            noalias(it->FastGetSolutionStepValue(rVariable)) = value;
+        }
+    );
+    
+Unfortunately this usage has perfomrance implications, since labda capturing happens _once per execution of the lambda_ and not once per thread as was the case for OpenMP.
+
+In order to emulate the behaviour of OpenMP (few threads with a lot of work on each) a more general function is needed
+
+## chunked for loop
+the signature of such more flexible function is
+
+
+    template<class InputIt, class BinaryFunction>
+    inline void block_parallel_for(InputIt first, const int n, const int NChunks, BinaryFunction f)
+    
+which is also used in writing reductions. for example to sum a value we get from all the nodes.
+
+    array_1d<double, 3> sum_value = ZeroVector(3);
+    
+    //here a reduction is to be made. This is achieved by using the block parallel for and defining the Loops
+    //note also that in order to be "didactic" all the values are being captured explicitly by reference, except for rVar which is captured by value
+    Kratos::Parallel::block_parallel_for(rModelPart.NodesBegin(), rModelPart.Nodes().size(), 
+                                            [&sum_value, rVar, &rModelPart](auto it_begin, auto it_end){
+            array_1d<double, 3> tmp = ZeroVector(3);
+            for(auto it = it_begin; it != it_end; ++it){
+                noalias(tmp) += it->GetValue(rVar);
+            }
+            
+            Kratos::Parallel::AtomicAddVector(tmp, sum_value); //here we do sum_value += tmp
+        }
+    );
+
+the important point here is that the array of nodes is subdivided in nchunks portions, each of which is processed independently. Each chunk must then process the data on the entire chunk, so that the lambda capturing (and the sync of the reduction variable) only happens nchunks times
+
+
+
