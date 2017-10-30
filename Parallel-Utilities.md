@@ -11,34 +11,34 @@ Such features are the following:
 ## Basic, statically scheduled, for loop 
 This is implemented in the function
 
-   template<class InputIt, class UnaryFunction>
-   inline void parallel_for(InputIt first, const int n, UnaryFunction f)
+     template<class InputIt, class UnaryFunction>
+     inline void parallel_for(InputIt first, const int n, UnaryFunction f)
 
 to make an example, making a parallel for loop to set the value of a variable to a prescribed value would look in the user code as
 
-   Kratos::Parallel::parallel_for(rNodes, [&](ModelPart::NodesContainerType::iterator it)
+     Kratos::Parallel::parallel_for(rNodes, [&](ModelPart::NodesContainerType::iterator it)
         {
             noalias(it->FastGetSolutionStepValue(rVariable)) = value;
         }
-    );
+     );
 
 It is worth focusing on the use of the C++ lambda function: here everything is captured by reference (the [&]) thus emulating OpenMP's default shared
 A limitation of using C++11 is unfortunately that the type of iterator must be specified explicitly in the lambda function. Using c++14, we would have been able to write
 
-   Kratos::Parallel::parallel_for(rNodes, [&](auto it)
+     Kratos::Parallel::parallel_for(rNodes, [&](auto it)
         {
             noalias(it->FastGetSolutionStepValue(rVariable)) = value;
         }
-    );
+     );
     
 This type of loops is good for implementing simple cases, in which no "firstprivate" or "private" functions are needed. The point here is that passing a private value to the lambda can be trivially achieved 
 by simply capturing the relevant call by argument. For example we could have made a local copy of value by doing (which would imply capturing by value the variable with the same name)
 
-   Kratos::Parallel::parallel_for(rNodes, [value](auto it)
+     Kratos::Parallel::parallel_for(rNodes, [value](auto it)
         {
             noalias(it->FastGetSolutionStepValue(rVariable)) = value;
         }
-    );
+     );
     
 Unfortunately this usage has perfomrance implications, since labda capturing happens _once per execution of the lambda_ and not once per thread as was the case for OpenMP.
 
