@@ -70,5 +70,9 @@ which is also used in writing reductions. for example to sum a value we get from
 
 the important point here is that the array of nodes is subdivided in nchunks portions, each of which is processed independently. Each chunk must then process the data on the entire chunk, so that the lambda capturing (and the sync of the reduction variable) only happens nchunks times
 
+The example also shows the use of "AtomicAdd" function. A number of atomic functions exist performing
+
+- AtomicAdd/AtomicSub/AtomicAssign for integers and doubles
+- AtomicAddVector/AtomicSubVector/AtomicAssignVector for vectors
 
 
