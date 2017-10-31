@@ -57,7 +57,7 @@ which is also used in writing reductions. for example to sum a value we get from
     
     //here a reduction is to be made. This is achieved by using the block parallel for and defining the Loops
     //note also that in order to be "didactic" all the values are being captured explicitly by reference, except for rVar which is captured by value
-    Kratos::Parallel::block_parallel_for(rModelPart.NodesBegin(), rModelPart.Nodes().size(), 
+    Kratos::Parallel::block_parallel_for(rModelPart.NodesBegin(), 
                                             [&sum_value, rVar, &rModelPart](auto it_begin, auto it_end){
             array_1d<double, 3> tmp = ZeroVector(3);
             for(auto it = it_begin; it != it_end; ++it){
