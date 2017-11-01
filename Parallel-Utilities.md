@@ -77,4 +77,13 @@ The example also shows the use of "AtomicAdd" function. A number of atomic funct
 - AtomicAdd/AtomicSub/AtomicAssign for integers and doubles
 - AtomicAddVector/AtomicSubVector/AtomicAssignVector for vectors
 
+## Crucial difference to OpenMP parallism
+The type of parallelism intoduced in c++11 and following standards, makes a fundamentally different assumption wrt OpenMP regarding the total number of processes being run. This is a design decision oriented to allowing in the future the support for GPU-type parallelization within the std lib. 
 
+From the user perspective, the visual effect of this is that **_by design_** the new c++ standards avoid defining a function equivalent to "omp_get_thread_num", which in OpenMP returns the integer Id, of the thread executing the code.
+The closest equivalent is 
+
+      std::thread::id this_id = std::this_thread::get_id(); 
+
+which as described in (http://en.cppreference.com/w/cpp/thread/get_id) returns _a hash value corresponding to the thread Id_.
+The practical implication of this is that the allocation of local arrays of size(nthread) is not viable. 
