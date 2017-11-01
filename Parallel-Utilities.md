@@ -22,7 +22,9 @@ to make an example, making a parallel for loop to set the value of a variable to
         }
      );
 
-It is worth focusing on the use of the C++ lambda function: here everything is captured by reference (the [&]) thus emulating OpenMP's default shared
+It is worth focusing on the use of the C++ lambda function. In the current code everything is captured by reference (the [&]) thus emulating OpenMP's default shared.
+The user should refer to the C++11 documentation or to some tutorial to understand the syntax of lambdas. For example (https://www.cprogramming.com/c++11/c++11-lambda-closures.html).
+
 A limitation of using C++11 is unfortunately that the type of iterator must be specified explicitly in the lambda function. Using c++14, we would have been able to write
 
      Kratos::Parallel::parallel_for(rNodes, [&](auto it)
