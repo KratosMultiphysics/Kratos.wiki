@@ -1,5 +1,7 @@
 WORK IN PROGRESS!! NOT READY!!
 
+![](https://media.giphy.com/media/3o7btQ0NH6Kl8CxCfK/giphy.gif)
+
 # Parallel Utilities
 The landscape of parallelization within c++ is currently undergoing a change, as since c++11 the language is adquring a set of standard extensions which aim to rival with OpenMP.
 Even though OpenMP is working correctly, it is wise to start futureproofing the codebase so that in a future we can easily switch between different implementation.
