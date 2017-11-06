@@ -45,8 +45,8 @@ who will establish the conditions.
 * Pooyan Dadvand (native member)
 * Riccardo Rossi (native member)
 * Miguel Angel Celigueta
-* Antonia Larese De Tetto
-* Josep Maria Carbonell
+* Jordi Cotela
+* Carlos Roig 
 
 # Census of Voters
 
