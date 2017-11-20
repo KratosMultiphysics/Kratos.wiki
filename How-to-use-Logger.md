@@ -30,7 +30,28 @@ KRATOS_INFO("Number of Iterations") << number_of_iterations << LoggerMessage::Ca
 
 Note that each logger output can filter the messages by their category and severity and show only the ones it wants. For example an output associated with statistical file can only print the messages with `STATISTICS` as category. 
 
+# Writing a Logger Output
+Creating a custom output is relatively easy by deriving a new output class from `LoggerOutput `class. The following code shows a sample implementation for an output which reports only the warnings in a csv format:
 
+```c++
+class WarningCSVOutput : public LoggerOutput{
+public:
+  WarningCSVOutput(std::ostream& rOutputStream) : LoggerOutput(rOutputStream){}
+
+  void WriteMessage(LoggerMessage const& TheMessage) override {
+    auto message_severity = TheMessage.GetSeverity();
+    if (message_severity == LoggerMessage::Severity::WARNING){
+	(*this) << TheMessage.GetLabel() << " , " << TheMessage.GetMessage() << std::endl;
+    }
+  }
+};
+``` 
+To add your output to the Logging system one should use the `Logger::AddOutput` method:
+
+```c++
+WarningCSVOutput warning_csv_output(output_file);
+Logger::AddOutput(warning_csv_output);
+```
 
 
 
