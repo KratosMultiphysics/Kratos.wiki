@@ -1,5 +1,5 @@
 The logging system in Kratos has 3 important parts:
-- `LoggerMessage `a data class storing the message with some attributes like label, category, severity
+- `LoggerMessage` a data class storing the message with some attributes like label, category, severity
 - `Logger` is a singleton object in charge of gathering all messages produced in the code and passing them to the outputs
 - `LoggerOutput` takes message and write it to the output (or file). This is the extension point of the logger and one can create its output to write only some messages (filtering by category, severity, label, etc.) with custom format. 
 
@@ -12,3 +12,13 @@ This example sends a message with `INFO `severity and `STATUS `category. One can
 ```c++
 KRATOS_INFO("Number of Iterations") << number_of_iterations << LoggerMessage::Category::STATISTICS;
 ```
+
+Note that each logger output can filter the messages by their category and severity and show only the ones it wants. For example an output associated with statistical file can only print the messages with STATISTICS as category. 
+
+There are macros for each severity level:
+- `KRATOS_WARNING` for reporting a warning without interrupting the simulation
+- `KRATOS_INFO` is the standard level in which minimum level of information should be provided
+- `KRATOS_DETAIL` is to make more detailed output. All above macros should be used with low frequencies and should be avoided in fine grain parts like elements and conditions. 
+- `KRATOS_TRACE` which will be enabled only in debug mode and will be ignored completely in release modes. This is the most verbose level for debugging only.
+
+
