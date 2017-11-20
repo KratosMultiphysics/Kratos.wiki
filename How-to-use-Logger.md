@@ -13,12 +13,13 @@ This example sends a message with `INFO `severity and `STATUS `category. One can
 KRATOS_INFO("Number of Iterations") << number_of_iterations << LoggerMessage::Category::STATISTICS;
 ```
 
-Note that each logger output can filter the messages by their category and severity and show only the ones it wants. For example an output associated with statistical file can only print the messages with STATISTICS as category. 
+Note that each logger output can filter the messages by their category and severity and show only the ones it wants. For example an output associated with statistical file can only print the messages with `STATISTICS` as category. 
 
 There are macros for each severity level:
 - `KRATOS_WARNING` for reporting a warning without interrupting the simulation
 - `KRATOS_INFO` is the standard level in which minimum level of information should be provided
 - `KRATOS_DETAIL` is to make more detailed output. All above macros should be used with low frequencies and should be avoided in fine grain parts like elements and conditions. 
 - `KRATOS_TRACE` which will be enabled only in debug mode and will be ignored completely in release modes. This is the most verbose level for debugging only.
+- `KRATOS_CHECK_POINT`is an special macro which is enabled only when`KRATOS_ENABLE_CHECK_POINT` is defined and to be used for quality control and regression tests. Providing outputs with `CHECKING` category to be used in filtering output for regression tests.
 
 
