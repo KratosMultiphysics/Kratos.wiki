@@ -20,6 +20,6 @@ There are macros for each severity level:
 - `KRATOS_INFO` is the standard level in which minimum level of information should be provided
 - `KRATOS_DETAIL` is to make more detailed output. All above macros should be used with low frequencies and should be avoided in fine grain parts like elements and conditions. 
 - `KRATOS_TRACE` which will be enabled only in debug mode and will be ignored completely in release modes. This is the most verbose level for debugging only.
-- `KRATOS_CHECK_POINT`is an special macro which is enabled only when `KRATOS_ENABLE_CHECK_POINT` is defined and to be used for quality control and regression tests. Providing outputs with `CHECKING` category to be used in filtering output for regression tests.
+- `KRATOS_CHECK_POINT`is an special macro which to be used for quality control and regression tests and is enabled only when `KRATOS_ENABLE_CHECK_POINT` is defined. Providing outputs with `CHECKING` category to be used in filtering output for regression tests.
 
 
