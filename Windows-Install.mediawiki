@@ -170,6 +170,11 @@ If you intend to debug please remove the '''variant=release''' option.
 '''Ej: For Debug (x64)'''
   b2 --toolset=msvc-14.0 --build-type=complete architecture=x86 address-model=64 stage --with-python --with-serialization link=shared,static
 
+:warning: If you use boost 1.65 or greater and python3 please add this line to your configure:
+```Shell
+-DBOOST_PYTHON_SUFFIX="3" ^
+```
+
 == Compiling Kratos ==
 
 === Customize configure.bat ===
