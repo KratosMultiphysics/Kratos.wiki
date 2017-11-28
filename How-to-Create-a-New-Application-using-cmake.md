@@ -40,7 +40,7 @@ In order to use the script follow the following steps
 2. Download and extract the script [prepare_cmake.sh.zip](http://kratos-wiki.cimne.upc.edu/images/d/d5/Prepare_cmake.sh.zip)  into the same directory
 3. Extract the zip files
 4. Edit the file "prepare_cmake.sh" and select the name you want to provide. You need to provide lowercase,uppercase and mixed versions of the name
-5. Launch the ".sh" file by typing "sh prepare_cmake.sh" at the command line
+5. Launch the ".sh" file by typing "sh prepare_cmake.sh" at the command line (under Windows you can use the [Subsystem for Linux](https://www.microsoft.com/store/productId/9NBLGGH4MSV6))
 6. Copy the modified application directory in "kratos/applications"
 7. Compile and go! 
 
