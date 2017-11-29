@@ -60,56 +60,35 @@ The typical input parameters are the following ones;
 
 ### Printing Results
 
-In the StructuralMechanicsApplication there are two possibilities of postprocessing.
+In the StructuralMechanicsApplication there is a process for of postprocessing eigenvalues. It animates the results and writtes all EigenValues into one file for easier postprocessing.
 
-**EigenvectorToSolutionStepVariableTransferUtility**
+**PostprocessEigenvaluesProcess**
 
-This utility is written in C++ but can be called through the main script of python using the following command lines: 
-
-~~~c
-eigen_utility = KratosStructural.EigenvectorToSolutionStepVariableTransferUtility()
-~~~
-
-An example in python could be;
-~~~c
-eigen_values = [ev for ev in main_model_part.ProcessInfo[KratosStructural.EIGENVALUE_VECTOR]]
-print ("The Eigen Values are:")
-print (eigen_values)
-eigen_utility = KratosStructural.EigenvectorToSolutionStepVariableTransferUtility()
-for step in range(len(eigen_values)):
-    main_model_part.ProcessInfo[KratosMultiphysics.TIME] = float(step+1)
-    eigen_utility.Transfer(main_model_part,step,0)
-    gid_output.PrintOutput()
-~~~
-Using this utility it is possible to obtain a vibrational mode in each step.
-
-Also there is a process for animating the vibration modes that can be found in the following file inside of the `StructuralMechanicsApplication`
-
-**PostProcessEigenvaluesProcess**
-
-For using this process previously it is necessary to declare the following line in the main script for adding processes to the list of processes;
+This process is written in C++ but can be called by adding the corresponding python process to the `list_other_processes` in the `ProjectParameters.json`
 
 ~~~c
-list_of_processes += process_factory.KratosProcessFactory(SolidModel).ConstructListOfProcesses( ProjectParameters["post_eigen_values"] )
-~~~
-
-and the corresponding output_configuration in the `.json` parameters;
-
-~~~c
-    "post_eigen_values" : [{
+    "list_other_processes" : [{
         "python_module"   : "postprocess_eigenvalues_process",
-        "kratos_module" : "KratosMultiphysics.StructuralMechanicsApplication",
-        "help"                  : "This process postprocces the eigen values in GiD",
+        "kratos_module"   : "KratosMultiphysics.StructuralMechanicsApplication",
+        "help"                  : "This process postprocces the eigen values for GiD",
         "process_name"          : "PostProcessEigenvaluesProcess",
-        "Parameters"            : {
-                "model_part_name"   : "Structure",
-                "dof_variable_name" : "DISPLACEMENT",
-                "animation_steps"   :  10
+        "Parameters"            : { 
+            "result_file_name" : "Structure",
+            "result_file_format_use_ascii" : false,
+            "computing_model_part_name"   : "computing_domain",
+            "animation_steps"   :  20,
+            "list_of_result_variables" : ["DISPLACEMENT"],
+            "label_type" : "frequency"
         }
     }]
 ~~~
-
-Using this process  a `.post.bin` for each vibrational mode is obtained.
+Certain Parameters can be chosen (but don't have to, the settings above are the defaults. If the defaults are to be used, simply omit the corresponding parameter):
+- `result_file_name` : Name of the result file, will be followed by "_EigenResults"
+- `result_file_format_use_ascii` : Usually the results are printed in binary format, this setting is only used for testing and debugging
+- `computing_model_part_name`   : Name of the Computing Model Part that is used as input for the solver
+- `animation_steps`   :  Number of steps used to animate the eigenvectors
+- `list_of_result_variables` : Variables that are used for the computation of the eigen-solution. These are used for the animation. In Structural Analysis this is the `DISPLACEMENT`
+- `label_type` : Output the results in either `angular_frequency` [rad/s] or `frequency` [Hz]
 
 A documentation about how _FEAST solver _works internally is available, this file can be found in the following directory or [link](https://arxiv.org/abs/1203.4031):
 
