@@ -33,7 +33,9 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 [Two bar truss - snap through](https://github.com/KratosMultiphysics/Kratos/wiki/Two-bar-truss---snap-through)
 
 ## Fluid-Structure Interaction
-[2D Mok benchmark](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Mok-benchmark)
+[2D FSI lid-driven cavity](https://github.com/KratosMultiphysics/Examples/tree/master/fluid_structure_interaction/validation/fsi_lid_driven_cavity)
+
+[2D Mok benchmark](https://github.com/KratosMultiphysics/Examples/tree/master/fluid_structure_interaction/validation/fsi_mok)
 
 ## Discrete Element Method
 [Basic DEM Benchmarking](https://github.com/KratosMultiphysics/Kratos/wiki/Basic-DEM-Benchmarking)
