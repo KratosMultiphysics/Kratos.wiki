@@ -7,7 +7,7 @@ It is the committee in charge of fostering the use and development of KratosMult
 * Roland Wüchner (TUM, CIMNE)
 
 # Technical Committee
-The Kratos Technical Committee (TC) is the maximum technical organism of the Kratos project. It either acts on its own initiative or by
+The Kratos Technical Committee (TC) is the maximum technical body of the Kratos project. It either acts on its own initiative or by
 request of any developer to help on the solution of technical issues or eventually in decision
 conflicts. The committee will attempt to find a consensus between the developers. In the case in
 which such a consensus cannot be reached, will ultimately take decisions.
@@ -29,7 +29,7 @@ The 3 elected members will be renewed every 2 years.
 Candidates eligible for these chairs should have been responsible of an application which has been
 active more than one year in the repository.
 ### Who can vote
-Any contributors to the open part of the project with any affiliation who have performed sustained
+Any contributors to the open part of the project, with any affiliation, who have performed sustained
 contributions to the public part of the project during the year prior to the elections. Contribution
 includes:
 - Code developments
@@ -37,19 +37,17 @@ includes:
 - Management
 - Formation
 - Dissemination
-### Financed members
-Industry financed chairs are named by institutions which finance the Kratos Multiphysics by the
-corresponding yearly membership fee. The membership should be approved by Steering Committee
-who will establish the conditions.
+### Members appointed by industrial sponsors
+Members can be appointed by industrial organizations who contribute yearly a significant financial support to the development of Kratos Multiphysics. The membership should be approved by the Steering Committee
+who will establish the exact conditions.
 
 ### Current composition
 * Pooyan Dadvand (native member)
 * Riccardo Rossi (native member)
-* Miguel Angel Celigueta
-* Jordi Cotela
-* Carlos Roig 
+* Miguel Angel Celigueta (elected 2017)
+* Jordi Cotela (elected 2017)
+* Carlos Roig (elected 2017)
 
-# Census of Voters
 
 
 
