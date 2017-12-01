@@ -17,7 +17,7 @@ as-needed.
 The committee has the following composition:
 - 2 native members
 - 3 elected members
-- members appointed by industrial sponsors
+- Members appointed by industrial sponsors
 
 ### Native members
 The 2 native members are Pooyan Dadvand and Riccardo Rossi due to their long experience since
