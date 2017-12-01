@@ -1,5 +1,5 @@
 # Steering Committee
-It is the committee in charge of fostering the use and development of KratosMultiphysics in academia, research centers and industry. It is also in charge of organizing the election process for the elected members in the technical committee and of establishing and maintaining the general kratos project guidelines. A special focus is on social, cooperative and strategic aspects.
+It is the committee in charge of fostering the use and development of KratosMultiphysics in academia, research centers and industry. It is also in charge of organizing the election process for the elected members in the Technical Committee(TC), of approving the new members appointed by industrial sponsors of the TC, and of establishing and maintaining the general kratos project guidelines. A special focus is on social, cooperative and strategic aspects.
 ### Composition
 * Eugenio Oñate (CIMNE, UPC)
 * Pooyan Dadvand (CIMNE, UPC)
@@ -17,7 +17,7 @@ as-needed.
 The committee has the following composition:
 - 2 native members
 - 3 elected members
-- Industry financed members
+- members appointed by industrial sponsors
 
 ### Native members
 The 2 native members are Pooyan Dadvand and Riccardo Rossi due to their long experience since
