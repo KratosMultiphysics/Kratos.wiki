@@ -33,16 +33,15 @@ The typical structure of a JSON file is like the following:
        "echo_level"      : 0
    },
    "solver_settings"          : {
-       "solver_type"                        : "solid_mechanics_static_solver",
+       "solver_type"                        : "static",
        "echo_level"                         : 0,
-       "solution_type"                      : "Static",
-       "analysis_type"                      : "Linear",
+       "analysis_type"                      : "non_linear",
        "model_import_settings"              : {
            "input_type"     : "mdpa",
            "input_filename" : "minimal_structure"
        },
        "line_search"                        : false,
-       "convergence_criterion"              : "Residual_criterion",
+       "convergence_criterion"              : "residual_criterion",
        "displacement_relative_tolerance"    : 0.0001,
        "displacement_absolute_tolerance"    : 1e-9,
        "residual_relative_tolerance"        : 0.0001,
