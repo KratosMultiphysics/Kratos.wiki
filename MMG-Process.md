@@ -335,6 +335,7 @@ default_parameters = KratosMultiphysics.Parameters("""
     },
     "save_external_files"              : false,
     "max_number_of_searchs"            : 1000,
+    "debug_mode"                       : false,
     "echo_level"                       : 3
 }
 """)
@@ -383,7 +384,8 @@ The meaning of each of the parameters is the following one:
 	* `interpolation`: The interpolation algorithm used in the anisotropic area. By default is linear, which means that is increasing until the value to the reference is zero.
 * `save_external_files`: This activates the saving of the resulting meshes (in `*.mesh` and `*.sol` files)
 * `max_number_of_searchs`: This is the max. number of search that can be done in the value interpolation process (when values are interpolated from the old mesh to the new mesh)
-* `echo_level`: This sets the `echo_level`, 0 for no output at all, 3 for standard output, 4 for awesome output.
+* `debug_mode`: If true will output a *GiD* file with just after each remesh (could be useful to check if the error is in the generated mesh).
+* `echo_level`: This sets the `echo_level`, 0 for no output at all, 3 for standard output.
  
 Can you show us a little example? 
 
