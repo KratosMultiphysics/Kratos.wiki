@@ -18,17 +18,17 @@
 Mmg is an open source software for simplicial remeshing. [MMG main page](http://www.mmgtools.org/ ), and you can download the code in [GitHub](https://github.com/MmgTools/mmg).
 
 * It provides 3 applications and 4 libraries:
-	*  The mmg2d application and the libmmg2d library: adaptation and optimization of a two-dimensional triangulation and generation of a triangulation from a set of points or from given boundary edges
-	*  The mmgs application and the libmmgs library: adaptation and optimization of a surface triangulation and isovalue discretization
-	*  The mmg3d application and the libmmg3d library: adaptation and optimization of a tetrahedral mesh and implicit domain meshing
-	*  The libmmg library gathering the libmmg2d, libmmgs and libmmg3d libraries
+	*  The `mmg2d` application and the `libmmg2d` library: adaptation and optimization of a two-dimensional triangulation and generation of a triangulation from a set of points or from given boundary edges
+	*  The `mmgs` application and the `libmmgs` library: adaptation and optimization of a surface triangulation and isovalue discretization
+	*  The `mmg3d` application and the `libmmg3d` library: adaptation and optimization of a tetrahedral mesh and implicit domain meshing
+	*  The `libmmg` library gathering the `libmmg2d`, `libmmgs` and `libmmg3d` libraries
 
-* It uses a [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license and it has been integrated in Kratos via the mmg_utility.h in the MeshingApplication. 
+* It uses a [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license and it has been integrated in *Kratos* via the mmg_utility.h in the MeshingApplication. 
 <span style="color:red">Important: For use it you need to download first (look in the installation section)</span>
-* It is used like a process, using the mmg_process.py in the MeshingApplication.
+* It is used like a process, using the `mmg_process.py` in the MeshingApplication.
 * There are basically two different types of re-meshing strategies (both of them compatibles with an anisotropic re-meshing):
-	* '''Level-Set''': This re-meshing technique is based in the gradient of the '''DISTANCE''' function, and can be used to re-mesh when you are getting closer to the reference geometry. 
-	* '''Hessian''': This re-meshing technique is based in the computation of the Hessian of any variable, in the case of more than one variable or a variable by components is considered them the intersection of the corresponding tensors is computed.
+	* `Level-Set`: This re-meshing technique is based in the gradient of the `DISTANCE` function, and can be used to re-mesh when you are getting closer to the reference geometry. 
+	*  `Hessian`: This re-meshing technique is based in the computation of the Hessian of any variable, in the case of more than one variable or a variable by components is considered them the intersection of the corresponding tensors is computed.
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Examples/master/mmg_remeshing_examples/validation/bunny/data/Bunny.png) 
 
@@ -36,9 +36,9 @@ Mmg is an open source software for simplicial remeshing. [MMG main page](http://
 
 The installation of the library is fortunately quite straightforward thanks to the marvels of the configure scripts. The easiest way is the following one, because requires the minimal effort; of course if you have expertise you can find an alternative way to install the library:
 
-* Go to ''MeshingApplication/custom_external_libraries/''
-	* Here you can see the ''mmg'' folder, but it is empty. You have the ''README.txt'', where the installation is explained, and the build folder, where the '''configure.sh''' script can be found.
-	* Rename the folder to anything else and execute (make sure you have installed ''git'' first):
+* Go to `MeshingApplication/custom_external_libraries/`
+	* Here you can see the `mmg` folder, but it is empty. You have the `README.txt`, where the installation is explained, and the build folder, where the `configure.sh` script can be found.
+	* Rename the folder to anything else and execute (make sure you have installed `git` first):
 
 ~~~sh
 git clone https://github.com/MmgTools/mmg.git
@@ -46,13 +46,13 @@ git clone https://github.com/MmgTools/mmg.git
 
  :bangbang: The last version of MMG supported is currently the 5.2.6, you should look for the tag 5.2.6 and create a branch in that last commit.
 
-* Then copy the content of the '''build''' folder from the old ''mmg'' folder to the new ''mmg'' folder. Go to the build folder and execute:
+* Then copy the content of the `build` folder from the old `mmg` folder to the new `mmg` folder. Go to the build folder and execute:
 
 ~~~sh
 sh configure.sh
 ~~~
 
-* Once the compilation is done go to the main Kratos folder and go to your ''cmake_build'' folder. Here you modify the '''configure.sh''' adding the following lines (modify the ''kartos_dir'' for your current Kratos installation directory): 
+* Once the compilation is done go to the main Kratos folder and go to your `cmake_build` folder. Here you modify the `configure.sh` adding the following lines (modify the `kartos_dir` for your current Kratos installation directory): 
 
 ~~~sh
 -DINCLUDE_MMG=ON                                                                  \
@@ -74,7 +74,7 @@ sh configure.sh
 
 # Once it is compiled
 
-Go to the folder tests in the ''MeshingApplication'' and run:
+Go to the folder tests in the `MeshingApplication` and run:
 
 ~~~sh
 python3 test_MeshingApplication.py
@@ -85,7 +85,7 @@ You should get an OK, if you don't get an OK there is something wrong:
 * Check that your compilation is the correct one
 	* Follow again all the steps
 	* Check that the configure.sh it is correctly compiled
-* If you get an ''Unexpected error'':
+* If you get an `Unexpected error`:
 	* This problem is because your machine is not compatible with the library, unfortunately this means that you need to wait until the problem is solved
 
 # How can I used this library?
@@ -373,11 +373,11 @@ The meaning of each of the parameters is the following one:
 * `minimal_size`: When the minimum size is specified manually
 * `maximal_size`: When the maximum size is specified manually
 * `anisotropy_remeshing`: If the anisotropy should be considered in the computation of the remeshing
-	*`hmin_over_hmax_anisotropic_ratio`: The minimal anisotropic ratio considered (NOTE: 0 is the maximum value of anisotropy, 1  is not anisotropic at all)
+	* `hmin_over_hmax_anisotropic_ratio`: The minimal anisotropic ratio considered (NOTE: 0 is the maximum value of anisotropy, 1  is not anisotropic at all)
 	* `boundary_layer_max_distance`: When the threshold value is specified manually
 	* `boundary_layer_min_size_ratio`: When the threshold value is specified using a ratio of reference
 	* `interpolation`: The interpolation algorithm used in the anisotropic area. By default is linear, which means that is increasing until the value to the reference is zero.
-* `save_external_files`: This activates the saving of the resulting meshes (in ''*.mesh'' and ''*.sol'' files)
+* `save_external_files`: This activates the saving of the resulting meshes (in `*.mesh` and `*.sol` files)
 * `max_number_of_searchs`: This is the max. number of search that can be done in the value interpolation process (when values are interpolated from the old mesh to the new mesh)
 * `echo_level`: This sets the `echo_level`, 0 for no output at all, 3 for standard output, 4 for awesome output.
  
@@ -388,7 +388,6 @@ Of course, in the [examples repository](https://github.com/KratosMultiphysics/Ex
 [This problem](https://github.com/KratosMultiphysics/Examples/tree/master/mmg_remeshing_examples/use_cases/channel_sphere2D) consists in a 2D fluid problem with continuous re-meshing using the Hessian of the velocity as reference. The resulting output should look something similar to the [this](https://www.youtube.com/watch?v=Yd57qxtnNFk&feature=youtu.be).
 
 ![](https://github.com/KratosMultiphysics/Examples/blob/master/mmg_remeshing_examples/use_cases/channel_sphere2D/data/result.gif) 
-
 
 [The same case in 3D](https://github.com/KratosMultiphysics/Examples/tree/master/mmg_remeshing_examples/use_cases/channel_sphere3D). The resulting output should look something similar to the [this](https://youtu.be/HVNa5O6h4wM).
 
