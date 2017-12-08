@@ -44,7 +44,7 @@ The installation of the library is fortunately quite straightforward thanks to t
 git clone https://github.com/MmgTools/mmg.git
 ~~~
 
- :bangbang: The last version of MMG supported is currently the **5.2.6**, you should look for the tag `v5.2.6` and create a branch in that last commit, for that:
+ :bangbang: The last version of *MMG* supported is currently the **5.2.6**, you should look for the tag `v5.2.6` and create a branch in that last commit, for that:
 
 ~~~sh
 git checkout -b v5.2.6 5.2.6
@@ -360,9 +360,9 @@ The meaning of each of the parameters is the following one:
 	* `search_factor`: The factor that will be used to search near GP, will take the radius of the current element and multiply by this factor.
 	* `internal_variable_interpolation_list` : The list containing the internal variables that will be interpolated.
 	* `interpolation_type`: There are mainly two ways to interpolate the internal variables (there are three, but just two are behave correctly):
-			* `CPT`: Closest point transfer. It transfer the values from the closest GP
-			* `LST`: Least-square projection transfer. It transfers from the closest GP from the old mesh
-			* `SFT`: It transfer GP values to the nodes in the old mesh and then interpolate to the new mesh using the sahpe functions all the time (NOTE: THIS DOESN'T WORK, AND REQUIRES EXTRA STORE)
+			* `CPT`: Closest point transfer. It transfer the values from the closest **GP**
+			* `LST`: Least-square projection transfer. It transfers from the closest **GP** from the old mesh
+			* `SFT`: It transfer GP values to the nodes in the old mesh and then interpolate to the new mesh using the sahpe functions all the time (**NOTE**: THIS DOESN'T WORK, AND REQUIRES EXTRA STORE)
 * `enforce_current`: If the current size will be enforce as minimum.
 * `initial_step`: The first step to consider to count for the re-meshing.
 * `step_frequency`: The re-mesh will be performed each this number of steps.
@@ -378,7 +378,7 @@ The meaning of each of the parameters is the following one:
 * `minimal_size`: When the minimum size is specified manually
 * `maximal_size`: When the maximum size is specified manually
 * `anisotropy_remeshing`: If the anisotropy should be considered in the computation of the remeshing
-	* `hmin_over_hmax_anisotropic_ratio`: The minimal anisotropic ratio considered (NOTE: 0 is the maximum value of anisotropy, 1  is not anisotropic at all)
+	* `hmin_over_hmax_anisotropic_ratio`: The minimal anisotropic ratio considered (**NOTE**: 0 is the maximum value of anisotropy, 1  is not anisotropic at all)
 	* `boundary_layer_max_distance`: When the threshold value is specified manually
 	* `boundary_layer_min_size_ratio`: When the threshold value is specified using a ratio of reference
 	* `interpolation`: The interpolation algorithm used in the anisotropic area. By default is linear, which means that is increasing until the value to the reference is zero.
