@@ -96,7 +96,7 @@ You should get an OK, if you don't get an OK there is something wrong:
 
 ## Manually
 
-Taking for example the following [mesh](http://kratos-wiki.cimne.upc.edu/images/c/ca/Remesh_sphere.tar.gz), and using the following python script (included in the previous compressed file) it is possible to re-mesh a very coarsed mesh of a sphere into a fine an anisotropic sphere.
+Taking for example the following [mesh](https://github.com/KratosMultiphysics/Examples/tree/master/mmg_remeshing_examples/use_cases/coarse_sphere), and using the following python script (included in the previous compressed file) it is possible to re-mesh a very coarsed mesh of a sphere into a fine an anisotropic sphere.
     
 ~~~py
 from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
@@ -147,11 +147,9 @@ level_set_param = KratosMultiphysics.Parameters("""
 metric_process = MeshingApplication.ComputeLevelSetSolMetricProcess3D(main_model_part,KratosMultiphysics.DISTANCE_GRADIENT,level_set_param)
 metric_process.Execute()
 
-# We create the remeshing utility
+# We create the remeshing process
 remesh_param = KratosMultiphysics.Parameters("""{ }""")
 MmgProcess = MeshingApplication.MmgProcess3D(main_model_part, remesh_param)
-
-# We remesh
 MmgProcess.Execute()
 
 # Finally we export to GiD
@@ -211,46 +209,44 @@ UnityVector[2] = 0.0
 MetricVector = KratosMultiphysics.Vector(6) 
 
 for node in main_model_part.Nodes:
+    # Calculate the element size
+    distance = node.GetSolutionStepValue(KratosMultiphysics.DISTANCE, 0)
+    nodal_h = node.GetSolutionStepValue(KratosMultiphysics.NODAL_H, 0)
+    element_size = 0.1
+    if (abs(distance) > 0.5):
+        element_size = nodal_h
 
-# Calculate the element size
-distance = node.GetSolutionStepValue(KratosMultiphysics.DISTANCE, 0);
-nodal_h = node.GetSolutionStepValue(KratosMultiphysics.NODAL_H, 0);
-element_size = 0.1
-if (abs(distance) > 0.5):
-    element_size = nodal_h
+    # Calculate anisotropic ratio
+    ratio = 1.0
+    if (abs(distance) < 0.5):
+        ratio = 0.01 + (abs(distance)/0.5) * (1.0 - 0.01);
 
-# Calculate anisotropic ratio
-ratio = 1.0
-if (abs(distance) < 0.5):
-    ratio = 0.01 + (abs(distance)/0.5) * (1.0 - 0.01);
+    # We get the gradient
+    gradient_value = UnityVector
 
-# We get the gradient
-gradient_value = UnityVector
+    # Finally we calculate the metric
+    coeff0 = 1.0/(element_size * element_size);
+    coeff1 = coeff0/(ratio * ratio);
 
-# Finally we calculate the metric
-coeff0 = 1.0/(element_size * element_size);
-coeff1 = coeff0/(ratio * ratio);
+    v0v0 = gradient_value[0]*gradient_value[0];
+    v0v1 = gradient_value[0]*gradient_value[1];
+    v0v2 = gradient_value[0]*gradient_value[2];
+    v1v1 = gradient_value[1]*gradient_value[1];
+    v1v2 = gradient_value[1]*gradient_value[2];
+    v2v2 = gradient_value[2]*gradient_value[2];
 
-v0v0 = gradient_value[0]*gradient_value[0];
-v0v1 = gradient_value[0]*gradient_value[1];
-v0v2 = gradient_value[0]*gradient_value[2];
-v1v1 = gradient_value[1]*gradient_value[1];
-v1v2 = gradient_value[1]*gradient_value[2];
-v2v2 = gradient_value[2]*gradient_value[2];
+    MetricVector[0] = coeff0*(1.0 - v0v0) + coeff1*v0v0
+    MetricVector[1] = coeff0*(    - v0v1) + coeff1*v0v1
+    MetricVector[2] = coeff0*(    - v0v2) + coeff1*v0v2
+    MetricVector[3] = coeff0*(1.0 - v1v1) + coeff1*v1v1
+    MetricVector[4] = coeff0*(    - v1v2) + coeff1*v1v2
+    MetricVector[5] = coeff0*(1.0 - v2v2) + coeff1*v2v2
+    node.SetValue(MeshingApplication.MMG_METRIC, MetricVector)
 
-MetricVector[0] = coeff0*(1.0 - v0v0) + coeff1*v0v0
-MetricVector[1] = coeff0*(    - v0v1) + coeff1*v0v1
-MetricVector[2] = coeff0*(    - v0v2) + coeff1*v0v2
-MetricVector[3] = coeff0*(1.0 - v1v1) + coeff1*v1v1
-MetricVector[4] = coeff0*(    - v1v2) + coeff1*v1v2
-MetricVector[5] = coeff0*(1.0 - v2v2) + coeff1*v2v2
-node.SetValue(MeshingApplication.MMG_METRIC, MetricVector)
-
-# We create the remeshing utility
-MmgUtility = MeshingApplication.MmgUtility3D(main_model_part, "", 0)
-
-# We remesh
-MmgUtility.RemeshModelPart(False, 1000)
+# We create the remeshing process
+remesh_param = KratosMultiphysics.Parameters("""{ }""")
+MmgProcess = MeshingApplication.MmgProcess3D(main_model_part, remesh_param)
+MmgProcess.Execute()
 
 # Finally we export to GiD
 from gid_output_process import GiDOutputProcess
@@ -279,7 +275,7 @@ gid_output.ExecuteFinalizeSolutionStep()
 gid_output.ExecuteFinalize()   
 ~~~
 
-![](http://kratos-wiki.cimne.upc.edu/images/8/85/Solution.png) 
+![](https://github.com/KratosMultiphysics/Examples/raw/master/mmg_remeshing_examples/use_cases/coarse_sphere/data/solution.png) 
 
 ## Using the process
 
