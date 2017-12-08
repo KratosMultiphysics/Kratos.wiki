@@ -44,6 +44,8 @@ The installation of the library is fortunately quite straightforward thanks to t
 git clone https://github.com/MmgTools/mmg.git
 ~~~
 
+ :bangbang: The last version of MMG supported is currently the 5.2.6, you should look for the tag 5.2.6 and create a branch in that last commit.
+
 * Then copy the content of the '''build''' folder from the old ''mmg'' folder to the new ''mmg'' folder. Go to the build folder and execute:
 
 ~~~sh
