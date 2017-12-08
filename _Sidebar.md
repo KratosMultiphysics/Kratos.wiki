@@ -53,7 +53,7 @@
 * [How to use Parallel Utilities in futureproofing the code](https://github.com/KratosMultiphysics/Kratos/wiki/Parallel-Utilities)
 
 **Utilities**
-* [MMG mesh utility][mmgutility]
+* [MMG remeshing process][mmgprocess]
 
    
     
@@ -67,7 +67,7 @@
 [kernelappapr]: https://github.com/KratosMultiphysics/Kratos/wiki/Editing-Kratos-kernel-and-application-approach
 [licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
-[mmgutility]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility
+[mmgprocess]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process
 [kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies
 [newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
 [gitignore]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
