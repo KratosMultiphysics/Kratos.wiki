@@ -6,12 +6,12 @@
 	* [Manually][man]
 	* [Using the process][pro]
 
-[what]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#what-is-mmg
-[lib]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#how-can-i-install-this-library
-[comp]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#once-it-is-compiled
-[use]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#how-can-i-used-this-library
-[man]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#manually
-[pro]: https://github.com/KratosMultiphysics/Kratos/wiki/MMGUtility#using-the-process
+[what]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#what-is-mmg
+[lib]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#how-can-i-install-this-library
+[comp]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#once-it-is-compiled
+[use]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#how-can-i-used-this-library
+[man]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#manually
+[pro]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#using-the-process
 
 # What is MMG? 
 
