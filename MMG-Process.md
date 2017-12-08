@@ -30,7 +30,7 @@ Mmg is an open source software for simplicial remeshing. [MMG main page](http://
 	* '''Level-Set''': This re-meshing technique is based in the gradient of the '''DISTANCE''' function, and can be used to re-mesh when you are getting closer to the reference geometry. 
 	* '''Hessian''': This re-meshing technique is based in the computation of the Hessian of any variable, in the case of more than one variable or a variable by components is considered them the intersection of the corresponding tensors is computed.
 
-![](http://kratos-wiki.cimne.upc.edu/images/8/82/Bunny.png) 
+![](https://raw.githubusercontent.com/KratosMultiphysics/Examples/master/mmg_remeshing_examples/validation/bunny/data/Bunny.png) 
 
 # How can I install this library?
 
@@ -174,7 +174,7 @@ gid_output.ExecuteFinalizeSolutionStep()
 gid_output.ExecuteFinalize()   
 ~~~
 
-The metric can be calculated by hand if you want, for example to get the same result than the previous script:
+The metric can be calculated by hand if you prefer, for example to get the same result than the previous script:
 
 ~~~py
 # We import the libraies
