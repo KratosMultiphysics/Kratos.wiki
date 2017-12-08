@@ -111,8 +111,6 @@ main_model_part.ProcessInfo.SetValue(KratosMultiphysics.DOMAIN_SIZE, 3)
 main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.DISTANCE)
 main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.DISTANCE_GRADIENT)
 main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.NODAL_AREA)
-main_model_part.AddNodalSolutionStepVariable(MeshingApplication.ANISOTROPIC_RATIO)  
-main_model_part.AddNodalSolutionStepVariable(MeshingApplication.MMG_METRIC)  
 
 # We import the model main_model_part
 KratosMultiphysics.ModelPartIO("coarse_sphere").ReadModelPart(main_model_part)
