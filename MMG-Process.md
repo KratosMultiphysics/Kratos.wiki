@@ -379,12 +379,17 @@ The meaning of each of the parameters is the following one:
 * `max_number_of_searchs`: This is the max. number of search that can be done in the value interpolation process (when values are interpolated from the old mesh to the new mesh)
 * `echo_level`: This sets the `echo_level`, 0 for no output at all, 3 for standard output, 4 for awesome output.
  
-Can you show us a little example? Of course, in the [http://kratos-wiki.cimne.upc.edu/images/c/ca/Remesh_sphere.tar.gz file] you can find an example using the process that you can run in your machine. This problem consists in a continuous re-meshing using the Hessian of the velocity as reference.
+Can you show us a little example? 
 
-The resulting output should look something similar to the [following](https://www.youtube.com/watch?v=nBzDFqxLnxE&feature=youtu.be).
+Of course, in the [examples repository](https://github.com/KratosMultiphysics/Examples/tree/master/mmg_remeshing_examples) you can find some examples using the process that you can run in your machine. 
 
-![](http://kratos-wiki.cimne.upc.edu/images/e/e4/500px-1.png) 
-![](http://kratos-wiki.cimne.upc.edu/images/5/57/500px-2.png) 
-![](http://kratos-wiki.cimne.upc.edu/images/7/78/500px-3.png) 
+[This problem](https://github.com/KratosMultiphysics/Examples/tree/master/mmg_remeshing_examples/use_cases/channel_sphere2D) consists in a 2D fluid problem with continuous re-meshing using the Hessian of the velocity as reference. The resulting output should look something similar to the [this](https://www.youtube.com/watch?v=Yd57qxtnNFk&feature=youtu.be).
+
+![](https://github.com/KratosMultiphysics/Examples/blob/master/mmg_remeshing_examples/use_cases/channel_sphere2D/data/result.gif) 
+
+
+[The same case in 3D](https://github.com/KratosMultiphysics/Examples/tree/master/mmg_remeshing_examples/use_cases/channel_sphere3D). The resulting output should look something similar to the [this](https://youtu.be/HVNa5O6h4wM).
+
+![](https://github.com/KratosMultiphysics/Examples/blob/master/mmg_remeshing_examples/use_cases/channel_sphere3D/data/result.gif) 
 
 The problems presented in the tests can be used as reference too.
