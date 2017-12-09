@@ -359,7 +359,7 @@ The meaning of each of the parameters is the following one:
 	* `interpolation_type`: There are mainly two ways to interpolate the internal variables (there are three, but just two are behave correctly):
 			* `CPT`: Closest point transfer. It transfer the values from the closest **GP**
 			* `LST`: Least-square projection transfer. It transfers from the closest **GP** from the old mesh
-			* `SFT`: It transfer GP values to the nodes in the old mesh and then interpolate to the new mesh using the sahpe functions all the time (**NOTE**: THIS DOESN'T WORK, AND REQUIRES EXTRA STORE)
+			* `SFT`: It transfer GP values to the nodes in the old mesh and then interpolate to the new mesh using the shape functions all the time (**NOTE**: THIS DOESN'T WORK PROPERLY, AND REQUIRES EXTRA STORE)
 * `enforce_current`: If the current size will be enforce as minimum.
 * `initial_step`: The first step to consider to count for the re-meshing.
 * `step_frequency`: The re-mesh will be performed each this number of steps.
