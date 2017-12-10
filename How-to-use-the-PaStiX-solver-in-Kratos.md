@@ -43,7 +43,7 @@ Copy the correct **MakeFile.inc** for the version of your system to the source d
 cp ./Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
 ~~~
 
-Optional libraries may be installed (see scotch_6.0.4/INSTALL.txt): 
+Add -fPIC to CFLAGS in **MakeFile.inc** for shared libraries. Optional libraries may be installed (see scotch_6.0.4/INSTALL.txt): 
 
 ~~~sh
 sudo apt-get install flex bison zlib1g-dev
@@ -88,12 +88,22 @@ cp ./config/LINUX-GNU.in config.in
 You have to edit the following blocks of the **config.in** file: 
 
 ~~~sh
+###################################################################                               
+#                  SETTING INSTALL DIRECTORIES                    #                               
+###################################################################                               
+ROOT          = ${HOME}/path-to-local-pastix-install-dir
+INCLUDEDIR    = ${ROOT}/include
+LIBDIR        = ${ROOT}/lib
+BINDIR        = ${ROOT}/bin
+~~~
+
+~~~sh
 ###################################################################                             
 #                  SHARED LIBRARY GENERATION                      #                             
 ###################################################################                             
-#SHARED=1                                                                                       
-#SOEXT=.so                                                                                      
-#SHARED_FLAGS =  -shared -Wl,-soname,__SO_NAME__                                                
+SHARED=1                                                                                       
+SOEXT=.so                                                                                      
+SHARED_FLAGS =  -shared -Wl,-soname,__SO_NAME__                                                
 CCFDEB       := ${CCFDEB} -fPIC
 CCFOPT       := ${CCFOPT} -fPIC
 CFPROG       := ${CFPROG} -fPIC
@@ -146,34 +156,16 @@ EXTRALIB   := $(EXTRALIB) -L$(SCOTCH_LIB) -lscotch -lscotcherrexit
 
 **NOTE**: In order to compile the shared libraries **.so** instead of the static ones with `-fPIC` as above, you will need to modify:
 
-~~~sh
-###################################################################
-#                  SHARED LIBRARY GENERATION                      #
-###################################################################
-SHARED=1
-#SOEXT=.so
-#SHARED_FLAGS =  -shared -Wl,-soname,__SO_NAME__
-CCFDEB       := ${CCFDEB} -fPIC
-CCFOPT       := ${CCFOPT} -fPIC
-CFPROG       := ${CFPROG} -fPIC
-~~~
-
 Now you can compile the *PaStiX* library (we are still in the /src directory): 
 
 ~~~sh
-make
+make SCOTCH_HOME=~/path-to-local-scotch-install-dir
 ~~~
 
 You can install it to the directory defined in the config.in file by: 
 
 ~~~sh
-make install
-~~~
-
-In order to be able to compile the *Kratos* with *PaStiX* now, you have to fix a little bug in one of the header files in the installation directory. In the header file `pastix_int32_double_real.h` you have to add: 
-
-~~~c
-#include <stdint.h>
+make SCOTCH_HOME=~/path-to-local-scotch-install-dir install
 ~~~
 
 ## Compile the Kratos with PaStiX (shared memory parallelism)
@@ -185,6 +177,8 @@ Finally we can compile the Kratos with the *PaStiX* library. In order to do this
 -DPASTIX_INSTALL_DIR="/path/to/your/pastix/installation" \ (e.g. "~/software/pastix_5.2.3-install/install") 
 -DSCOTCH_INSTALL_DIR="~/path-to-local-scotch-install-dir/lib" \ (e.g. "~/software/scotch_6.0.4-install/lib")
 ~~~
+
+**NOTE**: Remember to add the shared libraries to your runtime path.
 
 **NOTE**: Be careful, if you already installed the **Scotch** libraries using the packages available in *Ubuntu* maybe you can have some problems to compile *Kratos*, in that case we recommend to install **Scotch** directly in the system by running `sudo make install`.
 
