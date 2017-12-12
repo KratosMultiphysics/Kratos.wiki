@@ -88,7 +88,7 @@ debugApp.AddProcesses([
 ])
 ```
 
-Finally you can create processes. There is no custom options for processes yet but its name, but you will probably need at least one. 
+Finally you can create processes. There is no custom options for processes yet but its name and you will probably need at least one. 
 
 #### Generating the app
 ```Python
