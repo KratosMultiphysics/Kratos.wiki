@@ -14,6 +14,9 @@
 * [Getting Kratos binaries (via GiD)](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
 * [Kratos For Dummies][kratosdummies]
 
+## Applications Tutorial
+* [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
+
 ## Developers
 * [Style Guide](Style-Guide)
 * [Configure .gitignore][gitignore]
