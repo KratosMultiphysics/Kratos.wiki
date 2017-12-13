@@ -39,7 +39,7 @@ We'll create the simplest possible finite element formulation. For that purpose 
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Kratos-For-Dummies/equation.png)
 
-![](http://kratos-wiki.cimne.upc.edu/images/a/af/Our_example_results.jpg)
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Kratos-For-Dummies/gid_screenshoot.png)
 
 In this problem we're going to use a **residualbased** formulation. _Kratos_ already has a solver so we won't have to program it.
 
