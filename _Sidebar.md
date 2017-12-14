@@ -57,9 +57,7 @@
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
-
-   
-    
+ 
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
 [home]: wiki/Home
 [valgrind]: wiki/Checking-memory-usage-with-Valgrind
