@@ -19,20 +19,19 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
         1. [Launching and viewing the postprocess file:][dummies1_3ca]
         2. [Using the GiD problemtype:][dummies1_3cb]
 
-[dummies1_1]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#basic-description-of-the-problem-and-main-tools-of-kratos-used
-[dummies1_1a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#components
-[dummies1_1b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#residualbased-builder-and-solver
-[dummies1_2]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#structure-of-the-problemtype-and-other-components
-[dummies1_2a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#basic-structure-of-conditions-and-elements
-[dummies1_2b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#python-scripts
-[dummies1_2c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#files-needed-in-our-application
-[dummies1_3]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#sections-of-this-tutorial
-[dummies1_3a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-our-application-purediffussion
-[dummies1_3b]:https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
-[dummies1_3c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-a-first-problem-to-be-solved
-[dummies1_3ca]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#launching-and-viewing-the-postprocess-file
-[dummies1_3cb]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#using-the-gid-problemtype
-
+[dummies1_1]: #basic-description-of-the-problem-and-main-tools-of-kratos-used
+[dummies1_1a]: #components
+[dummies1_1b]: #residualbased-builder-and-solver
+[dummies1_2]: #structure-of-the-problemtype-and-other-components
+[dummies1_2a]: #basic-structure-of-conditions-and-elements
+[dummies1_2b]: #python-scripts
+[dummies1_2c]: #files-needed-in-our-application
+[dummies1_3]: #sections-of-this-tutorial
+[dummies1_3a]: #creating-our-application-purediffussion
+[dummies1_3b]:#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
+[dummies1_3c]: #creating-a-first-problem-to-be-solved
+[dummies1_3ca]: #launching-and-viewing-the-postprocess-file
+[dummies1_3cb]: #using-the-gid-problemtype
 ## Basic description of the problem and main tools of _Kratos_ used:
 
 We'll create the simplest possible finite element formulation. For that purpose we'll create an application that solves a stationary heat conduction problem for 2D. This is a diffusion only problem with only one degree of freedom (DoF) per node. 
