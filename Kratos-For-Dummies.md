@@ -19,19 +19,19 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
         1. [Launching and viewing the postprocess file:][dummies3ca]
         2. [Using the GiD problemtype:][dummies3cb]
 
-[dummies1]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#basic-description-of-the-problem-and-main-tools-of-kratos-used
-[dummies1a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#components
-[dummies1b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#residualbased-builder-and-solver
-[dummies2]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#structure-of-the-problemtype-and-other-components
-[dummies2a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#python-scripts
-[dummies2b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#basic-structure-of-conditions-and-elements
-[dummies2c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#files-needed-in-our-application
-[dummies3]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#sections-of-this-tutorial
-[dummies3a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-our-application-purediffussion
-[dummies3b]:https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
-[dummies3c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-a-first-problem-to-be-solved
-[dummies3ca]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#launching-and-viewing-the-postprocess-file
-[dummies3cb]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#using-the-gid-problemtype
+[dummies1]: #basic-description-of-the-problem-and-main-tools-of-kratos-used
+[dummies1a]: #components
+[dummies1b]: #residualbased-builder-and-solver
+[dummies2]: #structure-of-the-problemtype-and-other-components
+[dummies2a]: #python-scripts
+[dummies2b]: #basic-structure-of-conditions-and-elements
+[dummies2c]: #files-needed-in-our-application
+[dummies3]: #sections-of-this-tutorial
+[dummies3a]: #creating-our-application-purediffussion
+[dummies3b]:#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
+[dummies3c]: #creating-a-first-problem-to-be-solved
+[dummies3ca]: #launching-and-viewing-the-postprocess-file
+[dummies3cb]: #using-the-gid-problemtype
 
 ## Basic description of the problem and main tools of _Kratos_ used:
 
