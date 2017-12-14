@@ -5,33 +5,33 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 (it must be noted that the framework is completely flexible and we could create a problemtype without even creating an element that does something, for example in edge based formulations) 
 
 # Contents
-1. [Basic description of the problem and main tools of Kratos used:][dummies1]
-    1. [Components:][dummies1a]
-    2. [Residual-based builder and solver:][dummies1b]
-2. [Structure of the problemtype and other components:][dummies2]
-    1. [Python Scripts:][dummies2a]
-    2. [Basic Structure of Conditions and Elements:][dummies2b]
-    3. [Files needed in our application:][dummies2c]
-3. [Sections of this tutorial:][dummies3]
-    1. [Creating our application: PureDiffussion:][dummies3a]
-    2. [Editing the main files of the application and creating elements and conditions:][dummies3b]
-    3. [Creating a first problem to be solved:][dummies3c]
-        1. [Launching and viewing the postprocess file:][dummies3ca]
-        2. [Using the GiD problemtype:][dummies3cb]
+1. [Basic description of the problem and main tools of Kratos used:][dummies1_1]
+    1. [Components:][dummies1_1a]
+    2. [Residual-based builder and solver:][dummies1_1b]
+2. [Structure of the problemtype and other components:][dummies1_2]
+    1. [Basic Structure of Conditions and Elements:][dummies1_2a]
+    2. [Python Scripts:][dummies1_2b]
+    3. [Files needed in our application:][dummies1_2c]
+3. [Sections of this tutorial:][dummies1_3]
+    1. [Creating our application: PureDiffussion:][dummies1_3a]
+    2. [Editing the main files of the application and creating elements and conditions:][dummies1_3b]
+    3. [Creating a first problem to be solved:][dummies1_3c]
+        1. [Launching and viewing the postprocess file:][dummies1_3ca]
+        2. [Using the GiD problemtype:][dummies1_3cb]
 
-[dummies1]: #basic-description-of-the-problem-and-main-tools-of-kratos-used
-[dummies1a]: #components
-[dummies1b]: #residualbased-builder-and-solver
-[dummies2]: #structure-of-the-problemtype-and-other-components
-[dummies2a]: #python-scripts
-[dummies2b]: #basic-structure-of-conditions-and-elements
-[dummies2c]: #files-needed-in-our-application
-[dummies3]: #sections-of-this-tutorial
-[dummies3a]: #creating-our-application-purediffussion
-[dummies3b]:#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
-[dummies3c]: #creating-a-first-problem-to-be-solved
-[dummies3ca]: #launching-and-viewing-the-postprocess-file
-[dummies3cb]: #using-the-gid-problemtype
+[dummies1_1]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#basic-description-of-the-problem-and-main-tools-of-kratos-used
+[dummies1_1a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#components
+[dummies1_1b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies/#residualbased-builder-and-solver
+[dummies1_2]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#structure-of-the-problemtype-and-other-components
+[dummies1_2a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#basic-structure-of-conditions-and-elements
+[dummies1_2b]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#python-scripts
+[dummies1_2c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#files-needed-in-our-application
+[dummies1_3]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#sections-of-this-tutorial
+[dummies1_3a]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-our-application-purediffussion
+[dummies1_3b]:https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
+[dummies1_3c]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#creating-a-first-problem-to-be-solved
+[dummies1_3ca]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#launching-and-viewing-the-postprocess-file
+[dummies1_3cb]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies#using-the-gid-problemtype
 
 ## Basic description of the problem and main tools of _Kratos_ used:
 
@@ -53,9 +53,8 @@ For the **_Dirichlet_ conditions**, since we're using a residual-based calculati
 
 Finally, for the **nodal thermal loads** we have to add them node by node and add it to the right hand side vector of the system of equations (**RHS**). To do so we'll use a tool in _Kratos_ called Condition.
 
-As you can see, we now have our main components:
+As you can see, we now have our main application components:
 
-* **A solver**
 * **An element** (loop in elements, including K and _Dirichlet_ conditions)
 * **A condition** (loop in nodes)
 
@@ -67,23 +66,9 @@ Of course, to do so we'll have to respect the structure for both the element and
 
 ## Structure of the problemtype and other components 
 
-### Python Scripts 
-
-In the previous section we explained the code needed inside Kratos to solve a Poisson problem. However no information regarding loading the model or telling Kratos that we want to execute our problemtype was given. All these tasks are not compiled in the Kratos, they're simply executed by python scripts. Some of them will belong to our problemtype itself and other will be contained inside the folder of the specific problem (mesh) to be solved.
-
-The big advantage of using these scripts over compiled code is that changes can be done really quicky, for example changing the tolerance of a solver or even changing boundary conditions. Of course, since it's interpreted languange it will be slower; so it's better to limit its use to simple, non iterative tasks as much as possible.
-
-In this sense, the python scripts do the following tasks: 
-
-* **Load Kratos and import our application**
-* **Read the problem data and create the model part in Kratos** : Mesh, elements, materials, variables, degrees of freedom
-* **Define the Builder&Solver used**
-* **Call the solver**
-* **Write a file with the mesh and results**
-
 ### Basic Structure of Conditions and Elements 
 
-Elements and Conditions are both classes in C++ tha include a series of subroutines required by the builder and solver. they both share the following structure. In pseudo code: 
+Elements and Conditions are both classes in C++ that include a series of subroutines required by the builder and solver. They both share the following structure. An element or condition should contain at least this public methods, in pseudo code: 
 
 ~~~c
 class mycondition
@@ -92,15 +77,44 @@ class mycondition
            void EquationIdVector
            void GetDofList
 ~~~
+
+### Python Scripts 
+
+At his point we have explained the code needed inside Kratos to solve a Poisson problem. However no information regarding loading the model or telling Kratos that we want to execute our problemtype was given. All these tasks are not compiled in the Kratos, they're simply executed by python scripts. Some of them will belong to our problemtype itself and other will be contained inside the folder of the specific problem (mesh) to be solved.
+
+The big advantage of using these scripts over compiled code is that changes can be done really quicky, for example changing the tolerance of a solver or even changing boundary conditions. Of course, since it's interpreted languange it will be slower; so it's better to limit its use to simple, non iterative tasks as much as possible.
+
+In this sense, the python scripts do the following tasks: 
+
+* *Load Kratos and import our application*
+* *Read the problem data and create the model part in Kratos*: Mesh, elements, materials, variables, degrees of freedom
+* *Define the Builder&Solver used*
+* *Call the solver*
+* *Write a file with the mesh and results*
+
 ### Files needed in our application
 
-* **static_poisson_solver.py** : Our python code
-* **kPoisson.h** and **kPoisson.cpp** to define our application
-* **poisson_2d.h** and **poisson_2d.cpp** to define our element
-* **pointsource.h** and **pointsource.cpp** to define our condition (thermal load)
-* **Extra files** such as a **.py** in the folder of the problem and a **cmake** so that our files are compiled.
+~~~h
+PureDiffusionApplication
+	custom_elements
+	    poisson.h                              to define our element
+	    poisson.cpp
+	custom_conditions
+	    point_source.h                         to define our condition
+	    point_source.cpp
+	custom_python
+		pure_diffusion_python_application.cpp  tell Kratos that our elements and variables exist
+	python_scripts
+	    static_poisson_solver.py               our python code
+	pure_diffusion_application.h               to define our application
+	pure_diffusion_application.cpp
+	pure_diffusion_application_variables.h     to define our custom variables
+	pure_diffusion_application_variables.cpp
+	PureDiffusionApplication.py                to import our application
+	CMakeLists.txt                             to compile our files
+~~~
 
-Now you should have an idea of the components we'll need in our code. So hands at work with C++ and [Python](http://www.youtube.com/watch?v=4vuW6tQ0218) !!, oops sorry, this is the link: [Python](http://www.python.org/) 
+Now you should have an idea of the components we'll need in our code. So hands at work with C++ and Python.
 
 ## Sections of this tutorial 
 
