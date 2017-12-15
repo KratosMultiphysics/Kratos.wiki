@@ -69,7 +69,7 @@
 [licence]: wiki/Licence
 [generalstructure]: wiki/General-structure
 [mmgprocess]: wiki/MMG-Process
-[kratosdummies]: wiki/Kratos-For-Dummies
+[kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies
 [newapp]: wiki/How-to-Create-a-New-Application-using-cmake
 [gitignore]: wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
 [unittest]: wiki/How-to-create-unitary-tests
