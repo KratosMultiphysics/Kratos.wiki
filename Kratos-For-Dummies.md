@@ -120,7 +120,7 @@ Now you should have an idea of the components we'll need in our code. So hands a
 To begin with we must create a new application. Using cmake this is a straightforward task. Since we have a pure diffusion problem we'll name it PureDiffusion. To do so follow the steps in the [How to Create a New Application](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake)  using cmake page. Therefore we'll set in the prepare_cmake.sh: 
 
 ~~~sh
-NEW_NAME_LOWERCASE=purediffusion
+NEW_NAME_LOWERCASE=pure_diffusion
 NEW_NAME_MIXED=PureDiffusion
 NEW_NAME_UPPERCASE=PUREDIFFUSION
 ~~~
@@ -132,14 +132,13 @@ Once you've followed all the steps in the how to you should be able to import yo
 1. [Tutorial:Editing the main files](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Editing-the-main-files)
 2. [Tutorial:Creating the Element](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Creating-the-Element)
 3. [Tutorial:Creating the Conditions](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Creating-the-Conditions)
-4. Modify the purediffusion_python_application.cpp file in the folder /custom_python so that we can add our new variable from python (the others are included in the Kernel so we only need to add POINT_HEAT_SOURCE: 
+4. Modify the `pure_diffusion_python_application.cpp` file in the folder `custom_python` so that we can add our new variable from python (the others are included in the Kernel so we only need to add `POINT_HEAT_SOURCE`: 
+~~~c
+// Registering variables in python 
+KRATOS_REGISTER_IN_PYTHON_VARIABLE(POINT_HEAT_SOURCE)
+~~~
 5. [Tutorial:Creating an Utility (optional)](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Creating-an-Utility): Once you've completed these 4/5 first steps and compiled the kratos you have all the c++ code necessary for your application. So compile the Kratos and the rest of the tasks can be managed using python, which has the advantages mentioned above. So now we proceed with the python scripts required. 
 6. [Tutorial:Creating the Python Solver file](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:Creating-the-Python-Solver-file): After you've finished these 6 steps your new application is ready. what is left is creating the particular files of our problem. 
-
-~~~sh
-//registering variables in python 
-KRATOS_REGISTER_IN_PYTHON_VARIABLE(POINT_HEAT_SOURCE);
-~~~
 
 ### Creating a first problem to be solved 
 
