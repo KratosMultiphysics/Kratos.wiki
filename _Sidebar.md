@@ -1,21 +1,21 @@
 ## Project information
 * [Home][wiki]
-* [Overview](wiki/Overview)
+* [Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Overview)
 * [Copyright and license][licence]
-* [Application Cases](wiki/Application-Cases)
-* [Management Structure](wiki/Management-Structure)
+* [Application Cases](https://github.com/KratosMultiphysics/Kratos/wiki/Application-Cases)
+* [Management Structure](https://github.com/KratosMultiphysics/Kratos/wiki/Management-Structure)
 
 
 ## Getting Started
 * Building Kratos
-    * [Linux Build](wiki/Linux-Build)
+    * [Linux Build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build)
     * [Windows Build][windowsinstall]
     * [MacOS Build][macosinstall]
-* [Getting Kratos binaries (via GiD)](wiki/Getting-Kratos-binaries-(via-GiD))
+* [Getting Kratos binaries (via GiD)](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
 * [Kratos For Dummies][kratosdummies]
 
 ## Applications Tutorial
-* [How to create applications](wiki/Creating-a-base-application)
+* [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
 
 ## Developers
 * [Style Guide](Style-Guide)
@@ -53,38 +53,39 @@
 * [How to use the Constitutive Law class][constitutive_law]
 * [How to use Serialization][serialization]
 * [How to use processes for BCs](How-to-use-Processes-In-the-application-of-BCs)
-* [How to use Parallel Utilities in futureproofing the code](wiki/Parallel-Utilities)
+* [How to use Parallel Utilities in futureproofing the code](Parallel-Utilities)
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
  
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
-[valgrind]: wiki/Checking-memory-usage-with-Valgrind
-[userinstall]: wiki/Download-Kratos-for-user-purpose
-[linuxinstall]: wiki/Linux-Install
-[windowsinstall]: wiki/Windows-Install
-[macosinstall]: wiki/MacOS-Install
-[kernelappapr]: wiki/Editing-Kratos-kernel-and-application-approach
-[licence]: wiki/Licence
-[generalstructure]: wiki/General-structure
-[mmgprocess]: wiki/MMG-Process
+[Parallel-Utilities]: https://github.com/KratosMultiphysics/Kratos/wiki/Parallel-Utilities
+[valgrind]: https://github.com/KratosMultiphysics/Kratos/wiki/Checking-memory-usage-with-Valgrind
+[userinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Download-Kratos-for-user-purpose
+[linuxinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install
+[windowsinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install
+[macosinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-Install
+[kernelappapr]: https://github.com/KratosMultiphysics/Kratos/wiki/Editing-Kratos-kernel-and-application-approach
+[licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
+[generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
+[mmgprocess]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process
 [kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies
-[newapp]: wiki/How-to-Create-a-New-Application-using-cmake
-[gitignore]: wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
-[unittest]: wiki/How-to-create-unitary-tests
-[json]: wiki/How-to-write-a-JSON-configuration-file
-[debug]: wiki/How-to-Compile-Kratos-in-Debug-mode
-[crossdebug]: wiki/How-to-cross-debug-Kratos-under-Windows
-[smart_ptr]: wiki/How-to-use-%22Smart-Pointers%22-within-Kratos
-[database]: wiki/How-to-Access-DataBase
-[clangformat]: wiki/How-to-configure-clang%E2%80%90format
-[maqao]: wiki/How-to-profile-Kratos-using-MAQAO
-[feast]: wiki/How-to-use-the-FEAST-Solver-in-Kratos%3F
-[quaternion]: wiki/How-to-use-quaternions-in-Kratos
-[data_race]: wiki/How-to-use-ThreadSanitizer-to-detect-OMP-data-race-bugs
-[pastix]:wiki/How-to-use-the-PaStiX-solver-in-Kratos
-[mapping]:wiki/How-to-do-Mapping-between-nonmatching-meshes
-[tidyclang]:wiki/How-to-use-Clang-Tidy-to-automatically-correct-code
-[constitutive_law]: wiki/How-to-use-the-Constitutive-Law-class
-[adjoint_api]: wiki/Adjoint-API
-[serialization]: wiki/How-to-use-Serialization
+[newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
+[gitignore]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
+[unittest]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests
+[json]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file
+[debug]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Compile-Kratos-in-Debug-mode
+[crossdebug]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-cross-debug-Kratos-under-Windows
+[smart_ptr]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-%22Smart-Pointers%22-within-Kratos
+[database]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase
+[clangformat]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-configure-clang%E2%80%90format
+[maqao]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-profile-Kratos-using-MAQAO
+[feast]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-FEAST-Solver-in-Kratos%3F
+[quaternion]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-quaternions-in-Kratos
+[data_race]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-ThreadSanitizer-to-detect-OMP-data-race-bugs
+[pastix]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos
+[mapping]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-do-Mapping-between-nonmatching-meshes
+[tidyclang]:https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Clang-Tidy-to-automatically-correct-code
+[constitutive_law]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-Constitutive-Law-class
+[adjoint_api]: https://github.com/KratosMultiphysics/Kratos/wiki/Adjoint-API
+[serialization]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization
