@@ -5,9 +5,33 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 (it must be noted that the framework is completely flexible and we could create a problemtype without even creating an element that does something, for example in edge based formulations) 
 
 # Contents
+1. [Basic description of the problem and main tools of Kratos used:][dummies1_1]
+    1. [Components:][dummies1_1a]
+    2. [Residual-based builder and solver:][dummies1_1b]
+2. [Structure of the problemtype and other components:][dummies1_2]
+    1. [Basic Structure of Conditions and Elements:][dummies1_2a]
+    2. [Python Scripts:][dummies1_2b]
+    3. [Files needed in our application:][dummies1_2c]
+3. [Sections of this tutorial:][dummies1_3]
+    1. [Creating our application: PureDiffussion:][dummies1_3a]
+    2. [Editing the main files of the application and creating elements and conditions:][dummies1_3b]
+    3. [Creating a first problem to be solved:][dummies1_3c]
+        1. [Launching and viewing the postprocess file:][dummies1_3ca]
+        2. [Using the GiD problemtype:][dummies1_3cb]
 
-[TOC]
-
+[dummies1_1]: #basic-description-of-the-problem-and-main-tools-of-kratos-used
+[dummies1_1a]: #components
+[dummies1_1b]: #residualbased-builder-and-solver
+[dummies1_2]: #structure-of-the-problemtype-and-other-components
+[dummies1_2a]: #basic-structure-of-conditions-and-elements
+[dummies1_2b]: #python-scripts
+[dummies1_2c]: #files-needed-in-our-application
+[dummies1_3]: #sections-of-this-tutorial
+[dummies1_3a]: #creating-our-application-purediffussion
+[dummies1_3b]:#editing-the-main-files-of-the-application-and-creating-elements-and-conditions
+[dummies1_3c]: #creating-a-first-problem-to-be-solved
+[dummies1_3ca]: #launching-and-viewing-the-postprocess-file
+[dummies1_3cb]: #using-the-gid-problemtype
 ## Basic description of the problem and main tools of _Kratos_ used:
 
 We'll create the simplest possible finite element formulation. For that purpose we'll create an application that solves a stationary heat conduction problem for 2D. This is a diffusion only problem with only one degree of freedom (DoF) per node. 
