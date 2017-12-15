@@ -93,25 +93,23 @@ In this sense, the python scripts do the following tasks:
 
 ### Files needed in our application
 
-~~~h
-PureDiffusionApplication
-	custom_elements
-	    poisson.h                              to define our element
-	    poisson.cpp
-	custom_conditions
-	    point_source.h                         to define our condition
-	    point_source.cpp
-	custom_python
-		pure_diffusion_python_application.cpp  tell Kratos that our elements and variables exist
-	python_scripts
-	    static_poisson_solver.py               our python code
-	pure_diffusion_application.h               to define our application
-	pure_diffusion_application.cpp
-	pure_diffusion_application_variables.h     to define our custom variables
-	pure_diffusion_application_variables.cpp
-	PureDiffusionApplication.py                to import our application
-	CMakeLists.txt                             to compile our files
-~~~
+* PureDiffusionApplication/
+	* custom_elements/
+		* poisson.h
+		* poisson.cpp
+	* custom_conditions/
+		* point_source.h
+		* point_source.cpp
+	* custom_python/
+		* pure_diffusion_python_application.cpp
+	* python_scripts/
+		* static_poisson_solver.py
+	* pure_diffusion_application.h
+	* pure_diffusion_application.cpp
+	* pure_diffusion_application_variables.h
+	* pure_diffusion_application_variables.cpp
+	* PureDiffusionApplication.py
+	* CMakeLists.txt
 
 Now you should have an idea of the components we'll need in our code. So hands at work with C++ and Python.
 
