@@ -1,5 +1,5 @@
 ## Project information
-* [Home][home]
+* [Home][wiki]
 * [Overview](wiki/Overview)
 * [Copyright and license][licence]
 * [Application Cases](wiki/Application-Cases)
@@ -59,7 +59,6 @@
 * [MMG remeshing process][mmgprocess]
  
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
-[home]: wiki/Home
 [valgrind]: wiki/Checking-memory-usage-with-Valgrind
 [userinstall]: wiki/Download-Kratos-for-user-purpose
 [linuxinstall]: wiki/Linux-Install
