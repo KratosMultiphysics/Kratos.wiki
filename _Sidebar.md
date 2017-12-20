@@ -69,7 +69,7 @@
 [licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
 [mmgprocess]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process
-[kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies
+[kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies:-Stationary-heat-transfer
 [newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
 [gitignore]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
 [unittest]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests
