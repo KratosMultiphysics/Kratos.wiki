@@ -79,7 +79,7 @@ class mycondition
 
 ### Python Scripts 
 
-At his point we have explained the code needed inside Kratos to solve a Poisson problem. However no information regarding loading the model or telling Kratos that we want to execute our problemtype was given. All these tasks are not compiled in the Kratos, they're simply executed by python scripts. Some of them will belong to our problemtype itself and other will be contained inside the folder of the specific problem (mesh) to be solved.
+At his point we have explained the code needed inside Kratos to solve a Poisson problem. However no information regarding loading the model or telling Kratos that we want to execute our problemtype was given. All these tasks are not compiled in the Kratos, they're simply executed by python scripts. Some of them will belong to our problemtype itself and other will be contained inside the folder of the specific problem to be solved.
 
 The big advantage of using these scripts over compiled code is that changes can be done really quicky, for example changing the tolerance of a solver or even changing boundary conditions. Of course, since it's interpreted languange it will be slower; so it's better to limit its use to simple, non iterative tasks as much as possible.
 
@@ -111,21 +111,27 @@ In this sense, the python scripts do the following tasks:
 	* PureDiffusionApplication.py
 	* CMakeLists.txt
 
+The application wil be executed to solve an specific problem defined in few files oustide Kratos:
+
+* SpecificProblem/
+	* MainKratos.py
+	* my_problem.mdpa
+	* ProjectParameters.json
+
 Now you should have an idea of the components we'll need in our code. So hands at work with C++ and Python.
 
 ## Sections of this tutorial 
 
 ### Creating our application: PureDiffussion 
 
-To begin with we must create a new application. Using cmake this is a straightforward task. Since we have a pure diffusion problem we'll name it PureDiffusion. To do so follow the steps in the [How to Create a New Application](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake)  using cmake page. Therefore we'll set in the prepare_cmake.sh: 
+To begin with we must create a new application. Using cmake this is a straightforward task. Since we have a pure diffusion problem we'll name it PureDiffusion. To do so follow the steps in the [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)  tutorial. Therefore we'll navigate to the `application_generator` folder and call the python script with our application custom name: 
 
 ~~~sh
-NEW_NAME_LOWERCASE=pure_diffusion
-NEW_NAME_MIXED=PureDiffusion
-NEW_NAME_UPPERCASE=PUREDIFFUSION
+cd path/to/Kratos/kratos/python_scripts/application_generator
+python laplacian_application_example.py PureDiffusion
 ~~~
 
-Once you've followed all the steps in the how to you should be able to import your newly created application, although it is not able to do anything for the moment. 
+Once you've followed all the steps and compilled the application you should be able to import your newly created application, although it is not able to do anything for the moment. 
 
 ### Editing the main files of the application and creating elements and conditions 
 
