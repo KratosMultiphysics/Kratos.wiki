@@ -20,11 +20,11 @@ Some potential users of _Kratos_ are:
 
 * _Package Users Engineers_: and designers are other users of _Kratos_. They use the complete package of _Kratos_ and its applications to model and solve their problem without getting involved in internal programming of this package. For these users _Kratos_ has to provide a flexible external interface to enable them use different features of _Kratos_ without changing its implementation. 
 
-#Who is _Kratos_?
+# Who is _Kratos_?
 
 The _Kratos_ structure, due to its multi disciplinary nature, has to support the wide variety of algorithms involved in different areas. That's the principal reason that explain the variety of people, mostly engineers, composing the _Kratos_ Community. 
 
-#Keywords
+# Keywords
 
 **Free Multi-physic Finite Element Method C++ Open Source Code**
 
