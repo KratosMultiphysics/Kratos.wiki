@@ -93,30 +93,32 @@ In this sense, the python scripts do the following tasks:
 
 ### Files needed in our application
 
-* PureDiffusionApplication/
-	* custom_elements/
-		* poisson.h
-		* poisson.cpp
-	* custom_conditions/
-		* point_source.h
-		* point_source.cpp
-	* custom_python/
-		* pure_diffusion_python_application.cpp
-	* python_scripts/
-		* static_poisson_solver.py
-	* pure_diffusion_application.h
-	* pure_diffusion_application.cpp
-	* pure_diffusion_application_variables.h
-	* pure_diffusion_application_variables.cpp
-	* PureDiffusionApplication.py
-	* CMakeLists.txt
+~~~
+/Kratos
+    /applications
+        /PureDiffusionApplication
+            /custom_elements
+                laplacian_element.h and .cpp
+            /custom_conditions
+                point_source_condition.h and .cpp
+            /custom_python
+                pure_diffusion_application.cpp
+            /python_scripts
+                static_laplacian_element.py
+            pure_diffusion_application.h and .cpp
+            pure_diffusion_application_variables.h and .cpp
+            PureDiffusionApplication.py
+            CMakeLists.txt
+~~~
 
 The application wil be executed to solve an specific problem defined in few files oustide Kratos:
 
-* SpecificProblem/
-	* MainKratos.py
-	* my_problem.mdpa
-	* ProjectParameters.json
+~~~
+/SpecificProblem
+    MainKratos.py
+    specific_problem.mdpa
+    ProjectParameters.json
+~~~
 
 Now you should have an idea of the components we'll need in our code. So hands at work with C++ and Python.
 
