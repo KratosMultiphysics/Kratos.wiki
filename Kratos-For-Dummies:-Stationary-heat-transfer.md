@@ -132,7 +132,13 @@ To begin with we must create a new application. Using cmake this is a straightfo
 
 ~~~sh
 cd path/to/Kratos/kratos/python_scripts/application_generator
-python laplacian_application_example.py PureDiffusion
+python3 laplacian_application_example.py PureDiffusion
+~~~
+
+This python script will create a new application with the basic components. In order to compile the application we nedd to add it in the `configure.sh`file:
+
+~~~sh
+-DPURE_DIFFUSION_APPLICATION=ON   \
 ~~~
 
 Once you've followed all the steps and compilled the application you should be able to import your newly created application, although it is not able to do anything for the moment. 
