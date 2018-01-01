@@ -93,6 +93,8 @@ In this sense, the python scripts do the following tasks:
 
 ### Files needed in our application
 
+Our application will be located inside the `applications` folder. Each of these subdirectories will contain the specific C++ or python code needed for our application. Note that if you want to use a new strategy or solver, then you have to create other typical customisation directories or files such as `/custom_strategies`, etc... 
+
 ~~~
 /Kratos
     /applications
