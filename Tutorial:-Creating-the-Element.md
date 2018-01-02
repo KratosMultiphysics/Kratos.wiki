@@ -1,9 +1,8 @@
 ## Overview
 
-As we wrote in the previous section, the files describing our element will be placed in the folder /custom_elements , with names: poisson_2D.h and poissonn_2D.cpp. The names of the subroutines are self-explanatory so their use is easy to understand. However, if you need more information on the implementation of elements you can read How to Create New Element
+As we wrote in the previous section, the files describing our element will be placed in the folder `custom_elements` , with names: `laplacian_element.h` and `laplacian_element.cpp`. The names of the subroutines are self-explanatory so their use is easy to understand. 
 
-Note that since we have no source terms involving that involve the area of the elements (we have only puntual loads), no RHS term is calculated in the the subroutines. The Rigidity matrix is calculated in CalculateLocalSystem
-What you need to understand of these lines
+Note that since we have no source terms involving that involve the area of the elements (we have only puntual loads), no RHS term is calculated in the the subroutines. The Rigidity matrix is calculated in CalculateLocalSystem.
 
 When the builder and solver is called in your strategy, it will loop through all the nodes and condition asking for their contribution to the system. This means that we need the following information:
 
@@ -13,227 +12,175 @@ When the builder and solver is called in your strategy, it will loop through all
 
 In our case we will not use the CalculateRightHandSide, but the idea is basically the same as the CalculateLocalSystem.
 
-## Header file: poisson_2d.h 
+## Header and source files
+
+The application generator will provide us both header and source templates for the element. The header template contains the declaration of the public operations, so we just need to edit the operations definition in the source file (`laplacian_element.cpp`). We will edit the next public operations:
+
+* `EquationIdVector`
+* `GetDofList`
+* `CalculateLocalSystem`
+* `Check`
+
+The first lines inlcudes the license, the main authors and the includes files:
 
 ~~~c
 //    |  /           |
 //    ' /   __| _` | __|  _ \   __|
-//    . \  |   (   | |   (   |\__ \.
+//    . \  |   (   | |   (   |\__ `
 //   _|\_\_|  \__,_|\__|\___/ ____/
 //                   Multi-Physics
 //
-//  License:         BSD License
-//  Kratos default license: kratos/license.txt
+//  License:		 BSD License
+//					 Kratos default license: kratos/license.txt
 //
-//  Main authors:    YOUR_NAME_HERE
+//  Main authors:    HERE_YOUR_NAME
 //
-#if !defined(KRATOS_POISSON_2D_ELEM_H_INCLUDED)
-#define  KRATOS_POISSON_2D_ELEM_H_INCLUDED 
 
-// System includes 
+// System includes
+#include <string>
+#include <iostream>
+#include <algorithm>
 
-
-// External includes 
-#include "boost/smart_ptr.hpp"
-
-
-// Project includes
-#include "includes/define.h"
-#include "includes/element.h"
-#include "includes/ublas_interface.h"
-#include "includes/variables.h" 
-
-namespace Kratos
-{
-
-  class Poisson2D
-	  : public Element
-   {
-   public:
-     
-     /// Counted pointer of Poisson2D
-     KRATOS_CLASS_POINTER_DEFINITION(Poisson2D);
+// External includes
 
 
-    /// Default constructor.
-     Poisson2D(IndexType NewId, GeometryType::Pointer pGeometry);
-     Poisson2D(IndexType NewId, GeometryType::Pointer pGeometry,  PropertiesType::Pointer pProperties);
-
-     /// Destructor.
-     virtual ~ Poisson2D();
-
-
-     Element::Pointer Create(IndexType NewId, NodesArrayType const& ThisNodes,  PropertiesType::Pointer pProperties) const;
-
-     void CalculateLocalSystem(MatrixType& rLeftHandSideMatrix, VectorType& rRightHandSideVector, ProcessInfo& rCurrentProcessInfo);
-     
-     void CalculateRightHandSide(VectorType& rRightHandSideVector, ProcessInfo& rCurrentProcessInfo);
-     
-     void EquationIdVector(EquationIdVectorType& rResult, ProcessInfo& rCurrentProcessInfo);
-
-     void GetDofList(DofsVectorType& ElementalDofList,ProcessInfo& CurrentProcessInfo);
-
-     void InitializeSolutionStep(ProcessInfo& CurrentProcessInfo);
-
-
-      
-   protected:
-   
-   private:
-	friend class Serializer;
-
-       Poisson2D() : Element()
-       {
-       }
-       
-       
-   }; // Class Poisson2D
-}  // namespace Kratos.
-
-#endif // KRATOS_POISSON_2D_ELEM_H_INCLUDED  defined
+// Include Base h
+#include "custom_elements/laplacian_element.h"
 ~~~
 
-## Source file: poisson_2d.cpp 
+
+### EquationIdVector
 
 ~~~c
-//    |  /           |
-//    ' /   __| _` | __|  _ \   __|
-//    . \  |   (   | |   (   |\__ \.
-//   _|\_\_|  \__,_|\__|\___/ ____/
-//                   Multi-Physics
-//
-//  License:         BSD License
-//  Kratos default license: kratos/license.txt
-//
-//  Main authors:    YOUR_NAME_HERE
-//
-// Project includes 
-#include "includes/define.h"
-#include "custom_elements/poisson_2d.h"
-#include "purediffusion_application.h"
-#include "utilities/math_utils.h"
-#include "utilities/geometry_utilities.h" 
-
-namespace Kratos
+/**
+ * this determines the elemental equation ID vector for all elemental DOFs
+ * @param rResult: the elemental equation ID vector
+ * @param rCurrentProcessInfo: the current process info instance
+ */
+void LaplacianElement::EquationIdVector(EquationIdVectorType& rResult, ProcessInfo& CurrentProcessInfo) 
 {
-	
+    unsigned int number_of_nodes = GetGeometry().PointsNumber();
+    if (rResult.size() != number_of_nodes)
+        rResult.resize(number_of_nodes, false);      // False says not to preserve existing storage!!
+
+    for (unsigned int i = 0; i < number_of_nodes; i++)
+        rResult[i] = GetGeometry()[i].GetDof(TEMPERATURE).EquationId();
+}
+~~~
 
 
-	//************************************************************************************
-	//************************************************************************************
-	Poisson2D::Poisson2D(IndexType NewId, GeometryType::Pointer pGeometry)
-		: Element(NewId, pGeometry)
-	{		
-		//DO NOT ADD DOFS HERE!!!
-	}
+### GetDofList
 
-	//************************************************************************************
-	//************************************************************************************
-	Poisson2D::Poisson2D(IndexType NewId, GeometryType::Pointer pGeometry,  PropertiesType::Pointer pProperties)
-		: Element(NewId, pGeometry, pProperties)
-	{
+~~~c
+/**
+ * determines the elemental list of DOFs
+ * @param ElementalDofList: the list of DOFs
+ * @param rCurrentProcessInfo: the current process info instance
+ */
+void LaplacianElement::GetDofList(DofsVectorType& rElementalDofList, ProcessInfo& CurrentProcessInfo)
+{
+    unsigned int number_of_nodes = GetGeometry().PointsNumber();
+    if (rElementalDofList.size() != number_of_nodes)
+        rElementalDofList.resize(number_of_nodes);
 
-	}
-
-	Element::Pointer Poisson2D::Create(IndexType NewId, NodesArrayType const& ThisNodes,  PropertiesType::Pointer pProperties) const
-	{
-		return Element::Pointer(new Poisson2D(NewId, GetGeometry().Create(ThisNodes), pProperties));
-	}
-
-	Poisson2D::~Poisson2D()
-	{
-	}
-
-	//************************************************************************************
-	//************************************************************************************
-	void Poisson2D::CalculateLocalSystem(MatrixType& rLeftHandSideMatrix, VectorType& rRightHandSideVector, ProcessInfo& rCurrentProcessInfo)
-	{
-		KRATOS_TRY
-
-		boost::numeric::ublas::bounded_matrix<double,3,2> msDN_DX;  //gradients matrix 
-		boost::numeric::ublas::bounded_matrix<double,2,2> msD;  //conductivity matrix 
-		msD = ZeroMatrix(2,2); //initializing the matrix as zero
-  		array_1d<double,3> msN; //dimension = number of nodes . Position of the gauss point 
-		array_1d<double,3> ms_temp; //dimension = number of nodes . . since we are using a residualbased approach 
-
-		const unsigned int number_of_points = GetGeometry().size();
-
-		if(rLeftHandSideMatrix.size1() != number_of_points)
-			rLeftHandSideMatrix.resize(number_of_points,number_of_points,false); //resizing the system in case it does not have the right size 
-
-		if(rRightHandSideVector.size() != number_of_points)
-			rRightHandSideVector.resize(number_of_points,false);
-
-		//getting data for the given geometry
-		double Area;
-		GeometryUtils::CalculateGeometryData(GetGeometry(), msDN_DX, msN, Area); //asking for gradients and other info 
-
-		//reading properties and conditions
-		double permittivity = GetProperties()[CONDUCTIVITY];
-		msD(0,0)=permittivity;
-		msD(1,1)=permittivity;
-		
-		// main loop	
-		//const GeometryType::IntegrationPointsArrayType& integration_points = GetGeometry().IntegrationPoints();
-
-		noalias(rLeftHandSideMatrix) = prod(msDN_DX,Matrix(prod(msD,trans(msDN_DX))));  // Bt D B
-
-		rLeftHandSideMatrix *= Area;
+    for (unsigned int i = 0; i < number_of_nodes; i++)
+        rElementalDofList[i] = GetGeometry()[i].pGetDof(TEMPERATURE);
+}
+~~~
 
 
-		//subtracting the dirichlet term
-		// RHS -= LHS*DUMMY_UNKNOWNs
-		for(unsigned int iii = 0; iii<number_of_points; iii++)
-			ms_temp[iii] = GetGeometry()[iii].FastGetSolutionStepValue(TEMPERATURE);
-		noalias(rRightHandSideVector) = -prod(rLeftHandSideMatrix,ms_temp);
-		
-		KRATOS_CATCH("");
-	}
+### CalculateLocalSystem
 
-	//************************************************************************************
-	//************************************************************************************
-	void Poisson2D::CalculateRightHandSide(VectorType& rRightHandSideVector, ProcessInfo& rCurrentProcessInfo)
-	{
-		KRATOS_THROW_ERROR(std::logic_error,  "method not implemented" , "");
-	}	 
+~~~c
+/**
+ * this is called during the assembling process in order
+ * to calculate all elemental contributions to the global system
+ * matrix and the right hand side
+ * @param rLeftHandSideMatrix: the elemental left hand side matrix
+ * @param rRightHandSideVector: the elemental right hand side
+ * @param rCurrentProcessInfo: the current process info instance
+ */
+void LaplacianElement::CalculateLocalSystem(
+    MatrixType& rLeftHandSideMatrix,
+    VectorType& rRightHandSideVector,
+    ProcessInfo& rCurrentProcessInfo) 
+{
+    KRATOS_TRY
 
-	//************************************************************************************
-	//************************************************************************************
-	// this subroutine calculates the nodal contributions for the explicit steps of the 
-	// fractional step procedure
-	void Poisson2D::InitializeSolutionStep(ProcessInfo& CurrentProcessInfo)
-	{
-		KRATOS_TRY
+    bounded_matrix<double,3,2> DN_DX;  // Gradients matrix 
+    bounded_matrix<double,2,2> D;      // Conductivity matrix 
+    D = ZeroMatrix(2,2); //initializing the matrix as zero
+    array_1d<double,3> N; //dimension = number of nodes . Position of the gauss point 
+    array_1d<double,3> temp; //dimension = number of nodes . . since we are using a residualbased approach 
 
-		KRATOS_CATCH("");
-	}
+    const unsigned int number_of_points = GetGeometry().size();
 
-	//************************************************************************************
-	//************************************************************************************
-	void Poisson2D::EquationIdVector(EquationIdVectorType& rResult, ProcessInfo& CurrentProcessInfo)
-	{
-		unsigned int number_of_nodes = GetGeometry().PointsNumber();
-		if(rResult.size() != number_of_nodes)
-			rResult.resize(number_of_nodes,false);	
+    if(rLeftHandSideMatrix.size1() != number_of_points)
+        rLeftHandSideMatrix.resize(number_of_points,number_of_points,false); //resizing the system in case it does not have the right size 
 
-		for (unsigned int i=0;i<number_of_nodes;i++)
-				rResult[i] = GetGeometry()[i].GetDof(TEMPERATURE).EquationId();
-	}
+    if(rRightHandSideVector.size() != number_of_points)
+        rRightHandSideVector.resize(number_of_points,false);
 
-	//************************************************************************************
-	//************************************************************************************
-	  void Poisson2D::GetDofList(DofsVectorType& ElementalDofList,ProcessInfo& CurrentProcessInfo)
-	{
-		unsigned int number_of_nodes = GetGeometry().PointsNumber();
-		if(ElementalDofList.size() != number_of_nodes)
-			ElementalDofList.resize(number_of_nodes);	
+    //getting data for the given geometry
+    double area;
+    GeometryUtils::CalculateGeometryData(GetGeometry(), DN_DX, N, area); //asking for gradients and other info 
 
-		for (unsigned int i=0;i<number_of_nodes;i++)
-			ElementalDofList[i] = GetGeometry()[i].pGetDof(TEMPERATURE);
+    //reading properties and conditions
+    double permittivity = GetProperties()[CONDUCTIVITY];
+    D(0,0)=permittivity;
+    D(1,1)=permittivity;
 
-	}
+    // main loop (one Gauss point)
+    //const GeometryType::IntegrationPointsArrayType& integration_points = GetGeometry().IntegrationPoints();
+
+    noalias(rLeftHandSideMatrix) = prod(DN_DX, Matrix(prod(D, trans(DN_DX))));  // Bt D B
+
+    rLeftHandSideMatrix *= area;
+
+    //subtracting the dirichlet term
+    // RHS -= LHS*DUMMY_UNKNOWNs
+    for(unsigned int iii = 0; iii<number_of_points; iii++)
+        temp[iii] = GetGeometry()[iii].FastGetSolutionStepValue(TEMPERATURE);
+    noalias(rRightHandSideVector) = -prod(rLeftHandSideMatrix,temp);
+
+    KRATOS_CATCH("");
+}
+~~~
 
 
+### Check
 
-} // Namespace Kratos
+~~~c
+/**
+ * This method provides the place to perform checks on the completeness of the input
+ * and the compatibility with the problem options as well as the contitutive laws selected
+ * It is designed to be called only once (or anyway, not often) typically at the beginning
+ * of the calculations, so to verify that nothing is missing from the input
+ * or that no common error is found.
+ * @param rCurrentProcessInfo
+ * this method is: MANDATORY
+ */
+int LaplacianElement::Check(const ProcessInfo& rCurrentProcessInfo) 
+{
+    KRATOS_TRY
+
+    // Base class checks for positive Jacobian and Id > 0
+    int ierr = Element::Check(rCurrentProcessInfo);
+    if(ierr != 0) return ierr;
+
+    // Check that all required variables have been registered
+    KRATOS_CHECK_VARIABLE_KEY(TEMPERATURE)
+
+    // Check that the element's nodes contain all required SolutionStepData and Degrees of freedom
+    for ( unsigned int i = 0; i < TNumNodes; i++ )
+    {
+        Node<3> &rnode = this->GetGeometry()[i];
+        KRATOS_CHECK_VARIABLE_IN_NODAL_DATA(TEMPERATURE,rnode)
+        KRATOS_CHECK_DOF_IN_NODE(TEMPERATURE,rnode)
+    }
+
+    return ierr;
+
+    KRATOS_CATCH("");
+}
 ~~~
