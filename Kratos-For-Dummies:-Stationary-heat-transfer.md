@@ -128,7 +128,7 @@ Now you should have an idea of the components we'll need in our code. So hands a
 
 ### Creating our application: PureDiffussion 
 
-To begin with we must create a new application. The [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application) tutorial provide some python scripts to generate a base application. Therefore we'll navigate to the `kratos/python_scripts/application_generator` folder and customize the `laplacian_application_example.py` script. We need to specify the application name, elements and conditions, and our specific variables. Note that we don't need to create the `TEMPERATURE` variable since the core includes it.
+To begin with we must create a new application. The [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application) tutorial provide some python scripts to generate a base application. Therefore we'll navigate to the `kratos/python_scripts/application_generator` folder and customize the `laplacian_application_example.py` script. We need to specify the application name, elements and conditions. Note that we have to create a new variable POINT_HEAT_SOURCE that is not inside the _Kratos_'s kernel.
 
 ~~~py
 # Set the application name and generate Camel, Caps and Low

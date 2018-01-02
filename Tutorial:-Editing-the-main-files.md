@@ -77,12 +77,9 @@ First of all, remember to customize the header and add the include files. The el
 //  Main authors:    HERE_YOUR_NAME
 //
 
-
 // System includes
 
-
 // External includes
-
 
 // Project includes
 #include "geometries/triangle_2d_3.h"

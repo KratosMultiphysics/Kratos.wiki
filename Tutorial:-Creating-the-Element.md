@@ -14,14 +14,14 @@ In our case we will not use the CalculateRightHandSide, but the idea is basicall
 
 ## Header and source files
 
-The application generator will provide us both header and source templates for the element. The header template contains the declaration of the public operations, so we just need to edit the operations definition in the source file (`laplacian_element.cpp`). We will edit the next public operations:
+The application generator will provide us both header and source templates for the element. The header template contains the standard operations declaration, so we won't need to edit the header. We only need to edit the definition of mandatory operations in the source file:
 
-* `EquationIdVector`
-* `GetDofList`
-* `CalculateLocalSystem`
-* `Check`
+* [EquationIdVector](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#equationidvector)
+* [GetDofList](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#getdoflist)
+* [CalculateLocalSystem](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#calculatelocalsystem)
+* [Check](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#check)
 
-The first lines inlcudes the license, the main authors and the includes files:
+The first lines inlcudes the license and the main authors. Do not forget to include the `geometry_utilities.h` and the `checks.h` files:
 
 ~~~c
 //    |  /           |
@@ -43,8 +43,9 @@ The first lines inlcudes the license, the main authors and the includes files:
 
 // External includes
 
-
-// Include Base h
+// Project includes
+#include "includes/checks.h"
+#include "utilities/geometry_utilities.h"
 #include "custom_elements/laplacian_element.h"
 ~~~
 
