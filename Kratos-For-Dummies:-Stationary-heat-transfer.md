@@ -171,7 +171,7 @@ Once you've followed all the steps and compilled the application you should be a
 1. [Tutorial: Editing the main files](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Editing-the-main-files)
 2. [Tutorial: Creating the Element](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element)
 3. [Tutorial: Creating the Conditions](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Conditions)
-4. [Tutorial: Creating an Utility (optional)](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-an-Utility): Once you've completed these 3/4 first steps and compiled the kratos you have all the c++ code necessary for your application. So compile the Kratos and the rest of the tasks can be managed using python, which has the advantages mentioned above. So now we proceed with the python scripts required. 
+4. [Tutorial: Creating an Utility (optional)](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-an-Utility). Once you've completed these 3/4 first steps and compiled the kratos you have all the c++ code necessary for your application. So compile the Kratos and the rest of the tasks can be managed using python, which has the advantages mentioned above. So now we proceed with the python scripts required. 
 5. [Tutorial: Creating the Python Solver file](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Python-Solver-file): After you've finished these 6 steps your new application is ready. what is left is creating the particular files of our problem. 
 
 ### Creating a first problem to be solved 
