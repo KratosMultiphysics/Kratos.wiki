@@ -35,7 +35,6 @@ class PureDiffusionSolver(object):
             "reform_dofs_at_each_step"     : false,
             "calculate_norm_dx"            : true,
             "move_mesh_flag"               : false,
-            "volume_model_part_name"       : "volume_model_part",
             "linear_solver_settings"       : {
                     "solver_type"     : "SkylineLUFactorizationSolver"
             }
@@ -62,9 +61,6 @@ class PureDiffusionSolver(object):
     def GetMinimumBufferSize(self):
         return 1
 
-    def GetComputingModelPart(self):
-        return self.model_part.GetSubModelPart(self.settings["volume_model_part_name"].GetString())
-
     def ImportModelPart(self):
         ## Model part reading
         if(self.settings["model_import_settings"]["input_type"].GetString() == "mdpa"):
@@ -78,9 +74,7 @@ class PureDiffusionSolver(object):
             self.model_part.SetBufferSize(self.GetMinimumBufferSize())
 
     def Initialize(self):
-        self.computing_model_part = self.GetComputingModelPart()
-
-        # Creating the solution strategy for the mesh stage
+        # Creating the solution strategy
         self.conv_criteria = KratosMultiphysics.DisplacementCriteria(self.settings["relative_tolerance"].GetDouble(),
                                                                      self.settings["absolute_tolerance"].GetDouble())
         (self.conv_criteria).SetEchoLevel(self.settings["echo_level"].GetInt())
