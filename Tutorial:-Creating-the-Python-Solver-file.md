@@ -88,10 +88,10 @@ class PureDiffusionSolver(object):
                                                                      self.linear_solver,
                                                                      self.conv_criteria,
                                                                      builder_and_solver,
-                                                                            self.settings["maximum_iterations"].GetInt(),
-                                                                            self.settings["compute_reactions"].GetBool(),
-                                                                            self.settings["reform_dofs_at_each_step"].GetBool(),
-                                                                            self.settings["move_mesh_flag"].GetBool())
+                                                                     self.settings["maximum_iterations"].GetInt(),
+                                                                     self.settings["compute_reactions"].GetBool(),
+                                                                     self.settings["reform_dofs_at_each_step"].GetBool(),
+                                                                     self.settings["move_mesh_flag"].GetBool())
 
         (self.solver).SetEchoLevel(self.settings["echo_level"].GetInt())
         (self.solver).Check()
@@ -103,5 +103,4 @@ class PureDiffusionSolver(object):
     def Solve(self):
         # Solve equations on mesh
         (self.solver).Solve()
-
 ~~~
