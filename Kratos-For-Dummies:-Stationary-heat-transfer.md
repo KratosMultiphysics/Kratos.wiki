@@ -128,14 +128,37 @@ Now you should have an idea of the components we'll need in our code. So hands a
 
 ### Creating our application: PureDiffussion 
 
-To begin with we must create a new application. Using cmake this is a straightforward task. Since we have a pure diffusion problem we'll name it PureDiffusion. To do so follow the steps in the [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)  tutorial. Therefore we'll navigate to the `application_generator` folder and call the python script with our application custom name: 
+To begin with we must create a new application. The [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application) tutorial provide some python scripts to generate a base application. Therefore we'll navigate to the `kratos/python_scripts/application_generator` folder and customize the `laplacian_application_example.py` script. We need to specify the application name, elements and conditions, and our specific variables. Note that we don't need to create the `TEMPERATURE` variable since the core includes it.
 
-~~~sh
-cd path/to/Kratos/kratos/python_scripts/application_generator
-python3 laplacian_application_example.py PureDiffusion
+~~~py
+# Set the application name and generate Camel, Caps and Low
+appNameCamel = "PureDiffusion"
+
+# Fetch the applications directory
+debugApp = ApplicationGenerator(appNameCamel)
+
+# Add KratosVariables
+debugApp.AddVariables([
+    VariableCreator(name='POINT_SOURCE', vtype='double'),
+])
+
+# Add an element
+debugApp.AddElements([
+    ElementCreator('LaplacianElement')
+    .AddDofs(['TEMPERATURE'])
+    .AddFlags([])
+    .AddClassMemberVariables([])
+])
+
+# Add a condition
+debugApp.AddConditions([
+    ConditionCreator('PointSourceCondition')
+    .AddDofs(['TEMPERATURE'])
+    .AddFlags([])
+])
 ~~~
 
-This python script will create a new application with the basic components. In order to compile the application we nedd to add it in the `configure.sh`file:
+The python script will create a new application with the basic components. In order to compile the application we nedd to add it in the `configure.sh`file:
 
 ~~~sh
 -DPURE_DIFFUSION_APPLICATION=ON   \
