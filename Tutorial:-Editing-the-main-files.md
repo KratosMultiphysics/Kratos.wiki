@@ -1,237 +1,137 @@
 ## Overview
 
-As stated in the the beginning of the tutorial, our application must contain:
-
-* Elements, which will define the stiffness matrix of our problem (only LHS, since there are no thermal loads that affect the whole element) and
-* Conditions: Our puntual heat loads (applied node wise)
-* Note that we'll have to create a new variable POINT_HEAT_SOURCE that is not inside the _Kratos_'s kernel. To do so we have to define, create and register it as shown in the files below. 
-
-In the main files of our application: purediffusion_application.cpp and purediffusion.h we will have to include the code describing our element and condition and tell _Kratos_ how to use it. The original files created in the previous section require some minor modifications, shown in bold in the code shown below: 
+In the main files of our application: pure_diffusion_application.h and pure_diffusion_application.cpp we will have to include the code describing our element and condition and tell _Kratos_ how to use it. The original files created in the previous section require some minor modifications, which are explained below: 
 
 ## Header file: pure_diffusion_application.h
 
+The first lines are just the typical legal issues related to the Kratos license. Just add your name as the main author of this application.
+
 ~~~c
 //    |  /           |
 //    ' /   __| _` | __|  _ \   __|
-//    . \  |   (   | |   (   |\__ \.
+//    . \  |   (   | |   (   |\__ `
 //   _|\_\_|  \__,_|\__|\___/ ____/
 //                   Multi-Physics
 //
 //  License:		 BSD License
-//                   Kratos default license: Kratos/license.txt
+//					 Kratos default license: kratos/license.txt
 //
-//  Main authors:    YOUR_NAME_HERE
+//  Main authors:    @{KRATOS_APP_AUTHOR}
 //
-
-#if !defined(KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED )
-#define  KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED
-
-// System includes
-#include <string>
-#include <iostream> 
-
-// External includes:none in this case 
-
-// Project includes
-#include "includes/define.h"
-#include "includes/ublas_interface.h"
-#include "includes/kratos_application.h"
-#include "includes/variables.h"
-#include "includes/condition.h"         // We'll also need conditions for the point heat loads
-
-// Application includes
-#include "pure_diffusion_application_variables.h"  // Including our custom variables
-#include "custom_elements/poisson_2d.h"            // Including the file for the element
-#include "custom_conditions/pointsource.h"         // Including the file for the condition
-
-
-namespace Kratos
-{
-
- 
-	///@name Kratos Globals
-
-	///@{ 
-
-	class KratosPureDiffusionApplication : public KratosApplication
-	{
-	public:
-
-		/// Pointer definition of KratosPureDiffusionApplication
-		KRATOS_CLASS_POINTER_DEFINITION(KratosPureDiffusionApplication);
-
-		/// Default constructor.
-		KratosPureDiffusionApplication();
-
-		/// Destructor.
-		virtual ~KratosPureDiffusionApplication(){} 
-
-		virtual void Register();
-
-		/// Turn back information as a string.
-		virtual std::string Info() const
-		{
-			return "KratosPureDiffusionApplication";
-		}
-
-		/// Print information about this object.
-		virtual void PrintInfo(std::ostream& rOStream) const
-		{
-			rOStream << Info();
-			PrintData(rOStream);
-		}
-
-		///// Print object's data.
-      		virtual void PrintData(std::ostream& rOStream) const
-      		{
-      			KRATOS_WATCH("in my application");
-     		 	KRATOS_WATCH(KratosComponents<VariableData>::GetComponents().size() );
-			rOStream << "Variables:" << std::endl;
-			KratosComponents<VariableData>().PrintData(rOStream);
-			rOStream << std::endl;
-			rOStream << "Elements:" << std::endl;
-			KratosComponents<Element>().PrintData(rOStream);
-			rOStream << std::endl;
-			rOStream << "Conditions:" << std::endl;
-			KratosComponents<Condition>().PrintData(rOStream);
-      		}	
-
-
-	protected:
-
-
-	private:
-
- 		const Poisson2D  mPoisson2D;     // Here is our element.
-		const PointSource  mPointSource; // and our condition
-
-		/// Assignment operator.
-		KratosPureDiffusionApplication& operator=(KratosPureDiffusionApplication  const& rOther);
-
-		/// Copy constructor.
-		KratosPureDiffusionApplication(KratosPureDiffusionApplication const& rOther);
-
-	}; // Class KratosPureDiffusionApplication 
-
-}  // namespace Kratos.
-
-#endif // KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED  defined
 ~~~
+
+In order to avoid class redefinition, you have to define a label for your application definition, as follows: 
+
+~~~c
+#if !defined(KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED )
+#define KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED
+~~~
+
+the `#endif` is at the end of the code (the rest of the lines must be included between these ones): 
+
+~~~c
+#endif // KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED defined
+~~~
+
+We will need to add the "include" files, such as the element and condition:
+
+~~~c
+#include "custom_elements/laplacian_element.h"
+#include "custom_conditions/point_source_condition.h"
+~~~
+
+The class `PureDiffusionApplication` definition comes inside the _Kratos_ namespace. Then, you will need to declare the element and conditions as private member variables:
+
+~~~c
+private:
+    ///@name Static Member Variables
+    ///@{
+
+    // static const ApplicationCondition  msApplicationCondition;
+
+    ///@}
+    ///@name Member Variables
+    ///@{
+
+    const LaplacianElement mLaplacianElement;
+    const PointSourceCondition mPointSourceCondition;
+
+    ///@}
+~~~
+
 
 ## Source file: pure_diffusion_application.cpp 
 
+First of all, remember to customize the header and add the include files. The elements initialization will need the geometries headers:
+
 ~~~c
 //    |  /           |
 //    ' /   __| _` | __|  _ \   __|
-//    . \  |   (   | |   (   |\__ \.
+//    . \  |   (   | |   (   |\__ `
 //   _|\_\_|  \__,_|\__|\___/ ____/
 //                   Multi-Physics
 //
 //  License:		 BSD License
-//                   Kratos default license: Kratos/license.txt
+//					 Kratos default license: kratos/license.txt
 //
-//  Main authors:    YOUR_NAME_HERE
-//
-
-// Project includes
-#include "includes/define.h"
-#include "geometries/triangle_2d_3.h"
-#include "geometries/point_2d.h" 
-#include "geometries/line_2d.h"
-#include "pure_diffusion_application.h"
-
-
-namespace Kratos
-{
-
- 	KratosPureDiffusionApplication::KratosPureDiffusionApplication(): // Constructor of the class. Do not forget to add the ":" 
-		mPoisson2D    ( 0, Element::GeometryType::Pointer( new Triangle2D3<Node<3> >( Element::GeometryType::PointsArrayType (3) ) ) ),
-		mPointSource ( 0, Element::GeometryType::Pointer( new Point2D <Node<3>     >( Element::GeometryType::PointsArrayType (1) ) ) )
-	{}
- 	
-	void KratosPureDiffusionApplication::Register()
-	{
-		// Calling base class register to register Kratos components
-		KratosApplication::Register();
-		std::cout << "Initializing KratosPureDiffusionApplication... " << std::endl;
-
-		// Registering variables
-		KRATOS_REGISTER_VARIABLE(  POINT_HEAT_SOURCE )
-
-		// Registering elements and conditions here
-		KRATOS_REGISTER_ELEMENT("Poisson2D", mPoisson2D)
-		KRATOS_REGISTER_CONDITION( "PointSource", mPointSource )
-	}
-
-}  // namespace Kratos
-~~~
-
-## Variables files
-We only need to create `POINT_HEAT_SOURCE` variable since the other variables needed in this app are already included in the kernel  (`CONDUCTIVITY` and `TEMPERATURE`)
-
-### Header file: pure_diffusion_application_variables.h
-~~~c
-//    |  /           |
-//    ' /   __| _` | __|  _ \   __|
-//    . \  |   (   | |   (   |\__ `
-//   _|\_\_|  \__,_|\__|\___/ ____/
-//                   Multi-Physics
-//
-//  License:         BSD License
-//                   Kratos default license: Kratos/license.txt
-//
-//  Main authors:    YOUR_NAME_HERE
+//  Main authors:    HERE_YOUR_NAME
 //
 
-#if !defined(KRATOS_PURE_DIFFUSION_APPLICATION_VARIABLES_H_INCLUDED )
-#define  KRATOS_PURE_DIFFUSION_APPLICATION_VARIABLES_H_INCLUDED
 
 // System includes
 
+
 // External includes
 
+
 // Project includes
-#include "includes/define.h"
-#include "includes/kratos_application.h"
-#include "includes/variables.h"
-
-namespace Kratos
-{
-    // Custom variables
-    KRATOS_DEFINE_APPLICATION_VARIABLE( PURE_DIFFUSION_APPLICATION, double, POINT_HEAT_SOURCE )
-}  // namespace Kratos
-
-#endif	// KRATOS_PURE_DIFFUSION_APPLICATION_VARIABLES_H_INCLUDED
-~~~
-
-### Source file: pure_diffusion_application_variables.cpp
-~~~c
-//    |  /           |
-//    ' /   __| _` | __|  _ \   __|
-//    . \  |   (   | |   (   |\__ `
-//   _|\_\_|  \__,_|\__|\___/ ____/
-//                   Multi-Physics
-//
-//  License:         BSD License
-//                   Kratos default license: kratos/license.txt
-//
-//  Main authors:    YOUR_NAME_HERE
-//
-
+#include "geometries/triangle_2d_3.h"
+#include "geometries/line_2d.h"
+#include "geometries/point_2d.h"
+#include "pure_diffusion_application.h"
 #include "pure_diffusion_application_variables.h"
-
-namespace Kratos
-{
-    // Custom variables
-    KRATOS_CREATE_VARIABLE( double, POINT_HEAT_SOURCE )
-}  // namespace Kratos
 ~~~
+
+The implementation file includes the initialization of the element and conditions inside the constructor, and then, registering them:
+
+~~~c
+namespace Kratos {
+
+KratosPureDiffusionApplication::KratosPureDiffusionApplication():
+    KratosApplication("PureDiffusionApplication"),
+    mLaplacianElement( 0, Element::GeometryType::Pointer( new Triangle2D3<Node<3>>( Element::GeometryType::PointsArrayType (3) ) ) ),
+    mPointSourceCondition( 0, Element::GeometryType::Pointer( new Line2D2<Node<3>>( Element::GeometryType::PointsArrayType (2) ) ) )
+    {}
+
+void KratosPureDiffusionApplication::Register() {
+    // calling base class register to register Kratos components
+    KratosApplication::Register();
+    std::cout << "Initializing KratosPureDiffusionApplication... " << std::endl;
+
+    KRATOS_REGISTER_VARIABLE( POINT_SOURCE )
+
+    KRATOS_REGISTER_ELEMENT( "LaplacianElement", mLaplacianElement )
+
+    KRATOS_REGISTER_CONDITION( "PointSourceCondition", mPointSourceCondition )
+
+}
+}  // namespace Kratos.
+~~~
+
+## Variables files
+We only need to create `POINT_HEAT_SOURCE` variable since the other variables needed in this app are already included in the kernel  (`CONDUCTIVITY` and `TEMPERATURE`). The application generator has carried out the next tasks:
+
+* **Define** the variables in the `application_variables.h` (just remember to customize the header)
+* **Create** the variables in the `application_variables.cpp`
+* **Register** the variables in **Kratos** in the `application.h`, as we have seen above
+* **Register** the variables in **Python** in the `custom_python/python_application.cpp` file.
+
 
 ## CMakeLists.txt
 
 Finally, you'll have to add the new sources to the cmake file (only the .cpp are needed) 
 
-~~~sh
-${CMAKE_CURRENT_SOURCE_DIR}/custom_elements/poisson_2d.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/custom_conditions/pointsource.cpp
+~~~h
+${CMAKE_CURRENT_SOURCE_DIR}/custom_elements/laplacian_element.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/custom_conditions/point_source_condition.cpp
 ~~~
