@@ -1,3 +1,5 @@
+__WARNING__ Interface changes in [PR #1244](https://github.com/KratosMultiphysics/Kratos/pull/1244)!
+
 This guide explains how to use the MappingApplication for exchanging Variable Data on an interface of nonmatching grids. 
 
 The data is exchanged between an _origin_ and a _destination_ SubModelPart. These SubModelParts can, but don't have to, be in separate ModelParts. 
