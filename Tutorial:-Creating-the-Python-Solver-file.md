@@ -5,8 +5,8 @@ The porpouse of this file is to act as an interface between your problem's scrip
 ~~~py
 from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
 # importing the Kratos Library
-import KratosMultiphysics as Kratos
-import KratosMultiphysics.PureDiffusionApplication as Poisson
+import KratosMultiphysics 
+import KratosMultiphysics.MyLaplacianApplication as Poisson
 
 # Check that KratosMultiphysics was imported in the main script
 KratosMultiphysics.CheckForPreviousImport()
@@ -40,6 +40,7 @@ class PureDiffusionSolver(object):
             }
         }""")
 
+        """
         ## Overwrite the default settings with user-provided parameters
         self.settings = custom_settings
         self.settings.ValidateAndAssignDefaults(default_settings)
@@ -47,9 +48,19 @@ class PureDiffusionSolver(object):
         ## Construct the linear solver
         import linear_solver_factory
         self.linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
+        """
+
+        # Assign default parameters ADDED
+        self.settings = default_settings
+
+        ## Construct the linear solver
+        import linear_solver_factory
+        self.linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
+
+
 
     def AddVariables(self):
-        self.model_part.AddNodalSolutionStepVariable(Kratos.TEMPERATURE);
+        self.model_part.AddNodalSolutionStepVariable(KratosMultiphysics.TEMPERATURE);
         self.model_part.AddNodalSolutionStepVariable(Poisson.POINT_HEAT_SOURCE);
 
     def AddDofs(self):
@@ -74,6 +85,7 @@ class PureDiffusionSolver(object):
             self.model_part.SetBufferSize(self.GetMinimumBufferSize())
 
     def Initialize(self):
+
         # Creating the solution strategy
         self.conv_criteria = KratosMultiphysics.DisplacementCriteria(self.settings["relative_tolerance"].GetDouble(),
                                                                      self.settings["absolute_tolerance"].GetDouble())
@@ -86,12 +98,11 @@ class PureDiffusionSolver(object):
         self.solver = KratosMultiphysics.ResidualBasedLinearStrategy(self.model_part,
                                                                      self.time_scheme,
                                                                      self.linear_solver,
-                                                                     self.conv_criteria,
-                                                                     builder_and_solver,
-                                                                     self.settings["maximum_iterations"].GetInt(),
                                                                      self.settings["compute_reactions"].GetBool(),
                                                                      self.settings["reform_dofs_at_each_step"].GetBool(),
+                                                                     self.settings["calculate_norm_dx"].GetBool(),
                                                                      self.settings["move_mesh_flag"].GetBool())
+
 
         (self.solver).SetEchoLevel(self.settings["echo_level"].GetInt())
         (self.solver).Check()
