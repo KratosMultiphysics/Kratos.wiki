@@ -1,6 +1,6 @@
 ## Overview
 
-As we wrote in the previous section, the files describing our element will be placed in the folder `custom_elements` , with names: `laplacian_element.h` and `laplacian_element.cpp`. The names of the subroutines are self-explanatory so their use is easy to understand. 
+As we wrote in the previous section, the files describing our element will be placed in the folder `custom_elements` , with names: `my_laplacian_element.h` and `my_laplacian_element.cpp`. The names of the subroutines are self-explanatory so their use is easy to understand. 
 
 Note that since we have no source terms involving that involve the area of the elements (we have only puntual loads), no RHS term is calculated in the the subroutines. The Rigidity matrix is calculated in CalculateLocalSystem.
 
