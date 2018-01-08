@@ -58,14 +58,13 @@ The first lines inlcudes the license and the main authors. Do not forget to incl
  * @param rResult: the elemental equation ID vector
  * @param rCurrentProcessInfo: the current process info instance
  */
-void LaplacianElement::EquationIdVector(EquationIdVectorType& rResult, ProcessInfo& CurrentProcessInfo) 
-{
-    unsigned int number_of_nodes = GetGeometry().PointsNumber();
-    if (rResult.size() != number_of_nodes)
-        rResult.resize(number_of_nodes, false);      // False says not to preserve existing storage!!
+void MyLaplacianElement::EquationIdVector(EquationIdVectorType& rResult, ProcessInfo& CurrentProcessInfo) {
+  unsigned int number_of_nodes = GetGeometry().PointsNumber();
+  if(rResult.size() != number_of_nodes)
+    rResult.resize(number_of_nodes,false);	
 
-    for (unsigned int i = 0; i < number_of_nodes; i++)
-        rResult[i] = GetGeometry()[i].GetDof(TEMPERATURE).EquationId();
+  for (unsigned int i=0;i<number_of_nodes;i++)
+      rResult[i] = GetGeometry()[i].GetDof(TEMPERATURE).EquationId();
 }
 ~~~
 
