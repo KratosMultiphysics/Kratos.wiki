@@ -100,16 +100,16 @@ Our application will be located inside the `applications` folder. Each of these 
     /applications
         /PureDiffusionApplication
             /custom_elements
-                laplacian_element.h and .cpp
+                my_laplacian_element.h and .cpp
             /custom_conditions
                 point_source_condition.h and .cpp
             /custom_python
-                pure_diffusion_application.cpp
+                my_laplacian_application.cpp
             /python_scripts
                 static_laplacian_element.py
-            pure_diffusion_application.h and .cpp
-            pure_diffusion_application_variables.h and .cpp
-            PureDiffusionApplication.py
+            my_laplacian_application.h and .cpp
+            my_laplacian_application_variables.h and .cpp
+            MyLaplacianApplication.py
             CMakeLists.txt
 ~~~
 
@@ -126,13 +126,13 @@ Now you should have an idea of the components we'll need in our code. So hands a
 
 ## Sections of this tutorial 
 
-### Creating our application: PureDiffussion 
+### Creating our application: MyLaplacianApplication
 
 To begin with we must create a new application. The [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application) tutorial provide some python scripts to generate a base application. Therefore we'll navigate to the `kratos/python_scripts/application_generator` folder and customize the `laplacian_application_example.py` script. We need to specify the application name, elements and conditions. Note that we have to create a new variable POINT_HEAT_SOURCE that is not inside the _Kratos_'s kernel.
 
 ~~~py
 # Set the application name and generate Camel, Caps and Low
-appNameCamel = "PureDiffusion"
+appNameCamel = "MyLaplacian"
 
 # Fetch the applications directory
 debugApp = ApplicationGenerator(appNameCamel)
@@ -144,7 +144,7 @@ debugApp.AddVariables([
 
 # Add an element
 debugApp.AddElements([
-    ElementCreator('LaplacianElement')
+    ElementCreator('MyLaplacianElement')
     .AddDofs(['TEMPERATURE'])
     .AddFlags([])
     .AddClassMemberVariables([])
@@ -161,7 +161,7 @@ debugApp.AddConditions([
 The python script will create a new application with the basic components. In order to compile the application we nedd to add it in the `configure.sh`file:
 
 ~~~sh
--DPURE_DIFFUSION_APPLICATION=ON   \
+-DMY_LAPLACIAN_APPLICATION=ON   \
 ~~~
 
 Once you've followed all the steps and compilled the application you should be able to import your newly created application, although it is not able to do anything for the moment. 
