@@ -203,13 +203,13 @@ CONDUCTIVITY 10.0 // all the elements of the group 1 (second column in the list 
 End Properties
 
 Begin Nodes
-       1        0.0        0.0         0.0                               //node number, coord x, cord y, coord z
-       2        1.0        0.0         0.0                               //node number, coord x, cord y, coord z
-       3        1.0        1.0         0.0                               //node number, coord x, cord y, coord z
-       4        0.0        1.0         0.0                               //node number, coord x, cord y, coord z
+       1        0.0        0.0         0.0     //node number, coord x, cord y, coord z
+       2        1.0        0.0         0.0     //node number, coord x, cord y, coord z
+       3        1.0        1.0         0.0     //node number, coord x, cord y, coord z
+       4        0.0        1.0         0.0     //node number, coord x, cord y, coord z
 End Nodes
 
-Begin Elements Poisson2D //here we must write the name of the element that we created
+Begin Elements MyLaplacianElement //here we must write the name of the element that we created
   1 1 1 2 4   //pos1:elem ID ; pos2:elem Property ( = 1 in this case) ; pos3 - pos5: node1-node3    
   2 1 3 4 2   //pos1 and pos2 are always id and property. if the elem had 4 nodes, we woud add a 6th column for the last node    
 End Elements
@@ -222,7 +222,7 @@ Begin NodalData POINT_HEAT_SOURCE
 3    0    5.0             //fixing it or not does not change anything since it is not a degree of freedom, it's just info that will be used by the condition  
 End NodalData
 
-Begin Conditions PointSource
+Begin Conditions PointSourceCondition
 1 1 3     //pos1:condition ID(irrelevant) ; pos2:cond Property ( = 1 in this case) ; pos3:node to apply the condition. if it was a line condition, then we would have 4 numbers instead of 3, just like elements              
 End Conditions
 ~~~
@@ -231,21 +231,24 @@ and our python file:
 
 **example.py**
 ~~~py
-##################################################################
-##################################################################
-#setting the domain size for the problem to be solved
-domain_size = 2  # 2D problem  
+from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
 
 #including kratos path
 import sys
-from KratosMultiphysics import *    #we import the KRATOS  
-from KratosMultiphysics.PureDiffusionApplication import *        #and now our application. note that we can import as many as we need to solve our specific problem 
+from KratosMultiphysics import *
+#import KratosMultiphysics    #we import the KRATOS  
+import KratosMultiphysics.MyLaplacianApplication as Poisson       #and now our application. note that we can import as many as we need to solve our specific problem 
+
+#setting the domain size for the problem to be solved
+domain_size = 2  # 2D problem  
 
 #defining a model part
 model_part = ModelPart("ExampleModelPart");  #we create a model part  
 
-import pure_diffusion_solver           #we import the python file that includes the commands that we need  
-pure_diffusion_solver.AddVariables(model_part)  #from the static_poisson_solver.py we call the function Addvariables so that the model part we have just created has the needed variables 
+import pure_diffusion_solver           #we import the python file that includes the commands that we need 
+custom_settings = []
+pure_diffusion_solver = pure_diffusion_solver.CreateSolver(model_part, custom_settings)
+pure_diffusion_solver.AddVariables()  #from the static_poisson_solver.py we call the function Addvariables so that the model part we have just created has the needed variables 
 
  # (note that our model part does not have nodes or elements yet) 
 
@@ -254,44 +257,39 @@ gid_mode = GiDPostMode.GiD_PostAscii  #we import the python file that includes t
 multifile = MultiFileFlag.SingleFile
 deformed_mesh_flag = WriteDeformedMeshFlag.WriteUndeformed
 write_conditions = WriteConditionsFlag.WriteElementsOnly
-gid_io = GidIO("art4",gid_mode,multifile,deformed_mesh_flag,write_conditions)
+gid_io = GidIO("art4", gid_mode,multifile, deformed_mesh_flag, write_conditions)
 
-model_part_io = ModelPartIO("example")             # we set the name of the .mdpa file  
+model_part_io = ModelPartIO("example")          # we set the name of the .mdpa file  
 model_part_io.ReadModelPart(model_part)         # we load the info from the .mdpa 
 
- # we create a mesh for the postprocess  
+# we create a mesh for the postprocess  
 mesh_name = 0.0
-gid_io.InitializeMesh( mesh_name );
-gid_io.WriteMesh((model_part).GetMesh());
+gid_io.InitializeMesh( mesh_name )
+gid_io.WriteMesh((model_part).GetMesh())
 gid_io.FinalizeMesh()
 
 #the buffer size should be set up here after the mesh is read for the first time  (this is important for transcient problems, in this static problem =1 is enough)  
 model_part.SetBufferSize(1)
 
- # we add the DoFs  
-pure_diffusion_solver.AddDofs(model_part)
-   
-#creating a solver object
-solver = pure_diffusion_solver.StaticPoissonSolver(model_part,domain_size)
-solver.time_order = 1
-solver.echo_level = 0
-solver.Initialize()
+# we add the DoFs  
+pure_diffusion_solver.AddDofs()
 
+# Initialize the solver
+pure_diffusion_solver.Initialize()
 
 print ("about to solve!")    
-solver.Solve()
+pure_diffusion_solver.Solve()
 print ("Solved!")  
-
 
 #and we print the results  
 gid_io.InitializeResults(mesh_name,(model_part).GetMesh()) 
 gid_io.WriteNodalResults(TEMPERATURE,model_part.Nodes,0,0)
 gid_io.FinalizeResults()
 
-#since we have already calculated the temp, we can get the mean value
-#first the constructor (it could have been called before)
-calc_mean=CalculateMeanTemperature(model_part)
-#and we calculate!
+# since we have already calculated the temp, we can get the mean value
+# first the constructor (it could have been called before)
+calc_mean = Poisson.CalculateMeanTemperature(model_part)
+# and we calculate!
 calc_mean.Execute()
 ~~~
 
