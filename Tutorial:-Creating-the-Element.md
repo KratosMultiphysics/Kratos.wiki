@@ -77,14 +77,13 @@ void MyLaplacianElement::EquationIdVector(EquationIdVectorType& rResult, Process
  * @param ElementalDofList: the list of DOFs
  * @param rCurrentProcessInfo: the current process info instance
  */
-void LaplacianElement::GetDofList(DofsVectorType& rElementalDofList, ProcessInfo& CurrentProcessInfo)
-{
-    unsigned int number_of_nodes = GetGeometry().PointsNumber();
-    if (rElementalDofList.size() != number_of_nodes)
-        rElementalDofList.resize(number_of_nodes);
+void MyLaplacianElement::GetDofList(DofsVectorType& rElementalDofList, ProcessInfo& CurrentProcessInfo) {
+  unsigned int number_of_nodes = GetGeometry().PointsNumber();
+  if(rElementalDofList.size() != number_of_nodes)
+    rElementalDofList.resize(number_of_nodes);	
 
-    for (unsigned int i = 0; i < number_of_nodes; i++)
-        rElementalDofList[i] = GetGeometry()[i].pGetDof(TEMPERATURE);
+  for (unsigned int i=0;i<number_of_nodes;i++)
+    rElementalDofList[i] = GetGeometry()[i].pGetDof(TEMPERATURE);
 }
 ~~~
 
@@ -92,19 +91,12 @@ void LaplacianElement::GetDofList(DofsVectorType& rElementalDofList, ProcessInfo
 ### CalculateLocalSystem
 
 ~~~c
-/**
- * this is called during the assembling process in order
- * to calculate all elemental contributions to the global system
- * matrix and the right hand side
- * @param rLeftHandSideMatrix: the elemental left hand side matrix
- * @param rRightHandSideVector: the elemental right hand side
- * @param rCurrentProcessInfo: the current process info instance
- */
-void LaplacianElement::CalculateLocalSystem(
+void MyLaplacianElement::CalculateLocalSystem(
     MatrixType& rLeftHandSideMatrix,
     VectorType& rRightHandSideVector,
     ProcessInfo& rCurrentProcessInfo) 
-{
+    {
+
     KRATOS_TRY
 
     bounded_matrix<double,3,2> DN_DX;  // Gradients matrix 
@@ -160,27 +152,28 @@ void LaplacianElement::CalculateLocalSystem(
  * @param rCurrentProcessInfo
  * this method is: MANDATORY
  */
-int LaplacianElement::Check(const ProcessInfo& rCurrentProcessInfo) 
-{
-    KRATOS_TRY
+int MyLaplacianElement::Check(const ProcessInfo& rCurrentProcessInfo) {
 
-    // Base class checks for positive Jacobian and Id > 0
-    int ierr = Element::Check(rCurrentProcessInfo);
-    if(ierr != 0) return ierr;
-
-    // Check that all required variables have been registered
-    KRATOS_CHECK_VARIABLE_KEY(TEMPERATURE)
-
-    // Check that the element's nodes contain all required SolutionStepData and Degrees of freedom
-    for ( unsigned int i = 0; i < TNumNodes; i++ )
-    {
-        Node<3> &rnode = this->GetGeometry()[i];
-        KRATOS_CHECK_VARIABLE_IN_NODAL_DATA(TEMPERATURE,rnode)
-        KRATOS_CHECK_DOF_IN_NODE(TEMPERATURE,rnode)
-    }
-
-    return ierr;
-
-    KRATOS_CATCH("");
+  KRATOS_TRY
+  
+      // Base class checks for positive Jacobian and Id > 0
+      int ierr = Element::Check(rCurrentProcessInfo);
+      if(ierr != 0) return ierr;
+  
+      // Check that all required variables have been registered
+      KRATOS_CHECK_VARIABLE_KEY(TEMPERATURE)
+  
+      unsigned const int TNumNodes = GetGeometry().size();  //added cornejo
+      // Check that the element's nodes contain all required SolutionStepData and Degrees of freedom
+      for ( unsigned int i = 0; i < TNumNodes; i++ )
+      {
+          Node<3> &rnode = this->GetGeometry()[i];
+          KRATOS_CHECK_VARIABLE_IN_NODAL_DATA(TEMPERATURE,rnode)
+          KRATOS_CHECK_DOF_IN_NODE(TEMPERATURE,rnode)
+      }
+  
+      return ierr;
+  
+      KRATOS_CATCH("");
 }
 ~~~
