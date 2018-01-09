@@ -2,7 +2,7 @@
 
 In the main files of our application: my_laplacian_application.h and my_laplacian_application.cpp we will have to include the code describing our element and condition and tell _Kratos_ how to use it. The original files created in the previous section require some minor modifications, which are explained below: 
 
-## Header file: my_laplacian__application.h
+## Header file: my_laplacian_application.h
 
 The first lines are just the typical legal issues related to the Kratos license. Just add your name as the main author of this application.
 
