@@ -58,7 +58,7 @@ private:
 ~~~
 
 
-## Source file: pure_diffusion_application.cpp 
+## Source file: my_laplacian_application.cpp 
 
 First of all, remember to customize the header and add the include files. The elements initialization will need the geometries headers:
 
@@ -83,8 +83,8 @@ First of all, remember to customize the header and add the include files. The el
 #include "geometries/triangle_2d_3.h"
 #include "geometries/line_2d.h"
 #include "geometries/point_2d.h"
-#include "pure_diffusion_application.h"
-#include "pure_diffusion_application_variables.h"
+#include "my_laplacian_application.h"
+#include "my_laplacian_application_variables.h"
 ~~~
 
 The implementation file includes the initialization of the element and conditions inside the constructor, and then, registering them:
@@ -92,20 +92,20 @@ The implementation file includes the initialization of the element and condition
 ~~~c
 namespace Kratos {
 
-KratosPureDiffusionApplication::KratosPureDiffusionApplication():
-    KratosApplication("PureDiffusionApplication"),
-    mLaplacianElement( 0, Element::GeometryType::Pointer( new Triangle2D3<Node<3>>( Element::GeometryType::PointsArrayType (3) ) ) ),
-    mPointSourceCondition( 0, Element::GeometryType::Pointer( new Line2D2<Node<3>>( Element::GeometryType::PointsArrayType (2) ) ) )
+KratosMyLaplacianApplication::KratosMyLaplacianApplication():
+    KratosApplication("MyLaplacianApplication"),
+    mMyLaplacianElement( 0, Element::GeometryType::Pointer( new Triangle2D3<Node<3>>( Element::GeometryType::PointsArrayType (3) ) ) ),
+    mPointSourceCondition( 0, Element::GeometryType::Pointer( new Point2D  <Node<3>>( Element::GeometryType::PointsArrayType (2) ) ) )
     {}
 
-void KratosPureDiffusionApplication::Register() {
+void KratosMyLaplacianApplication::Register() {
     // calling base class register to register Kratos components
     KratosApplication::Register();
-    std::cout << "Initializing KratosPureDiffusionApplication... " << std::endl;
+    std::cout << "Initializing KratosMyLaplacianApplication... " << std::endl;
 
     KRATOS_REGISTER_VARIABLE( POINT_SOURCE )
 
-    KRATOS_REGISTER_ELEMENT( "LaplacianElement", mLaplacianElement )
+    KRATOS_REGISTER_ELEMENT( "MyLaplacianElement", mMyLaplacianElement )
 
     KRATOS_REGISTER_CONDITION( "PointSourceCondition", mPointSourceCondition )
 
@@ -127,6 +127,6 @@ We only need to create `POINT_HEAT_SOURCE` variable since the other variables ne
 Finally, you'll have to add the new sources to the cmake file (only the .cpp are needed) 
 
 ~~~h
-${CMAKE_CURRENT_SOURCE_DIR}/custom_elements/laplacian_element.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/custom_elements/my_laplacian_element.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/custom_conditions/point_source_condition.cpp
 ~~~
