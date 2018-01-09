@@ -128,6 +128,12 @@ Now you should have an idea of the components we'll need in our code. So hands a
 
 ### Creating our application: MyLaplacianApplication
 
+First of all, we recommend to create a temporary branch. In this way we could easily revert the changes we make. Just open the terminal and type:
+
+~~~sh
+$ git checkout -b test-kratos-for-dummies
+~~~
+
 To begin with we must create a new application. The [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application) tutorial provide some python scripts to generate a base application. Therefore we'll navigate to the `kratos/python_scripts/application_generator` folder and customize the `laplacian_application_example.py` script. We need to specify the application name, elements and conditions. Note that we have to create a new variable POINT_HEAT_SOURCE that is not inside the _Kratos_'s kernel.
 
 ~~~py
