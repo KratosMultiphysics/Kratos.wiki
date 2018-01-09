@@ -309,7 +309,7 @@ python example.py
 
 This launches the script you've created and several files are created after it has finished. The ones we are interested in are **output.res** and **output.msh** (results and mesh respectively). They are ASCII files so you can view them using the text editor you prefer. Alternatively, you can open the **.res** with GiD to visualize them. The result should look like this: 
 
-![](http://kratos-wiki.cimne.upc.edu/images/f/f0/Results_purediffusion.png) 
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Kratos-For-Dummies/temperature.png)
 
 Congratulations!, you have successfully created and launched your first python application. 
 
