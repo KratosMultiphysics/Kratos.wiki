@@ -134,7 +134,7 @@ namespace Kratos
                 }
             }
             const double mean_temperature = sum_temperatures / sum_areas;
-            std::cout << "Finished, the mean temperature is" << mean_temperature << std::endl;   //we print the result  
+            std::cout << "Finished, the mean temperature is " << mean_temperature << std::endl;   //we print the result  
 
             KRATOS_CATCH("")
         } 
