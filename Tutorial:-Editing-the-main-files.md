@@ -1,8 +1,8 @@
 ## Overview
 
-In the main files of our application: pure_diffusion_application.h and pure_diffusion_application.cpp we will have to include the code describing our element and condition and tell _Kratos_ how to use it. The original files created in the previous section require some minor modifications, which are explained below: 
+In the main files of our application: my_laplacian_application.h and my_laplacian_application.cpp we will have to include the code describing our element and condition and tell _Kratos_ how to use it. The original files created in the previous section require some minor modifications, which are explained below: 
 
-## Header file: pure_diffusion_application.h
+## Header file: my_laplacian__application.h
 
 The first lines are just the typical legal issues related to the Kratos license. Just add your name as the main author of this application.
 
@@ -23,37 +23,35 @@ The first lines are just the typical legal issues related to the Kratos license.
 In order to avoid class redefinition, you have to define a label for your application definition, as follows: 
 
 ~~~c
-#if !defined(KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED )
-#define KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED
+#if !defined(KRATOS_MY_LAPLACIAN_APPLICATION_H_INCLUDED )
+#define KRATOS_MY_LAPLACIAN_APPLICATION_H_INCLUDED
 ~~~
 
 the `#endif` is at the end of the code (the rest of the lines must be included between these ones): 
 
 ~~~c
-#endif // KRATOS_PURE_DIFFUSION_APPLICATION_H_INCLUDED defined
+#endif // KRATOS_MY_LAPLACIAN_APPLICATION_H_INCLUDED defined
 ~~~
 
 We will need to add the "include" files, such as the element and condition:
 
 ~~~c
-#include "custom_elements/laplacian_element.h"
+#include "custom_elements/my_laplacian_element.h"
 #include "custom_conditions/point_source_condition.h"
 ~~~
 
-The class `PureDiffusionApplication` definition comes inside the _Kratos_ namespace. Then, you will need to declare the element and conditions as private member variables:
+The class `MyLaplacianApplication` definition comes inside the _Kratos_ namespace. Then, you will need to declare the element and conditions as private member variables:
 
 ~~~c
 private:
     ///@name Static Member Variables
     ///@{
 
-    // static const ApplicationCondition  msApplicationCondition;
-
     ///@}
     ///@name Member Variables
     ///@{
 
-    const LaplacianElement mLaplacianElement;
+    const MyLaplacianElement MymLaplacianElement;
     const PointSourceCondition mPointSourceCondition;
 
     ///@}
