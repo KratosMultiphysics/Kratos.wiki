@@ -147,7 +147,7 @@ int PointSourceCondition::Check(const ProcessInfo& rCurrentProcessInfo)
     KRATOS_TRY
 
     // Base class checks for positive Jacobian and Id > 0
-    int ierr = Element::Check(rCurrentProcessInfo);
+    int ierr = Condition::Check(rCurrentProcessInfo);
     if(ierr != 0) return ierr;
 
     // Check that all required variables have been registered
