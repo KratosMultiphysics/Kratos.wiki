@@ -51,7 +51,7 @@ private:
     ///@name Member Variables
     ///@{
 
-    const MyLaplacianElement MymLaplacianElement;
+    const MyLaplacianElement mMyLaplacianElement;
     const PointSourceCondition mPointSourceCondition;
 
     ///@}
