@@ -103,7 +103,7 @@ void KratosMyLaplacianApplication::Register() {
     KratosApplication::Register();
     std::cout << "Initializing KratosMyLaplacianApplication... " << std::endl;
 
-    KRATOS_REGISTER_VARIABLE( POINT_SOURCE )
+    KRATOS_REGISTER_VARIABLE( POINT_HEAT_SOURCE )
 
     KRATOS_REGISTER_ELEMENT( "MyLaplacianElement", mMyLaplacianElement )
 
