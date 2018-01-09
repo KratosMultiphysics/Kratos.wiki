@@ -163,9 +163,9 @@ int MyLaplacianElement::Check(const ProcessInfo& rCurrentProcessInfo) {
       // Check that all required variables have been registered
       KRATOS_CHECK_VARIABLE_KEY(TEMPERATURE)
   
-      unsigned const int num_nodes = GetGeometry().size();  //added cornejo
+      unsigned const int number_of_points = GetGeometry().size();  //added cornejo
       // Check that the element's nodes contain all required SolutionStepData and Degrees of freedom
-      for ( unsigned int i = 0; i < num_nodes; i++ )
+      for ( unsigned int i = 0; i < number_of_points; i++ )
       {
           Node<3> &rnode = this->GetGeometry()[i];
           KRATOS_CHECK_VARIABLE_IN_NODAL_DATA(TEMPERATURE,rnode)
