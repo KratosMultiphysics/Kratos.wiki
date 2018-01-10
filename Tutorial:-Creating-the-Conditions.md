@@ -56,7 +56,6 @@ Here are the first lines of `point_source_condition.cpp`:
 
 // Project includes
 #include "includes/checks.h"
-#include "my_laplacian_application_variables.h"
 #include "custom_conditions/point_source_condition.h"
 ~~~
 
