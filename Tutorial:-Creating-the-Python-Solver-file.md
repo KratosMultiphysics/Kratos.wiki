@@ -40,7 +40,7 @@ class PureDiffusionSolver(object):
             }
         }""")
 
-        """
+        
         ## Overwrite the default settings with user-provided parameters
         self.settings = custom_settings
         self.settings.ValidateAndAssignDefaults(default_settings)
@@ -48,10 +48,6 @@ class PureDiffusionSolver(object):
         ## Construct the linear solver
         import linear_solver_factory
         self.linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
-        """
-
-        # Assign default parameters ADDED
-        self.settings = default_settings
 
         ## Construct the linear solver
         import linear_solver_factory
