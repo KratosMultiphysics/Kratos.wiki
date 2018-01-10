@@ -86,7 +86,7 @@ The big advantage of using these scripts over compiled code is that changes can 
 In this sense, the python scripts do the following tasks: 
 
 * *Load Kratos and import our application*
-* *Read the problem data and create the model part in Kratos*: Mesh, elements, materials, variables, degrees of freedom
+* *Read the problem data, project parameters and create the model part in Kratos*: Mesh, elements, materials, variables, degrees of freedom...
 * *Define the Builder&Solver used*
 * *Call the solver*
 * *Write a file with the mesh and results*
@@ -187,6 +187,7 @@ Despite the [GiD](http://www.gidhome.com/)  interface can both create and launch
 So hands at work! We need these two files to launch an example:
 
 * A .mdpa (meaning modelpart) file defining the geometry, material, loads, etc.
+* A .json file defining the required project parameters.
 * A .py file to tell KRATOS what to do with that file. 
 
 For our first problem we'll create a simple, two element problem: 
@@ -231,6 +232,29 @@ End NodalData
 Begin Conditions PointSourceCondition
 1 1 3     //pos1:condition ID(irrelevant) ; pos2:cond Property ( = 1 in this case) ; pos3:node to apply the condition. if it was a line condition, then we would have 4 numbers instead of 3, just like elements              
 End Conditions
+~~~
+our ProjectParameters.json file:
+
+**ProjectParameters.json**
+~~~py
+{
+	"model_import_settings"        : {
+		"input_type"          : "mdpa",
+		"input_filename"      : "unknown_name"
+	},
+	"echo_level"                   : 0,
+	"buffer_size"                  : 2,
+	"relative_tolerance"           : 1e-6,
+	"absolute_tolerance"           : 1e-9,
+	"maximum_iterations"           : 20,
+	"compute_reactions"            : false,
+	"reform_dofs_at_each_step"     : false,
+	"calculate_norm_dx"            : true,
+	"move_mesh_flag"               : false,
+	"linear_solver_settings"       : {
+			"solver_type"     : "SkylineLUFactorizationSolver"
+	}
+}
 ~~~
 
 and our python file: 
