@@ -263,11 +263,15 @@ and our python file:
 ~~~py
 from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
 
+def Wait():
+	input("Press Something")
+
 #including kratos path
 import sys
 from KratosMultiphysics import *
 #import KratosMultiphysics    #we import the KRATOS  
 import KratosMultiphysics.MyLaplacianApplication as Poisson       #and now our application. note that we can import as many as we need to solve our specific problem 
+
 
 #setting the domain size for the problem to be solved
 domain_size = 2  # 2D problem  
@@ -276,7 +280,9 @@ domain_size = 2  # 2D problem
 model_part = ModelPart("ExampleModelPart");  #we create a model part  
 
 import pure_diffusion_solver           #we import the python file that includes the commands that we need 
-custom_settings = []
+parameter_file = open("ProjectParameters.json",'r')  # we read the ProjectParameters.json file
+custom_settings = Parameters(parameter_file.read())
+
 pure_diffusion_solver = pure_diffusion_solver.CreateSolver(model_part, custom_settings)
 pure_diffusion_solver.AddVariables()  #from the static_poisson_solver.py we call the function Addvariables so that the model part we have just created has the needed variables 
 
