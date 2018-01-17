@@ -40,6 +40,9 @@ A basic knowledge of Windows is assumed ( execute commands in cmd, create direct
 '''Tested and working configurations:'''
 
 -Visual Studio 2015 Community with Python 3.4 and Boost 1.59.
+-Visual Studio 2017 Community with python 3.6 and Boost 1.66.
+
+** We strongly recommend you to use a 64 bit system ** as some files may require large amounts of ram to compile.
 
 == Visual Studio ==
 
@@ -354,11 +357,27 @@ If everything is correct you will see this message:
   _|\_\_|  \__,_|\__|\___/ ____/
            Multi-Physics 3.3.XXXXX
 
-== Using Kratos With GiD ==
-
-TODO
-
 = Common problems =
+
+== Out of heap space ==
+This problem **can only be solved in 64bit machines**
+
+This error happens because the compiler is not able to index more than 4GB of ram. This is due to the fact that, by default visual studio uses a 32 bit toolset regardless of the target platform. Visual studio 2015 and 2017 both have a 64 bit toolset that does not have this problem. In order to activate it:
+
+Add this to the .vsproj file of the project is giving you problems under the configuration you are using ( Release, Debug, etc...)
+```xml
+<PreferredToolArchitecture>x64</PreferredToolArchitecture>
+```
+
+or by setting:
+
+```bash
+set PreferredToolArchitecture=x64
+```
+
+before calling Msbuild.exe if you are compiling directly from the cmd.
+
+Source: https://stackoverflow.com/questions/19820718/how-to-make-visual-studio-use-the-native-amd64-toolchain
 
 == warning C4273: 'round' : inconsistent dll linkage ==
 
