@@ -21,7 +21,7 @@ The application generator will provide us both header and source templates for t
 * [CalculateLocalSystem](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#calculatelocalsystem)
 * [Check](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#check)
 
-The first lines inlcudes the license and the main authors. Do not forget to include the `geometry_utilities.h` and the `checks.h` files at the begining of `my_laplacian_element.cpp`:
+The first lines inlcudes the license and the main authors. Do not forget to include the `geometry_utilities.h` and the `checks.h` files at the beginning of `my_laplacian_element.cpp`:
 
 ~~~c
 //    |  /           |
