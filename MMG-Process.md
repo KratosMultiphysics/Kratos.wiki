@@ -38,7 +38,7 @@ The installation of the library is fortunately quite straightforward thanks to t
 
 * Go to `MeshingApplication/custom_external_libraries/`
 	* Here you can see the `mmg` folder, but it is empty. You have the `README.txt`, where the installation is explained, and the build folder, where the `configure.sh` script can be found.
-	* Rename the folder to anything else and execute (make sure you have installed `git` first):
+	* Go to a folder of your chose to install the library (for example `~/src`) (make sure you have installed `git` first):
 
 ~~~sh
 git clone https://github.com/MmgTools/mmg.git
@@ -54,14 +54,14 @@ sh configure.sh
 
 ~~~sh
 -DINCLUDE_MMG=ON                                                                  \
--DMMG_INCLUDE_DIR="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/include/"\
--DMMG2D_INCLUDE_DIR="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/include/mmg/mmg2d/"\
--DMMG3D_INCLUDE_DIR="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/include/mmg/mmg3d/"\
--DMMGS_INCLUDE_DIR="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/include/mmg/mmgs/"\
--DMMG_LIBRARY="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/lib/libmmg.a"     \
--DMMG2D_LIBRARY="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/lib/libmmg2d.a" \
--DMMG3D_LIBRARY="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/lib/libmmg3d.a" \
--DMMGS_LIBRARY="kratos_dir/applications/MeshingApplication/custom_external_libraries/mmg/lib/libmmgs.a"   \
+-DMMG_INCLUDE_DIR="~src/mmg/include/"\
+-DMMG2D_INCLUDE_DIR="~src/mmg/include/mmg/mmg2d/"\
+-DMMG3D_INCLUDE_DIR="~src/mmg/include/mmg/mmg3d/"\
+-DMMGS_INCLUDE_DIR="~src/mmg/include/mmg/mmgs/"\
+-DMMG_LIBRARY="~src/mmg/lib/libmmg.a"     \
+-DMMG2D_LIBRARY="~src/mmg/lib/libmmg2d.a" \
+-DMMG3D_LIBRARY="~src/mmg/lib/libmmg3d.a" \
+-DMMGS_LIBRARY="~src/mmg/lib/libmmgs.a"   \
 ~~~
 
 * After that recompile Kratos using again:
