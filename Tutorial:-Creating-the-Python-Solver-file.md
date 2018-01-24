@@ -1,11 +1,12 @@
-The porpouse of this file is to act as an interface between your problem's script (also in python) file and the Kratos functions. We will create a class and functions already customized for our type of problem, so that the calls required in the .py from the problem become simpler. The file can be in the `/python_scripts` folder.
+The porpouse of this file is to act as an interface between your problem's script (also in python) file and the Kratos functions. We will create a class and functions already customized for our type of problem, so that the calls required in the .py from the problem become simpler. The file should be in the `/MyLaplacianApplication/python_scripts` folder.
 
 ## pure_diffusion_solver.py  
 
 ~~~py
 from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
 # importing the Kratos Library
-import KratosMultiphysics 
+import KratosMultiphysics
+import KratosMultiphysics.ExternalSolversApplication 
 import KratosMultiphysics.MyLaplacianApplication as Poisson
 
 # Check that KratosMultiphysics was imported in the main script
