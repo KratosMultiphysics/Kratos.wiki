@@ -33,7 +33,7 @@ Note that each logger output can filter the messages by their category and sever
 # List of macros
 The logger offers several utility macros that allow more fine grain control over when a message needs to be printed. The list of the current available macros is the following:
 
-### KRATOS_INFO
+### Default
 The standard output, prints the label alongside the message
 
 **Variants**:
@@ -52,7 +52,7 @@ Output:
 Hello World.
 ```
 
-### KRATOS_INFO_IF
+### IF
 Prints the message only if condition is evaluated to true
 
 **Variants**:
@@ -71,7 +71,7 @@ Iter: 1
 Iter: 3
 ```
 
-### KRATOS_INFO_ONCE
+### ONCE
 Prints the message only once
 
 **Variants**:
@@ -89,7 +89,7 @@ Output:
 Iter: 0
 ```
 
-### KRATOS_INFO_FIRST_N
+### FIRST_N
 Prints the message the first N times
 
 **Variants**:
