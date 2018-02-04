@@ -35,7 +35,7 @@ To compile the MappingApplication, set the `MAPPING_APPLICATION` flag by adding 
 The settings for a mapper are saved under `mapper_settings` in a list.
 ### Basic Usage
 The following setting is MANDATORY for a mapper:
-* **mapper_type** _[string]_ Name of the mapper (Currently available options: `NearestNeighbor` and `NearestElement`)
+* **mapper_type** _[string]_ Name of the mapper (Currently available options: `nearest_neighbor` and `nearest_element`)
 
 ### Extended Settings
 You can use the main ModelPart or a SubModelPart to build the Mapper. If you want to use a SubModelPart, use one of the following settings. If you don't specify **interface_submodel_part***, the main Modelpart is used.
