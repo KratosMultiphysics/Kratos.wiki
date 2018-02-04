@@ -67,9 +67,9 @@ The mapper takes the main _ModelPart_ of origin and destination as well as some 
 a JSON file as input (if you want to use a _SubModelPart_, take a look at the [JSON file][json_setting_link] ).
 
 ~~~py
-mapper = KratosMapping.MapperFactory(model_part_origin, 
-				     model_part_destination, 
-				     project_parameters_mapper_1)
+mapper = KratosMapping.MapperFactory.CreateMapper(model_part_origin, 
+				                  model_part_destination, 
+				                  project_parameters_mapper_1)
 ~~~
 ## Using the mapping functions
 The mapper has three functions, with some _optional_ arguments.
@@ -88,7 +88,7 @@ Currently the following flags are implemented, for the respective functions:
 * _Map/InverseMap_ **SWAP_SIGN**: The sign of the mapped values is swapped
 
 The flags have to be used with referring to their namespace:  
-``KratosMapping.MapperFactory.FLAGNAME``
+``KratosMapping.Mapper.FLAGNAME``
 
 To set multiple flags at the same time, combine them using the bitwise or operator (vertical bar `|`)
 i.e. ``(ADD_VALUES | SWAP_SIGN)``
@@ -99,11 +99,11 @@ i.e. ``(ADD_VALUES | SWAP_SIGN)``
 {
 "mapper_settings": [
 		{
-		"mapper_type": "NearestNeighbor",
+		"mapper_type": "nearest_neighbor",
 		"interface_submodel_part_origin": "Interface_Fluid"
 		},
 		{
-		"mapper_type": "NearestElement",
+		"mapper_type": "nearest_element",
 		"interface_submodel_part_destination": "SubModelPart_Interface_2",
 		"search_radius" : 1.34,
 		"search_iterations" : 10,
@@ -120,22 +120,22 @@ The second mapper uses the main _Modelpart_ for the origin and a _SubModelpart_ 
 ~~~py
 import KratosMultiphysics.MappingApplication as KratosMapping
 
-nearest_neighbor_mapper = KratosMapping.MapperFactory(
+nearest_neighbor_mapper = KratosMapping.MapperFactory.CreateMapper(
 					main_modelpart_1,
 					main_modelpart_2,
 					["mapper_settings"][0])
 													  
-nearest_element_mapper = KratosMapping.MapperFactory(
+nearest_element_mapper = KratosMapping.MapperFactory.CreateMapper(
 					main_modelpart_3,
 					main_modelpart_4,
 					["mapper_settings"][1])
 					
 nearest_neighbor_mapper.Map(PRESSURE, PRESSURE)
 
-nearest_element_mapper.InverseMap(VELOCITY, VELOCITY, KratosMapping.MapperFactory.ADD_VALUES)
+nearest_element_mapper.InverseMap(VELOCITY, VELOCITY, KratosMapping.Mapper.ADD_VALUES)
 
 nearest_element_mapper.Map(REACTION, POINT_LOAD, 
-                           KratosMapping.MapperFactory.ADD_VALUES | KratosMapping.MapperFactory.SWAP_SIGN)
+                           KratosMapping.Mapper.ADD_VALUES | KratosMapping.Mapper.SWAP_SIGN)
 
 nearest_neighbor_mapper.UpdateInterface()
 ~~~
