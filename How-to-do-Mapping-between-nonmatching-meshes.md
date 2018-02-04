@@ -1,4 +1,4 @@
-__WARNING__ Interface changes in [PR #1244](https://github.com/KratosMultiphysics/Kratos/pull/1244)!
+__WARNING__ Interface changed in [PR #1244](https://github.com/KratosMultiphysics/Kratos/pull/1244)!
 
 This guide explains how to use the MappingApplication for exchanging Variable Data on an interface of nonmatching grids. 
 
