@@ -46,7 +46,7 @@ The typical input parameters are the following ones;
 
 ~~~c
 "eigensolver_settings":{
-	    "solver_type": "FEAST",
+	    "solver_type": "feast",
 	    "print_feast_output": true,
 	    "perform_stochastic_estimate": false,
 	    "solve_eigenvalue_problem": true,
