@@ -75,8 +75,8 @@ Iter: 3
 Prints the message only once
 
 **Variants**:
-  - `KRATOS_INFO_ONCE("Some Label", condition)`
-  - `KRATOS_WARNING_ONCE("Some Label", condition)`
+  - `KRATOS_INFO_ONCE("Some Label")`
+  - `KRATOS_WARNING_ONCE("Some Label")`
 
 **Example**:
 ```C++
