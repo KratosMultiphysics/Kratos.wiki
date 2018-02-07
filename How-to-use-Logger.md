@@ -3,7 +3,7 @@ The logging system in Kratos has 3 important parts:
 - `Logger` is a singleton object in charge of gathering all messages produced in the code and passing them to the outputs
 - `LoggerOutput` takes message and write it to the output (or file). This is the extension point of the logger and one can create its output to write only some messages (filtering by category, severity, label, etc.) with custom format. 
 
-# Sending a Message
+# Sending a Message in C++
 The simplest way to send a message is to use predefined macros:
 ```c++
 KRATOS_INFO("Some label") << "Some message with value: " << 3.14 << " with more message";
@@ -37,11 +37,11 @@ The logger offers several utility macros that allow more fine grain control over
 The standard output, prints the label alongside the message
 
 **Variants**:
-  - KRATOS_INFO("Some Label")
-  - KRATOS_WARNING("Some Label")
-  - KRATOS_DETAIL("Some Label")
-  - KRATOS_TRACE("Some Label")
-  - KRATOS_CHECK_POINT("Some Label")
+  - `KRATOS_INFO("Some Label")`
+  - `KRATOS_WARNING("Some Label")`
+  - `KRATOS_DETAIL("Some Label")`
+  - `KRATOS_TRACE("Some Label")`
+  - `KRATOS_CHECK_POINT("Some Label")`
 
 **Example**:
 ```C++
@@ -56,8 +56,8 @@ Hello World.
 Prints the message only if condition is evaluated to true
 
 **Variants**:
-  - KRATOS_INFO_IF("Some Label", condition)
-  - KRATOS_WARNING_IF("Some Label", condition)
+  - `KRATOS_INFO_IF("Some Label", condition)`
+  - `KRATOS_WARNING_IF("Some Label", condition)`
 
 **Example**:
 ```C++
@@ -75,8 +75,8 @@ Iter: 3
 Prints the message only once
 
 **Variants**:
-  - KRATOS_INFO_ONCE("Some Label", condition)
-  - KRATOS_WARNING_ONCE("Some Label", condition)
+  - `KRATOS_INFO_ONCE("Some Label", condition)`
+  - `KRATOS_WARNING_ONCE("Some Label", condition)`
 
 **Example**:
 ```C++
@@ -93,8 +93,8 @@ Iter: 0
 Prints the message the first N times
 
 **Variants**:
-  - KRATOS_INFO_FRIST_N("Some Label", count)
-  - KRATOS_WARNING_FRIST_N("Some Label", count)
+  - `KRATOS_INFO_FRIST_N("Some Label", count)`
+  - `KRATOS_WARNING_FRIST_N("Some Label", count)`
 
 **Example**:
 ```C++
@@ -106,6 +106,47 @@ Output:
 ```
 Iter: 0
 Iter: 1
+```
+
+# Sending a Message in Python
+Logger is also has a limited version available. In order to use the logger you must import it with `KratosMultihpysics` module.
+
+```Python
+from KratosMultiphysics import Logger
+# or
+from KratosMultiphysics import *
+```
+
+It has three different print functions you can use: __Print__, __PrintInfo__ or __PrintWarning__.
+All functions have the same syntax and print the message in the default output channel, which is the stdout, in other words your terminal. The first argument of the function will always be the message label.
+
+```Python
+Logger.Print("Message Label", "This", "is", "a", "message") # Prints a message
+```
+
+You can specify the severity and category of the message by using the _severity_ and _category_ named arguments, similarly to the print function from python.
+Both `PrintInfo` and `PrintWarning` have they severity set to __INFO__ and __WARNING__ and we recommend not to change them. `Print` function has its channel set to __INFO__ by default but this function is intended for you to change its severity and category.
+
+`Category` and `Severity` levels are found in their respective namespaces inside the `Logger` module:
+
+```Python
+Logger.PrintWarning("Message Label", "This", "is", "a", "message") # Prints a message in the warning channel
+Logger.Print("Message Label", "This", "is", "a", "message", severity=Logger.Severity.WARNING) # Does the same
+```
+
+Finally, you can also interact with the default output and change its `Category` and `Severity` but is not possible to change the output itself at the moment:
+
+```Python
+Logger.GetDefaultOutput().SetSeverity(Logger.Severity.WARNING)
+Logger.PrintInfo("Message Info", "You won't see this")
+Logger.PrintWarning("Message Warning", "But you will see this")
+Logger.Print("Message Default", "And this", severity=Logger.severity.WARNING)
+```
+
+Result:
+```
+Message Warning: But you will see this
+Message Default: And this
 ```
 
 # Writing a Logger Output
