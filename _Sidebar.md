@@ -38,6 +38,7 @@
 **Debugging, profiling and testing**
 * [Compiling Kratos in debug mode][debug]
 * [Cross-debugging Kratos under Windows][crossdebug]
+* [Debugging Kratos C++ under Windows][Debugging-Kratos-using-Visual-Studio]
 * [Checking memory usage with Valgind][valgrind]
 * [Profiling Kratos with MAQAO][maqao]
 * [Creating unitary tests][unittest]
