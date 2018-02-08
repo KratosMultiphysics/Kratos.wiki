@@ -93,13 +93,13 @@ Iter: 0
 Prints the message the first N times
 
 **Variants**:
-  - `KRATOS_INFO_FRIST_N("Some Label", count)`
-  - `KRATOS_WARNING_FRIST_N("Some Label", count)`
+  - `KRATOS_INFO_FIRST_N("Some Label", count)`
+  - `KRATOS_WARNING_FIRST_N("Some Label", count)`
 
 **Example**:
 ```C++
 for(std::size i = 0; i < 4; i++) {
-    KRATOS_INFO_IF("Example", 2) << "Iter: " << i << std::endl;
+    KRATOS_FIRST_N("Example", 2) << "Iter: " << i << std::endl;
 }
 ```
 Output:
