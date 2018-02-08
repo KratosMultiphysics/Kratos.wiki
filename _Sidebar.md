@@ -38,7 +38,7 @@
 **Debugging, profiling and testing**
 * [Compiling Kratos in debug mode][debug]
 * [Cross-debugging Kratos under Windows][crossdebug]
-* [Debugging Kratos C++ under Windows][Debugging-Kratos-using-Visual-Studio]
+* [Debugging Kratos C++ under Windows][Debugging-c++]
 * [Checking memory usage with Valgind][valgrind]
 * [Profiling Kratos with MAQAO][maqao]
 * [Creating unitary tests][unittest]
@@ -77,6 +77,7 @@
 [json]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file
 [debug]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Compile-Kratos-in-Debug-mode
 [crossdebug]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-cross-debug-Kratos-under-Windows
+[Debugging-c++]: https://github.com/KratosMultiphysics/Kratos/wiki/Debugging-Kratos-using-Visual-Studio
 [smart_ptr]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-%22Smart-Pointers%22-within-Kratos
 [database]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Access-DataBase
 [clangformat]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-configure-clang%E2%80%90format
