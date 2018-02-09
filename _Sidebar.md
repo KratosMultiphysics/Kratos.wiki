@@ -45,6 +45,7 @@
 * [Using ThreadSanitizer to detect OMP data race bugs][data_race]
 
 **HOW TOs**
+* [How to use Logger][logger]
 * [How to Create a New Application using cmake][newapp]
 * [How to write a JSON configuration file][json]
 * [How to Access DataBase][database]
@@ -71,6 +72,7 @@
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
 [mmgprocess]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process
 [kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies:-Stationary-heat-transfer
+[logger]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Logger
 [newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
 [gitignore]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-make-Git-ignore-the-files-resulting-from-a-compilation-without-conflicts-in-.gitignore
 [unittest]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-create-unitary-tests
