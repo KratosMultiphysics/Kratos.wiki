@@ -118,10 +118,10 @@ from KratosMultiphysics import *
 ```
 
 It has three different print functions you can use: __Print__, __PrintInfo__ or __PrintWarning__.
-All functions have the same syntax and print the message in the default output channel, which is the stdout, in other words your terminal. The first argument of the function will always be the message label.
+All functions have the same syntax and print the message in the default output channel, which is the stdout, in other words your terminal. For __PrintInfo__ and __PrintWarning__ the first argument will always be the label, while for __Print__ you will have to set it using the `label` named argument.
 
 ```Python
-Logger.Print("Message Label", "This", "is", "a", "message") # Prints a message
+Logger.Print("This", "is", "a", "message", label="Message Label") # Prints a message
 ```
 
 You can specify the severity and category of the message by using the _severity_ and _category_ named arguments, similarly to the print function from python.
@@ -130,23 +130,23 @@ Both `PrintInfo` and `PrintWarning` have they severity set to __INFO__ and __WAR
 `Category` and `Severity` levels are found in their respective namespaces inside the `Logger` module:
 
 ```Python
-Logger.PrintWarning("Message Label", "This", "is", "a", "message") # Prints a message in the warning channel
-Logger.Print("Message Label", "This", "is", "a", "message", severity=Logger.Severity.WARNING) # Does the same
+Logger.PrintWarning("Message Label Warning", "This", "is", "a", "message") # Prints a message in the warning channel
+Logger.Print("This", "is", "a", "message", severity=Logger.Severity.WARNING) # Does the same
 ```
 
 Finally, you can also interact with the default output and change its `Category` and `Severity` but is not possible to change the output itself at the moment:
 
 ```Python
 Logger.GetDefaultOutput().SetSeverity(Logger.Severity.WARNING)
-Logger.PrintInfo("Message Info", "You won't see this")
-Logger.PrintWarning("Message Warning", "But you will see this")
-Logger.Print("Message Default", "And this", severity=Logger.severity.WARNING)
+Logger.PrintInfo("Message Label Info", "You won't see this")
+Logger.PrintWarning("Message Label Warning", "But you will see this")
+Logger.Print("And this", severity=Logger.severity.WARNING, label="Message Label Custom")
 ```
 
 Result:
 ```
-Message Warning: But you will see this
-Message Default: And this
+Message Label Warning: But you will see this
+Message Label Custom: And this
 ```
 
 # Writing a Logger Output
