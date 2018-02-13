@@ -37,13 +37,13 @@ Navigate into the source directory by:
 cd scotch_6.0.4/src
 ~~~
 
-Copy the correct **MakeFile.inc** for the version of your system to the source directory. Ín the case of the *Ubuntu* versions mentioned above it is the **Makefile.inc.x86-64_pc_linux2**:  (**NOTE**: if you want to use shared libraries **.so** you will copy the **Makefile.inc.x86-64_pc_linux2.shlib**)
+Copy the correct **Makefile.inc** for the version of your system to the source directory. Ín the case of the *Ubuntu* versions mentioned above it is the **Makefile.inc.x86-64_pc_linux2**:  (**NOTE**: if you want to use shared libraries **.so** you will copy the **Makefile.inc.x86-64_pc_linux2.shlib**)
 
 ~~~sh
 cp ./Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
 ~~~
 
-Add -fPIC to CFLAGS in **MakeFile.inc** for shared libraries. Optional libraries may be installed (see scotch_6.0.4/INSTALL.txt): 
+Add -fPIC to CFLAGS in **Makefile.inc** for shared libraries. Optional libraries may be installed (see scotch_6.0.4/INSTALL.txt): 
 
 ~~~sh
 sudo apt-get install flex bison zlib1g-dev
