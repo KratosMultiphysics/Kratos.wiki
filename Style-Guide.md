@@ -123,8 +123,7 @@ Local variables in Kratos must be written in lowercase, with underscores between
 ## Python style conventions
 The following style convetion, which (mostly) follows PEP8, is recommended:
 ### Classes
-* Class names          
-`UpperCamelCase`
+* Class names          :`UpperCamelCase`
 * Member Variable names: `lower_case_with_underscores`
 * "Public" functions   : `UpperCamelCase`
 * "Protected" Functions: `_lower_case_with_one_underscore`
