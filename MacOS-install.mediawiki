@@ -32,7 +32,7 @@ Agree if you are asked to download necessary additional packages and, after a wh
 
 == Install Python  ==
 
-Download the latest version of Python 3 compatible with your mac from https://www.python.org/downloads/mac-osx/ . In the moment of writing this text the latest version was Python 3.5.2. Right-click on the downloaded file, e.g. "python-3.5.2-macosx10.6.pkg", and open it to initialise the installation wizard of Python. Once Python 3 is installed, you can erase the downloaded package to save space. Moreover, to check that Python 3 is properly configured, open a Terminal and run the following command to see the version 
+Download the latest version of Python 3 compatible with your mac from https://www.python.org/downloads/mac-osx/ (note that we detected some compilation issues when testing Python 3.7.0). In this tutorial we used Python 3.5.2. Right-click on the downloaded file, e.g. "python-3.5.2-macosx10.6.pkg", and open it to initialise the installation wizard of Python. Once Python 3 is installed, you can erase the downloaded package to save space. Moreover, to check that Python 3 is properly configured, open a Terminal and run the following command to see the version 
 
  python3 --version
 
