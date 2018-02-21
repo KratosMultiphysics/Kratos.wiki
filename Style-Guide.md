@@ -120,6 +120,22 @@ Local variables in Kratos must be written in lowercase, with underscores between
 
  `const unsigned int vector_of_neighbours_size = mVectorOfNeighbours.size();`
 
+## Python style conventions
+The python style conventions follow (mostly) PEP8:
+
+### Classes
+* Class names: `UpperCamelCase`
+* "Public" functions: `UpperCamelCase`
+* "Protected" Functions: `_lower_case_with_one_underscore`
+* "Private" Functions: `__lower_case_with_two_underscores`
+* Member Variable names: `lower_case_with_underscores`
+
+### Function arguments
+* Generally: `lower_case_with_underscores`
+
+### Local Variables
+* Generally: `lower_case_with_underscores`
+
 ## JSON Configuration File
 The [JSON configuration file](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file) must follow certain style conventions. These are based on the [Google coding style](https://google.github.io/styleguide/jsoncstyleguide.xml), adapted for Kratos. The following notation is used :
 
