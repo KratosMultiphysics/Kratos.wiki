@@ -121,18 +121,15 @@ Local variables in Kratos must be written in lowercase, with underscores between
  `const unsigned int vector_of_neighbours_size = mVectorOfNeighbours.size();`
 
 ## Python style conventions
-The python style conventions follow (mostly) PEP8:
-
+The following style convetion, which (mostly) follows PEP8, is recommended:
 ### Classes
-* Class names: `UpperCamelCase`
-* "Public" functions: `UpperCamelCase`
-* "Protected" Functions: `_lower_case_with_one_underscore`
-* "Private" Functions: `__lower_case_with_two_underscores`
+* Class names          : `UpperCamelCase`
 * Member Variable names: `lower_case_with_underscores`
-
+* "Public" functions   : `UpperCamelCase`
+* "Protected" Functions: `_lower_case_with_one_underscore`
+* "Private" Functions  : `__lower_case_with_two_underscores`
 ### Function arguments
 * Generally: `lower_case_with_underscores`
-
 ### Local Variables
 * Generally: `lower_case_with_underscores`
 
