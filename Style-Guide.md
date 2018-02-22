@@ -126,8 +126,8 @@ The following style convetion, which (mostly) follows PEP8, is recommended:
 * Class names          :`UpperCamelCase`
 * Member Variable names: `lower_case_with_underscores`
 * "Public" functions   : `UpperCamelCase`
-* "Protected" Functions: `_lower_case_with_one_underscore`
-* "Private" Functions  : `__lower_case_with_two_underscores`
+* "Protected" Functions: `_UpperCamelCaseWithOneUnderscore`
+* "Private" Functions  : `__UpperCamelCaseWithTwoUnderscore`
 ### Function arguments
 * Generally: `lower_case_with_underscores`
 ### Local Variables
