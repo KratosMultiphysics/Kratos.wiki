@@ -106,7 +106,7 @@ If you don't intend to debug your code you may want to compile with the `variant
 ./b2 stage --with-python --with-serialization cxxflags="-std=c++11" variant=release link=shared,static
 ```
 
-:warning: If you use boost 1.65 or greater + python3 you will have to add this line to the configure file:
+:warning: If you use boost 1.65 or greater + python3, in the next stage you will have to add this line to the Kratos configure file:
 
 ```Shell
 -DBOOST_PYTHON_SUFFIX="3" \
