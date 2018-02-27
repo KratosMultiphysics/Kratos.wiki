@@ -161,7 +161,7 @@ cmake ..                                                                      \
 // More options ( do not include this line )
 ```
 
-Note that the "\" must be the last character in the line. Even an space will cause an error! (and the returned message is completely misleading, so be careful with this!!)
+Note that the ```\``` must be the last character in the line. Even an space after it will cause an error! (and the returned message is completely misleading, so be careful with this!!)
 
 Notice that you can also turn ON/OFF parts of the code according to your necessities:
 
@@ -169,7 +169,7 @@ Notice that you can also turn ON/OFF parts of the code according to your necessi
 -DSTRUCTURAL_APPLICATION=ON/OFF                           
 ```
 
-:warning: Cmake requires all definitions in a single line! The line concatenation character '\' therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below
+:warning: Cmake requires all definitions in a single line! The line concatenation character ```\``` therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below
 
 ## Compile 
 
