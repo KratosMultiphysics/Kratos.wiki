@@ -45,7 +45,9 @@ Looking forward to seeing your logo here!
 
 # Mailing Lists
 
-If you want to receive a regular report of Kratos status and the latest news you can subscribe to the Kratos Mailing list here: https://listas.cimne.upc.edu/mailman/listinfo/kratos
+If you want to receive a regular report of Kratos status and the latest news you can subscribe to the Kratos Mailing list here: 
+
+https://listas.cimne.upc.edu/mailman/listinfo/kratos
 
 # Community
 
