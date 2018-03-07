@@ -264,6 +264,7 @@ Here we present a full example using these assumptions:
   -DINSTALL_EMBEDDED_PYTHON=ON                                                        ^
   -DEXCLUDE_ITSOL=ON                                                                  ^
   -DSOLID_MECHANICS_APPLICATION=ON                                                    ^
+  -DCONSTITUTIVE_MODELS_APPLICATION=ON                                                ^
   ..
 
 '''Warning:''' All these options must be written in the same line, the symbol '^' tells the cmake to read the following line as if it was the same. If you add new options, like the ones in red, do not forget to put this symbol at the end of every line and do not write spaces after this symbol.
