@@ -12,14 +12,18 @@ to
     pybind11_add_module(KratosFluidDynamicsApplication MODULE ............. )
 
 # Moving to module interface in pybind11
-The definition of new python modules is slightly different in *Pybind* than in *Boost*.Python
+The definition of new python modules is slightly different in *Pybind* than in *Boost*. Python
 the first change is that the python interfaces should be modified as in
 
-https://github.com/KratosMultiphysics/Kratos/blob/eb4f48418e9b28e4a920fd1c524842ac42a84b44/applications/FluidDynamicsApplication/custom_python/add_custom_constitutive_laws_to_python.h
+![Change 1](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Porting-to-PyBind11---common-steps/change1.png)
+
+[Link](https://github.com/KratosMultiphysics/Kratos/blob/eb4f48418e9b28e4a920fd1c524842ac42a84b44/applications/FluidDynamicsApplication/custom_python/add_custom_constitutive_laws_to_python.h)
 
 and 
 
-https://github.com/KratosMultiphysics/Kratos/blob/eb4f48418e9b28e4a920fd1c524842ac42a84b44/applications/FluidDynamicsApplication/custom_python/add_custom_constitutive_laws_to_python.cpp
+![Change 2](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Porting-to-PyBind11---common-steps/change2.png)
+
+[Link](https://github.com/KratosMultiphysics/Kratos/blob/eb4f48418e9b28e4a920fd1c524842ac42a84b44/applications/FluidDynamicsApplication/custom_python/add_custom_constitutive_laws_to_python.cpp)
 
 The changes include:
 * Removing includes of *Boost* python
