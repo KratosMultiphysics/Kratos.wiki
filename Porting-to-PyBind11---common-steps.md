@@ -44,8 +44,30 @@ becomes
 
 
 
-# internal references in python
+## internal references in python
+When references are to be used
 
-# using python lists
+     return_internal_reference<>() ---> return_value_policy::reference_internal
 
-# def_static
+## using python lists
+pybind list interface is similar to the one of boost::python, however the extraction of data from a list is slightly different
+
+for example
+
+     boost::python::extract<ShellCrossSection::Pointer>(seclist[i])
+
+becomes
+
+     pybind11::cast<ShellCrossSection::Pointer >( seclist[i] );
+
+
+
+## staticmethod
+
+definition of static methods is changed
+
+     .def("AddToProperties", &TClassName::AddToProperties< Variable< TClassName >>).staticmethod("AddToProperties")
+
+becomes
+
+     .def_static("AddToProperties", &TClassName::AddToProperties< Variable< TClassName > >)
