@@ -8,10 +8,10 @@ e.g. `structural_mechanics_analysis.py` (for the `StructuralMechanicsApplication
 
 In a coupled analysis the main script can import the respective main analysis scripts and use them through a [set of predefined functions][public_interface] (following the design of the `CoSimulationApplication`, currently under development)
 
-[public_interface]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-PaStiX-solver-in-Kratos#how-to-use-the-pastix-solver-in-kratos
+[public_interface]: https://github.com/KratosMultiphysics/Kratos/wiki/Coupling-between-Applications#public-interface-of-the-main-analysis-script
 ##
 
-Public Interface of the Main Analysis Script: 
+## Public Interface of the Main Analysis Script: 
 - **Run** executes the entire problem
 - **RunMainTemporalLoop** Executes the entire time loop
 - **Initialize** Initializes the analysis
