@@ -1,4 +1,4 @@
-# Coupling between Applications
+# Overview
 
 If Applications are being coupled it is useful to use them as "black box". For this, an application has to define the **Main Analysis Script**. This script takes the `ProjectParameters` for the specific simulation and runs the case.
 
@@ -11,15 +11,22 @@ In a coupled analysis the main script can import the respective main analysis sc
 [public_interface]: https://github.com/KratosMultiphysics/Kratos/wiki/Coupling-between-Applications#public-interface-of-the-main-analysis-script
 ##
 
-## Public Interface of the Main Analysis Script: 
-- **Run** executes the entire problem
+## Public Interface of the Main Analysis Script:
+- **Run** executes the entire analysis
 - **RunMainTemporalLoop** Executes the entire time loop
+##
 - **Initialize** Initializes the analysis
 - **Finalize** Finalizes the analysis
 - **InitializeTimeStep** Initializes the Timestep
 - **SolveTimeStep** Solves the time step
 - **FinalizeTimeStep**
 
+
+## Running the script as standalone
+These scripts can also be called as standard simulations for the corresponding simulation.
+For this one can provide a ProjectParameters file
+
+The following example shows how it can be used (from: `StructuralMechanicsApplication`)
 ~~~py
 if __name__ == "__main__":
     from sys import argv
