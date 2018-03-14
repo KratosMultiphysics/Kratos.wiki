@@ -36,7 +36,6 @@ Aside of this the class interface is slightly changed:
 * The `noncopyable` template argument should not be provided (everything is `noncopyable` unless specified) - if something is to me made copyable, a copy constructor should be provided to python
 * `init` has to be made as a .def (even the `firsto` one)
 * a Pointer definition should be explicitly provided **if the base class provides it**
-* `.def(self_ns::str(self))` no longer exist and must be replaced by `.def("__str__", &Class::ToStrFunction)`
 
 for example:
 
@@ -76,3 +75,17 @@ Definition of static methods is changed
 Becomes
 
      .def_static("AddToProperties", &TClassName::AddToProperties< Variable< TClassName > >)
+
+## self_ns::str
+
+This construct no longer exists in pybind11. Its previous use was to print a stringified version of your class. In pybind you must provide it yourself by defining the __str__ function 
+
+```C++
+.def(self_ns::str(self))
+```
+
+beecomes 
+
+```C++
+.def("__str__", &Class::ToStrFunction)
+```
