@@ -16,7 +16,7 @@
 ## Applications Tutorial
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
 * [Kratos For Dummies 1][kratosdummies]
-* [Coupling between applications](https://github.com/KratosMultiphysics/Kratos/wiki/Coupling-between-Applications)
+* [ommon Applications Interface](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
 
 ## Developers
 * [Style Guide](Style-Guide)
