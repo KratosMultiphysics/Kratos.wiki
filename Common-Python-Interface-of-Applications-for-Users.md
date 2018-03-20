@@ -1,7 +1,7 @@
 ## Common Interface
 This page describes a common set of functions to be implemented by the `Analysis` class of each application to make it possible to use the application as an object. This facilitates to combine applications in a single analysis, in a modular way, to do multi-physics and/or co-simulation.  
 
-Each application implements a **Main Analysis Script** (formerly the `MainKratos.py`). This script can then be used either for coupling applications or running regular simulation of an individual application. 
+Each application implements a **Main Analysis Script** (formerly implemented in the `MainKratos.py`). This script can then be used either for coupling applications or running regular simulation of an individual application. 
 
 The Analysis object of each application can be constructed (after importing the script) with `ProjectParameters` (a `Kratos::Parameters` object) or by passing the ProjectParameters `JSON file`. 
 
@@ -41,9 +41,9 @@ if __name__ == "__main__":
         err_msg =  'Too many input arguments!\n'
         err_msg += 'Use this script in the following way:\n'
         err_msg += '- With default ProjectParameters (read from "ProjectParameters.json"):\n'
-        err_msg += '    "python3 class_structural_mechanics.py"\n'
+        err_msg += '    "python3 structural_mechanics_analysis.py"\n'
         err_msg += '- With custom ProjectParameters:\n'
-        err_msg += '    "python3 class_structural_mechanics.py CustomProjectParameters.json"\n'
+        err_msg += '    "python3 structural_mechanics_analysis.py CustomProjectParameters.json"\n'
         raise Exception(err_msg)
 
     if len(argv) == 2: # ProjectParameters is being passed from outside
@@ -51,10 +51,7 @@ if __name__ == "__main__":
     else: # using default name
         project_parameters_file_name = "ProjectParameters.json"
 
-    with open(project_parameters_file_name,'r') as parameter_file:
-        ProjectParameters = KratosMultiphysics.Parameters(parameter_file.read())
-
-    StructuralMechanicsAnalysis(ProjectParameters).Run()
+    StructuralMechanicsAnalysis(project_parameters_file_name).Run()
 ~~~
 
 ## Using **Main Analysis Script**  in Co-Simulation or Multi-Physics simulation
