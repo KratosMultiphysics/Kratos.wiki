@@ -57,7 +57,7 @@ if __name__ == "__main__":
 ## Using **Main Analysis Script**  in Co-Simulation or Multi-Physics simulation
 One of the advantages of having the **Main Analysis Script** with the Analysis class with the interface functions defined above is that, it makes the usage of two or more Analyses together in a co-simulation. The following code snippet illustrates the same using `StructuralMechanics` and `FluidDynamics` analysis objects. 
 ~~~py
-from KratosMultiphysics *
+from KratosMultiphysics import *
 from structural_mechanics_analysis import *
 from fluid_dynamics_analysis import *
 
