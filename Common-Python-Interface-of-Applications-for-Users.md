@@ -74,6 +74,13 @@ class BaseKratosAnalysis(object):
         """
         pass
 
+    def Finalize(self):
+        """This function finalizes the analysis
+        Usage: It is designed to be called ONCE, AFTER the execution of the time-loop
+        This function IS intended to be overridden in deriving classes!
+        """
+        pass
+
     def InitializeTimeStep(self):
         """This function initializes the time-step
         Usage: It is designed to be called once at the beginning of EACH time-step
@@ -83,15 +90,14 @@ class BaseKratosAnalysis(object):
 
     def SolveStep(self):
         """This function solves one step
+        It can be called several times during one time-step
         This is equivalent to calling "solving_strategy.Solve()" (without "Initialize")
         This function is NOT intended to be overridden in deriving classes!
         """
-        solving_strategy = self._GetSolvingStrategy()
-        solving_strategy.InitializeSolutionStep()
-        solving_strategy.Predict()
-        solving_strategy.SolveSolutionStep()
-        solving_strategy.FinalizeSolutionStep()
-
+        self.InitializeSolutionStep()
+        self.Predict()
+        self.SolveSolutionStep()
+        self.FinalizeSolutionStep()
 
     def FinalizeTimeStep(self):
         """This function finalizes the time-step
@@ -100,19 +106,35 @@ class BaseKratosAnalysis(object):
         """
         pass
 
-    def Finalize(self):
-        """This function finalizes the analysis
-        Usage: It is designed to be called ONCE, AFTER the execution of the time-loop
-        This function IS intended to be overridden in deriving classes!
+    def InitializeSolutionStep(self):
+        """This function performs all the required operations that should be done
+        (for each step) before solving the solution step.
+        This function has to be implemented in deriving classes!
         """
-        pass
+        raise NotImplementedError("This function has to be implemented by derived\
+            analysis classes")
 
-    #### Protected functions to run the Analysis ####
-    def _GetSolvingStrategy(self):
-        """This function returns the solving strategy of the analysis
-        It has to be implemented by the deriving class
+    def Predict(self):
+        """This function predicts the solution
+        This function has to be implemented in deriving classes!
         """
-        pass
+        raise NotImplementedError("This function has to be implemented by derived\
+            analysis classes")
+
+    def SolveSolutionStep(self):
+        """This function solves the current step
+        This function has to be implemented in deriving classes!
+        """
+        raise NotImplementedError("This function has to be implemented by derived\
+            analysis classes")
+
+    def FinalizeSolutionStep(self):
+        """This function Performs all the required operations that should be done
+        (for each step) after solving the solution step.
+        This function has to be implemented in deriving classes!
+        """
+        raise NotImplementedError("This function has to be implemented by derived\
+            analysis classes")
 ~~~
 
 ##
