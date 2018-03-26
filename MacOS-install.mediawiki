@@ -123,9 +123,9 @@ When compiling Kratos for the first time, one needs to properly customise the co
 
  cd
  cd Kratos/cmake_build/
- cp example_configure.sh.do_not_touch release_configure.sh
+ cp example_configure.sh.do_not_touch configure.sh
 
-Open "release_configure.sh" file with any text editor and modify it like follows.  First, indicate the full path of CMake:
+Open "configure.sh" file with any text editor and modify it like follows.  First, indicate the full path of CMake:
 
  /Applications/CMake.app/Contents/bin/cmake ..                                                \
 
@@ -187,7 +187,7 @@ In the end, the configuration file could look like this:
 
 In order to compile Kratos, you just need to run the following command from the same "Kratos/cmake_build/" folder:
 
- sh release_configure.sh
+ sh configure.sh
 
 Please, bear in mind that depending on which applications are being compiled, the first compilation of Kratos may take a lot of time.
 
