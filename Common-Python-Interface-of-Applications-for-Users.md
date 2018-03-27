@@ -1,12 +1,13 @@
 # Overview
-1. Common Applications Interface: the **AnalysisStage**
-    1. Overview of the AnalysisStage
-    2. BaseClass of the StageAnalysis
-    3. Using the StageAnalysis in a standalone simulation
-    4. Using the StageAnalysis in a coupled simulation
-    5. Note for developers
-2. The Python Solver ( part of the AnalysisStage)
-3. Future Outlook
+1. [Common Applications Interface: the **AnalysisStage**](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#common-interface-of-applications-the-analysisstage)
+    1. [Overview of the AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#overview-of-the-analysisstage)
+    2. [BaseClass of the StageAnalysis](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-analysisstage-object-in-kratos-core)
+    3. [Using the StageAnalysis in a standalone simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#running-an-individual-full-simulation-using-the-main-analysis-script)
+    4. [Using the StageAnalysis in a coupled simulation]()
+    5. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
+2. [The Python Solver ( part of the AnalysisStage)](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#python-solvers)
+    1. 2. [BaseClass of the Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-analysisstage-object-in-kratos-core)
+3. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
 
 # Common Interface of Applications: The **AnalysisStage**
 ## Overview of the AnalysisStage
@@ -309,6 +310,8 @@ After the ModelPart is read, the solver might need to perform some operations on
 The idea is that the AnalysisStage has a Solver as a member. This way the responsibilities of each object are separated and no [BLOB](https://sourcemaking.com/antipatterns/the-blob) is created.
 
 A draft implementation for the BaseSolver is shown in the following (following what is currently done in FLuidDynamics and StructuralMechanics):
+
+## Base Class of the Solver Object (in Kratos Core):
 ~~~py
 from __future__ import print_function, absolute_import, division  # makes KratosMultiphysics backward compatible with python 2.6 and 2.7
 
