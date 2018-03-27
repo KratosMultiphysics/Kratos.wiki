@@ -6,7 +6,7 @@
     4. [Using the StageAnalysis in a coupled simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#using-main-analysis-script--in-co-simulation-or-multi-physics-simulation)
     5. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
 2. [The Python Solver ( part of the AnalysisStage)](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#python-solvers)
-    1. 2. [BaseClass of the Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-solver-object-in-kratos-core)
+    1. [BaseClass of the Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-solver-object-in-kratos-core)
 3. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
 
 # Common Interface of Applications: The **AnalysisStage**
