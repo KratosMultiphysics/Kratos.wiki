@@ -3,10 +3,10 @@
     1. [Overview of the AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#overview-of-the-analysisstage)
     2. [BaseClass of the StageAnalysis](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-analysisstage-object-in-kratos-core)
     3. [Using the StageAnalysis in a standalone simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#running-an-individual-full-simulation-using-the-main-analysis-script)
-    4. [Using the StageAnalysis in a coupled simulation]()
+    4. [Using the StageAnalysis in a coupled simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#using-main-analysis-script--in-co-simulation-or-multi-physics-simulation)
     5. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
 2. [The Python Solver ( part of the AnalysisStage)](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#python-solvers)
-    1. 2. [BaseClass of the Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-analysisstage-object-in-kratos-core)
+    1. 2. [BaseClass of the Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-solver-object-in-kratos-core)
 3. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
 
 # Common Interface of Applications: The **AnalysisStage**
@@ -298,7 +298,7 @@ For coupling on the same domain (i.e. where e.g. Nodes are shared, done in ALE-F
 ## Note for developers
 It is recommended to embed this script in the application tests in order to ensure that is is working properly
 
-## Python-Solvers
+# Python-Solvers
 The AnalysisStage Object is designed to solve an entire Simulation. This means that it sets up the Boundary conditions, IO, reading of the ModelPart and Materials, controlling the time-stepping etc.
 It does not know abt how to solve the physical problem. This is the task of the **Solver**.
 This class implements everything that is related to solve the physical problem, e.g. it constructs Strategy, BuilderAndSolver,... Everything else (e.g. reading the ModelPart) is excluded form the Solver and part of the AnalysisStage.
