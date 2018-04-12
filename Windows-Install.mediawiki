@@ -22,24 +22,14 @@ Notice that these installers will overwrite any previous version of the prerequi
 
 In this section we are going to go through the process of compiling a basic version of Kratos Multiphysics under Windows environments. We recommend you to use Windows 10 but you can compile kratos with Windows 7 or higher. 
 
-* Windows 7
-* Windows 10
-
-We do not recommend, but is also valid for:
-
-* Windows 8
-* Windows 8.1
-
 A basic knowledge of Windows is assumed ( execute commands in cmd, create directories, etc...)
-
-'''If you are not familiar with the following concepts listed below, please take five minutes read the windows basic section''' (TODO).
 
 '''Tested and working configurations:'''
 
--Visual Studio 2015 (Update3) Community with Python 3.4 and Boost 1.59.
--Visual Studio 2017 Community with python 3.6 and Boost 1.66.
+- Visual Studio 2015 (Update3) Community with Python 3.4 and Boost 1.59.<br>
+- Visual Studio 2017 Community with python 3.6 and Boost 1.66.
 
-'''We strongly recommend you to use a 64 bit system ** as some files may require large amounts of ram to compile'''.
+'''We strongly recommend you to use a 64 bit system as some files may require large amounts of ram to compile'''.
 
 == Visual Studio ==
 
