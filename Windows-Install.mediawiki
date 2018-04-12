@@ -36,7 +36,7 @@ A basic knowledge of Windows is assumed ( execute commands in cmd, create direct
 Visual studio is the only compiler officially supported to build Kratos under Windows.
 Since the adoption of C++11 we support versions 2015 update 3 onwards. We recommend you to use the latest version of visual studio which can be obtained here for free:
 
-* [https://www.visualstudio.com/downloads/''' Visual Studio Community''']
+* [https://www.visualstudio.com/downloads/ ''' Visual Studio Community''']
 
 Since Visual Studio is a multi-language IDE, some distributions come without C++ compiler. Please, make sure that you can create a C++ project before continue, in case C++ packages were missing you will be prompt to download them.
 
