@@ -26,8 +26,8 @@ A basic knowledge of Windows is assumed ( execute commands in cmd, create direct
 
 '''Tested and working configurations:'''
 
-- Visual Studio 2015 (Update3) Community with Python 3.4 and Boost 1.59.<br>
-- Visual Studio 2017 Community with python 3.6 and Boost 1.66.
+* Visual Studio 2015 (Update3) Community with Python 3.4 and Boost 1.59.<br>
+* Visual Studio 2017 Community with python 3.6 and Boost 1.66.
 
 '''We strongly recommend you to use a 64 bit system as some files may require large amounts of ram to compile'''.
 
@@ -36,9 +36,9 @@ A basic knowledge of Windows is assumed ( execute commands in cmd, create direct
 Visual studio is the only compiler officially supported to build Kratos under Windows.
 Since the adoption of C++11 we support versions 2015 update 3 onwards. We recommend you to use the latest version of visual studio which can be obtained here for free:
 
-* [https://www.visualstudio.com/downloads/'''Visual Studio Community''']
+* [https://www.visualstudio.com/downloads/''' Visual Studio Community''']
 
-* Since Visual Studio is a multi-language IDE, some distributions come without C++ compiler. Please, make sure that you can create a C++ project before continue, in case C++ packages were missing you will be prompt to download them.
+Since Visual Studio is a multi-language IDE, some distributions come without C++ compiler. Please, make sure that you can create a C++ project before continue, in case C++ packages were missing you will be prompt to download them.
 
 == Git ==
 
