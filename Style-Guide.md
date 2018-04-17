@@ -159,7 +159,11 @@ Here are some basic hints to keep in mind while developing inside Kratos:
 * Use the Kratos data structures as much as possible. They will simplify your life.
 * Use the const attribute as much as you can ... it will avoid many errors
 
+## Configuring your IDE for easier edition of Kratos
 
+### Visual Studio Code
+Codacy checks the style of the code every time you open a PR. It usually complains about 'trailing whitespaces'. You can configure VSCode to remove them automatically when you save the file by adding `"files.trimTrailingWhitespace":true` as an option in your settings.json (File->Preferences->Settings).
+ 
 ## Doxygen 
 
 Commenting for classes consist of a brief description and a detailed one as follow:
