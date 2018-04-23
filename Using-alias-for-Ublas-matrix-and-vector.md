@@ -6,7 +6,7 @@ The first step to be taken in order to migrate from ublas dense matrix and vecto
 4. Replacing the `boost::numeric::ublas::bounded_matrix` with `BoundedMatrix`
 3. Replacing the `bounded_vector` with `BoundedVector`
 4. Replacing the `bounded_matrix` with `BoundedMatrix`
-5. Relplacing the `matrix` with `DenseMatrix`
+5. Relplacing the `matrix<` with `DenseMatrix<`
 
 
 
