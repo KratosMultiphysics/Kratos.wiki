@@ -1,4 +1,4 @@
-The first step to be taken in order to migrate from ublas dense matrix and vectors to AMatrix consists in use of Kratos alias for different matrix and vector classes of ublas doing the following replaces which are recommended to be done in the same order:
+The first step to be taken in order to migrate from ublas dense matrix and vectors to AMatrix consists in use of Kratos alias for different matrix and vector classes of ublas doing the following replaces which are recommended to be done in following order:
 
 1. Replacing the `boost::numeric::ublas::vector` with `DenseVector`
 2. Replacing the `boost::numeric::ublas::matrix` with `DenseMatrix`
