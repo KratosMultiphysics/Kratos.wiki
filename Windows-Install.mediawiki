@@ -158,6 +158,9 @@ The first thing you need to do is to tell CMake that you intend to build a Visua
 '''For 64 bits:'''
   cmake -G "Visual Studio 14 2015 Win64" ^
 
+'''For 64 bits and VS 2017:'''
+  cmake -G "Visual Studio 15 2017 Win64" ^
+
 You can find more info and a list of available generators here:
 
   https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html
