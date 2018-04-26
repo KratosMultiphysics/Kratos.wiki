@@ -89,6 +89,14 @@ beecomes
 ```C++
 .def("__str__", &Class::ToStrFunction)
 ```
+## Modifications in the "configure" file
+modify the following line of the file:
+
+-DPYTHON_LIBRARY="C:\Python34\libs\python34.lib"
+
+with
+
+-DPYTHON_EXECUTABLE="c:/python/python34.exe"
 
 ## Windows compatibility issues
 
