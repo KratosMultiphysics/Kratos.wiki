@@ -35,35 +35,14 @@ sudo apt-get install python-dev python3-dev gcc g++ gfortran libblas-dev liblapa
 ```
 
 ## Boost
-
 * Objectives:
- * Compile boost libraries
+ * Download Boost
 
-:warning: **Version 1.60, 1.62, 1.63 and 1.64 are not compatible with Kratos**
+The next step will consist in downloading Boost. Kratos Multiphysics needs Boost libraries to support some of its functions ans you can found them here: http://www.boost.org/users/download/. 
 
-The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from version 1.54 onward, except version 1.60, 1.62, 1.63 and 1.64, which are not supported.
+We recommend you to use boost 1.65 or newer but any version from 1.59 or greater should work. 
 
-It's very important to add the correct path to the boost library in the configure.sh, see more below. You can download boost from its official website:
-
-http://www.boost.org/users/download/
-
-Navigate to the directory where you have extracted boost and execute this command:
-
-```Shell
-sh bootstrap.sh
-```
-
-Some additional files will be generated, then you must compile boost by:
-
-```Shell
-./b2 stage --with-serialization cxxflags="-std=c++11" link=shared,static
-```
-
-If you don't intend to debug your code you may want to compile with the `variant=release` option which will significantly reduce the compilation time:
-
-```Shell
-./b2 stage --with-serialization cxxflags="-std=c++11" variant=release link=shared,static
-```
+It's very important to add the correct path to the boost library in the configure.sh by setting the variable -DBOOST_ROOT. You will see an example in the configure section.
 
 ## CMake
 
