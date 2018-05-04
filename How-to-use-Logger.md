@@ -118,9 +118,11 @@ from KratosMultiphysics import *
 ```
 
 It has three different print functions you can use: __Print__, __PrintInfo__ or __PrintWarning__.
-All functions have the same syntax and print the message in the default output channel, which is the stdout, in other words your terminal. For __PrintInfo__ and __PrintWarning__ the first argument will always be the label, while for __Print__ you will have to set it using the `label` named argument.
+All functions have the same syntax and print the message in the default output channel, which is the stdout, in other words your terminal. For __PrintInfo__ and __PrintWarning__ the first argument will always be the label, while for __Print__ you will have to set it using the `label` named argument. For a message splitted in several arguments, spaces are added automatically between the parts of the message when printing.
 
 ```Python
+Logger.PrintInfo("Message Label", "This", "is", "a message") 
+Logger.PrintWarning("Message Label", "This", "is", "a message")
 Logger.Print("This", "is", "a", "message", label="Message Label") # Prints a message
 ```
 
