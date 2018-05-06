@@ -43,7 +43,7 @@ And the possible colors of this model part are:
 
 Finally, the colors of the entities are maps with the Id of an entity and its corresponding color:
 
-~~~
+~~~c++
 typedef std::unordered_map<IndexType,int> IndexIntMapType;
 ~~~
 
