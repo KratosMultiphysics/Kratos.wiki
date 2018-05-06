@@ -61,7 +61,8 @@
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
- 
+* [Model part colors utility][colorsutility]
+
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
 [Parallel-Utilities]: https://github.com/KratosMultiphysics/Kratos/wiki/Parallel-Utilities
 [valgrind]: https://github.com/KratosMultiphysics/Kratos/wiki/Checking-memory-usage-with-Valgrind
@@ -96,3 +97,4 @@
 [adjoint_api]: https://github.com/KratosMultiphysics/Kratos/wiki/Adjoint-API
 [serialization]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization
 [pybind11porting]: https://github.com/KratosMultiphysics/Kratos/wiki/Porting-to-PyBind11---common-steps
+[colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
