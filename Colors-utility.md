@@ -1,4 +1,4 @@
-#Content
+# Content
 * [What is the colors utility][what]
 * [Functions provided by this utility][functions]
 
