@@ -41,10 +41,10 @@ And the possible colors of this model part are:
 | 4 | BodySubModelPart, SkinSubModelPart |
 | 5 | BodySubModelPArt, SkinSubModelPart, LeftSubModelPart |
 
-Finally, the colors of the entities are maps with the Id of an entity and its corresponding value:
+Finally, the colors of the entities are maps with the Id of an entity and its corresponding color:
 
 ~~~
-typedef std::unordered_map<IndexType,int> IndexIntMapType
+typedef std::unordered_map<IndexType,int> IndexIntMapType;
 ~~~
 
 
