@@ -11,7 +11,7 @@ A model part contains entities like nodes, elements and conditions, and even, an
 
 While a sub model part (a model part) gives us the entities which are stored in, those entities doesn't know about the sub model parts they are stored in. Sometimes we need to know the sub model parts to which an entity belong to, e.g., when we create new entities. This problem is solved across the colors: *a **color** is a key and its corresponding value gives us the sub model part names*. The color map is defined as:
 
-~~~
+~~~c++
 typedef std::unordered_map<int,std::vector<std::string>> IntStringMapType;
 ~~~
 
