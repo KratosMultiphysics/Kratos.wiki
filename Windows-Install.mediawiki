@@ -109,33 +109,12 @@ Additionally, you will need some extra dependencies for these libs. The easiest 
 == Boost == 
 
 * Objectives:
-** Compile boost libraries
+** Download boost libraries
 
-The next step will consist in compile Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.54''' onward.
+The next step will consist in obtain Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.54''' onward.
 * [http://www.boost.org/users/download/ Boost]
 
-'''Warning:''' choose the version of boost that fits your version of Visual Studio (no all of them are the same!) For Visual studio 2015: msvc-14.0, for Visual studio 2013: msvc-12.0, Visual studio 2012: msvc-11.0, Visual studio 2010: msvc-10.0.
-
-Extract boost, navigate to the directory and execute this command:
-
-  bootstrap
-
-Some additional files will be generated.
-
-You will need to know which version of MSVC you are using. This version depends on the visual studio that you install in your system. In the list below you will find the correct version of MSVC for every version of visual studio and its usage in the command ( in red ):
-
-Visual studio 2015: --toolset=msvc-14.0
-
-'''For 32 bits:'''
-  b2 --toolset=msvc-14.0 --build-type=complete architecture=x86 stage --with-serialization variant=release link=shared,static
-
-'''For 64 bits:'''
-  b2 --toolset=msvc-14.0 --build-type=complete architecture=x86 address-model=64 stage --with-serialization variant=release link=shared,static
-
-If you intend to debug please remove the '''variant=release''' option.
-
-'''Ej: For Debug (x64)'''
-  b2 --toolset=msvc-14.0 --build-type=complete architecture=x86 address-model=64 stage --with-serialization link=shared,static
+Extract boost, and note the path as it will be needed in the configure stage to set the -DBOOST_ROOT variable.
 
 == Compiling Kratos ==
 
