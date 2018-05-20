@@ -20,13 +20,12 @@ or from a projection (planar or rotational, see picture). The prestress, the pro
         "Material"        : {
             "Variables"        : {
                 "PRESTRESS_VECTOR": [6000,5000,0]
-                "PROJECTION_TYPE_COMBO"
-            }
-        }
-    }]
-}
+                "PROJECTION_TYPE_COMBO": "planar"
+                "PRESTRESS_AXIS_1_GLOBAL: [1 0 0],
+                "PRESTRESS_AXIS_2_GLOBAL: [0 1 0]
+}}}]}
 ```
-![planar projection of prestress](/home/anna/Dokumente/Documents.planar_rotational.png)
+![planar projection of prestress](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/.planar_rotational.gif)
 The projection of the prestress is executed by the method `ProjectPrestress`. 
 The distinction between formfinding and membrane analysis is set by the value `IS_FORMFINDING`. If `IS_FORMFINDING = True`, the reference configuration is updated in every nonlinear iteration step.
 # Formfinding Analysis
