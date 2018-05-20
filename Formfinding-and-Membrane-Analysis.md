@@ -3,17 +3,19 @@ This page descibes the simulation of prestressed membranes (isotropic and anisot
 *  [Mechanik und Numerik der Formfindung und Fluid-Struktur-Interaktion von Membrantragwerken, Roland Wüchner](https://mediatum.ub.tum.de/doc/601102/601102.pdf)
 
 # Prestressed Membrane Element
-The prestressed membrane element (prestressed_membrane_element.h) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analyis, example see code) or from a projection (planar or rotational, see picture.\n
-`Begin ElementalData MEMBRANE_PRESTRESS\n
-1	[3,1]((1.0),(1.0),(1.0))\n
-2	[3,1]((2.0),(1.0),(-1.0))\n
-3	[3,1]((3.0),(1.0),(6.0))\n
-4	[3,1]((5.0),(2.0),(1.0))\n
-5	[3,1]((6.0),(3.0),(-5.0))\n
-End ElementalData`
+The prestressed membrane element (prestressed_membrane_element.h) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analyis, example see code) or from a projection (planar or rotational, see picture).
+```
+Begin ElementalData MEMBRANE_PRESTRESS
+1	[3,1]((1.0),(1.0),(1.0))
+2	[3,1]((2.0),(1.0),(-1.0))
+3	[3,1]((3.0),(1.0),(6.0))
+4	[3,1]((5.0),(2.0),(1.0))
+5	[3,1]((6.0),(3.0),(-5.0))
+End ElementalData 
+```
 ![planar projection of prestress](/home/anna/Dokumente/Documents.planar_rotational.png)
 The projection of the prestress is executed by the method `ProjectPrestress`. 
-The distinction between formfinding and membrane analysis is set by the value `IS_FORMFINDING`.
+The distinction between formfinding and membrane analysis is set by the value `IS_FORMFINDING`. If `IS_FORMFINDING = True`, the reference configuration is updated in every nonlinear iteration step.
 # Formfinding Analysis
-
+For formfinding, the formfinding_updated_reference_strategy is defined. 
 # Formfinding example
