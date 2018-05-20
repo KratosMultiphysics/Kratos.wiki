@@ -3,7 +3,7 @@ This page descibes the simulation of prestressed membranes (isotropic and anisot
 *  [Mechanik und Numerik der Formfindung und Fluid-Struktur-Interaktion von Membrantragwerken, Roland Wüchner](https://mediatum.ub.tum.de/doc/601102/601102.pdf)
 
 # Prestressed Membrane Element
-The prestressed membrane element (prestressed_membrane_element.h) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analyis, example see code) or from a projection (planar or rotational, see picture).
+The prestressed membrane element (prestressed_membrane_element.h) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analyis, example see following code)
 ```
 Begin ElementalData MEMBRANE_PRESTRESS
 1	[3,1]((1.0),(1.0),(1.0))
@@ -12,6 +12,19 @@ Begin ElementalData MEMBRANE_PRESTRESS
 4	[3,1]((5.0),(2.0),(1.0))
 5	[3,1]((6.0),(3.0),(-5.0))
 End ElementalData 
+```
+or from a projection (planar or rotational, see picture). The prestress, the projection type and the projection direction(s) are defined in the material:
+```
+{
+    "properties" : [{
+        "Material"        : {
+            "Variables"        : {
+                "PRESTRESS_VECTOR": [6000,5000,0]
+                "PROJECTION_TYPE_COMBO"
+            }
+        }
+    }]
+}
 ```
 ![planar projection of prestress](/home/anna/Dokumente/Documents.planar_rotational.png)
 The projection of the prestress is executed by the method `ProjectPrestress`. 
