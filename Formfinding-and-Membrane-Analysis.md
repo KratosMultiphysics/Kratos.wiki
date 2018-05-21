@@ -3,7 +3,7 @@ This page descibes the simulation of prestressed membranes (isotropic and anisot
 *  [Mechanik und Numerik der Formfindung und Fluid-Struktur-Interaktion von Membrantragwerken, Roland Wüchner](https://mediatum.ub.tum.de/doc/601102/601102.pdf)
 
 # Prestressed Membrane Element
-The prestressed membrane element (`prestressed_membrane_element.h`) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analyis, example see following code)
+The prestressed membrane element (`prestressed_membrane_element.h`) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analysis, example see following code)
 ```
 Begin ElementalData MEMBRANE_PRESTRESS
 1	[3,1]((1.0),(1.0),(1.0))
@@ -39,7 +39,7 @@ The formfinding analysis is executed in `formfinding_updated_reference_strategy.
         "print_formfinding_iterations"       : true
     }
 ```
-In order to use the result of a formfinding analysis for further simulations, the necessary information (whole modelpart or prestress data) can be printed in an output file using the `formfinding_io_process`. The same frocess can be used in subsequent simulations to read the prestress data.
+In order to use the result of a formfinding analysis for further simulations, the necessary information (whole modelpart or prestress data) can be printed in an output file using the `formfinding_io_process`. The same process can be used in subsequent simulations to read the prestress data.
 ```
 "list_other_processes": [
         {
