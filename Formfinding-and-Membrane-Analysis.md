@@ -55,5 +55,5 @@ In order to use the result of a formfinding analysis for further simulations, th
             }}]
 ```
 # Formfinding example
-The following pictures show an example where the formfinding is executed for a 4-point-sail. The first picture shows the original geometry and the second picture the formfinding result.
+The following pictures show an example where the formfinding is executed for a 4-point-sail. Isotropic prestress is applied by a planar projection. The first picture shows the original geometry and the second picture the formfinding result.
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/formfinding_original.png)![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/formfinding_result.png)
