@@ -3,7 +3,7 @@ This page descibes the simulation of prestressed membranes (isotropic and anisot
 *  [Mechanik und Numerik der Formfindung und Fluid-Struktur-Interaktion von Membrantragwerken, Roland Wüchner](https://mediatum.ub.tum.de/doc/601102/601102.pdf)
 
 # Prestressed Membrane Element
-The prestressed membrane element (prestressed_membrane_element.h) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analyis, example see following code)
+The prestressed membrane element (`prestressed_membrane_element.h`) is designed in such a way that it is suitable for both formfinding and membrane analysis. The prestress can either be read from a .mdpa file (which could for example result from a formfinding analyis, example see following code)
 ```
 Begin ElementalData MEMBRANE_PRESTRESS
 1	[3,1]((1.0),(1.0),(1.0))
@@ -25,9 +25,35 @@ or from a projection (planar or rotational, see picture). The prestress, the pro
                 "PRESTRESS_AXIS_2_GLOBAL: [0 1 0]
 }}}]}
 ```
-![planar projection of prestress](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/formfinding_original.png)
+![planar projection of prestress](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/planar_rotational.png)
 The projection of the prestress is executed by the method `ProjectPrestress`. 
-The distinction between formfinding and membrane analysis is set by the value `IS_FORMFINDING`. If `IS_FORMFINDING = True`, the reference configuration is updated in every nonlinear iteration step.
+The distinction between formfinding and membrane analysis is set by the value `IS_FORMFINDING`. If `IS_FORMFINDING = True`, the update reference strategy is applied where the base vectors are updated in each nonlinear iteration (Method: `ComputeBaseVectors`). In the case of prestress adaption, the prestress is updated in the method `UpdatePrestress`.
 # Formfinding Analysis
-For formfinding, the formfinding_updated_reference_strategy is defined. 
+The formfinding analysis is executed in `formfinding_updated_reference_strategy.hpp<´. In order to use the formfinding strategy the following parameters have to be included in the parameter input file:
+```
+"solver_settings"          : {
+        "solver_type"                        : "Static",
+        "echo_level"                         : 2,
+        "analysis_type"                      : "formfinding",
+        "line_search"                        : false,
+        "print_formfinding_iterations"       : true
+    }
+```
+In order to use the result of a formfinding analysis for further simulations, the necessary information (whole modelpart or prestress data) can be printed in an output file using the `formfinding_io_process`. The same frocess can be used in subsequent simulations to read the prestress data.
+```
+"list_other_processes": [
+        {
+            "python_module": "formfinding_IO_process",
+            "kratos_module": "KratosMultiphysics.StructuralMechanicsApplication",
+            "help": "This process is for input and output of prestress data",
+            "process_name": "FormfindingIOProcess",
+            "Parameters": {
+                "model_part_name": "Structure",
+                "print_mdpa": true,
+                "print_prestress": false,
+                "read_prestress": false
+            }}]
+```
 # Formfinding example
+The following pictures show an example where the formfinding is executed for a 4-point-sail. The first picture shows the original geometry and the second picture the formfinding result.
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/planar_rotational.png)![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/planar_rotational.png)
