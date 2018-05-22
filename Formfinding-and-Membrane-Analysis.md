@@ -26,6 +26,7 @@ or from a projection (planar or rotational, see picture). The prestress, the pro
 }}}]}
 ```
 ![planar projection of prestress](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Application_cases/Formfinding_Membrane_Analysis/planar_rotational.png)
+
 The projection of the prestress is executed by the method `ProjectPrestress`. 
 The distinction between formfinding and membrane analysis is set by the value `IS_FORMFINDING`. If `IS_FORMFINDING = True`, the update reference strategy is applied where the base vectors are updated in each nonlinear iteration (Method: `ComputeBaseVectors`). In the case of prestress adaption, the prestress is updated in the method `UpdatePrestress`.
 
