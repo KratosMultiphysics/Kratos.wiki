@@ -1,3 +1,9 @@
+# ATTENTION, this is WORK IN PROGRESS
+
+See current pull requests:
+- https://github.com/KratosMultiphysics/Kratos/pull/2068
+- https://github.com/KratosMultiphysics/Kratos/pull/2135
+
 # Overview
 1. [Common Applications Interface: the **AnalysisStage**](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#common-interface-of-applications-the-analysisstage)
     1. [Overview of the AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#overview-of-the-analysisstage)
@@ -11,6 +17,24 @@
 
 # Common Interface of Applications: The **AnalysisStage**
 ## Overview of the AnalysisStage
+The `AnalysisStage` is a python class located in the KratosCore, that serves as a common interface for the applications. The idea is that the applications derive from this object to implement things specific to each application. These derived classes replace the previously used `MainKratos.py`. This way the interface to the applications is unified
+
+Responsibilities of the `AnalysisStage`: Basically everything that is not related to the physics of a problem.
+
+This includes e.g.
+- Construction and handling of the Processes
+- Managing the output (post-processing in GiD/h5, saving restart, ...)
+
+as well as the **User Scripting**: Formerly the user-scripting was done directly in the `MainKratos.py` file. This had the disadvantage that it became outdated with internal updates of Kratos. 
+
+Now the intended use is that users derive their scripts from the `AnalysisStage` classes in the applications and override the functions in which they want to change/add some self-defined things.
+This way the user-scripts are less likely to become outdated since they only override a small portion of the entire class.
+
+
+
+# From here on outdated!
+
+
 This page describes a common set of functions to be implemented by the `AnalysisStage` class of each application to make it possible to use the application as an object. This facilitates to combine applications in a single analysis, in a modular way, to do multi-physics and/or co-simulation.  
 
 Each application implements a **Main Analysis Script** (formerly implemented in the `MainKratos.py`). This script can then be used either for coupling applications or running regular simulation of an individual application. 
