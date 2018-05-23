@@ -7,12 +7,10 @@ See current pull requests:
 # Overview
 1. [Common Applications Interface: the **AnalysisStage**](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#common-interface-of-applications-the-analysisstage)
     1. [Overview of the AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#overview-of-the-analysisstage)
-    2. [Functionalities provided by the StageAnalysis](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#functionalities-provided-by-the-analysisstage)
-    3. [Using the StageAnalysis in a standalone simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#running-an-individual-full-simulation-using-the-main-analysis-script)
-    4. [Using the StageAnalysis in a coupled simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#using-main-analysis-script--in-co-simulation-or-multi-physics-simulation)
+    2. [Functionalities provided by the AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#functionalities-provided-by-the-analysisstage)
     5. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
 2. [The Python Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#python-solvers)
-    1. [BaseClass of the Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#base-class-of-the-solver-object-in-kratos-core)
+    1. [Functionalities provided by the PythonSolver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#functionalities-provided-by-the-pythonsolver)
 3. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
 
 # Common Interface of Applications: The **AnalysisStage**
@@ -40,7 +38,7 @@ The implementation of the `AnalysisStage` can be found [here](https://github.com
 ## Functionalities provided by the PythonSolver
 The implementation of the `PythonSolver` can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/python_solvere.py). It shall be referred to the implementation for an exact description of what the individual functions are doing, see their docstrings.
 
-
+The responsibility of the `PythonSolver` is to solve the physical problem. This also involves the coupling of two or more `PythonSolver`s. I.e. and `FSISolver` would have a Fluid and a Structural solver as well as the data exchange (mapping) and the coupling logic.
 
 
 The `AnalysisStage` Object is designed to solve an entire Simulation. This means that it sets up the Boundary conditions, IO, reading of the ModelPart and Materials, controlling the time-stepping etc.
@@ -51,104 +49,8 @@ Furthermore, it knows abt which Variables and DOFs it needs and adds them to the
 It does NOT read the ModelPart, this is task of the AnalysisStage.
 After the ModelPart is read, the solver might need to perform some operations on it (e.g. create the ComputingModelPart), this is done with PrepareModelPartForSolver.
 
-The idea is that the AnalysisStage has a Solver as a member. This way the responsibilities of each object are separated and no [BLOB](https://sourcemaking.com/antipatterns/the-blob) is created.
-
-A draft implementation for the BaseSolver is shown in the following (following what is currently done in FLuidDynamics and StructuralMechanics):
-
 ## Base Class of the Solver Object (in Kratos Core):
-~~~py
-from __future__ import print_function, absolute_import, division  # makes KratosMultiphysics backward compatible with python 2.6 and 2.7
 
-# Importing Kratos
-import KratosMultiphysics
-
-class BaseKratosSolver(object):
-    """The base class for the python solvers in the applications
-    This class knows abt the solution of the physical problem
-    """
-    def __init__(self, main_model_part, project_parameters):
-        """The constructor of the Solver.
-        It obtains the project parameters
-        This function is intended to be called from the constructor
-        of deriving classes:
-        super(DerivedSolver, self).__init__(project_parameters)
-        """
-        if (type(main_model_part) != KratosMultiphysics.ModelPart):
-            raise Exception("Input is expected to be provided as a Kratos ModelPart object")
-
-        if (type(custom_settings) != KratosMultiphysics.Parameters):
-            raise Exception("Input is expected to be provided as a Kratos Parameters object")
-
-        self.main_model_part = main_model_part
-        self.project_parameters = project_parameters
-
-        self._ValidateParameters()
-
-    #### Public functions to run the Analysis ####
-    def AddVariables(self):
-        pass
-    def AddDofs(self):
-        pass
-    def GetMinimumBufferSize(self):
-        pass
-    def PrepareModelPartForSolver(self):
-        pass
-    def _ValidateParameters(self):
-        pass
-    def ComputeDeltaTime(self):
-        pass
-    def Inizialize(self):
-        pass
-    def GetComputingModelPart(self):
-        pass
-    def SetEchoLevel(self):
-        pass
-    def Clear(self):
-        pass
-    def Check(self):
-        pass
-
-    def Solve(self):
-        """This function solves one step
-        It can be called several times during one time-step
-        This is equivalent to calling "solving_strategy.Solve()" (without "Initialize")
-        This function is NOT intended to be overridden in deriving classes!
-        """
-        self.InitializeSolutionStep()
-        self.Predict()
-        self.SolveSolutionStep()
-        self.FinalizeSolutionStep()
-
-    def InitializeSolutionStep(self):
-        """This function performs all the required operations that should be done
-        (for each step) before solving the solution step.
-        This function has to be implemented in deriving classes!
-        """
-        raise NotImplementedError("This function has to be implemented by derived\
-            analysis classes")
-
-    def Predict(self):
-        """This function predicts the solution
-        This function has to be implemented in deriving classes!
-        """
-        raise NotImplementedError("This function has to be implemented by derived\
-            analysis classes")
-
-    def SolveSolutionStep(self):
-        """This function solves the current step
-        This function has to be implemented in deriving classes!
-        """
-        raise NotImplementedError("This function has to be implemented by derived\
-            analysis classes")
-
-    def FinalizeSolutionStep(self):
-        """This function Performs all the required operations that should be done
-        (for each step) after solving the solution step.
-        This function has to be implemented in deriving classes!
-        """
-        raise NotImplementedError("This function has to be implemented by derived\
-            analysis classes")
-~~~
 
 ## Outlook (Kratos-Project, Multi-Stage Simulation)
 **Note** This is a collection of ideas, to be done AFTER AnalysisStage and Solver are implemented in a first version. Please note that the following is in a very early design phase.
