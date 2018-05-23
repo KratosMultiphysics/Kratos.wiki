@@ -86,7 +86,7 @@ You should get an OK, if you don't get an OK there is something wrong:
 * If you get an `Unexpected error`:
 	* This problem is because your machine is not compatible with the library, unfortunately this means that you need to wait until the problem is solved
 
-# How can I used this library?
+# How can I use this library?
 
 ## Manually
 
@@ -109,7 +109,7 @@ main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.NODAL_AREA)
 # We import the model main_model_part
 KratosMultiphysics.ModelPartIO("coarse_sphere").ReadModelPart(main_model_part)
 
-# We calculate the gardient of the distance variable
+# We calculate the gradient of the distance variable
 local_gradient = KratosMultiphysics.ComputeNodalGradientProcess3D(main_model_part, KratosMultiphysics.DISTANCE, KratosMultiphysics.DISTANCE_GRADIENT, KratosMultiphysics.NODAL_AREA)
 local_gradient.Execute()
 
