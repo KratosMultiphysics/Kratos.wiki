@@ -59,10 +59,8 @@ Furthermore, it knows abt which Variables and DOFs it needs and adds them to the
 It does NOT read the ModelPart, this is task of the AnalysisStage.
 After the ModelPart is read, the solver might need to perform some operations on it (e.g. create the ComputingModelPart), this is done with PrepareModelPartForSolver.
 
-## Base Class of the Solver Object (in Kratos Core):
 
-
-## Outlook (Kratos-Project, Multi-Stage Simulation)
+# Outlook (Kratos-Project, Multi-Stage Simulation)
 **Note** This is a collection of ideas, to be done AFTER AnalysisStage and Solver are implemented in a first version. Please note that the following is in a very early design phase.
 
 In the future the objects presented here can be used in a larger context, e.g. a Multi-Stage Analysis.
