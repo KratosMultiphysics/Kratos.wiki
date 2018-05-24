@@ -9,16 +9,19 @@ See current pull requests:
 2. [AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage)
     1. [AnalysisStage: Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage-overview)
     2. [AnalysisStage: Responsibilities and provided Functionalities](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage-responsibilities-and-provided-functionalities)
-    3. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
+    3. [AnalysisStage: Usage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage-usage)
 3. [PythonSolver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#pythonsolver)
     1. [PythonSolver: Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#pythonsolver-overview)
     2. [PythonSolver: Responsibilities and provided Functionalities](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#pythonsolver-responsibilities-and-provided-functionalities)
+    3. [PythonSolver: Usage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#pythonsolver-usage)
 4. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
 
 # Introduction
 Solving a problem with Kratos is divided into two Python-objects : The **AnalysisStage** and the **PythonSolver**. 
 
 The `PythonSolver` is responsible for everything related to the physics of the problem (e.g. how to setup the system of equations), whereas the `AnalysisStage` is related to everything that is not related to the physics (e.g. when and what output to write).
+
+This means that coupling of physics (and applications) is done on solver level. A coupled solver would contain the solvers of the involved physics as well as e.g. coupling logic, data exchange, ... .
 
 The `PythonSolver` is a member of the `AnalysisStage`, therefore the `AnalysisStage` can be seen as "outer" layer and the `PythonSolver` as "inner" layer.
 
@@ -48,7 +51,7 @@ The main **protected** functions that are supposed to be used in derived classes
 
 ## AnalysisStage: Usage
 In order to use the `AnalysisStage` it has to be constructed with specific objects:
-- `KratosMultiphysics.Model`: The model containing all the modelparts involved in a simulation
+- `KratosMultiphysics.Model`: The model containing all the modelparts involved in a simulation (=> [WIP](https://github.com/KratosMultiphysics/Kratos/pull/2137))
 - `KratosMultiphysics.Parameters`: The settings for the simulation. They are expecting that the following settings are present:
     * `problem_data` : general settings for the simulation
     * `solver_settings` : settings for the `PythonSolver`
@@ -87,7 +90,7 @@ settings for the PythonSolver
     ]
 }
 ~~~
-
+***
 Objects deriving from the `AnalysisStage` have to implement the `_CreateSolver` function which creates and returns the specific `PythonSolver`
 
 **Note**: If the order in which the processes-blocks are initialized matters (if e.g. some processes would overwrite settings of other processes), then the function `_GetOrderOfProcessesInitialization` (resp. `_GetOrderOfOutputProcessesInitialization`) has to be overridden in the derived class. This function returns a list with the order in which the processes will be initialized.
@@ -97,21 +100,44 @@ In this case we have to override the `_GetOrderOfProcessesInitialization` functi
 
 # PythonSolver
 ## PythonSolver: Overview
+The baseclass of the `PythonSolver` is located in the KratosCore ([here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/python_solvere.py)). It provides a set of functionalities that are needed for solving a physical problem. Applications should derive from this object to implement the application-specific tasks.
+
+If physics are being coupled (e.g. for Fluid-Structure Interaction) then this should be implemented on solver-level. The coupled solver used the solvers of the involved physics and does also other tasks such as coupling logic or data exchange. E.g. an FSISolver would have a fluid and a structural solver.
 
 ## PythonSolver: Responsibilities and provided Functionalities
-The implementation of the `PythonSolver` can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/python_solvere.py). It shall be referred to the implementation for an exact description of what the individual functions are doing, see their docstrings.
+The `PythonSolver` is responsible for everything related to the physics of a problem. This includes e.g. 
+- Settings up and solving of the system of equations
+- Reading and preparing the ModelPart
+- Advancing in time
 
-The responsibility of the `PythonSolver` is to solve the physical problem. This also involves the coupling of two or more `PythonSolver`s. I.e. and `FSISolver` would have a Fluid and a Structural solver as well as the data exchange (mapping) and the coupling logic.
+The main **public** functions are listed together with a brief explanation in the following. For a more detailed explanation it is referred to the docstrings of the respective functions.
+- **AddVariables** : this function adds the variables needed in the solution to the ModelPart
+- **AddDofs** : this function adds the dofs needed in the solution to the ModelPart
+- **PrepareModelPart** : this function prepares the ModelPart to be used by the solver (e.g. create SubModelParts necessary for the solution)
+- **AdvanceInTime**: this function advances the `PythonSolver` in time
+- **Initialize**: this function initializes the `PythonSolver`
+- **Predict**: this function predicts the new solution
+- **InitializeSolutionStep**: this function prepares solving a solutionstep
+- **SolveSolutionStep**: this function solves a solutionstep
+- **FinalizeSolutionStep**: this function finalizes solving a solutionstep
+- **Finalize**: this function finalizes the `PythonSolver`
 
-
-The `AnalysisStage` Object is designed to solve an entire Simulation. This means that it sets up the Boundary conditions, IO, reading of the ModelPart and Materials, controlling the time-stepping etc.
-It does not know abt how to solve the physical problem. This is the task of the `PythonSolver`.
-This class implements everything that is related to solve the physical problem, e.g. it constructs Strategy, BuilderAndSolver,... Everything else (e.g. reading the ModelPart) is excluded form the Solver and part of the AnalysisStage.
-
-Furthermore, it knows abt which Variables and DOFs it needs and adds them to the ModelPart
-It does NOT read the ModelPart, this is task of the AnalysisStage.
-After the ModelPart is read, the solver might need to perform some operations on it (e.g. create the ComputingModelPart), this is done with PrepareModelPartForSolver.
-
+## PythonSolver: Usage
+In order to use the `PythonSolver` it has to be constructed with specific objects:
+- `KratosMultiphysics.ModelPart`: The modelpart to be used by the `PythonSolver`
+- `KratosMultiphysics.Parameters`: The settings for the `PythonSolver`. They are expecting that the following settings are present:
+    * `echo_level` : echo_level for printing informations
+    * `model_import_settings` : settings for importing the modelpart
+~~~
+{
+"echo_level" : 0,
+"model_import_settings" : {
+    "input_type"     : "mdpa" # or "rest"
+    "input_filename" : "input_file_name"
+}
+~~~
+***
+Objects deriving from the `AnalysisStage` have to implement the `_CreateSolver` function which creates and returns the specific `PythonSolver`
 
 # Outlook (Kratos-Project, Multi-Stage Simulation)
 **Note** This is a collection of ideas, to be done AFTER AnalysisStage and Solver are implemented in a first version. Please note that the following is in a very early design phase.
