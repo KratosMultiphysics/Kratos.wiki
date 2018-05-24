@@ -10,9 +10,9 @@ See current pull requests:
     1. [AnalysisStage: Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage-overview)
     2. [AnalysisStage: Responsibilities and provided Functionalities](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage-responsibilities-and-provided-functionalities)
     3. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
-3. [PythonSolver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#python-solver)
-    1. [PythonSolver: Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#overview-of-the-analysisstage)
-    2. [PythonSolver: Responsibilities and provided Functionalities](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#responsibilities-and-provided-functionalities)
+3. [PythonSolver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#pythonsolver)
+    1. [PythonSolver: Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#pythonsolver-overview)
+    2. [PythonSolver: Responsibilities and provided Functionalities](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#pythonsolver-responsibilities-and-provided-functionalities)
 4. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
 
 # Introduction
