@@ -5,16 +5,25 @@ See current pull requests:
 - https://github.com/KratosMultiphysics/Kratos/pull/2135
 
 # Overview
-1. [Common Applications Interface: the **AnalysisStage**](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#common-interface-of-applications-the-analysisstage)
-    1. [Overview of the AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#overview-of-the-analysisstage)
-    2. [Functionalities provided by the AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#functionalities-provided-by-the-analysisstage)
-    5. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
-2. [The Python Solver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#python-solvers)
-    1. [Functionalities provided by the PythonSolver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#functionalities-provided-by-the-pythonsolver)
-3. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
+1. [Introduction](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#introduction)
+2. [AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage)
+    1. [AnalysisStage: Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage-overview)
+    2. [AnalysisStage: Responsibilities and provided Functionalities](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage-responsibilities-and-provided-functionalities)
+    3. [Note for developers](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#note-for-developers)
+3. [PythonSolver](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#python-solver)
+    1. [PythonSolver: Overview](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#overview-of-the-analysisstage)
+    2. [PythonSolver: Responsibilities and provided Functionalities](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#responsibilities-and-provided-functionalities)
+4. [Future Outlook](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#outlook-kratos-project-multi-stage-simulation)
 
-# Common Interface of Applications: The **AnalysisStage**
-## Overview of the AnalysisStage
+# Introduction
+Solving a problem with Kratos is divided into two Python-objects : The **AnalysisStage** and the **PythonSolver**. 
+
+The `PythonSolver` is responsible for everything related to the physics of the problem (e.g. how to setup the system of equations), whereas the `AnalysisStage` is related to everything that is not related to the physics (e.g. when and what output to write).
+
+The `PythonSolver` is a member of the `AnalysisStage`, therefore the `AnalysisStage` can be seen as "outer" layer and the `PythonSolver` as "inner" layer.
+
+# AnalysisStage
+## AnalysisStage: Overview
 The `AnalysisStage` is a python class located in the KratosCore, that serves as a common interface for the applications. The idea is that the applications derive from this object to implement things specific to each application. These derived classes replace the previously used `MainKratos.py`. This way the interface to the applications is unified.
 
 Responsibilities of the `AnalysisStage`: Basically everything that is not related to the physics of a problem.
@@ -30,12 +39,13 @@ as well as the **User Scripting**: Formerly the user-scripting was done directly
 Now the intended use is that users derive their scripts from the `AnalysisStage` classes in the applications and override the functions in which they want to change/add some self-defined things.
 This way the user-scripts are less likely to become outdated since they only override a small portion of the entire class.
 
-## Functionalities provided by the AnalysisStage
+## AnalysisStage: Responsibilities and provided Functionalities
 The implementation of the `AnalysisStage` can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/analysis_stage.py). It shall be referred to the implementation for an exact description of what the individual functions are doing, see their docstrings.
 
-# Python-Solvers
+# PythonSolver
+## PythonSolver: Overview
 
-## Functionalities provided by the PythonSolver
+## PythonSolver: Responsibilities and provided Functionalities
 The implementation of the `PythonSolver` can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/python_solvere.py). It shall be referred to the implementation for an exact description of what the individual functions are doing, see their docstrings.
 
 The responsibility of the `PythonSolver` is to solve the physical problem. This also involves the coupling of two or more `PythonSolver`s. I.e. and `FSISolver` would have a Fluid and a Structural solver as well as the data exchange (mapping) and the coupling logic.
