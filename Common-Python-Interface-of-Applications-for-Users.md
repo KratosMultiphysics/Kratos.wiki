@@ -136,8 +136,6 @@ In order to use the `PythonSolver` it has to be constructed with specific object
     "input_filename" : "input_file_name"
 }
 ~~~
-***
-Objects deriving from the `AnalysisStage` have to implement the `_CreateSolver` function which creates and returns the specific `PythonSolver`
 
 # Outlook (Kratos-Project, Multi-Stage Simulation)
 **Note** This is a collection of ideas, to be done AFTER AnalysisStage and Solver are implemented in a first version. Please note that the following is in a very early design phase.
