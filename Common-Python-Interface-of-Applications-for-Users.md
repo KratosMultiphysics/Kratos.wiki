@@ -21,13 +21,16 @@ Solving a problem with Kratos is divided into two Python-objects : The **Analysi
 
 The `PythonSolver` is responsible for everything related to the physics of the problem (e.g. how to setup the system of equations), whereas the `AnalysisStage` is related to everything that is not related to the physics (e.g. when and what output to write).
 
-This means that coupling of physics (and applications) is done on solver level. A coupled solver would contain the solvers of the involved physics as well as e.g. coupling logic, data exchange, ... .
+This means that coupling of physics is done on solver level. A coupled solver would contain the solvers of the involved physics as well as e.g. coupling logic, data exchange, ... .
+The coupling of things not related to physics is done in the `AnalysisStage`, e.g. combined output.
 
 The `PythonSolver` is a member of the `AnalysisStage`, therefore the `AnalysisStage` can be seen as "outer" layer and the `PythonSolver` as "inner" layer.
 
 # AnalysisStage
 ## AnalysisStage: Overview
 The baseclass of the `AnalysisStage` is located in the KratosCore ([here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/analysis_stage.py)). It provides a set of functionalities needed to perform a simulation. Applications should derive from this object to implement things specific to the application.
+
+In coupled simulations everything that is not related to the physics of a problem is done in the `AnalysisStage`. This can be e.g. special user scripting or combined output.
 
 These derived classes replace what was formerly done in `MainKratos.py`. This means that also the user scripting should be in these classes: The idea is that instead of having a custom `MainKratos.py` the user derives a class from the `AnalysisStage` of the application to be used. Only the functions require modifications are being overridden, the remaining implementation is used from the baseclass. This way updates to the baseclass are automatically being used in the users custom `AnalysisStage`.
 
