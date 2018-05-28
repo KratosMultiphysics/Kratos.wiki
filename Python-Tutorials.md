@@ -6,7 +6,7 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 * [Reading ModelPart From Input File](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ModelPart-From-Input-File)
 * [Writing Output File](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Writing-Output-File)
 * [ModelPart Nodes and Nodal Data](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Nodes-and-Nodal-Data)
-* ModelPart Elements and Conditions
+* [ModelPart Elements and Conditions](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-ModelPart-Elements-and-Conditions)
 
 
 # Python Solvers and AnalysisStages 
