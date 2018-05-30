@@ -137,3 +137,9 @@ and can be parsed to construct a Kratos Parameters object with the next two line
 json_file = open("ProjectParameters.json",'r')
 ProjectParameters = Parameters(json_file.read())
 ```
+To visualize the content of the ProjectParameters we need to make the ProjectParameters printable. This can be done by calling the PrettyPrintJsonString method from the ProjectParameters object in this way
+```Python
+print(ProjectParameters.PrettyPrintJsonString())
+```
+
+# Working with the Kratos Parameters
