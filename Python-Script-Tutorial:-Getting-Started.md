@@ -26,12 +26,15 @@ export PYTHONPATH=$HOME/GiDx64/GiD14.0.0/problemtypes/kratos.gid/exec/Kratos
 
 To create the path on Windows 10 and having installed Kratos through GiD, follow these steps:
 
-Go to `Start Menu` Right click on `Computer > Properties > Advanced System Settings > Environment Variables`
-On System variables, click New
-Write the variable name as `PYTHONPATH`
-On Variable value you need to paste the Kratos path of your computer:
+- In the search bar type `system` and select `System (Control Panel)`
+- In the left menu, click the `Advanced system settings` link.
+- Click Environment Variables Button at the bottom. In the section System Variables, find the `PYTHONPATH` and `PYTHONHOME` environment variables and select them. Edit both of them. If the `PYTHONHOME` or `PYTHONPATH` environment variable does not exist, click New and create them.
+
+   - If you have installed Kratos using GiD:
 Go to the GiD folder. For example, it culd be in `C:\Program Files\GiD`
 Inside the GiD folder, you should follow `\problemtypes\kratos.gid\exec\Kratos`. There are many subfolders here and can be confusing. The correct one is just when you can see the KratosMultiphysics folder.
-Copy the current path and paste it as variable name
+Copy the current path and paste it as variable name.
 
-Click Accept. Now you can go to the next tutorial.
+   - If you have downloaded yourself or you have compiled Kratos in your own computer, copy the Kratos path, for example `C:\Kratos`
+
+- Click Accept. Now you can go to the next tutorial.
