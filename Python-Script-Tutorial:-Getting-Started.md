@@ -28,7 +28,7 @@ To create the path on Windows 10 and having installed Kratos through GiD, follow
 
 - In the search bar type `system` and select `System (Control Panel)`
 - In the left menu, click the `Advanced system settings` link.
-- Click Environment Variables Button at the bottom. In the section System Variables, find the `PYTHONPATH` and `PYTHONHOME` environment variables and select them. Edit both of them. If the `PYTHONHOME` or `PYTHONPATH` environment variable does not exist, click New and create them.
+- Click Environment Variables Button at the bottom. In the section System Variables, find the `PYTHONPATH` and `PYTHONHOME` environment variables and select them. Edit both of them. If the `PYTHONHOME` or `PYTHONPATH` environment variable do not exist, click New and create them.
 
    - If you have installed Kratos using GiD:
 Go to the GiD folder. For example, it culd be in `C:\Program Files\GiD`
