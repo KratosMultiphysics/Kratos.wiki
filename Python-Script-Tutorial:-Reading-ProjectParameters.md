@@ -167,4 +167,12 @@ Complementary, we can check if any field exists before trying to retrieve its va
 ProjectParameters.Has("output_configuration")
 ```
 
+To get or modify the value of any field, the Kratos Parameters incorporates the **Get** and **Set** methods, which are particularized for all the variable types. Some example of its usage can be found in the lines below.
+
+```Python
+end_time = ProjectParameters["problem_data"]["end_time"].GetDouble()
+domain_size = ProjectParameters["problem_data"]["domain_size"].GetInt()
+ProjectParameters["problem_data"]["end_time"].SetDouble(20.0)
+ProjectParameters["problem_data"]["model_part_name"].SetString("NewMainModelPart")
+```
 
