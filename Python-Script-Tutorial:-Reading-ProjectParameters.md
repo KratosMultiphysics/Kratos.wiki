@@ -8,8 +8,10 @@ First of all we need to create a python file with following code to import the K
 ```Python
 from KratosMultiphysics import *
 ```
+
 # Reading a JSON file
 In this subsection we will try to parse the ProjectParameters.json file to construct the Kratos Parameters object. The ProjectParameters.json file reads as follows
+
 
 ```
 {
@@ -131,15 +133,38 @@ In this subsection we will try to parse the ProjectParameters.json file to const
     "auxiliar_process_list"            : []
 }
 ```
+
 and can be parsed to construct a Kratos Parameters object with the next two lines of code
 
 ```Python
 json_file = open("ProjectParameters.json",'r')
 ProjectParameters = Parameters(json_file.read())
 ```
-To visualize the content of the ProjectParameters we need to make the ProjectParameters printable. This can be done by calling the PrettyPrintJsonString method from the ProjectParameters object in this way
+
+To visualize the content of the ProjectParameters we need to make the ProjectParameters printable. This can be done by calling the **PrettyPrintJsonString** method from the ProjectParameters object in this way
+
 ```Python
 print(ProjectParameters.PrettyPrintJsonString())
 ```
 
 # Working with the Kratos Parameters
+Once we have parsed the ProjectParameters.json file, we can start to check, get and edit its information. At this point it is interesting to mention that the Parameters works in a similar manner that a common Python dictionary does. For instance we can extract the solver settings required by the Python solvers by doing
+
+```Python
+solver_settings = ProjectParameters["solver_settings"]
+```
+
+Similarly, we can do the same operation for a list entry. For instance we can iterate through the entire list of boundary conditions settings as is done below. Note that we have used the method **size** to obtain the length of the iterated list.
+
+```Python
+for i in range(ProjectParameters["boundary_conditions_process_list"].size()):
+    boundary_condition_settings = ProjectParameters["boundary_conditions_process_list"][i]
+```
+
+Complementary, we can check if any field exists before trying to retrieve its value with the **Has** method. This method returns a boolean variable with value True if the field exists and false otherwise.
+
+```Python
+ProjectParameters.Has("output_configuration")
+```
+
+
