@@ -176,4 +176,4 @@ ProjectParameters["problem_data"]["end_time"].SetDouble(20.0)
 ProjectParameters["problem_data"]["model_part_name"].SetString("NewMainModelPart")
 ```
 
-Since this is a basic tutorial on the use of the Kratos Parameters object, only the basic features have been described.  For more advanced operations such as checking defaults or add and remove fields it is advisable to check the Kratos Parameters Python exportation file ([click here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python/add_kratos_parameters_to_python.cpp) )
+Since this is a basic tutorial on the use of the Kratos Parameters object, only the basic features have been described.  For more advanced operations check the JSON configuration file tutorial in ([here](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file) )
