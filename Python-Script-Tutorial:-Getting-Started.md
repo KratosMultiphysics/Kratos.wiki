@@ -11,7 +11,7 @@ A simple way would be to add the `KratosMultiphysics` module path to the `PYTHON
 In Linux you can set the python path to the Kratos root directory using `export` command in terminal:
 
 ```bash
-export PYTHONPATH=/path/to/the/Kratos
+export PYTHONPATH=/path/to/Kratos
 ```
 ## Example:
 For a release version extracted your home directory
@@ -24,7 +24,7 @@ export PYTHONPATH=$HOME/GiDx64/GiD14.0.0/problemtypes/kratos.gid/exec/Kratos
 ```
 # Windows
 
-To create the path on Windows 7 and having installed Kratos through GiD, follow these steps:
+To create the path on Windows 10 and having installed Kratos through GiD, follow these steps:
 
 Go to `Start Menu` Right click on `Computer > Properties > Advanced System Settings > Environment Variables`
 On System variables, click New
