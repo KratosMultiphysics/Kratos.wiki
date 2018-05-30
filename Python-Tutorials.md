@@ -2,7 +2,7 @@
 This part describes the basic building blocks of Kratos Python scripting in following steps:
 * [Getting Started](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Getting-Started)
 * [Hello Kratos](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Hello-Kratos)
-* Reading ProjectParameters
+* [Reading ProjectParameters](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ProjectParameters)
 * [Reading ModelPart From Input File](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ModelPart-From-Input-File)
 * [Writing Output File](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Writing-Output-File)
 * [ModelPart Nodes and Nodal Data](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Nodes-and-Nodal-Data)
