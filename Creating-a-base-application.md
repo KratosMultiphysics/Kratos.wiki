@@ -80,6 +80,7 @@ debugApp.AddConditions([
 
 The `AddCondition` function is the analogue of `AddElements` but for conditions. It allows you to do the same but will generate a condition instead.
 
+<!--
 #### Processes
 ```Python
 debugApp.AddProcesses([
@@ -87,6 +88,7 @@ debugApp.AddProcesses([
     ProcessCreator('CustomTestProcessDelta')
 ])
 ```
+-->
 
 Finally you can create processes. There is no custom options for processes yet but its name and you will probably need at least one. 
 
