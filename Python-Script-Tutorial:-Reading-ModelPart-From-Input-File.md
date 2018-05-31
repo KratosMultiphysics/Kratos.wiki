@@ -18,7 +18,7 @@ fluid_model_part = KratosModelPart("FluidPart")
 You can print the fluid_model_part:
 
 ```Python
->>> print fluid_model_part
+>>> print(fluid_model_part)
 StructurePart model part
     Buffer Size : 1
     Number of tables : 0
