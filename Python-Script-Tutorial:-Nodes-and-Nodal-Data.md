@@ -5,16 +5,15 @@ First of all we need to create a python file with following code to import the K
 
 ```Python
 from KratosMultiphysics import *
-from KratosMultiphysics.StructuralMechanicsApplication import *
+import KratosMultiphysics.FluidDynamicsApplication
 
-structure_model_part = ModelPart("StructurePart")
+fluid_model_part = ModelPart("FluidPart")
 
-structure_model_part.AddNodalSolutionStepVariable(DISPLACEMENT)
-structure_model_part.AddNodalSolutionStepVariable(FORCE)
-structure_model_part.AddNodalSolutionStepVariable(TEMPERATURE )
- 
-model_part_io_structure = ModelPartIO("path/to/file/example")
-model_part_io_structure.ReadModelPart(structure_model_part)
+fluid_model_part.AddNodalSolutionStepVariable(VELOCITY)
+fluid_model_part.AddNodalSolutionStepVariable(PRESSURE)
+
+fluid_model_part_io = ModelPartIO("path/to/file/example")
+fluid_model_part_io.ReadModelPart(fluid_model_part)
 
 structure_model_part.SetBufferSize(3)
 ```
