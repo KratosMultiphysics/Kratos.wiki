@@ -38,3 +38,5 @@ Copy the current path and paste it as variable name.
    - If you have downloaded yourself or you have compiled Kratos in your own computer, copy the Kratos path, for example `C:\Kratos`
 
 - Click Accept. Now you can go to the next tutorial.
+
+**Next** [Hello Kratos](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Hello-Kratos)
