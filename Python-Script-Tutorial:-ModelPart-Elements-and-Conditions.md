@@ -52,7 +52,7 @@ Iteration over conditions is very similar to the elements. In the same way print
 
 ```Python
 for condition in fluid_model_part.Condition:
-    print condition
+    print(condition)
 ```
 
 and printing the ID for all of the conditions:
