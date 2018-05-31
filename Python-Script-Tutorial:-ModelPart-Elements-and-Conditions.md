@@ -58,7 +58,7 @@ for condition in fluid_model_part.Conditions:
 and printing the ID for all of the conditions:
 
 ```Python
-for condition in fluid_model_part.Condition:
+for condition in fluid_model_part.Conditions:
     print(condition.Id)
 ```
 
