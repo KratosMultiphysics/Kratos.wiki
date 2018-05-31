@@ -19,16 +19,17 @@ You can print the fluid_model_part:
 
 ```Python
 >>> print(fluid_model_part)
-StructurePart model part
+-FluidPart- model part
     Buffer Size : 1
     Number of tables : 0
+    Number of sub model parts : 0
     Current solution step index : 0
 
-    Mesh 0 : 
-    Number of Nodes      : 0
-    Number of Properties : 0
-    Number of Elements   : 0
-    Number of Conditions : 0
+    Mesh 0 :
+        Number of Nodes      : 0
+        Number of Properties : 0
+        Number of Elements   : 0
+        Number of Conditions : 0
 ```
 
 It can be seen that the ModelPart is empty and has the buffer size equal to 1. This means that no history of the nodal solution steps variables will be saved.
