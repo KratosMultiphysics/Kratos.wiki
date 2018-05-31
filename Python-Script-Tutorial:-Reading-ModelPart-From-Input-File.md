@@ -4,21 +4,21 @@ The ModelPart represents an arbitrary part of the model to be simulated and stor
 First of all we need to create a python file with following code to import the Kratos:
 
 ```Python
-import KratosMultiphysics
-import KratosMultiphysics.FluidDynamicsApplication
+from KratosMultiphysics import *
+from KratosMultiphysics.FluidDynamicsApplication import *
 ```
 
 # Creating a ModelPart
 To create a ModelPart, one has to call its constructor passing the ModelPart`s name as its argument:
 
 ```Python
-structure_model_part = ModelPart("FluidPart")
+fluid_model_part = KratosModelPart("FluidPart")
 ```
 
 You can print the fluid_model_part:
 
-```
->>> print structure_model_part
+```Python
+>>> print fluid_model_part
 StructurePart model part
     Buffer Size : 1
     Number of tables : 0
