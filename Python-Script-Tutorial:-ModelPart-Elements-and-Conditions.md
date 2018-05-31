@@ -6,7 +6,7 @@ First of all we need to create a python file with following code to import the K
 
 ```Python
 from KratosMultiphysics import *
-from KratosMultiphysics.StructuralApplication import *
+from KratosMultiphysics.StructuralMechanicsApplication import *
 
 structure_model_part = ModelPart("StructurePart")
 
