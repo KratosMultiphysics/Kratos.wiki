@@ -16,3 +16,5 @@ _|\_\_|  \__,_|\__|\___/ ____/
 
 Now Kratos is ready to use and waiting for you.
 
+**Next** [Reading ProjectParameters](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ProjectParameters)
+**Prev** [Getting Started](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Getting-Started)
