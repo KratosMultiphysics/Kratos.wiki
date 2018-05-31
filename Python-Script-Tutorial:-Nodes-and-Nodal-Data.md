@@ -11,6 +11,7 @@ fluid_model_part = ModelPart("FluidPart")
 
 fluid_model_part.AddNodalSolutionStepVariable(VELOCITY)
 fluid_model_part.AddNodalSolutionStepVariable(PRESSURE)
+fluid_model_part.AddNodalSolutionStepVariable(TEMPERATURE)
 
 fluid_model_part_io = ModelPartIO("path/to/file/example")
 fluid_model_part_io.ReadModelPart(fluid_model_part)
