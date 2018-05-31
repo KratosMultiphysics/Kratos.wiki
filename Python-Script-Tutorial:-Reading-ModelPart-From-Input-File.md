@@ -42,63 +42,7 @@ structure_model_part.AddNodalSolutionStepVariable(FORCE)
 ```
 
 # Reading ModelPart File
-The input file of the Kratos has .mdpa (stand for ModelPart) and contains the properties, nodes, elements, conditions and initial values. A convenient way to create this file is to use the interface prepared for GiD pre and post processor. Here you can find more information about the input file. Here we assume that the example.mdpa input file is already created as follow:
-
-example.mdpa:
-```
-
-Begin ModelPartData
-//  nothing here
-End ModelPartData
-
-
- Begin Properties  1
- DENSITY 2700.000000
- YOUNG_MODULUS 7000000.000000
- POISSON_RATIO 0.300000
- BODY_FORCE [3] (0.000000,0.000000,0.000000)
- THICKNESS 1.000000
- End Properties
-
-Begin Nodes
-       1        0.0        0.0         0.0                               //node number, coord x, cord y, coord z
-       2        1.0        0.0         0.0                               //node number, coord x, cord y, coord z
-       3        1.0        1.0         0.0                               //node number, coord x, cord y, coord z
-       4        0.0        1.0         0.0                               //node number, coord x, cord y, coord z
-End Nodes
-
-Begin Elements TotalLagrangianElement2D3N
-  1 1 1 2 4  //the first column is the property
-  2 1 3 4 2
-End Elements
-
-Begin NodalData DISPLACEMENT_X          //be careful, variables are case sensitive!
-1 1 100.0                // pos1 is the node, pos2 (a 1) means that the DOF is fixed, then (position 3) we write the fixed displacement (in this case, temperature)  
-End NodalData
-
-Begin NodalData DISPLACEMENT_Y          
-1 1 100.0              
-End NodalData
-
-Begin NodalData FORCE_Y             
-3    0    5.0             //fixing it or not does not change anything since it is not a degree of freedom, it's just info that will be used by the condition  
-End NodalData
-
-Begin Conditions PointLoadCondition2D1N
-1 1 3     //pos1:condition ID ; pos2:cond Property ( = 1 in this case) ; pos3:node to apply the condition.              
-End Conditions
-
-Begin SubModelPart BaseNodes // Note that this would be a sub sub modelpart
-   Begin SubModelPartNodes
-     1
-     2
-   End SubModelPartNodes
-End SubModelPart
-```
-
-which represents the following 2D problem:
-
-Elems.png
+The input file of the Kratos has .mdpa (stand for ModelPart) and contains the properties, nodes, elements, conditions and initial values. A convenient way to create this file is to use the interface prepared for GiD pre and post processor. [Here](InputFileFormat) you can find more information about the input file. Here we assume that the Cylinder.mdpa input file is already created using GiD:
 
 For reading the .mdpa file first we have to create a ModelPartIO object passing the input file path/name to its constructor:
 
