@@ -5,7 +5,6 @@
 * [Application Cases](https://github.com/KratosMultiphysics/Kratos/wiki/Application-Cases)
 * [Management Structure](https://github.com/KratosMultiphysics/Kratos/wiki/Management-Structure)
 
-
 ## Getting Started
 * Building Kratos
     * [Linux Build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build)
@@ -19,7 +18,6 @@
 * [Kratos For Dummies 1][kratosdummies]
 * [Common Applications Interface](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
 
-
 ## Developers
 * [Style Guide](Style-Guide)
 * [Configure .gitignore][gitignore]
@@ -30,6 +28,7 @@
 **Kratos structure**
 * [General Structure][generalstructure]
 * [Kratos kernel and application approach][kernelappapr]
+* [Input data][inputdata]
 
 **Conventions**
 * [Local Axes Orientation](Local-axes-orientation)
@@ -100,3 +99,4 @@
 [serialization]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization
 [pybind11porting]: https://github.com/KratosMultiphysics/Kratos/wiki/Porting-to-PyBind11---common-steps
 [colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
+[inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
