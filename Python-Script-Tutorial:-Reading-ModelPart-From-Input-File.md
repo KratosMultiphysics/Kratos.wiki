@@ -37,8 +37,8 @@ It can be seen that the ModelPart is empty and has the buffer size equal to 1. T
 The next step is to define the variables we want to store as historical variables in nodes of this ModelPart as follow:
 
 ```Python
-structure_model_part.AddNodalSolutionStepVariable(DISPLACEMENT)
-structure_model_part.AddNodalSolutionStepVariable(FORCE)
+structure_model_part.AddNodalSolutionStepVariable(VELOCITY)
+structure_model_part.AddNodalSolutionStepVariable(PRESSURE)
 ```
 
 # Reading ModelPart File
@@ -50,7 +50,7 @@ For reading the .mdpa file first we have to create a ModelPartIO object passing 
 fluid_model_part_io = ModelPartIO("path/to/file/example")
 ```
 
-the file name is used without the .mdpa extension!
+**NOTE:** the file name is used without the .mdpa extension!
 
 Then use this io object to read the file and store the mesh and data in ModelPart:
 
