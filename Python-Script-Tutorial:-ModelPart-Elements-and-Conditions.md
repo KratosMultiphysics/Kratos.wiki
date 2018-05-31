@@ -59,7 +59,7 @@ and printing the ID for all of the conditions:
 
 ```Python
 for condition in fluid_model_part.Condition:
-    print condition.Id
+    print(condition.Id)
 ```
 
 **Prev** [Nodes and Nodal Data](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Nodes-and-Nodal-Data)
