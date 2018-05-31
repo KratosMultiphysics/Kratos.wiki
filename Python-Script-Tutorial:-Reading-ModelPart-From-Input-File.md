@@ -130,3 +130,6 @@ fluid_model_part.SetBufferSize(2)
 ```
 
 This would store the values for two previous steps in addition to the current ones.
+
+**Next** [Writing Output File](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Writing-Output-File)<br>
+**Prev** [Reading ProjectParameters](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ProjectParameters)
