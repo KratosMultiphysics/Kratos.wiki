@@ -98,3 +98,6 @@ gid_io.WriteNodalResults( TEMPERATURE, structure_model_part.Nodes, time, 0 )
 gid_io.PrintOnGaussPoints( PK2_STRESS_TENSOR, structure_model_part, time)
 gid_io.FinalizeResults()
 ```
+
+**Next** [Nodes and Nodal Data](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Nodes-and-Nodal-Data)<br>
+**Prev** [Reading ModelPart From Input File](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ModelPart-From-Input-File)
