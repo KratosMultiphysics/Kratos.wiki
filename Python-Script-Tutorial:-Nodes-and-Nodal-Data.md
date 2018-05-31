@@ -66,28 +66,28 @@ for node in fluid_model_part.Nodes:
 The Python interface provides full access to the nodal database. The access to the historical variables is given by GetSolutionStepValue and SetSolutionStepValue passing the variable you want:
 
 ```Python
-node_displacement = node.GetSolutionStepValue(DISPLACEMENT) # node's displacement at the current time step
+node_velocity = node.GetSolutionStepValue(VELOCITY) # node's velocity at the current time step
 ```
 
-We can write the displacements of all the nodes:
+We can write the velocities of all the nodes:
 
 ```Python
 for node in fluid_model_part.Nodes:
-    node_displacement = node.GetSolutionStepValue(DISPLACEMENT) # node's displacement at the current time step
-    print(node_displacement)
+    node_velocity = node.GetSolutionStepValue(VELOCITY) # node's velocity at the current time step
+    print(node_velocity)
 ```
 you can also get a value for n time step ago, where n is the buffer size:
 
 ```Python
-node_previous_displacement = node.GetSolutionStepValue(DISPLACEMENT, 1) # node's displacement at 1 time step ago 
-node_earlier_displacement = node.GetSolutionStepValue(DISPLACEMENT, 2) # node's displacement at 2 time step ago
+node_previous_velocity = node.GetSolutionStepValue(VELOCITY, 1) # node's velocity at 1 time step ago 
+node_earlier_velocity = node.GetSolutionStepValue(VELOCITY, 2) # node's velocity at 2 time step ago
 ```
  
-For getting the previous time step displacements of all the nodes:  
+For getting the previous time step velocities of all the nodes:  
 
 ```Python
 for node in fluid_model_part.Nodes:
-   print(node.GetSolutionStepValue(DISPLACEMENT, 1)) # node's displacement at 1 time step ago
+   print(node.GetSolutionStepValue(VELOCITY, 1)) # node's velocity at 1 time step ago
 ```
 
 To set the historical value for a variable in a node we can use the SetSolutionStepValue. To make an example 
