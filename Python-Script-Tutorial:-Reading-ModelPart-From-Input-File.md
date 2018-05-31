@@ -103,7 +103,7 @@ Elems.png
 For reading the .mdpa file first we have to create a ModelPartIO object passing the input file path/name to its constructor:
 
 ```Python
-model_part_io_structure = ModelPartIO("path/to/file/example")
+fluid_model_part_io = ModelPartIO("path/to/file/example")
 ```
 
 the file name is used without the .mdpa extension!
@@ -111,23 +111,71 @@ the file name is used without the .mdpa extension!
 Then use this io object to read the file and store the mesh and data in ModelPart:
 
 ```Python
-model_part_io_structure.ReadModelPart(structure_model_part)
+fluid_model_part_io.ReadModelPart(fluid_model_part)
 ```
 
 And printing again the ModelPart:
 
 ```
- >>> print structure_model_part
+ >>> print(fluid_model_part)
  StructurePart model part
-     Buffer Size : 1
-     Number of tables : 0
-     Current solution step index : 0
- 
-     Mesh 0 : 
-     Number of Nodes      : 4
-     Number of Properties : 1
-     Number of Elements   : 2
-     Number of Conditions : 1
+-FluidPart- model part
+    Buffer Size : 1
+    Number of tables : 0
+    Number of sub model parts : 5
+    Current solution step index : 0
+
+    Mesh 0 :
+        Number of Nodes      : 3072
+        Number of Properties : 2
+        Number of Elements   : 5778
+        Number of Conditions : 366
+
+    -NoSlip2D_No_Slip_Cylinder- model part
+        Number of tables : 0
+        Number of sub model parts : 0
+
+        Mesh 0 :
+            Number of Nodes      : 126
+            Number of Properties : 0
+            Number of Elements   : 0
+            Number of Conditions : 126
+    -Parts_Fluid- model part
+        Number of tables : 0
+        Number of sub model parts : 0
+
+        Mesh 0 :
+            Number of Nodes      : 3072
+            Number of Properties : 0
+            Number of Elements   : 5778
+            Number of Conditions : 0
+    -AutomaticInlet2D_Inlet- model part
+        Number of tables : 0
+        Number of sub model parts : 0
+
+        Mesh 0 :
+            Number of Nodes      : 21
+            Number of Properties : 0
+            Number of Elements   : 0
+            Number of Conditions : 20
+    -Outlet2D_Outlet- model part
+        Number of tables : 0
+        Number of sub model parts : 0
+
+        Mesh 0 :
+            Number of Nodes      : 21
+            Number of Properties : 0
+            Number of Elements   : 0
+            Number of Conditions : 20
+    -NoSlip2D_No_Slip_Walls- model part
+        Number of tables : 0
+        Number of sub model parts : 0
+
+        Mesh 0 :
+            Number of Nodes      : 202
+            Number of Properties : 0
+            Number of Elements   : 0
+            Number of Conditions : 200
 ```
 
 # Setting the Buffer Size
