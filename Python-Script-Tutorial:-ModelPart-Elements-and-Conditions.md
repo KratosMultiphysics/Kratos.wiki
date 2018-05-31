@@ -51,7 +51,7 @@ model_part_conditions = fluid_model_part.Conditions
 Iteration over conditions is very similar to the elements. In the same way printing conditions is as follow:
 
 ```Python
-for condition in fluid_model_part.Condition:
+for condition in fluid_model_part.Conditions:
     print(condition)
 ```
 
