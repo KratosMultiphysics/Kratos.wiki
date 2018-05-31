@@ -182,7 +182,7 @@ And printing again the ModelPart:
 If we need to store the values of the nodal solution step variables in previous time steps, we must modify the buffer size AFTER defining the historical variables:
 
 ```Python
-structure_model_part.SetBufferSize(3)
+fluid_model_part.SetBufferSize(2)
 ```
 
 This would store the values for two previous steps in addition to the current ones.
