@@ -48,14 +48,14 @@ gid_io.InitializeMesh( 0.0 )
 After initializing we can write the Mesh stored in ModelPart to the IO using WriteMesh( mesh ) method:
 
 ```Python
-gid_io.WriteMesh( structure_model_part.GetMesh() )
+gid_io.WriteMesh( fluid_model_part.GetMesh() )
 ```
 
 It is necessary to call FinalizeMesh(). So the entire process is as follow:
 
 ```Python
 gid_io.InitializeMesh( 0.0 )
-gid_io.WriteMesh( structure_model_part.GetMesh() ) 
+gid_io.WriteMesh( fluid_model_part.GetMesh() ) 
 gid_io.FinalizeMesh()
 ```
 
@@ -66,11 +66,11 @@ Similar to writing the mesh, before start writing the results we have to initial
 gid_io.InitializeResults( mesh_number, mesh )
 where mesh_number is the same number given to InitializeMesh method. here is an example:
 
-gid_io.InitializeResults( 0.0, structure_model_part.GetMesh() )
+gid_io.InitializeResults( 0.0, sfluid_model_part.GetMesh() )
 Now we can write the nodal displacement and temperature as follow:
 
-gid_io.WriteNodalResults( DISPLACEMENT, structure_model_part.Nodes, time, 0 )
-gid_io.WriteNodalResults( TEMPERATURE, structure_model_part.Nodes, time, 0 )
+gid_io.WriteNodalResults( VELOCITY, fluid_model_part.Nodes, time, 0 )
+gid_io.WriteNodalResults( PRESSURE, fluid_model_part.Nodes, time, 0 )
 ```
 
 It can be seen that the second argument is nodes stored in the model_part. The third one is the time step and the forth one is the history step. It is important to mention that this function writes only the historical data and uses the last argument to reach the solution step asked for in the history. Note that the function is overloaded for different type of results. In this way the displacement vector and temperature is written in the same way.
@@ -92,8 +92,8 @@ we can also combine the nodal and elemental writing:
 
 ```Python
 gid_io.InitializeResults( time, structure_model_part.GetMesh() )
-gid_io.WriteNodalResults( DISPLACEMENT, structure_model_part.Nodes, time, 0 )
-gid_io.WriteNodalResults( TEMPERATURE, structure_model_part.Nodes, time, 0 )
+gid_io.WriteNodalResults( VELOCITY, structure_model_part.Nodes, time, 0 )
+gid_io.WriteNodalResults( PRESSURE, structure_model_part.Nodes, time, 0 )
 gid_io.PrintOnGaussPoints( PK2_STRESS_TENSOR, structure_model_part, time)
 gid_io.FinalizeResults()
 ```
