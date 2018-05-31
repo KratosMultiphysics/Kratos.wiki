@@ -15,7 +15,7 @@ fluid_model_part.AddNodalSolutionStepVariable(PRESSURE)
 fluid_model_part_io = ModelPartIO("path/to/file/example")
 fluid_model_part_io.ReadModelPart(fluid_model_part)
 
-structure_model_part.SetBufferSize(3)
+fluid_model_part_io.SetBufferSize(3)
 ```
 
 # Accessing Nodes
