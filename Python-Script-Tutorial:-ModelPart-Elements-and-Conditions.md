@@ -24,20 +24,20 @@ fluid_model_part.SetBufferSize(3)
 The elements stored in the ModelPart can be accessed using the Elements parameter:
 
 ```Python
-model_part_elements = structure_model_part.Elements
+model_part_elements = fluid_model_part.Elements
 ```
  
 Iteration over all elements in a model part is very similar to the nodes. For example writing the elements in a model part can be done as follow:
 
 ```Python
-for element in structure_model_part.Elements:
+for element in fluid_model_part.Elements:
     print(element)
 ```
 
 and printing the ID for all of the elements:
 
 ```Python
-for element in structure_model_part.Elements:
+for element in fluid_model_part.Elements:
     print(element.Id)
 ```
 
@@ -45,20 +45,20 @@ for element in structure_model_part.Elements:
 Conditions parameter of model part provides access to the conditions it stores:
 
 ```Python
-model_part_conditions = structure_model_part.Conditions
+model_part_conditions = fluid_model_part.Conditions
 ```
 
 Iteration over conditions is very similar to the elements. In the same way printing conditions is as follow:
 
 ```Python
-for condition in structure_model_part.Condition:
+for condition in fluid_model_part.Condition:
     print condition
 ```
 
 and printing the ID for all of the conditions:
 
 ```Python
-for condition in structure_model_part.Condition:
+for condition in fluid_model_part.Condition:
     print condition.Id
 ```
 
