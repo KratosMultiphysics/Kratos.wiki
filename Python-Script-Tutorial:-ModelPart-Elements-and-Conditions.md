@@ -59,3 +59,5 @@ and printing the ID for all of the conditions:
 for condition in structure_model_part.Condition:
     print condition.Id
 ```
+
+**Prev** [Nodes and Nodal Data](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Nodes-and-Nodal-Data)
