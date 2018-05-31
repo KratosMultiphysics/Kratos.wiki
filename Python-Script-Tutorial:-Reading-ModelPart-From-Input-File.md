@@ -42,7 +42,7 @@ structure_model_part.AddNodalSolutionStepVariable(PRESSURE)
 ```
 
 # Reading ModelPart File
-The input file of the Kratos has .mdpa (stand for ModelPart) and contains the properties, nodes, elements, conditions and initial values. A convenient way to create this file is to use the interface prepared for GiD pre and post processor. [Here](InputFileFormat) you can find more information about the input file. Here we assume that the Cylinder.mdpa input file is already created using GiD:
+The input file of the Kratos has .mdpa (stand for ModelPart) and contains the properties, nodes, elements, conditions and initial values. A convenient way to create this file is to use the interface prepared for GiD pre and post processor. [Here](https://github.com/KratosMultiphysics/Kratos/wiki/Input-data) you can find more information about the input file. Here we assume that the Cylinder.mdpa input file is already created using GiD:
 
 For reading the .mdpa file first we have to create a ModelPartIO object passing the input file path/name to its constructor:
 
