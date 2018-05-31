@@ -37,8 +37,8 @@ It can be seen that the ModelPart is empty and has the buffer size equal to 1. T
 The next step is to define the variables we want to store as historical variables in nodes of this ModelPart as follow:
 
 ```Python
-structure_model_part.AddNodalSolutionStepVariable(VELOCITY)
-structure_model_part.AddNodalSolutionStepVariable(PRESSURE)
+fluid_model_part.AddNodalSolutionStepVariable(VELOCITY)
+fluid_model_part.AddNodalSolutionStepVariable(PRESSURE)
 ```
 
 # Reading ModelPart File
