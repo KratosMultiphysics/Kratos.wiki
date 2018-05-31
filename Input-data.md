@@ -1,4 +1,3 @@
-# Input Data
 The current input data consist of one archive with .mdpa extension. The input file is free format and the reading is not depend to the spaces, tabs, endlines etc.
 
 This format contains all ModelPart's data in a minimalistic block form:
