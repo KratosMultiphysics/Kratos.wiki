@@ -104,6 +104,36 @@ The concept here is simple: from the point of view of the coupling the two solve
             import python_solvers_wrapper_convection_diffusion
             self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(self.thermal_model_part,self.settings["thermal_solver_settings"],"OpenMP")
 
+If we take a detailed look, we observe that we added a variable "default_settings", which tells which will be the default configuration involved in the solution phase. In this specific case, the default settings has a structure of the type
+
+    default_settings = {
+       "solver_type" : ...here the name of the current solver ...,
+       "fluid_solver_settings": { ... here all the parameters needed to configure the CFD solver ... },
+       "thermal_solver_settings": {... here all the parameters needed to configure the thermal solver ... }
+    }
+
+such default settings are overridden by the user-provided options, passed in the constructor as "settings".
+The user-provided settings may however contain wrong or unexpected input, or simply miss some information (for example not making a choice for the thermal solver).
+We thus want to "validate" them against the defaults, which is achieved by the call  
+
+    self.settings.ValidateAndAssignDefaults(default_settings)
+
+In this specific case this function verifies that the inputs are "solver_type","fluid_solver_settings","thermal_solver_settings" and that they are respectively a string and two "nested parameters objects". The user-provided settings cannot provide any other entry. This allows to throw an error if a misspelled entry is provided as input.
+In the case the input does not contain one of the given entries (for example the thermal_solver_settings) such entry is taken from the defaults.
+An important feature of the  ValidateAndAssignDefaults is that it acts only on the outmost level. It does NOT do any validation on the subparameters.
+
+The idea is that we can now construct the fluid_solver and the thermal solver by passing the parameters. 
+This is done by the lines
+
+    import python_solvers_wrapper_fluid
+    self.fluid_solver = python_solvers_wrapper_fluid.CreateSolverByParameters(self.main_model_part, self.settings["fluid_solver_settings"],"OpenMP")
+
+    import python_solvers_wrapper_convection_diffusion
+    self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(self.thermal_model_part,self.settings["thermal_solver_settings"],"OpenMP")
+
+note that here we pass to the factory functions the subparameters as taken from the self.settings .
+Validation of the relevant settings is thus demanded to each of the solvers
+
 
 
       
