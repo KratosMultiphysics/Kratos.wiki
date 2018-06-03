@@ -110,12 +110,13 @@ If physics are being coupled (e.g. for Fluid-Structure Interaction) then this sh
 ## PythonSolver: Responsibilities and provided Functionalities
 The `PythonSolver` is responsible for everything related to the physics of a problem. This includes e.g. 
 - Settings up and solving of the system of equations
-- Reading and preparing the ModelPart
+- Importing and preparing the ModelPart
 - Advancing in time
 
 The main **public** functions are listed together with a brief explanation in the following. For a more detailed explanation it is referred to the docstrings of the respective functions.
 - **AddVariables** : this function adds the variables needed in the solution to the ModelPart
 - **AddDofs** : this function adds the dofs needed in the solution to the ModelPart
+- **ImportModelPart** : this function imports the ModelPart used by the solver
 - **PrepareModelPart** : this function prepares the ModelPart to be used by the solver (e.g. create SubModelParts necessary for the solution)
 - **AdvanceInTime**: this function advances the `PythonSolver` in time
 - **Initialize**: this function initializes the `PythonSolver`
@@ -127,7 +128,7 @@ The main **public** functions are listed together with a brief explanation in th
 
 ## PythonSolver: Usage
 In order to use the `PythonSolver` it has to be constructed with specific objects:
-- `KratosMultiphysics.ModelPart`: The modelpart to be used by the `PythonSolver`
+- `KratosMultiphysics.Model`: The model to be used by the `PythonSolver`
 - `KratosMultiphysics.Parameters`: The settings for the `PythonSolver`. They are expecting that the following settings are present:
     * `echo_level` : echo_level for printing informations
     * `model_import_settings` : settings for importing the modelpart
@@ -139,6 +140,7 @@ In order to use the `PythonSolver` it has to be constructed with specific object
     "input_filename" : "input_file_name"
 }
 ~~~
+For importing the ModelPart it can also be necessary (depending on the details of the solver) to pass the name of the ModelPart such that it can interact correctly with the Model
 
 # Outlook (Kratos-Project, Multi-Stage Simulation)
 **Note** This is a collection of ideas, to be done AFTER AnalysisStage and Solver are implemented in a first version. Please note that the following is in a very early design phase.
