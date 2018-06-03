@@ -116,7 +116,7 @@ The `PythonSolver` is responsible for everything related to the physics of a pro
 The main **public** functions are listed together with a brief explanation in the following. For a more detailed explanation it is referred to the docstrings of the respective functions.
 - **AddVariables** : this function adds the variables needed in the solution to the ModelPart
 - **AddDofs** : this function adds the dofs needed in the solution to the ModelPart
-- **ImportModelPart** : this function imports the ModelPart used by the solver
+- **ImportModelPart** : this function imports the ModelPart used by the solver (e.g. form an mdpa- or a restart-file)
 - **PrepareModelPart** : this function prepares the ModelPart to be used by the solver (e.g. create SubModelParts necessary for the solution)
 - **AdvanceInTime**: this function advances the `PythonSolver` in time
 - **Initialize**: this function initializes the `PythonSolver`
