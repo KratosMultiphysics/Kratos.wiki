@@ -208,6 +208,64 @@ The AddDofs function simply adds the Dofs needed in the solution problem and pre
         self.thermal_solver.AddDofs()
  
 
+## Solution Process
+Even though conceptually the solution process consists in calling consecutively the two solvers, the solve function is split in several steps within kratos.
+
+The Initialize function in particular is designed to be called exactly once, same as the Check() function.
+    def Initialize(self):
+        self.fluid_solver.Initialize()
+        self.thermal_solver.Initialize()
+
+The "Solve" function is however defined as
+    def Solve(self):
+        self.InitializeSolutionStep()
+        self.Predict()
+        self.SolveSolutionStep()
+        self.FinalizeSolutionStep()
+
+where each of the substeps take into account the different solvers as in:
+
+    def InitializeSolutionStep(self):
+        self.fluid_solver.InitializeSolutionStep()
+        self.thermal_solver.InitializeSolutionStep()
+
+    def Predict(self):
+        self.fluid_solver.Predict()
+        self.thermal_solver.Predict()
+
+    def SolveSolutionStep(self):
+        self.fluid_solver.SolveSolutionStep()
+        self.thermal_solver.SolveSolutionStep()
+        
+
+    def FinalizeSolutionStep(self):
+        self.fluid_solver.FinalizeSolutionStep()
+        self.thermal_solver.FinalizeSolutionStep()
+
+Where the functions:
+* InitializeSolutionStep
+* FinalizeSolutionStep
+are to be called EXACTLY ONCE per time step.
+
+Indeed for a simple one-way coupled problem as the one at hand, this is exactly equivalent to calling the Solve function for both solvers. The Solve functions are however split into several substeps as for  complex solvers two way coupled solvers one would do something equivalent to
+
+    def Solve(self):
+        #do once per time step
+        self.InitializeSolutionStep()
+        self.Predict()
+
+        #non linear loop
+        converged = False
+        while(not converged):
+            self.SolveSolutionStep()
+            ...maybe here change something to make the problem two way coupled ...
+            converged = ...here a convergence_check
+
+        #do once per time step
+        self.FinalizeSolutionStep()
+
+this subdivision is essential since by guaranteeing that FinalizeSolutionStep is called just once, we provide a safe place for updating internal variables.
+
 
 
       
