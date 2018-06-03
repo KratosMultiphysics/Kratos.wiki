@@ -108,8 +108,8 @@ If we take a detailed look, we observe that we added a variable "default_setting
 
     default_settings = {
        "solver_type" : ...here the name of the current solver ...,
-       "fluid_solver_settings": { ... here all the parameters needed to configure the CFD solver ... },
-       "thermal_solver_settings": {... here all the parameters needed to configure the thermal solver ... }
+       "fluid_solver_settings": { ... CFD solver settings ... },
+       "thermal_solver_settings": {... thermal solver settings ... }
     }
 
 such default settings are overridden by the user-provided options, passed in the constructor as "settings".
@@ -131,8 +131,82 @@ This is done by the lines
     import python_solvers_wrapper_convection_diffusion
     self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(self.thermal_model_part,self.settings["thermal_solver_settings"],"OpenMP")
 
+[WARNING] the syntax of these functions will probably change in the next future for something equivalent.
+
 note that here we pass to the factory functions the subparameters as taken from the self.settings .
-Validation of the relevant settings is thus demanded to each of the solvers
+Validation of the relevant settings is thus demanded to each of the solvers, which will use hierarchically a mechanism similar to the one described here.
+
+Aside of the details in any case the new solver now defined two inner solvers called 
+
+      self.fluid_solver
+      self.thermal_solver
+
+which are now ready for use. The rest of the class implementation now consists in simply calling the relevant functions for the new solver.
+
+## AddVariables, AddDofs, ImportModelPart
+The new solver implements the solver API, and thus defines a number of functions. Let's take a look at them:
+
+The AddVariables function allocated memory for the variables needed. Essentially any solver tells to the corresponding modelpart which variables need to be stored in the database. For example, the CFD solver will require VELOCITY while the thermal solver will require TEMPERATURE.
+[WARNING:] a hack is needed as of now, however this will be cleaned up in the next future
+
+    def AddVariables(self):
+        self.fluid_solver.AddVariables()
+        
+        #this is a HACK: TODO: cleanup so that this is not needed in the future 
+        #the problem is that variables are not added to the fluid_solver.MainModelPart who is in charge of creating the nodes
+        self.tmp = self.thermal_solver.main_model_part
+        self.thermal_solver.main_model_part = self.fluid_solver.main_model_part
+        
+        self.thermal_solver.AddVariables()
+
+        #this is a HACK: TODO: cleanup so that this is not needed in the future 
+        self.thermal_solver.main_model_part = self.tmp
+        
+The ImportModelPart function is in charge of importing the modelparts involved.  
+by taking a look on the default settings, we can observe that the fluid settings contain
+
+                "fluid_solver_settings": {
+                        ...
+                        "model_import_settings": {
+                                "input_type": "mdpa",
+                                "input_filename": "unknown_name"
+                        }
+                }
+
+while the thermal settings are slightly different:
+
+                "thermal_solver_settings": {
+                        ...
+                        "model_import_settings": {
+                                "input_type": "use_input_model_part",
+                        }
+                        ...
+                    }
+
+this expresses that the fluid_model_part will be read from a file (named "input_filename"), while the thermal_solver expects the termal_solver to be already available. This is so as instead of reading the thermal_model_part from a file, we construct it on the basis of the fluid_solver, **so that it shares the same nodes**.
+This is achieved by the class 
+    
+     modeler = KratosMultiphysics.ConnectivityPreserveModeler()
+
+which fills the thermal modelpart with new elements and conditions, preserving however the same nodes (Pointers) as for the source modelpart (the fluid) as well as the same connectivity.
+
+The overall importing function thus looks 
+
+    def ImportModelPart(self):
+        self.fluid_solver.ImportModelPart()
+        
+        #here cloning the fluid modelpart to thermal_model_part so that the nodes are shared
+        modeler = KratosMultiphysics.ConnectivityPreserveModeler()
+        modeler.GenerateModelPart(self.main_model_part, self.thermal_model_part, "Element2D3N", "Condition2D2N")
+
+        self.thermal_solver.ImportModelPart()
+
+The AddDofs function simply adds the Dofs needed in the solution problem and presents no difficulty
+        
+    def AddDofs(self):
+        self.fluid_solver.AddDofs()
+        self.thermal_solver.AddDofs()
+ 
 
 
 
