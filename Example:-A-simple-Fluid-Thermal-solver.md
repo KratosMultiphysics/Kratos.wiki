@@ -266,6 +266,29 @@ Indeed for a simple one-way coupled problem as the one at hand, this is exactly 
 
 this subdivision is essential since by guaranteeing that FinalizeSolutionStep is called just once, we provide a safe place for updating internal variables.
 
+#Advancing in time
+The time stepping is dealt into the Stage. The time advancement from one step to the next is however done in the Solver. The releavant functions are:
+
+The funciton **GetMinimumBufferSize** telling how many steps in the past need to be preserved
+
+    def GetMinimumBufferSize(self):
+        buffer_size_fluid = self.fluid_solver.GetMinimumBufferSize()
+        buffer_size_thermal = self.thermal_solver.GetMinimumBufferSize()
+        return max(buffer_size_fluid, buffer_size_thermal)
+
+and ***AdvanceInTime" which actually makes the time to progress.
+it is important to make a remark here: **since the nodes are shared between the modelparts the CloneTimeStep function should be done only on one of the modelparts**
+
+    def AdvanceInTime(self, current_time):
+        dt = self.ComputeDeltaTime()
+        new_time = current_time + dt
+
+        #NOTE: the cloning is done ONLY ONCE since the nodes are shared
+        self.main_model_part.CloneTimeStep(new_time)
+        self.main_model_part.ProcessInfo[KratosMultiphysics.STEP] += 1
+
+        return new_time
+
 
 
       
