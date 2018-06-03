@@ -1,6 +1,6 @@
-Let's consider we wish to solve a simple fluid-thermal problem in which the velocity field obtained by a CFD analysis is to be employed as a basis in the related thermal convection-diffusion problem. You can download the example [here](https://github.com/KratosMultiphysics/Documentation/raw/master/Wiki_files/Example:-A-simple-Fluid-Thermal-solver/coupled_thermal_cylinder.gid.zip).
+Let's consider we wish to solve a simple fluid-thermal problem in which the velocity field obtained by a **CFD** analysis is to be employed as a basis in the related *thermal convection-diffusion* problem. You can download the example [here](https://github.com/KratosMultiphysics/Documentation/raw/master/Wiki_files/Example:-A-simple-Fluid-Thermal-solver/coupled_thermal_cylinder.gid.zip).
 
-Conceptually, the problem is a very simple one-way coupled problem, in which the temperature convection-diffusion problem is governed by the fluid flow. Provided that the same mesh is employed in the same domain, we would expect the solution to be equivalent to doing:
+Conceptually, the problem is a very simple one-way coupled problem, in which the temperature *convection-diffusion* problem is governed by the fluid flow. Provided that the same mesh is employed in the same domain, we would expect the solution to be equivalent to doing:
 
 ```py
      fluid_solver.Solve() #here we compute VELOCITY
@@ -10,6 +10,7 @@ Conceptually, the problem is a very simple one-way coupled problem, in which the
 Current tutorial is about implementing such behaviour within the Kratos framework.
 
 # Implementation
+
 In the previous part of the tutorial we discussed the existance of two objecs: a __Stage__ and a __Solver__ .
 The implementation of the proposed coupled problem involves dealing with the physics of the problem. The time stepping involved as well as the application of the Boundary Conditions is equivalent to that of a "normal" CFD problem, we will thus use the standard "Stage" employed in the CFD solution and implement a new "CoupledThermalSolver"
 
@@ -33,10 +34,10 @@ The first step is to load in the memory the libraries needed. This is achieved b
      import KratosMultiphysics.ConvectionDiffusionApplication as ConvDiff
 ```
 
-note that the libraries should be imported first in the main script, we verify this by calling the "CheckRegisteredApplications" to verify that the library is already loaded before entering in the current script.
+note that the libraries should be imported first in the main script, we verify this by calling the `CheckRegisteredApplications` to verify that the library is already loaded before entering in the current script.
 
 ## Solver Construction
-The next step is to define a class implementing the behaviour we need. We do so by defining the class we want, as well as a CreateSolver auxiliary function to be used in the object construction
+The next step is to define a class implementing the behaviour we need. We do so by defining the class we want, as well as a `CreateSolver ` auxiliary function to be used in the object construction
 
 ```py
     def CreateSolver(main_model_part, custom_settings):
@@ -45,7 +46,7 @@ The next step is to define a class implementing the behaviour we need. We do so 
     class CoupledFluidThermalSolver(object):
 ```
 
-We now need to decide which solving technology shall be employed in solving the CFD and Thermal problems. 
+We now need to decide which solving technology shall be employed in solving the **CFD** and **Thermal** problems. 
 Many possibilities exist to this end, since in principle any combination of transient solvers is viable. 
 
 The best way to go is thus to postpone the decision on the choice of the solvers to runtime, so that the user is allowed to pick the choice out of the existing possibilities.
@@ -110,7 +111,7 @@ The concept here is simple: from the point of view of the coupling the two solve
             import python_solvers_wrapper_convection_diffusion
             self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(self.thermal_model_part,self.settings["thermal_solver_settings"],"OpenMP")
 ```
-If we take a detailed look, we observe that we added a variable "default_settings", which tells which will be the default configuration involved in the solution phase. In this specific case, the default settings has a structure of the type
+If we take a detailed look, we observe that we added a variable `default_settings`, which tells which will be the default configuration involved in the solution phase. In this specific case, the default settings has a structure of the type
 
 ```py
     default_settings = {
@@ -120,19 +121,19 @@ If we take a detailed look, we observe that we added a variable "default_setting
     }
 ```
 
-such default settings are overridden by the user-provided options, passed in the constructor as "settings".
+Such default settings are overridden by the user-provided options, passed in the constructor as `settings`.
 The user-provided settings may however contain wrong or unexpected input, or simply miss some information (for example not making a choice for the thermal solver).
-We thus want to "validate" them against the defaults, which is achieved by the call  
+We thus want to "validate" them against the defaults, which is achieved by the call:
 
 ```py
     self.settings.ValidateAndAssignDefaults(default_settings)
 ```
 
-In this specific case this function verifies that the inputs are "solver_type","fluid_solver_settings","thermal_solver_settings" and that they are respectively a string and two "nested parameters objects". The user-provided settings cannot provide any other entry. This allows to throw an error if a misspelled entry is provided as input.
+In this specific case this function verifies that the inputs are `solver_type`,`fluid_solver_settings`,`thermal_solver_settings` and that they are respectively a string and two "nested parameters objects". The user-provided settings cannot provide any other entry. This allows to throw an error if a misspelled entry is provided as input.
 In the case the input does not contain one of the given entries (for example the thermal_solver_settings) such entry is taken from the defaults.
-An important feature of the  ValidateAndAssignDefaults is that it acts only on the outmost level. It does NOT do any validation on the subparameters.
+An important feature of the  `ValidateAndAssignDefaults` is that it acts only on the outmost level. It does **NOT** do any validation on the subparameters.
 
-The idea is that we can now construct the fluid_solver and the thermal solver by passing the parameters. 
+The idea is that we can now construct the `fluid_solver` and the `thermal_solver` by passing the parameters. 
 This is done by the lines
 
 ```py
@@ -143,7 +144,7 @@ This is done by the lines
     self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(self.thermal_model_part,self.settings["thermal_solver_settings"],"OpenMP")
 ```
 
-[WARNING] the syntax of these functions will probably change in the next future for something equivalent.
+:warning: The syntax of these functions will probably change in the next future for something equivalent.
 
 note that here we pass to the factory functions the subparameters as taken from the self.settings .
 Validation of the relevant settings is thus demanded to each of the solvers, which will use hierarchically a mechanism similar to the one described here.
@@ -160,8 +161,8 @@ which are now ready for use. The rest of the class implementation now consists i
 ## AddVariables, AddDofs, ImportModelPart
 The new solver implements the solver API, and thus defines a number of functions. Let's take a look at them:
 
-The AddVariables function allocated memory for the variables needed. Essentially any solver tells to the corresponding modelpart which variables need to be stored in the database. For example, the CFD solver will require VELOCITY while the thermal solver will require TEMPERATURE.
-[WARNING:] a hack is needed as of now, however this will be cleaned up in the next future
+The AddVariables function allocated memory for the variables needed. Essentially any solver tells to the corresponding modelpart which variables need to be stored in the database. For example, the **CFD** solver will require `VELOCITY `while the thermal solver will require `TEMPERATURE`.
+:warning:  A hack is needed as of now, however this will be cleaned up in the next future
 
 ```py
     def AddVariables(self):
@@ -178,7 +179,7 @@ The AddVariables function allocated memory for the variables needed. Essentially
         self.thermal_solver.main_model_part = self.tmp
  ```
 
-The ImportModelPart function is in charge of importing the modelparts involved.  
+The `ImportModelPart `function is in charge of importing the modelparts involved.  
 by taking a look on the default settings, we can observe that the fluid settings contain
 
 ```py
@@ -203,7 +204,7 @@ while the thermal settings are slightly different:
                     }
 ```
 
-this expresses that the fluid_model_part will be read from a file (named "input_filename"), while the thermal_solver expects the termal_solver to be already available. This is so as instead of reading the thermal_model_part from a file, we construct it on the basis of the fluid_solver, **so that it shares the same nodes**.
+this expresses that the `fluid_model_part` will be read from a file (named `input_filename`), while the `thermal_solver` expects the termal_solver to be already available. This is so as instead of reading the `thermal_model_part` from a file, we construct it on the basis of the `fluid_solver`, **so that it shares the same nodes**.
 This is achieved by the class 
     
 ```py
@@ -225,7 +226,7 @@ The overall importing function thus looks
         self.thermal_solver.ImportModelPart()
 ```
 
-The AddDofs function simply adds the Dofs needed in the solution problem and presents no difficulty
+The `AddDofs` function simply adds the Dofs needed in the solution problem and presents no difficulty
         
 ```py
     def AddDofs(self):
@@ -236,7 +237,7 @@ The AddDofs function simply adds the Dofs needed in the solution problem and pre
 ## Solution Process
 Even though conceptually the solution process consists in calling consecutively the two solvers, the solve function is split in several steps within kratos.
 
-The Initialize function in particular is designed to be called exactly once, same as the Check() function.
+The Initialize function in particular is designed to be called exactly once, same as the `Check()` function.
 
 ```py
     def Initialize(self):
@@ -276,11 +277,11 @@ where each of the substeps take into account the different solvers as in:
 ```
 
 Where the functions:
-* InitializeSolutionStep
-* FinalizeSolutionStep
-are to be called EXACTLY ONCE per time step.
+- `InitializeSolutionStep`
+- `FinalizeSolutionStep`
+are to be called **EXACTLY ONCE** per time step.
 
-Indeed for a simple one-way coupled problem as the one at hand, this is exactly equivalent to calling the Solve function for both solvers. The Solve functions are however split into several substeps as for  complex solvers two way coupled solvers one would do something equivalent to
+Indeed for a simple one-way coupled problem as the one at hand, this is exactly equivalent to calling the `Solve` function for both solvers. The `Solve` functions are however split into several substeps as for  complex solvers two way coupled solvers one would do something equivalent to
 
 ```py
     def Solve(self):
@@ -299,12 +300,12 @@ Indeed for a simple one-way coupled problem as the one at hand, this is exactly 
         self.FinalizeSolutionStep()
 ```
 
-this subdivision is essential since by guaranteeing that FinalizeSolutionStep is called just once, we provide a safe place for updating internal variables.
+this subdivision is essential since by guaranteeing that `FinalizeSolutionStep` is called just once, we provide a safe place for updating internal variables.
 
 #Advancing in time
-The time stepping is dealt into the Stage. The time advancement from one step to the next is however done in the Solver. The releavant functions are:
+The time stepping is dealt into the **Stage**. The time advancement from one step to the next is however done in the **Solver**. The releavant functions are:
 
-The funciton **GetMinimumBufferSize** telling how many steps in the past need to be preserved
+The funciton `GetMinimumBufferSize` telling how many steps in the past need to be preserved
 
 ```py
     def GetMinimumBufferSize(self):
@@ -313,8 +314,8 @@ The funciton **GetMinimumBufferSize** telling how many steps in the past need to
         return max(buffer_size_fluid, buffer_size_thermal)
 ```
 
-and ***AdvanceInTime" which actually makes the time to progress.
-it is important to make a remark here: **since the nodes are shared between the modelparts the CloneTimeStep function should be done only on one of the modelparts**
+and `AdvanceInTime` which actually makes the time to progress.
+it is important to make a remark here: **since the nodes are shared between the modelparts the `CloneTimeStep` function should be done only on one of the modelparts**
 
 ```py
     def AdvanceInTime(self, current_time):
@@ -327,10 +328,3 @@ it is important to make a remark here: **since the nodes are shared between the 
 
         return new_time
 ```
-
-
-      
-
-
-
- 
