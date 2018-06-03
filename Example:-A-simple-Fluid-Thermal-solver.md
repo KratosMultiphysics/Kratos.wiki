@@ -9,7 +9,7 @@ Current tutorial is about implementing such behaviour within the Kratos framewor
 
 # Implementation
 In the previous part of the tutorial we discussed the existance of two objecs: a __Stage__ and a __Solver__ .
-The implementation of the proposed coupled problem involves dealing with the physics of the problem. The time stepping involved as well as the application of the Boundary Conditions is equivalent to that of a "normal" CFD problem, we will thus use as a basis the standard "Stage" employed in the CFD solution.
+The implementation of the proposed coupled problem involves dealing with the physics of the problem. The time stepping involved as well as the application of the Boundary Conditions is equivalent to that of a "normal" CFD problem, we will thus use the standard "Stage" employed in the CFD solution and implement a new "CoupledThermalSolver"
 
 An example of implementation of such a solver can be found here:
 https://github.com/KratosMultiphysics/Kratos/blob/Release-6.0/applications/FluidDynamicsApplication/python_scripts/coupled_fluid_thermal_solver.py
