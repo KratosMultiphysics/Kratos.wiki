@@ -16,86 +16,96 @@ fluid_model_part_io = ModelPartIO("path/to/file/example")
 fluid_model_part_io.ReadModelPart(fluid_model_part)
 ```
 
-# Creating GidIO
-The GidIO is in charge of writing files in GiD format. So we need to create an instance of this class for writing output files for GiD. The constructor of the GidIO takes following parameters:
+# Creating an instance of the GiD output utility
 
-- GiD_PostMode determines whether the output should be written in plain text (GiD_PostAscii) or binary (Gid_PostBinary) file format. The ASCII format is only recommended for debugging, where the user needs to manually access and read the output data. In general, the binary format should be preferred as it yields much smaller output files and can be read and written much faster.
-- MultiFileFlag states whether GidIO should write all results in one file or use different files. If the flag is set to SingleFile, all meshes are written into one file. Note that this is only possible in Binary mode. If instead the flag is set to MultipleFiles, a new file (or, in ASCII mode set of mesh and result files) is generated for each step. The names for the files are chosen automatically according to the number given in InitializeMesh.
-WriteDeformedMeshFlag specifies whether the meshes are written in deformed or undeformed configuration. 
-- WriteDeformedMesh will cause the meshes to be written in deformed state and WriteUndeformedMesh causes the meshes to be written in their original configuration respectively.
-- WriteConditionsFlag is used to switch between the option to write only the elements of each mesh (option WriteElementsOnly) or to write additionally the Condition objects in the current model part (option WriteConditions)
+The `GiDOutputProcess` helper class can be used to write GiD output from Python. It works mostly as a standard Kratos `Process` but it has an extra methods to write the to the output file.
 
-To create a GidIO we can call the constructor passing above arguments as follow:
+Before we begin, we will need to import the module that defines the `GiDOutputProcess` class:
 
 ```Python
- #Creating GidIO
-gid_mode = GiDPostMode.GiD_PostBinary    # or GiDPostMode.GiD_PostAscii
-use_multi_file = MultiFileFlag.MultipleFiles    # or MultiFileFlag.SingleFile
-deformed_mesh_flag = WriteDeformedMeshFlag.WriteDeformed    # or WriteDeformedMeshFlag.WriteUndeformed
-write_conditions = WriteConditionsFlag.WriteElementsOnly   # or WriteConditionsFlag.WriteConditions
-
-gid_io = GidIO("test",gid_mode,use_multi_file,deformed_mesh_flag, write_conditions)
+from gid_output_process import GiDOutputProcess
 ```
 
-# Writing Mesh
-For writing a mesh first we have to initialize it passing a double number as mesh number to the InitializeMesh method:
+The GiD output class can be instantiated by passing configuration `Parameters` to it. The example json file for this tutorial already contains the required block, so we just need to retrieve it:
 
+```Pyhon
+git_output = GiDOutputProcess(ProjectParameters["output_configuration"])
+```
+
+We can check the settings passed as `Parameters` to see a few common configuration options:
+
+```Pyhon
+print(ProjectParameters["output_configuration"].PrettyPrintJsonString())
+```
+
+```
+"result_file_configuration" : {
+    "gidpost_flags"       : {
+        "GiDPostMode"           : "GiD_PostBinary",
+        "WriteDeformedMeshFlag" : "WriteDeformed",
+        "WriteConditionsFlag"   : "WriteConditions",
+        "MultiFileFlag"         : "SingleFile"
+    },
+    "file_label"          : "time",
+    "output_control_type" : "step",
+    "output_frequency"    : 1,
+    "body_output"         : true,
+    "node_output"         : false,
+    "skin_output"         : false,
+    "plane_output"        : [],
+    "nodal_results"       : ["VELOCITY","PRESSURE"],
+    "gauss_point_results" : []
+},
+"point_data_configuration"  : []
+```
+
+## Output configuration
+
+- The `GiDPostMode` option controls whether the output will be text-based (`"GiD_PostAscii"`) or binary (`"GiD_PostBinary"`). The ASCII format is only recommended for debugging, where the user needs to manually access and read the output data. In general, the binary format should be preferred as it yields much smaller output files and can be read and written much faster.
+
+- `WriteDeformedMeshFlag` specifies whether the meshes are written in deformed or undeformed configuration. Setting it to `"WriteDeformedMesh"` will cause the meshes to be written in deformed state, while `"WriteUndeformedMesh"` causes the meshes to be written in their original configuration.
+
+- `WriteConditionsFlag` is used to switch between the option to write only the elements of each mesh (option `"WriteElementsOnly"`) or to write additionally the Condition objects in the current model part (option `"WriteConditions"`).
+
+- `MultiFileFlag` determines whether all are written in a single file or to individual files for each time step. If the flag is set to `"SingleFile"`, all meshes are written into one file. Note that this is only possible in Binary mode. If instead the flag is set to `"MultipleFiles"`, a new file (or, in ASCII mode, set of mesh and result files) is generated for each step. If multiple files are used, the names for the files are chosen automatically according to the `file_label` option (both `"time"` and `"step"` based labels are supported).
+
+## Choosing output variables
+
+The configuration also gives us the option to select which results will be printed on the nodes (and integration points) of the mesh. Additional results can be selected by adding the corresponding variable name (as a string argument) to the `nodal_results` or `gauss_point_results` list arguments.
+
+
+ > Note that it is currently not possible to print the same variable both on nodes and on integration points.
+
+# Using the GiD output utility
+
+The usage of the GiD output class follows the structure of Kratos processes, with one exception. The following methods should be called before starting the solution loop:
 ```Python
-gid_io.InitializeMesh( 0.0 )
+gid_output.ExecuteInitialize()
+gid_output.ExcecuteBeforeSolutionLoop()
 ```
 
-After initializing we can write the Mesh stored in ModelPart to the IO using WriteMesh( mesh ) method:
-
+During the solution loop, one should call, at each time step:
 ```Python
-gid_io.WriteMesh( fluid_model_part.GetMesh() )
+gid_output.ExecuteInitializeSolutionStep()
+
+## The actual solution goes here
+
+if gid_output.IsOutputStep():
+
+    # Call ExecuteBeforeOutputStep on any auxiliar processes you have here
+
+    gid_output.PrintOutput()
+
+    # Call AfterBeforeOutputStep on any auxiliar processes you have here
+
+gid_output.ExecuteFinalizeSolutionStep()
 ```
 
-It is necessary to call FinalizeMesh(). So the entire process is as follow:
-
+Finally, once the solution is done, call
 ```Python
-gid_io.InitializeMesh( 0.0 )
-gid_io.WriteMesh( fluid_model_part.GetMesh() ) 
-gid_io.FinalizeMesh()
+gid_output.ExcecuteFinalize()
 ```
-
-# Writing Nodal Data
-Similar to writing the mesh, before start writing the results we have to initialize a result using InitializeResults method:
-
-```Python
-gid_io.InitializeResults( mesh_number, mesh )
-where mesh_number is the same number given to InitializeMesh method. here is an example:
-
-gid_io.InitializeResults( 0.0, sfluid_model_part.GetMesh() )
-Now we can write the nodal displacement and temperature as follow:
-
-gid_io.WriteNodalResults( VELOCITY, fluid_model_part.Nodes, time, 0 )
-gid_io.WriteNodalResults( PRESSURE, fluid_model_part.Nodes, time, 0 )
-```
-
-It can be seen that the second argument is nodes stored in the model_part. The third one is the time step and the forth one is the history step. It is important to mention that this function writes only the historical data and uses the last argument to reach the solution step asked for in the history. Note that the function is overloaded for different type of results. In this way the displacement vector and temperature is written in the same way.
-
-After writing all the results we have to close the results by calling the FinalizeResults method:
-
-```Python
-gid_io.FinalizeResults()
-```
-
-# Writing Elemental Data
-For writing the elemental data we can use the PrintOnGaussPoints method after initializing the results as follow:
-
-```Python
-gid_io.PrintOnGaussPoints( PK2_STRESS_TENSOR, structure_model_part, time)
-```
-
-we can also combine the nodal and elemental writing:
-
-```Python
-gid_io.InitializeResults( time, structure_model_part.GetMesh() )
-gid_io.WriteNodalResults( VELOCITY, structure_model_part.Nodes, time, 0 )
-gid_io.WriteNodalResults( PRESSURE, structure_model_part.Nodes, time, 0 )
-gid_io.PrintOnGaussPoints( PK2_STRESS_TENSOR, structure_model_part, time)
-gid_io.FinalizeResults()
-```
+to close any remaining open files.
 
 **Next** [Nodes and Nodal Data](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Nodes-and-Nodal-Data)<br>
 **Prev** [Reading ModelPart From Input File](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ModelPart-From-Input-File)
