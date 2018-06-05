@@ -16,8 +16,7 @@
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
 * [Python Tutorials](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Tutorials)
 * [Kratos For Dummies 1][kratosdummies]
-* [Common Applications Interface](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
-* [A simple Fluid-Thermal problem](https://github.com/KratosMultiphysics/Kratos/wiki/Example:-A-simple-Fluid-Thermal-solver)
+
 ## Developers
 * [Style Guide](Style-Guide)
 * [Configure .gitignore][gitignore]
