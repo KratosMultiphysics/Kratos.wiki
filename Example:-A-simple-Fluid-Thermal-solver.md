@@ -52,63 +52,70 @@ The best way to go is thus to postpone the decision on the choice of the solvers
 The concept here is simple: from the point of view of the coupling the two solvers are a black-box. We shall configure them as we would if we were to solve an uncoupled problem, by simply nesting the corresponding configuration file in the config being passed to the coupled solver. This is done in the class constructor by doing
 
 ```py
-        def __init__(self, main_model_part, custom_settings):
+    def __init__(self, main_model_part, custom_settings):
             
-            self.main_model_part = main_model_part
-                    
-            default_settings = KratosMultiphysics.Parameters("""
-                {
-                    "solver_type" : "ThermallyCoupled",
-                    "fluid_solver_settings": {
-                            "solver_type": "navier_stokes_solver_vmsmonolithic",
-                            "model_import_settings": {
-                                    "input_type": "mdpa",
-                                    "input_filename": "unknown_name"
-                            }
-                    },
-                    "thermal_solver_settings": {
-                            "solver_type": "Transient",
-                            "analysis_type": "linear",
-                            "model_import_settings": {
-                                    "input_type": "use_input_model_part",
-                                    "input_filename": "unknown_name"
-                            },
-                            "computing_model_part_name": "Thermal",
-                            "material_import_settings": {
-                                    "materials_filename": "ThermicMaterials.json"
-                            },
-                            "convection_diffusion_variables": {
-                                    "density_variable": "DENSITY",
-                                    "diffusion_variable": "CONDUCTIVITY",
-                                    "unknown_variable": "TEMPERATURE",
-                                    "volume_source_variable": "HEAT_FLUX",
-                                    "surface_source_variable": "FACE_HEAT_FLUX",
-                                    "projection_variable": "PROJECTED_SCALAR1",
-                                    "convection_variable": "CONVECTION_VELOCITY",
-                                    "mesh_velocity_variable": "MESH_VELOCITY",
-                                    "transfer_coefficient_variable": "",
-                                    "velocity_variable": "VELOCITY",
-                                    "specific_heat_variable": "SPECIFIC_HEAT",
-                                    "reaction_variable": "REACTION_FLUX"
-                            }
-                    }
-                }
-                """)
+        self.main_model_part = main_model_part 
+           
+        default_settings = KratosMultiphysics.Parameters("""
+        {
+             "solver_type" : "ThermallyCoupled",
+             "fluid_solver_settings": {
+                 "solver_type": "navier_stokes_solver_vmsmonolithic",
+                 "model_import_settings": {
+                     "input_type": "mdpa",
+                     "input_filename": "unknown_name"
+                 }
+             },
+             "thermal_solver_settings": {
+                 "solver_type": "Transient",
+                 "analysis_type": "linear",
+                 "model_import_settings": {
+                     "input_type": "use_input_model_part",
+                     "input_filename": "unknown_name"
+                 },
+                 "computing_model_part_name": "Thermal",
+                 "material_import_settings": {
+                     "materials_filename": "ThermicMaterials.json"
+                 },
+                 "convection_diffusion_variables": {
+                     "density_variable": "DENSITY",
+                     "diffusion_variable": "CONDUCTIVITY",
+                     "unknown_variable": "TEMPERATURE",
+                     "volume_source_variable": "HEAT_FLUX",
+                     "surface_source_variable": "FACE_HEAT_FLUX",
+                     "projection_variable": "PROJECTED_SCALAR1",
+                     "convection_variable": "CONVECTION_VELOCITY",
+                     "mesh_velocity_variable": "MESH_VELOCITY",
+                     "transfer_coefficient_variable": "",
+                     "velocity_variable": "VELOCITY",
+                     "specific_heat_variable": "SPECIFIC_HEAT",
+                     "reaction_variable": "REACTION_FLUX"
+                 }
+             }
+         }""")
 
-            ## Overwrite the default settings with user-provided parameters
-            self.settings = custom_settings
-            self.settings.ValidateAndAssignDefaults(default_settings)
+         ## Overwrite the default settings with user-provided parameters
+         self.settings = custom_settings
+         self.settings.ValidateAndAssignDefaults(default_settings)
 
-            import python_solvers_wrapper_fluid
-            self.fluid_solver = python_solvers_wrapper_fluid.CreateSolverByParameters(self.main_model_part, self.settings["fluid_solver_settings"],"OpenMP")
+         import python_solvers_wrapper_fluid
+         self.fluid_solver = python_solvers_wrapper_fluid.CreateSolverByParameters(
+             self.main_model_part, 
+             self.settings["fluid_solver_settings"],"OpenMP")
             
-            
-            self.thermal_model_part =  KratosMultiphysics.ModelPart("thermal_model_part")
-            modeler = KratosMultiphysics.ConnectivityPreserveModeler()
-            modeler.GenerateModelPart(self.main_model_part, self.thermal_model_part, "Element2D3N", "Condition2D2N")
-            
-            import python_solvers_wrapper_convection_diffusion
-            self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(self.thermal_model_part,self.settings["thermal_solver_settings"],"OpenMP")
+         self.thermal_model_part =  KratosMultiphysics.ModelPart("thermal_model_part")
+         modeler = KratosMultiphysics.ConnectivityPreserveModeler()
+         modeler.GenerateModelPart(
+             self.main_model_part, 
+             self.thermal_model_part, 
+             "Element2D3N", 
+             "Condition2D2N")
+         
+         import python_solvers_wrapper_convection_diffusion
+         self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(
+             self.thermal_model_part,
+             self.settings["thermal_solver_settings"],
+             "OpenMP")
 ```
 If we take a detailed look, we observe that we added a variable `default_settings`, which tells which will be the default configuration involved in the solution phase. In this specific case, the default settings has a structure of the type
 
