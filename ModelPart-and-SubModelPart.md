@@ -190,5 +190,13 @@ multiple nodes can be removed at once (and from all levels) by flagging them
 One could call simply the function `RemoveNodes` and remove them from the current level down.
 
 # Creating Elements and Conditions
+Elements and conditions can be created from the python interface by providing their connectivity as well as the properties to be employed in the creation. The string to be provided is the name by which the element is registered in kratos
 
+        model_part.AddProperties(Properties(1))
+        model_part.CreateNewElement("Element2D3N", 1, [1,2,3], model_part.GetProperties()[1])
 
+an error is thrown if i try to create an element with the same Id
+
+        #model_part.CreateNewElement("Element2D3N", 1, [1,2,3], model_part.GetProperties()[1])
+
+An identical interface is provided for Conditions, as well as functions equivalent to the nodes for Removing from one level or from all the levels
