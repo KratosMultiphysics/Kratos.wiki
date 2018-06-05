@@ -144,10 +144,16 @@ This is done by the lines
 
 ```py
     import python_solvers_wrapper_fluid
-    self.fluid_solver = python_solvers_wrapper_fluid.CreateSolverByParameters(self.main_model_part, self.settings["fluid_solver_settings"],"OpenMP")
+    self.fluid_solver = python_solvers_wrapper_fluid.CreateSolverByParameters(
+        self.main_model_part, 
+        self.settings["fluid_solver_settings"],
+        "OpenMP")
 
     import python_solvers_wrapper_convection_diffusion
-    self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(self.thermal_model_part,self.settings["thermal_solver_settings"],"OpenMP")
+    self.thermal_solver = python_solvers_wrapper_convection_diffusion.CreateSolverByParameters(
+        self.thermal_model_part,
+        self.settings["thermal_solver_settings"],
+        "OpenMP")
 ```
 
 :warning: The syntax of these functions will probably change in the next future for something equivalent.
