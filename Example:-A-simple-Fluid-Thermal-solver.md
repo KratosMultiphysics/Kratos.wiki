@@ -164,8 +164,8 @@ Validation of the relevant settings is thus demanded to each of the solvers, whi
 Aside of the details in any case the new solver now defined two inner solvers called 
 
 ```py
-      self.fluid_solver
-      self.thermal_solver
+    self.fluid_solver
+    self.thermal_solver
 ```
 
 which are now ready for use. The rest of the class implementation now consists in simply calling the relevant functions for the new solver.
@@ -181,7 +181,8 @@ The AddVariables function allocated memory for the variables needed. Essentially
         self.fluid_solver.AddVariables()
         
         #this is a HACK: TODO: cleanup so that this is not needed in the future 
-        #the problem is that variables are not added to the fluid_solver.MainModelPart who is in charge of creating the nodes
+        #the problem is that variables are not added to the fluid_solver.MainModelPart 
+        #who is in charge of creating the nodes
         self.tmp = self.thermal_solver.main_model_part
         self.thermal_solver.main_model_part = self.fluid_solver.main_model_part
         
@@ -195,25 +196,25 @@ The `ImportModelPart `function is in charge of importing the modelparts involved
 by taking a look on the default settings, we can observe that the fluid settings contain
 
 ```py
-                "fluid_solver_settings": {
-                        ...
-                        "model_import_settings": {
-                                "input_type": "mdpa",
-                                "input_filename": "unknown_name"
-                        }
-                }
+    "fluid_solver_settings": {
+        ...
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "unknown_name"
+            }
+        }
 ```
 
 while the thermal settings are slightly different:
 
 ```py
-                "thermal_solver_settings": {
-                        ...
-                        "model_import_settings": {
-                                "input_type": "use_input_model_part",
-                        }
-                        ...
-                    }
+    "thermal_solver_settings": {
+        ...
+        "model_import_settings": {
+            "input_type": "use_input_model_part",
+        }
+        ...
+    }
 ```
 
 this expresses that the `fluid_model_part` will be read from a file (named `input_filename`), while the `thermal_solver` expects the termal_solver to be already available. This is so as instead of reading the `thermal_model_part` from a file, we construct it on the basis of the `fluid_solver`, **so that it shares the same nodes**.
@@ -233,7 +234,11 @@ The overall importing function thus looks
         
         #here cloning the fluid modelpart to thermal_model_part so that the nodes are shared
         modeler = KratosMultiphysics.ConnectivityPreserveModeler()
-        modeler.GenerateModelPart(self.main_model_part, self.thermal_model_part, "Element2D3N", "Condition2D2N")
+        modeler.GenerateModelPart(
+            self.main_model_part,
+            self.thermal_model_part,
+            "Element2D3N",
+             "Condition2D2N")
 
         self.thermal_solver.ImportModelPart()
 ```
