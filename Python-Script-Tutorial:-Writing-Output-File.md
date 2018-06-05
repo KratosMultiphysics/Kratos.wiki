@@ -26,10 +26,10 @@ Before we begin, we will need to import the module that defines the `GiDOutputPr
 from gid_output_process import GiDOutputProcess
 ```
 
-The GiD output class can be instantiated by passing configuration `Parameters` to it. The example json file for this tutorial already contains the required block, so we just need to retrieve it:
+The GiD output class can be instantiated by passing the modelpart you intend to print, the name of the file, and the configuration `Parameters` to it. The example json file for this tutorial already contains the required block, so we just need to retrieve it:
 
 ```Pyhon
-git_output = GiDOutputProcess(ProjectParameters["output_configuration"])
+git_output = GiDOutputProcess(fluid_model_part, 'FluidModelPart' ProjectParameters["output_configuration"])
 ```
 
 We can check the settings passed as `Parameters` to see a few common configuration options:
