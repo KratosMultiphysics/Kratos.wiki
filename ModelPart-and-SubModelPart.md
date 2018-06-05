@@ -192,7 +192,12 @@ nodes can be created in every order
     model_part.CreateNewNode(2, 2.00,0.00,0.00)
 ~~~~
 
-and eventually they can be removed one by one
+we could then loop over all the nodes
+
+    for node in model_part.Nodes:
+         print(node.Id, node.X, node.Y, node.Z)
+
+or eventually remove nodes one by one by doing
 
 ~~~~py
     model_part.RemoveNode(2000)
