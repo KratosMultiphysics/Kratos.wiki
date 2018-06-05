@@ -19,5 +19,5 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 * Generating new modelparts
 
 # Coupled problems via Python 
-* Structure of a staggered solver (Thermo-Fluid solver)
+* [Example: A simple Fluid - Thermal coupled solver](https://github.com/KratosMultiphysics/Kratos/wiki/Example:-A-simple-Fluid---Thermal-coupled-solver)
 * Putting all together
