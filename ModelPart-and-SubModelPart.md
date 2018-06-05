@@ -2,8 +2,7 @@ In the previous part of the tutorial, we already saw how the `ModelPart` is the 
 
 A fundamental feature is that it can also hierarchically contain **"SubModelParts"** intended as other ModelParts which belong to the same parent. This relation can be repeated recursively, so that each "root" ModelPart can actually own a tree of SubModelParts.
 
-A quite extensive testing can be found here
-https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/tests/test_model_part.py
+A quite extensive testing can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/tests/test_model_part.py)
 
 However let's try to make an example to explain this better. 
 
