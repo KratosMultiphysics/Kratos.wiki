@@ -133,13 +133,13 @@ to give
 each modelpart is only directly aware of its first level siblings. that is
 
 ~~~~py
-        model_part.HasSubModelPart("Inlet1") --> returns False
+        model_part.HasSubModelPart("Inlet1") #--> returns False
 ~~~~
 
 however
 
 ~~~~py
-        model_part.GetSubModelPart("Inlets").HasSubModelPart("Inlet1") --> returns True
+        model_part.GetSubModelPart("Inlets").HasSubModelPart("Inlet1") #--> returns True
 ~~~~
 
 eventually we can loop on all the SubModelParts of a given submodelpart by doing
