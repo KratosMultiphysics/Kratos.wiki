@@ -10,7 +10,7 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 
 
 # Python Solvers and AnalysisStages 
-* [AnalysisStage & Solver class design] (https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
+* [AnalysisStage & Solver class design](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
 * Implementing thermal solver
 
 # Data Management in Python 
@@ -18,5 +18,4 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 * Generating new modelparts
 
 # Coupled problems via Python 
-* [Example: A simple Fluid - Thermal coupled solver](https://github.com/KratosMultiphysics/Kratos/wiki/Example:-A-simple-Fluid---Thermal-coupled-solver)
-* Putting all together
+* [Putting all together: A simple Fluid-Thermal coupled solver](https://github.com/KratosMultiphysics/Kratos/wiki/Example:-A-simple-Fluid---Thermal-coupled-solver)
