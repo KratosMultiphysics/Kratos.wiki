@@ -11,7 +11,7 @@ However let's try to make an example to explain this better.
         #create a ModelPart root
         model_part = ModelPart("Main")
 
-        #now create a SubMoImplementing thermal solverdelPart
+        #now create a SubModelPart
         model_part.CreateSubModelPart("Inlets")
 
         #let's output what is there:
@@ -244,3 +244,12 @@ an error is thrown if i try to create an element with the same Id
 ~~~~
 
 An identical interface is provided for Conditions, as well as functions equivalent to the nodes for Removing from one level or from all the levels
+
+# multiple "root" ModelParts.
+A new "ModelPart" created by calling the model part constructor does not have any parent, and is thus the "root" for a tree of submodelparts.
+
+
+
+modelparts with different roots are completely uncoupled one to the other, HOWEVER they may share Nodes, Elements, Conditions, ProcessInfo etc with other modelparts.
+
+**In the future** root modelparts will be contained in a `Model` which will own them and will take care of their memory managment.
