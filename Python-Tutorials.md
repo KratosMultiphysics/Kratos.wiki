@@ -14,7 +14,7 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 * Implementing thermal solver
 
 # Data Management in Python 
-* ModelPart and SubModelPart
+* [ModelPart and SubModelPart](https://github.com/KratosMultiphysics/Kratos/wiki/ModelPart-and-SubModelPart)
 * Generating new modelparts
 
 # Coupled problems via Python 
