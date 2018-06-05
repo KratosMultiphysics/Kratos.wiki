@@ -10,8 +10,7 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 
 
 # Python Solvers and AnalysisStages 
-* Solver class design
-* Stage class design
+* [AnalysisStage & Solver class design] (https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
 * Implementing thermal solver
 
 # Data Management in Python 
