@@ -1,7 +1,7 @@
-In this tutorial the procedure for writing the mesh and data from a ModelPart to output files will be described briefly. More information can be found here
+In this tutorial the procedure for writing the mesh and data from a `ModelPart` to output files will be described briefly. More information can be found here
 
 # Starting
-First of all we need to create a python file with following code to import the Kratos, create a ModelPart and read it from input as described in the previous tutorial :
+First of all we need to create a python file with following code to import the *Kratos*, create a `ModelPart` and read it from input as described in the previous tutorial :
 
 ```Python
 from KratosMultiphysics import *
@@ -16,9 +16,9 @@ fluid_model_part_io = ModelPartIO("path/to/file/example")
 fluid_model_part_io.ReadModelPart(fluid_model_part)
 ```
 
-# Creating an instance of the GiD output utility
+# Creating an instance of the *GiD* output utility
 
-The `GiDOutputProcess` helper class can be used to write GiD output from Python. It works mostly as a standard Kratos `Process` but it has an extra methods to write the to the output file.
+The `GiDOutputProcess` helper class can be used to write GiD output from Python. It works mostly as a standard *Kratos* `Process` but it has an extra methods to write the to the output file.
 
 Before we begin, we will need to import the module that defines the `GiDOutputProcess` class:
 
@@ -26,7 +26,7 @@ Before we begin, we will need to import the module that defines the `GiDOutputPr
 from gid_output_process import GiDOutputProcess
 ```
 
-The GiD output class can be instantiated by passing the modelpart you intend to print, the name of the file, and the configuration `Parameters` to it. The example json file for this tutorial already contains the required block, so we just need to retrieve it:
+The GiD output class can be instantiated by passing the `ModelPart` you intend to print, the name of the file, and the configuration `Parameters` to it. The example `*.json` file for this tutorial already contains the required block, so we just need to retrieve it:
 
 ```Pyhon
 git_output = GiDOutputProcess(
@@ -65,13 +65,13 @@ print(ProjectParameters["output_configuration"].PrettyPrintJsonString())
 
 ## Output configuration
 
-- The `GiDPostMode` option controls whether the output will be text-based (`"GiD_PostAscii"`) or binary (`"GiD_PostBinary"`). The ASCII format is only recommended for debugging, where the user needs to manually access and read the output data. In general, the binary format should be preferred as it yields much smaller output files and can be read and written much faster.
+- The `GiDPostMode` option controls whether the output will be text-based (`"GiD_PostAscii"`) or binary (`"GiD_PostBinary"`). The **ASCII** format is only recommended for debugging, where the user needs to manually access and read the output data. In general, the binary format should be preferred as it yields much smaller output files and can be read and written much faster.
 
 - `WriteDeformedMeshFlag` specifies whether the meshes are written in deformed or undeformed configuration. Setting it to `"WriteDeformedMesh"` will cause the meshes to be written in deformed state, while `"WriteUndeformedMesh"` causes the meshes to be written in their original configuration.
 
 - `WriteConditionsFlag` is used to switch between the option to write only the elements of each mesh (option `"WriteElementsOnly"`) or to write additionally the Condition objects in the current model part (option `"WriteConditions"`).
 
-- `MultiFileFlag` determines whether all are written in a single file or to individual files for each time step. If the flag is set to `"SingleFile"`, all meshes are written into one file. Note that this is only possible in Binary mode. If instead the flag is set to `"MultipleFiles"`, a new file (or, in ASCII mode, set of mesh and result files) is generated for each step. If multiple files are used, the names for the files are chosen automatically according to the `file_label` option (both `"time"` and `"step"` based labels are supported).
+- `MultiFileFlag` determines whether all are written in a single file or to individual files for each time step. If the flag is set to `"SingleFile"`, all meshes are written into one file. Note that this is only possible in Binary mode. If instead the flag is set to `"MultipleFiles"`, a new file (or, in **ASCII** mode, set of mesh and result files) is generated for each step. If multiple files are used, the names for the files are chosen automatically according to the `file_label` option (both `"time"` and `"step"` based labels are supported).
 
 ## Choosing output variables
 
@@ -80,9 +80,9 @@ The configuration also gives us the option to select which results will be print
 
  > Note that it is currently not possible to print the same variable both on nodes and on integration points.
 
-# Using the GiD output utility
+# Using the *GiD* output utility
 
-The usage of the GiD output class follows the structure of Kratos processes, with one exception. The following methods should be called before starting the solution loop:
+The usage of the *GiD* output class follows the structure of `Kratos` processes, with one exception. The following methods should be called before starting the solution loop:
 ```Python
 gid_output.ExecuteInitialize()
 gid_output.ExcecuteBeforeSolutionLoop()
