@@ -20,7 +20,7 @@ fluid_model_part_io.ReadModelPart(fluid_model_part)
 fluid_model_part.SetBufferSize(3)
 ```
 
-# Accessing Elements
+# Accessing `Elements`
 The elements stored in the ModelPart can be accessed using the Elements parameter:
 
 ```Python
@@ -41,7 +41,7 @@ for element in fluid_model_part.Elements:
     print(element.Id)
 ```
 
-# Accessing Conditions
+# Accessing `Conditions`
 Conditions parameter of model part provides access to the conditions it stores:
 
 ```Python
