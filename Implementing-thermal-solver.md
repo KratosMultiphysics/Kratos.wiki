@@ -40,7 +40,6 @@ class ConvectionDiffusionSolver(object):
     def __init__(self, main_model_part, custom_settings):
         default_settings = KratosMultiphysics.Parameters("""
         {
-            "solver_type" : "SolverName - please provide a proper one",
             "echo_level": 0,
             "buffer_size": 2,
             "model_import_settings": {
@@ -79,15 +78,21 @@ class ConvectionDiffusionSolver(object):
         KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionSolver]:: ", "Construction finished")
 ~~~
 
-Let's analyze what means each of the settings. First we define the default `Parameters`, which will overwrite the not define configurations of our `custom_settings`, this is done with the `ValidateAndAssignDefaults` method. We define the `main_model_part` as a part of the solver, using the `self` to define it as an instance attribute.
+First we define the default `Parameters`, which will overwrite the not define configurations of our `custom_settings`, this is done with the `ValidateAndAssignDefaults` method. We define the `main_model_part` as a part of the solver, using the `self` to define it as an instance attribute.
 
 # Common methods for the solver
 
+The following are common methods defined in all solvers in order to have an interoperability between them to couple different physical problems.
+
 ## Add variables
+
+The `AddVariables` is the responsible on adding the nodal historical variables to the model part. We will need to define a buffer in order to be able to access this historical variables. We will see how in following sections.
+
+We add the variables corresponding to the standard thermal convection-diffusion problem. We will need to add this variables to the `CONVECTION_DIFFUSION_SETTINGS` (this is something specific of the `ConvectionDiffusionAplication`, and is done in order to solve different types convection diffusion problems).
 
 ~~~py
 def AddVariables(self):
-    ''' Add nodal solution step variables based on provided CONVECTION_DIFFUSION_SETTINGS
+    ''' Add nodal solution step variables ( later add to CONVECTION_DIFFUSION_SETTINGS)
     '''
     self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.DENSITY)
     self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.CONDUCTIVITY)
