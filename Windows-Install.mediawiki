@@ -29,9 +29,9 @@ A basic knowledge of Windows is assumed ( execute commands in cmd, create direct
 * Visual Studio 2015 (Update3) Community with Python 3.4 and Boost 1.59.<br>
 * Visual Studio 2017 Community with python 3.6 and Boost 1.66.
 
-'''We strongly recommend you to use a 64 bit system as some files may require large amounts of ram to compile'''.
+'''We strongly recommend you to use a 64 bit system as some files may require large amounts of ram to compile.''' 
 
-'''It is highly recommended to install Kratos for 64 bit systems. Thus, all dependent components (such as Python) should be installed for 64 bit systems'''.
+'''It is highly recommended to install Kratos for 64 bit systems. Thus, all dependent components (such as Python) should be installed for 64 bit systems.'''
 
 == Visual Studio ==
 
