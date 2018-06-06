@@ -51,9 +51,7 @@ class ConvectionDiffusionSolver(object):
             "material_import_settings" :{
                 "materials_filename": ""
             },
-            "convergence_criterion": "residual_criterion",
-            "solution_relative_tolerance": 1.0e-4,
-            "solution_absolute_tolerance": 1.0e-9,
+            "clear_storage": false,
             "residual_relative_tolerance": 1.0e-4,
             "residual_absolute_tolerance": 1.0e-9,
             "max_iteration": 10,
@@ -82,3 +80,168 @@ class ConvectionDiffusionSolver(object):
 ~~~
 
 Let's analyze what means each of the settings. First we define the default `Parameters`, which will overwrite the not define configurations of our `custom_settings`, this is done with the `ValidateAndAssignDefaults` method. We define the `main_model_part` as a part of the solver, using the `self` to define it as an instance attribute.
+
+# Common methods for the solver
+
+## Add variables
+
+## Add DoFs
+
+## Read external file (`*.mdpa` file)
+
+## Prepare model part
+
+~~~py
+    def _execute_after_reading(self):
+        """Prepare computing model part and import constitutive laws. """
+        # Auxiliary parameters object for the CheckAndPepareModelProcess
+        params = KratosMultiphysics.Parameters("{}")
+        params.AddValue("computing_model_part_name",self.settings["computing_model_part_name"])
+        params.AddValue("problem_domain_sub_model_part_list",self.settings["problem_domain_sub_model_part_list"])
+        params.AddValue("processes_sub_model_part_list",self.settings["processes_sub_model_part_list"])
+        # Assign mesh entities from domain and process sub model parts to the computing model part.
+        import check_and_prepare_model_process_convection_diffusion as check_and_prepare_model_process
+        check_and_prepare_model_process.CheckAndPrepareModelProcess(self.main_model_part, params).Execute()
+
+        # Import constitutive laws.
+        materials_imported = self.import_materials()
+        if materials_imported:
+            self.print_on_rank_zero("::[ConvectionDiffusionBaseSolver]:: ", "Materials were successfully imported.")
+        else:
+            self.print_on_rank_zero("::[ConvectionDiffusionBaseSolver]:: ", "Materials were not imported.")
+
+    def _set_and_fill_buffer(self):
+        """Prepare nodal solution step data containers and time step information. """
+        # Set the buffer size for the nodal solution steps data. Existing nodal
+        # solution step data may be lost.
+        required_buffer_size = self.settings["buffer_size"].GetInt()
+        if required_buffer_size < self.GetMinimumBufferSize():
+            required_buffer_size = self.GetMinimumBufferSize()
+        current_buffer_size = self.main_model_part.GetBufferSize()
+        buffer_size = max(current_buffer_size, required_buffer_size)
+        self.main_model_part.SetBufferSize(buffer_size)
+        # Cycle the buffer. This sets all historical nodal solution step data to
+        # the current value and initializes the time stepping in the process info.
+        delta_time = self.main_model_part.ProcessInfo[KratosMultiphysics.DELTA_TIME]
+        time = self.main_model_part.ProcessInfo[KratosMultiphysics.TIME]
+        step =-buffer_size
+        time = time - delta_time * buffer_size
+        self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.TIME, time)
+        for i in range(0, buffer_size):
+            step = step + 1
+            time = time + delta_time
+            self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.STEP, step)
+            self.main_model_part.CloneTimeStep(time)
+~~~
+
+~~~py
+    def _get_element_condition_replace_settings(self):
+        num_nodes_elements = 0
+        if (len(self.main_model_part.Elements) > 0):
+            num_nodes_elements = len(self.main_model_part.Elements[1].GetNodes())
+
+        ## Elements
+        if self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 2:
+            if (num_nodes_elements == 3):
+                self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff2D")
+            else:
+                self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff2D4N")
+        elif self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 3:
+            if (self.settings["element_replace_settings"]["element_name"].GetString() == "EulerianConvDiff"):
+                self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff3D")
+        else:
+            raise Exception("DOMAIN_SIZE not set")
+        
+        ## Conditions
+        num_nodes_conditions = 0
+        if (len(self.main_model_part.Conditions) > 0):
+            num_nodes_conditions = len(self.main_model_part.Conditions[1].GetNodes())
+        if self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 2:
+            self.settings["element_replace_settings"]["condition_name"].SetString("LineCondition2D2N")
+        elif self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 3:
+            self.settings["element_replace_settings"]["condition_name"].SetString("SurfaceCondition3D3N")
+        else:
+            raise Exception("DOMAIN_SIZE not set")
+
+        return self.settings["element_replace_settings"]
+~~~
+
+## Initialize method
+
+~~~py
+computing_model_part = self.GetComputingModelPart()
+        mechanical_scheme = KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme()
+        import linear_solver_factory
+        linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
+        mechanical_convergence_criterion = KratosMultiphysics.ResidualCriteria(self.settings["residual_relative_tolerance"].GetDouble(), self.settings["residual_absolute_tolerance"].GetDouble())
+        builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolver(linear_solver)
+        self.conv_diff_strategy = KratosMultiphysics.ResidualBasedNewtonRaphsonStrategy(computing_model_part,  mechanical_scheme, linear_solver, mechanical_convergence_criterion, builder_and_solver, self.settings["max_iteration"].GetInt(), True, False, False)
+~~~
+
+## Solving methods
+
+The `Solver` as well as the strategy, has the same solving steps as the strategies (*Newton-Rapshon* and so on), this methods are `InitializeSolutionStep`, `Predict`, `SolveSolutionStep` and `FinalizeSolutionStep`, which can be call all together in only one method `Solve`.
+
+~~~ py 
+    def Solve(self):
+        if self.settings["clear_storage"].GetBool():
+            self.conv_diff_strategy.Clear()
+        self.conv_diff_strategy.Solve()
+
+    def InitializeSolutionStep(self):
+        self.conv_diff_strategy.InitializeSolutionStep()
+
+    def Predict(self):
+        self.conv_diff_strategy.Predict()
+
+    def SolveSolutionStep(self):
+        is_converged = self.conv_diff_strategy.SolveSolutionStep()
+        return is_converged
+
+    def FinalizeSolutionStep(self):
+        self.conv_diff_strategy.FinalizeSolutionStep()
+~~~
+
+## Reading materials
+
+~~~py
+    def import_materials(self):
+        materials_filename = self.settings["material_import_settings"]["materials_filename"].GetString()
+        if (materials_filename != ""):
+            import read_materials_process
+            # Create a dictionary of model parts.
+            Model = KratosMultiphysics.Model()
+            Model.AddModelPart(self.main_model_part)
+            # Add constitutive laws and material properties from json file to model parts.
+            read_materials_process.ReadMaterialsProcess(Model, self.settings["material_import_settings"])
+            
+            # We set the properties that are nodal
+            self._assign_nodally_properties()
+            
+            materials_imported = True
+        else:
+            materials_imported = False
+        return materials_imported
+~~~
+
+~~~py
+    def _assign_nodally_properties(self):
+        
+        # We transfer the values of the con.diff variables to the nodes
+        with open(self.settings["material_import_settings"]["materials_filename"].GetString(), 'r') as parameter_file:
+            materials = KratosMultiphysics.Parameters(parameter_file.read())
+            
+        for i in range(materials["properties"].size()):
+            model_part = self.main_model_part.GetSubModelPart(materials["properties"][i]["model_part_name"].GetString())
+            mat = materials["properties"][i]["Material"]
+            
+            for key, value in mat["Variables"].items():
+                var = KratosMultiphysics.KratosGlobals.GetVariable(key)
+                if (self._check_variable_to_set(var)):
+                    if value.IsDouble():
+                        KratosMultiphysics.VariableUtils().SetScalarVar(var, value.GetDouble(), model_part.Nodes)
+                    elif value.IsVector():
+                        KratosMultiphysics.VariableUtils().SetVectorVar(var, value.GetVector(), model_part.Nodes)
+                    else:
+                        raise ValueError("Type of value is not available")
+~~~
