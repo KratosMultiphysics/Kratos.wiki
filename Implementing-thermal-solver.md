@@ -29,7 +29,7 @@ def CreateSolver(main_model_part, custom_settings):
     return ConvectionDiffusionSolver(main_model_part, custom_settings)
 ~~~
 
-As we see this function call a class called `ConvectionDiffusionSolver`, so we need to define our solver in first place, for that we define the constructor or __init__ function:
+As we see this function call a class called `ConvectionDiffusionSolver`, so we need to define our solver in first place, for that we define the constructor or `__init__` function:
 
 ~~~py
 class ConvectionDiffusionSolver(object):
@@ -80,3 +80,5 @@ class ConvectionDiffusionSolver(object):
         self.main_model_part = main_model_part
         self.print_on_rank_zero("::[ConvectionDiffusionSolver]:: ", "Construction finished")
 ~~~
+
+Let's analyze what means each of the settings. First we define the default `Parameters`, which will overwrite the not define configurations of our `custom_settings`, this is done with the `ValidateAndAssignDefaults` method. We define the `main_model_part` as a part of the solver, using the `self` to define it as an instance attribute.
