@@ -115,17 +115,17 @@ In this case we add to the nodes the degrees of freedom corresponding to the pro
 
 ~~~py
 def AddDofs(self):
-        KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.TEMPERATURE, KratosMultiphysics.REACTION_FLUX, self.main_model_part)
-        KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "DOF's ADDED")
+    KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.TEMPERATURE, KratosMultiphysics.REACTION_FLUX, self.main_model_part)
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "DOF's ADDED")
 ~~~
 
 We the `VariableUtils` class, which allows us to do this operation in parallel, in case we want to use the methods available directly on the `Node` class we can do:
 
 ~~~py
 def AddDofs(self):
-        for node in self.main_model_part.Nodes:
-            node.AddDof(KratosMultiphysics.TEMPERATURE, KratosMultiphysics.REACTION_FLUX)  
-        KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "DOF's ADDED")  
+    for node in self.main_model_part.Nodes:
+        node.AddDof(KratosMultiphysics.TEMPERATURE, KratosMultiphysics.REACTION_FLUX)          
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "DOF's ADDED")  
 ~~~
 
 ## Read external file (`*.mdpa` file)
@@ -149,20 +149,7 @@ After reading the model part we need to do some operations, as checking the mesh
 
 We mean for *dummy* ` Condition` and `Element` that only contain a geometry and don't solve any physical problem, this is done for the sake of interoperability, which allows us to use the same mesh for the fluid and thermal problem.
 
-~~~py
-def PrepareModelPartForSolver(self):
-        
-    # Check and prepare computing model part and import constitutive laws.
-    self._execute_after_reading()
-
-    throw_errors = False
-    KratosMultiphysics.TetrahedralMeshOrientationCheck(self.main_model_part, throw_errors).Execute()
-    KratosMultiphysics.ReplaceElementsAndConditionsProcess(self.main_model_part,self._get_element_condition_replace_settings()).Execute()
-
-    self._set_and_fill_buffer()
-    
-    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "ModelPart prepared for Solver.")
-~~~
+First we define the reading of the properties of the problem. We use the  `read_materials_process` defined on the core of *Kratos*.
 
 ~~~py
 def _execute_after_reading(self):
@@ -184,9 +171,10 @@ def _execute_after_reading(self):
         KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Materials were not imported.")
 ~~~
 
+In the case of the convection diffusion problems, the properties are not read from the `Property` but directly from the nodal values, so we create a method in order to copy this properties into the nodes of the mesh:
+
 ~~~py
 def _assign_nodally_properties(self):
-    
     # We transfer the values of the con.diff variables to the nodes
     with open(self.settings["material_import_settings"]["materials_filename"].GetString(), 'r') as parameter_file:
         materials = KratosMultiphysics.Parameters(parameter_file.read())
@@ -206,62 +194,86 @@ def _assign_nodally_properties(self):
                     raise ValueError("Type of value is not available")
 ~~~
 
+We define the `Parameters` necessaries for the replace the `Element`/`Condition`, which depend on the configuration parameters, and the geometry of the problem (2D/3D, triangle, quadrilaterals, etc...).
+
 ~~~py
-    def _set_and_fill_buffer(self):
-        """Prepare nodal solution step data containers and time step information. """
-        # Set the buffer size for the nodal solution steps data. Existing nodal
-        # solution step data may be lost.
-        required_buffer_size = self.settings["buffer_size"].GetInt()
-        current_buffer_size = self.main_model_part.GetBufferSize()
-        buffer_size = max(current_buffer_size, required_buffer_size)
-        self.main_model_part.SetBufferSize(buffer_size)
-        # Cycle the buffer. This sets all historical nodal solution step data to
-        # the current value and initializes the time stepping in the process info.
-        delta_time = self.main_model_part.ProcessInfo[KratosMultiphysics.DELTA_TIME]
-        time = self.main_model_part.ProcessInfo[KratosMultiphysics.TIME]
-        step =-buffer_size
-        time = time - delta_time * buffer_size
-        self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.TIME, time)
-        for i in range(0, buffer_size):
-            step = step + 1
-            time = time + delta_time
-            self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.STEP, step)
-            self.main_model_part.CloneTimeStep(time)
+def _get_element_condition_replace_settings(self):
+    num_nodes_elements = 0
+    if (len(self.main_model_part.Elements) > 0):
+        num_nodes_elements = len(self.main_model_part.Elements[1].GetNodes())
+
+    ## Elements
+    if self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 2:
+        if (num_nodes_elements == 3):
+            self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff2D")
+        else:
+            self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff2D4N")
+    elif self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 3:
+        if (self.settings["element_replace_settings"]["element_name"].GetString() == "EulerianConvDiff"):
+            self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff3D")
+    else:
+        raise Exception("DOMAIN_SIZE not set")
+    
+    ## Conditions
+    num_nodes_conditions = 0
+    if (len(self.main_model_part.Conditions) > 0):
+        num_nodes_conditions = len(self.main_model_part.Conditions[1].GetNodes())
+    if self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 2:
+        self.settings["element_replace_settings"]["condition_name"].SetString("LineCondition2D2N")
+    elif self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 3:
+        self.settings["element_replace_settings"]["condition_name"].SetString("SurfaceCondition3D3N")
+    else:
+        raise Exception("DOMAIN_SIZE not set")
+
+    return self.settings["element_replace_settings"]
 ~~~
 
+Fill the buffer is as easy as:
+
 ~~~py
-    def _get_element_condition_replace_settings(self):
-        num_nodes_elements = 0
-        if (len(self.main_model_part.Elements) > 0):
-            num_nodes_elements = len(self.main_model_part.Elements[1].GetNodes())
+def _set_and_fill_buffer(self):
+    """Prepare nodal solution step data containers and time step information. """
+    # Set the buffer size for the nodal solution steps data. Existing nodal
+    # solution step data may be lost.
+    required_buffer_size = self.settings["buffer_size"].GetInt()
+    current_buffer_size = self.main_model_part.GetBufferSize()
+    buffer_size = max(current_buffer_size, required_buffer_size)
+    self.main_model_part.SetBufferSize(buffer_size)
+    # Cycle the buffer. This sets all historical nodal solution step data to
+    # the current value and initializes the time stepping in the process info.
+    delta_time = self.main_model_part.ProcessInfo[KratosMultiphysics.DELTA_TIME]
+    time = self.main_model_part.ProcessInfo[KratosMultiphysics.TIME]
+    step =-buffer_size
+    time = time - delta_time * buffer_size
+    self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.TIME, time)
+    for i in range(0, buffer_size):
+        step = step + 1
+        time = time + delta_time
+        self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.STEP, step)
+        self.main_model_part.CloneTimeStep(time)
+~~~
 
-        ## Elements
-        if self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 2:
-            if (num_nodes_elements == 3):
-                self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff2D")
-            else:
-                self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff2D4N")
-        elif self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 3:
-            if (self.settings["element_replace_settings"]["element_name"].GetString() == "EulerianConvDiff"):
-                self.settings["element_replace_settings"]["element_name"].SetString("EulerianConvDiff3D")
-        else:
-            raise Exception("DOMAIN_SIZE not set")
+Finally, now that we have all the tools to prepare the model part we can define the method:
+
+~~~py
+def PrepareModelPartForSolver(self):
         
-        ## Conditions
-        num_nodes_conditions = 0
-        if (len(self.main_model_part.Conditions) > 0):
-            num_nodes_conditions = len(self.main_model_part.Conditions[1].GetNodes())
-        if self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 2:
-            self.settings["element_replace_settings"]["condition_name"].SetString("LineCondition2D2N")
-        elif self.main_model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE] == 3:
-            self.settings["element_replace_settings"]["condition_name"].SetString("SurfaceCondition3D3N")
-        else:
-            raise Exception("DOMAIN_SIZE not set")
+    # Check and prepare computing model part and import constitutive laws.
+    self._execute_after_reading()
 
-        return self.settings["element_replace_settings"]
+    throw_errors = False
+    KratosMultiphysics.TetrahedralMeshOrientationCheck(self.main_model_part, throw_errors).Execute()
+    KratosMultiphysics.ReplaceElementsAndConditionsProcess(self.main_model_part,self._get_element_condition_replace_settings()).Execute()
+
+    self._set_and_fill_buffer()
+    
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "ModelPart prepared for Solver.")
 ~~~
 
 ## Initialize method
+
+In order to initialize the solver we need to create the strategy, which will be *Newton-Raphson* in our case
+. Additionally we will define the `CONVECTION_DIFFUSION_SETTINGS` which can be used by the elements and conditions from the application.
 
 ~~~py
 def Initialize(self):
