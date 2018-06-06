@@ -86,7 +86,7 @@ The following are common methods defined in all solvers in order to have an inte
 
 ## Add variables
 
-The `AddVariables` is the responsible on adding the nodal historical variables to the model part. We will need to define a buffer in order to be able to access this historical variables. We will see how in following sections.
+The `AddVariables` is the liable on adding the nodal historical variables to the model part. We will need to define a buffer in order to be able to access this historical variables. We will see how in following sections.
 
 We add the variables corresponding to the standard thermal convection-diffusion problem. We will need to add this variables to the `CONVECTION_DIFFUSION_SETTINGS` (this is something specific of the `ConvectionDiffusionAplication`, and is done in order to solve different types convection diffusion problems).
 
@@ -130,47 +130,88 @@ def AddDofs(self):
 
 ## Read external file (`*.mdpa` file)
 
+We read the `*.mdpa` file for that we use the class `ModelPartIO`, which is the class in charge of managing the write/read procedures.
+
 ~~~py
 def ReadModelPart(self):
     KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "Reading model part.")
     problem_path = os.getcwd()
     input_filename = self.settings["model_import_settings"]["input_filename"].GetString()
     # Import model part from mdpa file.
-    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "Reading model part from file: " + os.path.join(problem_path, input_filename) + ".mdpa")
     KratosMultiphysics.ModelPartIO(input_filename).ReadModelPart(self.main_model_part)
-    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "Finished reading model part from mdpa file.")
     KratosMultiphysics.Logger.PrintInfo("ModelPart", self.main_model_part)
     KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Finished reading model part.")
 ~~~
 
 ## Prepare model part
 
+After reading the model part we need to do some operations, as checking the mesh orientation, assigning the physical elements and conditions to the *dummy* `Element`/`Condition` and filling the buffer. 
+
+We mean for *dummy* ` Condition` and `Element` that only contain a geometry and don't solve any physical problem, this is done for the sake of interoperability, which allows us to use the same mesh for the fluid and thermal problem.
+
 ~~~py
-    def _execute_after_reading(self):
-        """Prepare computing model part and import constitutive laws. """
-        # Auxiliary parameters object for the CheckAndPepareModelProcess
-        params = KratosMultiphysics.Parameters("{}")
-        params.AddValue("computing_model_part_name",self.settings["computing_model_part_name"])
-        params.AddValue("problem_domain_sub_model_part_list",self.settings["problem_domain_sub_model_part_list"])
-        params.AddValue("processes_sub_model_part_list",self.settings["processes_sub_model_part_list"])
-        # Assign mesh entities from domain and process sub model parts to the computing model part.
-        import check_and_prepare_model_process_convection_diffusion as check_and_prepare_model_process
-        check_and_prepare_model_process.CheckAndPrepareModelProcess(self.main_model_part, params).Execute()
+def PrepareModelPartForSolver(self):
+        
+    # Check and prepare computing model part and import constitutive laws.
+    self._execute_after_reading()
 
-        # Import constitutive laws.
-        materials_imported = self.import_materials()
-        if materials_imported:
-            self.print_on_rank_zero("::[ConvectionDiffusionBaseSolver]:: ", "Materials were successfully imported.")
-        else:
-            self.print_on_rank_zero("::[ConvectionDiffusionBaseSolver]:: ", "Materials were not imported.")
+    throw_errors = False
+    KratosMultiphysics.TetrahedralMeshOrientationCheck(self.main_model_part, throw_errors).Execute()
+    KratosMultiphysics.ReplaceElementsAndConditionsProcess(self.main_model_part,self._get_element_condition_replace_settings()).Execute()
 
+    self._set_and_fill_buffer()
+    
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "ModelPart prepared for Solver.")
+~~~
+
+~~~py
+def _execute_after_reading(self):
+    """Import materials. """
+    materials_filename = self.settings["material_import_settings"]["materials_filename"].GetString()
+    if (materials_filename != ""):
+        import read_materials_process
+        # Create a dictionary of model parts.
+        Model = KratosMultiphysics.Model()
+        Model.AddModelPart(self.main_model_part)
+        # Add constitutive laws and material properties from json file to model parts.
+        read_materials_process.ReadMaterialsProcess(Model, self.settings["material_import_settings"])
+        
+        # We set the properties that are nodal
+        self._assign_nodally_properties()
+        
+        KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Materials were successfully imported.")
+    else:
+        KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Materials were not imported.")
+~~~
+
+~~~py
+def _assign_nodally_properties(self):
+    
+    # We transfer the values of the con.diff variables to the nodes
+    with open(self.settings["material_import_settings"]["materials_filename"].GetString(), 'r') as parameter_file:
+        materials = KratosMultiphysics.Parameters(parameter_file.read())
+        
+    for i in range(materials["properties"].size()):
+        model_part = self.main_model_part.GetSubModelPart(materials["properties"][i]["model_part_name"].GetString())
+        mat = materials["properties"][i]["Material"]
+        
+        for key, value in mat["Variables"].items():
+            var = KratosMultiphysics.KratosGlobals.GetVariable(key)
+            if (self._check_variable_to_set(var)):
+                if value.IsDouble():
+                    KratosMultiphysics.VariableUtils().SetScalarVar(var, value.GetDouble(), model_part.Nodes)
+                elif value.IsVector():
+                    KratosMultiphysics.VariableUtils().SetVectorVar(var, value.GetVector(), model_part.Nodes)
+                else:
+                    raise ValueError("Type of value is not available")
+~~~
+
+~~~py
     def _set_and_fill_buffer(self):
         """Prepare nodal solution step data containers and time step information. """
         # Set the buffer size for the nodal solution steps data. Existing nodal
         # solution step data may be lost.
         required_buffer_size = self.settings["buffer_size"].GetInt()
-        if required_buffer_size < self.GetMinimumBufferSize():
-            required_buffer_size = self.GetMinimumBufferSize()
         current_buffer_size = self.main_model_part.GetBufferSize()
         buffer_size = max(current_buffer_size, required_buffer_size)
         self.main_model_part.SetBufferSize(buffer_size)
@@ -244,7 +285,7 @@ def Initialize(self):
     self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.CONVECTION_DIFFUSION_SETTINGS, convention_diffusion_settings)
         
     # The mechanical solution strategy is created here if it does not already exist.
-    computing_model_part = self.main_model_part.GetSubModelPart(self.settings["computing_model_part_name"].GetString())
+    computing_model_part = self.main_model_part # We will use the main model part
     conv_diff_scheme = KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme()
     import linear_solver_factory
     linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
@@ -281,48 +322,4 @@ The `Solver` as well as the strategy, has the same solving steps as the strategi
 
     def FinalizeSolutionStep(self):
         self.conv_diff_strategy.FinalizeSolutionStep()
-~~~
-
-## Reading materials
-
-~~~py
-    def import_materials(self):
-        materials_filename = self.settings["material_import_settings"]["materials_filename"].GetString()
-        if (materials_filename != ""):
-            import read_materials_process
-            # Create a dictionary of model parts.
-            Model = KratosMultiphysics.Model()
-            Model.AddModelPart(self.main_model_part)
-            # Add constitutive laws and material properties from json file to model parts.
-            read_materials_process.ReadMaterialsProcess(Model, self.settings["material_import_settings"])
-            
-            # We set the properties that are nodal
-            self._assign_nodally_properties()
-            
-            materials_imported = True
-        else:
-            materials_imported = False
-        return materials_imported
-~~~
-
-~~~py
-    def _assign_nodally_properties(self):
-        
-        # We transfer the values of the con.diff variables to the nodes
-        with open(self.settings["material_import_settings"]["materials_filename"].GetString(), 'r') as parameter_file:
-            materials = KratosMultiphysics.Parameters(parameter_file.read())
-            
-        for i in range(materials["properties"].size()):
-            model_part = self.main_model_part.GetSubModelPart(materials["properties"][i]["model_part_name"].GetString())
-            mat = materials["properties"][i]["Material"]
-            
-            for key, value in mat["Variables"].items():
-                var = KratosMultiphysics.KratosGlobals.GetVariable(key)
-                if (self._check_variable_to_set(var)):
-                    if value.IsDouble():
-                        KratosMultiphysics.VariableUtils().SetScalarVar(var, value.GetDouble(), model_part.Nodes)
-                    elif value.IsVector():
-                        KratosMultiphysics.VariableUtils().SetVectorVar(var, value.GetVector(), model_part.Nodes)
-                    else:
-                        raise ValueError("Type of value is not available")
 ~~~
