@@ -87,26 +87,45 @@ Let's analyze what means each of the settings. First we define the default `Para
 
 ~~~py
 def AddVariables(self):
-        ''' Add nodal solution step variables based on provided CONVECTION_DIFFUSION_SETTINGS
-        '''
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.DENSITY)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.CONDUCTIVITY)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.TEMPERATURE)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.HEAT_FLUX)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.FACE_HEAT_FLUX)
-        self.main_model_part.AddNodalSolutionStepVariable(ConvectionDiffusionApplication.PROJECTED_SCALAR1)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.CONVECTION_VELOCITY)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.MESH_VELOCITY)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.VELOCITY)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.SPECIFIC_HEAT)
-        self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.REACTION_FLUX)
+    ''' Add nodal solution step variables based on provided CONVECTION_DIFFUSION_SETTINGS
+    '''
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.DENSITY)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.CONDUCTIVITY)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.TEMPERATURE)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.HEAT_FLUX)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.FACE_HEAT_FLUX)
+    self.main_model_part.AddNodalSolutionStepVariable(ConvectionDiffusionApplication.PROJECTED_SCALAR1)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.CONVECTION_VELOCITY)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.MESH_VELOCITY)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.VELOCITY)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.SPECIFIC_HEAT)
+    self.main_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.REACTION_FLUX)
 
-        KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Variables ADDED")
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Variables ADDED")
 ~~~
 
 ## Add DoFs
 
+~~~py
+def AddDofs(self):
+        KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.TEMPERATURE, KratosMultiphysics.REACTION_FLUX, self.main_model_part)
+        KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "DOF's ADDED")
+~~~
+
 ## Read external file (`*.mdpa` file)
+
+~~~py
+def ReadModelPart(self):
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "Reading model part.")
+    problem_path = os.getcwd()
+    input_filename = self.settings["model_import_settings"]["input_filename"].GetString()
+    # Import model part from mdpa file.
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "Reading model part from file: " + os.path.join(problem_path, input_filename) + ".mdpa")
+    KratosMultiphysics.ModelPartIO(input_filename).ReadModelPart(self.main_model_part)
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]::", "Finished reading model part from mdpa file.")
+    KratosMultiphysics.Logger.PrintInfo("ModelPart", self.main_model_part)
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Finished reading model part.")
+~~~
 
 ## Prepare model part
 
