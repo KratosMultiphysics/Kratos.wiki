@@ -207,13 +207,40 @@ def ReadModelPart(self):
 ## Initialize method
 
 ~~~py
-computing_model_part = self.GetComputingModelPart()
-        mechanical_scheme = KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme()
-        import linear_solver_factory
-        linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
-        mechanical_convergence_criterion = KratosMultiphysics.ResidualCriteria(self.settings["residual_relative_tolerance"].GetDouble(), self.settings["residual_absolute_tolerance"].GetDouble())
-        builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolver(linear_solver)
-        self.conv_diff_strategy = KratosMultiphysics.ResidualBasedNewtonRaphsonStrategy(computing_model_part,  mechanical_scheme, linear_solver, mechanical_convergence_criterion, builder_and_solver, self.settings["max_iteration"].GetInt(), True, False, False)
+def Initialize(self):
+    """Perform initialization after adding nodal variables and dofs to the main model part. """
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Initializing ...")
+
+    # We define the convection diffusion settings
+    convention_diffusion_settings = KratosMultiphysics.ConvectionDiffusionSettings()
+    convention_diffusion_settings.SetDensityVariable(KratosMultiphysics.DENSITY)
+    convention_diffusion_settings.SetDiffusionVariable(KratosMultiphysics.CONDUCTIVITY)
+    convention_diffusion_settings.SetUnknownVariable(KratosMultiphysics.TEMPERATURE)
+    convention_diffusion_settings.SetVolumeSourceVariable(KratosMultiphysics.HEAT_FLUX)
+    convention_diffusion_settings.SetSurfaceSourceVariable(KratosMultiphysics.FACE_HEAT_FLUX)
+    convention_diffusion_settings.SetProjectionVariable(ConvectionDiffusionApplication.PROJECTED_SCALAR1)
+    convention_diffusion_settings.SetConvectionVariable(KratosMultiphysics.CONVECTION_VELOCITY)
+    convention_diffusion_settings.SetMeshVelocityVariable(KratosMultiphysics.MESH_VELOCITY)
+    convention_diffusion_settings.SetVelocityVariable(KratosMultiphysics.VELOCITY)
+    convention_diffusion_settings.SetSpecificHeatVariable(KratosMultiphysics.SPECIFIC_HEAT)
+    convention_diffusion_settings.SetReactionVariable(KratosMultiphysics.REACTION_FLUX)
+        
+    self.main_model_part.ProcessInfo.SetValue(KratosMultiphysics.CONVECTION_DIFFUSION_SETTINGS, convention_diffusion_settings)
+        
+    # The mechanical solution strategy is created here if it does not already exist.
+    computing_model_part = self.main_model_part.GetSubModelPart(self.settings["computing_model_part_name"].GetString())
+    conv_diff_scheme = KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme()
+    import linear_solver_factory
+    linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
+    conv_diff_convergence_criterion = KratosMultiphysics.ResidualCriteria(self.settings["residual_relative_tolerance"].GetDouble(), self.settings["residual_absolute_tolerance"].GetDouble())
+    builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolver(linear_solver)
+    self.conv_diff_strategy = KratosMultiphysics.ResidualBasedNewtonRaphsonStrategy(computing_model_part,  conv_diff_scheme, linear_solver, conv_diff_convergence_criterion, builder_and_solver, self.settings["max_iteration"].GetInt(), True, False, False)
+    self.conv_diff_strategy.SetEchoLevel(self.settings["echo_level"].GetInt())
+    self.conv_diff_strategy.Initialize()
+    self.conv_diff_strategy.Check()
+    if self.settings["clear_storage"].GetBool():
+        self.conv_diff_strategy.Clear()
+    KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "Finished initialization.")
 ~~~
 
 ## Solving methods
