@@ -12,7 +12,7 @@ from KratosMultiphysics.FluidDynamicsApplication import *
 To create a `ModelPart`, one has to call its constructor passing the `ModelPart``s name as its argument:
 
 ```Python
-fluid_model_part = KratosModelPart("FluidPart")
+fluid_model_part = ModelPart("FluidPart")
 ```
 
 You can print the fluid_model_part:
