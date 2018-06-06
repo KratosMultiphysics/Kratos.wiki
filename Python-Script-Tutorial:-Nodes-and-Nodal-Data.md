@@ -1,4 +1,4 @@
-In this tutorial the access to the nodes stored in a ModelPart and their nodal data will be described. More information about nodes and nodal data can be found here.
+In this tutorial the access to the nodes stored in a `ModelPart` and their nodal data will be described. More information about nodes and nodal data can be found here.
 
 # Starting
 First of all we need to create a python file with following code to import the *Kratos*, create a `ModelPart` and read it from input as described in the here :
@@ -92,7 +92,7 @@ for node in fluid_model_part.Nodes:
 ```
 
 To set the historical value for a variable in a node we can use the `SetSolutionStepValue`. To make an example 
-let's assume that we want to set the variable `TEMPERATURE` to the value of 100.0 on the nodes in our model_part. This is obtained immediately by typing
+let's assume that we want to set the variable `TEMPERATURE` to the value of 100.0 on the nodes in our `ModelPart`. This is obtained immediately by typing
 
 ```Python
 for node in fluid_model_part.Nodes:
