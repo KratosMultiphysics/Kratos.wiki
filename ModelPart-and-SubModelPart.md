@@ -1,6 +1,6 @@
-In the previous part of the tutorial, we already saw how the `ModelPart` is the object containing Element, Conditions, Nodes and Properties.
+In the previous part of the tutorial, we already saw how the `ModelPart` is the object containing Element, `Conditions`, `Nodes` and `Properties`.
 
-A fundamental feature is that it can also hierarchically contain **"SubModelParts"** intended as other ModelParts which belong to the same parent. This relation can be repeated recursively, so that each "root" ModelPart can actually own a tree of SubModelParts.
+A fundamental feature is that it can also hierarchically contain **"SubModelParts"** intended as other `ModelParts` which belong to the same parent. This relation can be repeated recursively, so that each "root" `ModelPart` can actually own a tree of SubModelParts.
 
 A quite extensive testing can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/tests/test_model_part.py)
 
@@ -19,7 +19,7 @@ However let's try to make an example to explain this better.
 
 the output is:
 
-~~~~py        
+~~~~bash      
     -Main- model part
         Buffer Size : 1
         Number of tables : 0
@@ -43,7 +43,7 @@ the output is:
                 Number of Conditions : 0
 ~~~~
 
-we could now verify if a given submodelpart exists, or how many SubModelParts exist as
+We could now verify if a given submodelpart exists, or how many SubModelParts exist as
 
 ~~~~py        
         model_part.HasSubModelPart("Inlets") #returns True
@@ -51,7 +51,7 @@ we could now verify if a given submodelpart exists, or how many SubModelParts ex
         model_part.GetSubModelPart("Inlets").Name #returns the name --> Inlets
 ~~~~        
 
-let's now create some other SubModelParts
+Let's now create some other SubModelParts
 
 ~~~~py
         #on the first level
@@ -69,7 +69,7 @@ let's now create some other SubModelParts
 
 to give
 
-~~~~py
+~~~~bash
     -Main- model part
         Buffer Size : 1
         Number of tables : 0
@@ -129,34 +129,37 @@ to give
                     Number of Conditions : 0
 ~~~~
 
-each modelpart is only directly aware of its first level siblings. that is
+Each `ModelPart` is only directly aware of its first level siblings. that is
 
 ~~~~py
         model_part.HasSubModelPart("Inlet1") #--> returns False
 ~~~~
 
-however
+However
 
 ~~~~py
         model_part.GetSubModelPart("Inlets").HasSubModelPart("Inlet1") #--> returns True
 ~~~~
 
-eventually we can loop on all the SubModelParts of a given submodelpart by doing
+Eventually we can loop on all the SubModelParts of a given submodelpart by doing
 
 ~~~~py
         for part in model_part.SubModelParts:
             print(part.Name)
 ~~~~
 
-which would output
+Which would output
 
+~~~bash
         Outlet
         Inlets
         Temp
+~~~
 
 ## Data Ownership
 The parent-son relation is such that **anything that belongs to a given SubModelPart also belongs to the parent ModelPart**. 
-This implies that the ultimate "owner" of any Node, Element, etc, will be the "root" ModelPart. The consistency of the tree is ensured by the ModelPart API, which provides the tools needed for creating or removing anything any of the contained objects.
+
+This implies that the ultimate "owner" of any `Node`, `Element`, etc, will be the "root" `ModelPart`. The consistency of the tree is ensured by the `ModelPart` **API**, which provides the tools needed for creating or removing anything any of the contained objects.
 
 As usually let's try to explain this by examples. We can create a node by doing
 
@@ -164,60 +167,62 @@ As usually let's try to explain this by examples. We can create a node by doing
      model_part.CreateNewNode(1, 1.00,0.00,0.00)
 ~~~~
 
-if we Try to create a new node with the same Id and different coordinates we would get an error
+If we Try to create a new node with the same Id and different coordinates we would get an error
 
 ~~~~py
     #model_part.CreateNewNode(1, 0.00,0.00,0.00)  #here an error is thrown
 ~~~~
 
-however if we try to create a node with the same coordinates twice nothing is actually done (and no error is thrown)
+However if we try to create a node with the same coordinates twice nothing is actually done (and no error is thrown)
 
 ~~~~py
     model_part.CreateNewNode(1, 1.00,0.00,0.00) 
     print(model_part.NumberOfNodes()) #this still returns 1!!
 ~~~~
 
-#we can now access the node as needed, for example
+# We can now access the node as needed, for example
 
 ~~~~py
     model_part.GetNode(1).Id #gives 1
     model_part.GetNode(1,0).X #gives 1.0
 ~~~~
 
-nodes can be created in every order
+`Nodes` can be created in every order
 
 ~~~~py
     model_part.CreateNewNode(2000, 2.00,0.00,0.00)
     model_part.CreateNewNode(2, 2.00,0.00,0.00)
 ~~~~
 
-we could then loop over all the nodes
+We could then loop over all the nodes
 
+~~~py
     for node in model_part.Nodes:
          print(node.Id, node.X, node.Y, node.Z)
+~~~
 
-or eventually remove nodes one by one by doing
+Or eventually remove nodes one by one by doing
 
 ~~~~py
     model_part.RemoveNode(2000)
 ~~~~
 
 Let's now see what happens if we add a node to a submodelpart.
-here the node will be both in root modelpart and in Inlets, but for example not in "Temp" or "Outlet"
+here the node will be both in root `ModelPart` and in Inlets, but for example not in "Temp" or "Outlet"
 
 ~~~~py
     inlets_model_part = model_part.GetSubModelPart("Inlets")
     inlets_model_part.CreateNewNode(3, 3.00,0.00,0.00)
 ~~~~
 
-if we add to a sub-sub modelpart, it will belong to the root and the parent, but for example not to Inlet1
+If we add to a sub-sub modelpart, it will belong to the root and the parent, but for example not to Inlet1
 
 ~~~~py
     inlet2_model_part = inlets_model_part.GetSubModelPart("Inlet2")
     inlet2_model_part.CreateNewNode(4, 4.00,0.00,0.00)
 ~~~~
 
-multiple nodes can be removed at once (and from all levels) by flagging them 
+Multiple nodes can be removed at once (and from all levels) by flagging them 
 
 ~~~~py
     for node in model_part.Nodes:
@@ -229,7 +234,7 @@ multiple nodes can be removed at once (and from all levels) by flagging them
 One could call simply the function `RemoveNodes` and remove them from the current level down.
 
 # Creating Elements and Conditions
-Elements and conditions can be created from the python interface by providing their connectivity as well as the properties to be employed in the creation. The string to be provided is the name by which the element is registered in kratos
+`Elements` and `Conditions` can be created from the python interface by providing their connectivity as well as the `Properties` to be employed in the creation. The string to be provided is the name by which the element is registered in **Kratos*.
 
 ~~~~py
         model_part.AddProperties(Properties(1))
@@ -242,13 +247,11 @@ an error is thrown if i try to create an element with the same Id
         #model_part.CreateNewElement("Element2D3N", 1, [1,2,3], model_part.GetProperties()[1])
 ~~~~
 
-An identical interface is provided for Conditions, as well as functions equivalent to the nodes for Removing from one level or from all the levels
+An identical interface is provided for Conditions, as well as functions equivalent to the nodes for removing from one level or from all the levels
 
-# multiple "root" ModelParts.
-A new "ModelPart" created by calling the model part constructor does not have any parent, and is thus the "root" for a tree of submodelparts.
+# Multiple "root" `ModelParts`.
+A new `ModelPart` created by calling the model part constructor does not have any parent, and is thus the "root" for a tree of submodelparts.
 
-
-
-modelparts with different roots are completely uncoupled one to the other, HOWEVER they may share Nodes, Elements, Conditions, ProcessInfo etc with other modelparts.
+`Modelparts` with different roots are completely uncoupled one to the other, HOWEVER they may share `Nodes`, `Elements`, `Conditions`, `ProcessInfo` etc with other modelparts.
 
 **In the future** root modelparts will be contained in a `Model` which will own them and will take care of their memory managment.
