@@ -111,10 +111,21 @@ def AddVariables(self):
 
 ## Add DoFs
 
+In this case we add to the nodes the degrees of freedom corresponding to the problems we want to solve, in our case only the `TEMPERATURE`.
+
 ~~~py
 def AddDofs(self):
         KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.TEMPERATURE, KratosMultiphysics.REACTION_FLUX, self.main_model_part)
         KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "DOF's ADDED")
+~~~
+
+We the `VariableUtils` class, which allows us to do this operation in parallel, in case we want to use the methods available directly on the `Node` class we can do:
+
+~~~py
+def AddDofs(self):
+        for node in self.main_model_part.Nodes:
+            node.AddDof(KratosMultiphysics.TEMPERATURE, KratosMultiphysics.REACTION_FLUX)  
+        KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionBaseSolver]:: ", "DOF's ADDED")  
 ~~~
 
 ## Read external file (`*.mdpa` file)
