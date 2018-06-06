@@ -2,7 +2,7 @@ The following tutorial will explain how to **implement a `Solver` from scratch**
 
 # Imports 
 
-The solver as any element of *Kratos* requires to import the corresponding libraries and applications. Like out objective on mind is to create a thermal problem, we will import the base `KratosMultiphysics` library as well as the `ConvectionDiffusionApplication`. For importing files from the filesystem we will import `os` python library, which will be helpful.
+The solver as any element of *Kratos* requires to import the corresponding libraries and applications. Like out objective on mind is to create a thermal problem, we will import the base `KratosMultiphysics` library as well as the `ConvectionDiffusionApplication`. For importing files from the filesystem we will import `os` *python* library, which will be helpful.
 
 ~~~py
 from __future__ import print_function, absolute_import, division  # makes KratosMultiphysics backward compatible with python 2.6 and 2.7
@@ -194,7 +194,7 @@ def _assign_nodally_properties(self):
                     raise ValueError("Type of value is not available")
 ~~~
 
-We define the `Parameters` necessaries for the replace the `Element`/`Condition`, which depend on the configuration parameters, and the geometry of the problem (2D/3D, triangle, quadrilaterals, etc...).
+We define the `Parameters` necessaries for the replace the `Element`/`Condition`, which depend on the configuration parameters, and the geometry of the problem (2D/3D, triangle, quadrilaterals, etc...). We will use the class `ReplaceElementsAndConditionsProcess` to replace these elements and conditions.
 
 ~~~py
 def _get_element_condition_replace_settings(self):
