@@ -13,7 +13,7 @@ from KratosMultiphysics import *
 In this subsection we will try to parse the `ProjectParameters.json` file to construct the *Kratos* Parameters object. The `ProjectParameters.json` file reads as follows
 
 
-```
+```json
 {
     "problem_data"                     : {
         "problem_name"    : "parameters_tutorial",
