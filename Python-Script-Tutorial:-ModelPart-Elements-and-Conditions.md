@@ -1,8 +1,8 @@
-Python Script Tutorial: ModelPart Elements and Conditions
-The elements and conditions are the main extension points of the Kratos. In input script accessing them improves the flexibility in dealing with complex problems.
+# Python Script Tutorial: `ModelPart`, `Elements` and `Conditions`
+The elements and conditions are the main extension points of the *Kratos*. In input script accessing them improves the flexibility in dealing with complex problems.
 
 # Starting
-First of all we need to create a python file with following code to import the Kratos, create a ModelPart and read it from input as described in the here :
+First of all we need to create a python file with following code to import the *Kratos*, create a `ModelPart` and read it from input as described in the here :
 
 ```Python
 from KratosMultiphysics import *
