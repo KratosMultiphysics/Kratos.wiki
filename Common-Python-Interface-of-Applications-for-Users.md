@@ -103,7 +103,7 @@ In this case we have to override the `_GetOrderOfProcessesInitialization` functi
 
 # PythonSolver
 ## PythonSolver: Overview
-The baseclass of the `PythonSolver` is located in the KratosCore ([here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/python_solvere.py)). It provides a set of functionalities that are needed for solving a physical problem. Applications should derive from this object to implement the application-specific tasks.
+The baseclass of the `PythonSolver` is located in the KratosCore ([here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python_scripts/python_solver.py)). It provides a set of functionalities that are needed for solving a physical problem. Applications should derive from this object to implement the application-specific tasks.
 
 If physics are being coupled (e.g. for Fluid-Structure Interaction) then this should be implemented on solver-level. The coupled solver used the solvers of the involved physics and does also other tasks such as coupling logic or data exchange. E.g. an FSISolver would have a fluid and a structural solver.
 
