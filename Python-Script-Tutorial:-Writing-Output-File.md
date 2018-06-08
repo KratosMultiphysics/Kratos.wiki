@@ -29,7 +29,7 @@ from gid_output_process import GiDOutputProcess
 The GiD output class can be instantiated by passing the `ModelPart` you intend to print, the name of the file, and the configuration `Parameters` to it. The example `*.json` file for this tutorial already contains the required block, so we just need to retrieve it:
 
 ```Pyhon
-git_output = GiDOutputProcess(
+gid_output = GiDOutputProcess(
     fluid_model_part,
     'FluidModelPart',
     ProjectParameters["output_configuration"]
@@ -85,7 +85,7 @@ The configuration also gives us the option to select which results will be print
 The usage of the *GiD* output class follows the structure of `Kratos` processes, with one exception. The following methods should be called before starting the solution loop:
 ```Python
 gid_output.ExecuteInitialize()
-gid_output.ExcecuteBeforeSolutionLoop()
+gid_output.ExecuteBeforeSolutionLoop()
 ```
 
 During the solution loop, one should call, at each time step:
