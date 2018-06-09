@@ -8,8 +8,8 @@ So it just accesses to the public information available via the command `help` o
 
 # List of classes and variables
 
-* [Variables]()
-* [Flags]()
+* [Variables](pydoc/Variables)
+* [Flags](pydoc/Flags)
 * [Strategies]()
 * [Utilities]()
 * [Processes]()
