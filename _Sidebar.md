@@ -16,6 +16,7 @@
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
 * [Python Tutorials](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Tutorials)
 * [Kratos For Dummies (I)][kratosdummies]
+* [List of classes and variables accessible via python](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-classes-accesible-via-python)
 
 ## Developers
 * [Style Guide](Style-Guide)
