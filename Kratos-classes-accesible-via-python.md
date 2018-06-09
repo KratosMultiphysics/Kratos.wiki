@@ -14,4 +14,6 @@ So it just accesses to the public information available via the command `help` o
 * [Utilities]()
 * [Processes]()
 * [Containers]()
+* [Linear solvers]()
+* [Others]()
 
