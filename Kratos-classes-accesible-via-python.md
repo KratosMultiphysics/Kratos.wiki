@@ -10,6 +10,7 @@ So it just accesses to the public information available via the command `help` o
 
 * [Variables](https://github.com/KratosMultiphysics/Kratos/wiki/Variables)
 * [Flags](https://github.com/KratosMultiphysics/Kratos/wiki/Flags)
+* [Geometries]()
 * [Strategies]()
 * [Utilities]()
 * [Processes]()
