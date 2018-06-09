@@ -46,6 +46,11 @@ processes_string = "# List of processes accesible via python\n"
 file_containers = open("Containers" + ".md","w")
 containers_string = "# List of containers accesible via python\n"
 
+kernel_containers_string = "\n## Kernel containers: \n"
+mesh_containers_string = "\n## Mesh containers: \n"
+algebra_containers_string = "\n## Algebra containers containers: \n"
+other_containers_string = "\n## Others containers: \n"
+
 file_io = open("IO" + ".md","w")
 io_string = "# List of IO classes accesible via python\n"
 
@@ -153,8 +158,14 @@ for name in dir(package):
                 io_string += "* [**" + name + "**](" + name_class + ")\n"
             elif ("Utility" in name or "Utilities" in name or "Utils" in name):
                 utilities_string += "* [**" + name + "**](" + name_class + ")\n"
-            elif (name == "Model" or name == "ModelPart" or name == "Point" or name == "Dof" or name == "Condition" or name == "Element" or name == "Properties" or name == "Node" or name == "Buffer" or name == "Vector" or name == "Matrix"  or name == "Parameters"  or name == "Mesh" or name == "PiecewiseLinearTable" or name == "ConstitutiveLaw" or name == "ProcessInfo" or name == "Tester" or name == "Kernel" or name == "VariableData" or name == "Communicator" or name == "Logger" or name == "Flags"):
-                containers_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif (name == "Tester" or name == "Kernel" or name == "Communicator" or name == "Flags" or name == "VariableData"):
+                kernel_containers_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif (name == "Vector" or name == "Matrix"):
+                algebra_containers_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif (name == "Model" or name == "ModelPart" or name == "Point" or name == "Dof" or name == "Condition" or name == "Element" or name == "Properties" or name == "Node" or name == "Buffer" or name == "Mesh" or name == "ProcessInfo"):
+                mesh_containers_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif (name == "PiecewiseLinearTable" or name == "ConstitutiveLaw"  or name == "Parameters" or name == "Logger"):
+                other_containers_string += "* [**" + name + "**](" + name_class + ")\n"
             else:
                 others_string += "* [**" + name + "**](" + name_class + ")\n"
         else:
@@ -186,6 +197,7 @@ file_utilities.close()
 file_processes.write(processes_string)
 file_processes.close()
 
+containers_string += kernel_containers_string + mesh_containers_string + algebra_containers_string + other_containers_string
 file_containers.write(containers_string)
 file_containers.close()
 

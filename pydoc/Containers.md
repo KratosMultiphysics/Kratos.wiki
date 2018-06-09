@@ -1,23 +1,31 @@
 # List of containers accesible via python
-* [**Buffer**](KratosMultiphysics.Buffer)
+
+## Kernel containers: 
 * [**Communicator**](KratosMultiphysics.Communicator)
-* [**Condition**](KratosMultiphysics.Condition)
-* [**ConstitutiveLaw**](KratosMultiphysics.ConstitutiveLaw)
-* [**Dof**](KratosMultiphysics.Dof)
-* [**Element**](KratosMultiphysics.Element)
 * [**Flags**](KratosMultiphysics.Flags)
 * [**Kernel**](KratosMultiphysics.Kernel)
-* [**Logger**](KratosMultiphysics.Logger)
-* [**Matrix**](KratosMultiphysics.Matrix)
+* [**Tester**](KratosMultiphysics.Tester)
+* [**VariableData**](KratosMultiphysics.VariableData)
+
+## Mesh containers: 
+* [**Buffer**](KratosMultiphysics.Buffer)
+* [**Condition**](KratosMultiphysics.Condition)
+* [**Dof**](KratosMultiphysics.Dof)
+* [**Element**](KratosMultiphysics.Element)
 * [**Mesh**](KratosMultiphysics.Mesh)
 * [**Model**](KratosMultiphysics.Model)
 * [**ModelPart**](KratosMultiphysics.ModelPart)
 * [**Node**](KratosMultiphysics.Node)
-* [**Parameters**](KratosMultiphysics.Parameters)
-* [**PiecewiseLinearTable**](KratosMultiphysics.PiecewiseLinearTable)
 * [**Point**](KratosMultiphysics.Point)
 * [**ProcessInfo**](KratosMultiphysics.ProcessInfo)
 * [**Properties**](KratosMultiphysics.Properties)
-* [**Tester**](KratosMultiphysics.Tester)
-* [**VariableData**](KratosMultiphysics.VariableData)
+
+## Algebra containers containers: 
+* [**Matrix**](KratosMultiphysics.Matrix)
 * [**Vector**](KratosMultiphysics.Vector)
+
+## Others containers: 
+* [**ConstitutiveLaw**](KratosMultiphysics.ConstitutiveLaw)
+* [**Logger**](KratosMultiphysics.Logger)
+* [**Parameters**](KratosMultiphysics.Parameters)
+* [**PiecewiseLinearTable**](KratosMultiphysics.PiecewiseLinearTable)
