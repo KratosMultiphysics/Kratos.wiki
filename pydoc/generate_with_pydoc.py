@@ -22,7 +22,12 @@ file_geometries = open("Geometry" + ".md","w")
 geometries_string = "# List of geometries accesible via python\n"
 
 file_linear_solvers = open("LinearSolvers" + ".md","w")
-linear_solvers_string = "# List of linear_solvers accesible via python\n"
+linear_solvers_string = "# List of linear solvers accesible via python\n"
+
+direct_solvers_string = "\n## Direct solvers: \n"
+iterative_solvers_string = "\n## Iterative solvers: \n"
+complex_solvers_string = "\n## Complex solvers: \n"
+preconditioner_string = "\n## Preconditioners: \n"
 
 file_strategies = open("Strategies" + ".md","w")
 strategies_string = "# List of strategies accesible via python\n"
@@ -126,7 +131,15 @@ for name in dir(package):
                 processes_string += "* [**" + name + "**](" + name_class + ")\n"
             elif ("Methods inherited from [Geometry]" in md_text or name == "Geometry"):
                 geometries_string += "* [**" + name + "**](" + name_class + ")\n"
-            elif ("Methods inherited from [LinearSolver]" in md_text or name == "LinearSolver" or "Methods inherited from [ComplexLinearSolver]" in md_text or name == "ComplexLinearSolver" or "Methods inherited from [Preconditioner]" in md_text or name == "Preconditioner"):
+            elif ("Methods inherited from [DirectSolver]" in md_text or name == "DirectSolver"):
+                direct_solvers_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif ("Methods inherited from [IterativeSolver]" in md_text or name == "IterativeSolver"):
+                iterative_solvers_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif ("Methods inherited from [Preconditioner]" in md_text or name == "Preconditioner"):
+                preconditioner_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif ("Methods inherited from [ComplexLinearSolver]" in md_text or name == "ComplexLinearSolver" ):
+                complex_solvers_string += "* [**" + name + "**](" + name_class + ")\n"
+            elif ("Methods inherited from [LinearSolver]" in md_text or name == "LinearSolver"):
                 linear_solvers_string += "* [**" + name + "**](" + name_class + ")\n"
             elif ("Methods inherited from [SolvingStrategy]" in md_text or "Methods inherited from [ResidualBasedNewtonRaphsonStrategy]" in md_text or name == "SolvingStrategy"):
                 solving_strategies_string += "* [**" + name + "**](" + name_class + ")\n"
@@ -159,6 +172,7 @@ file_flags.close()
 file_geometries.write(geometries_string)
 file_geometries.close()
 
+linear_solvers_string += direct_solvers_string + iterative_solvers_string + complex_solvers_string + preconditioner_string
 file_linear_solvers.write(linear_solvers_string)
 file_linear_solvers.close()
 
