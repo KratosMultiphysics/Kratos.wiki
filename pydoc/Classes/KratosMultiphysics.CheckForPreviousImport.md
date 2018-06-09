@@ -1,0 +1,2 @@
+**KratosMultiphysics.CheckForPreviousImport** = CheckForPreviousImport()
+

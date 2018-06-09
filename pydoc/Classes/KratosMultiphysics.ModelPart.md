@@ -1,0 +1,817 @@
+**KratosMultiphysics.ModelPart** = class ModelPart([DataValueContainer](KratosMultiphysics.DataValueContainer), [Flags](KratosMultiphysics.Flags))
+
+Method resolution order:
+
+    [ModelPart](KratosMultiphysics.ModelPart)
+    [DataValueContainer](KratosMultiphysics.DataValueContainer)
+    [Flags](KratosMultiphysics.Flags)
+    pybind11_builtins.pybind11_object
+    [builtins.object](builtins.html#object)
+
+* * *
+
+Methods defined here:
+
+**AddCondition**(...)
+    AddCondition(*args, **kwargs)  
+Overloaded function.
+
+1. AddCondition(self: Kratos.ModelPart, arg0: Kratos::Condition) -> None
+
+2. AddCondition(self: Kratos.ModelPart, arg0: Kratos::Condition, arg1: int) ->
+None
+
+3. AddCondition(self: Kratos.ModelPart, arg0: Kratos::Condition, arg1: int) ->
+None
+
+**AddConditions**(...)
+    AddConditions(self: Kratos.ModelPart, arg0: List[int]) -> None
+
+**AddElement**(...)
+    AddElement(self: Kratos.ModelPart, arg0: Kratos::Element, arg1: int) -> None
+
+**AddElements**(...)
+    AddElements(self: Kratos.ModelPart, arg0: List[int]) -> None
+
+**AddNodalSolutionStepVariable**(...)
+    AddNodalSolutionStepVariable(*args, **kwargs)  
+Overloaded function.
+
+1. AddNodalSolutionStepVariable(self: Kratos.ModelPart, arg0:
+Kratos.BoolVariable) -> None
+
+2. AddNodalSolutionStepVariable(self: Kratos.ModelPart, arg0:
+Kratos.IntegerVariable) -> None
+
+3. AddNodalSolutionStepVariable(self: Kratos.ModelPart, arg0:
+Kratos.DoubleVariable) -> None
+
+4. AddNodalSolutionStepVariable(self: Kratos.ModelPart, arg0:
+Kratos.Array1DVariable3) -> None
+
+5. AddNodalSolutionStepVariable(self: Kratos.ModelPart, arg0:
+Kratos.VectorVariable) -> None
+
+6. AddNodalSolutionStepVariable(self: Kratos.ModelPart, arg0:
+Kratos.MatrixVariable) -> None
+
+7. AddNodalSolutionStepVariable(self: Kratos.ModelPart, arg0:
+Kratos.DoubleQuaternionVariable) -> None
+
+**AddNode**(...)
+    AddNode(self: Kratos.ModelPart, arg0: Kratos::Node<3ul, Kratos::Dof<double> >, arg1: int) -> None
+
+**AddNodes**(...)
+    AddNodes(self: Kratos.ModelPart, arg0: List[int]) -> None
+
+**AddProperties**(...)
+    AddProperties(*args, **kwargs)  
+Overloaded function.
+
+1. AddProperties(self: Kratos.ModelPart, arg0: Kratos::Properties) -> None
+
+2. AddProperties(self: Kratos.ModelPart, arg0: Kratos::Properties, arg1: int)
+-> None
+
+**AddTable**(...)
+    AddTable(self: Kratos.ModelPart, arg0: int, arg1: Kratos::Table<double, double, 1ul>) -> None
+
+**Check**(...)
+    Check(self: Kratos.ModelPart, arg0: Kratos::ProcessInfo) -> int
+
+**CloneSolutionStep**(...)
+    CloneSolutionStep(self: Kratos.ModelPart) -> int
+
+**CloneTimeStep**(...)
+    CloneTimeStep(*args, **kwargs)  
+Overloaded function.
+
+1. CloneTimeStep(self: Kratos.ModelPart) -> int
+
+2. CloneTimeStep(self: Kratos.ModelPart, arg0: float) -> int
+
+**ConditionsArray**(...)
+    ConditionsArray(self: Kratos.ModelPart, arg0: int) -> List[Kratos::Condition]
+
+**CreateNewCondition**(...)
+    CreateNewCondition(self: Kratos.ModelPart, arg0: str, arg1: int, arg2: List[int], arg3: Kratos::Properties) -> Kratos::Condition
+
+**CreateNewElement**(...)
+    CreateNewElement(self: Kratos.ModelPart, arg0: str, arg1: int, arg2: List[int], arg3: Kratos::Properties) -> Kratos::Element
+
+**CreateNewNode**(...)
+    CreateNewNode(self: Kratos.ModelPart, arg0: int, arg1: float, arg2: float, arg3: float) -> Kratos::Node<3ul, Kratos::Dof<double> >
+
+**CreateSolutionStep**(...)
+    CreateSolutionStep(self: Kratos.ModelPart) -> int
+
+**CreateSubModelPart**(...)
+    CreateSubModelPart(self: Kratos.ModelPart, arg0: str) -> Kratos.ModelPart
+
+**CreateTimeStep**(...)
+    CreateTimeStep(self: Kratos.ModelPart, arg0: float) -> int
+
+**ElementsArray**(...)
+    ElementsArray(self: Kratos.ModelPart, arg0: int) -> List[Kratos::Element]
+
+**GetBufferSize**(...)
+    GetBufferSize(self: Kratos.ModelPart) -> int
+
+**GetCommunicator**(...)
+    GetCommunicator(self: Kratos.ModelPart) -> Kratos.Communicator
+
+**GetCondition**(...)
+    GetCondition(*args, **kwargs)  
+Overloaded function.
+
+1. GetCondition(self: Kratos.ModelPart, arg0: int) -> Kratos::Condition
+
+2. GetCondition(self: Kratos.ModelPart, arg0: int, arg1: int) ->
+Kratos::Condition
+
+**GetConditions**(...)
+    GetConditions(*args, **kwargs)  
+Overloaded function.
+
+1. GetConditions(self: Kratos.ModelPart) ->
+Kratos::PointerVectorSet<Kratos::Condition, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Condition>,
+std::vector<std::shared_ptr<Kratos::Condition>,
+std::allocator<std::shared_ptr<Kratos::Condition> > > >
+
+2. GetConditions(self: Kratos.ModelPart, arg0: int) ->
+Kratos::PointerVectorSet<Kratos::Condition, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Condition>,
+std::vector<std::shared_ptr<Kratos::Condition>,
+std::allocator<std::shared_ptr<Kratos::Condition> > > >
+
+**GetElement**(...)
+    GetElement(*args, **kwargs)  
+Overloaded function.
+
+1. GetElement(self: Kratos.ModelPart, arg0: int) -> Kratos::Element
+
+2. GetElement(self: Kratos.ModelPart, arg0: int, arg1: int) -> Kratos::Element
+
+**GetElements**(...)
+    GetElements(*args, **kwargs)  
+Overloaded function.
+
+1. GetElements(self: Kratos.ModelPart) ->
+Kratos::PointerVectorSet<Kratos::Element, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Element>,
+std::vector<std::shared_ptr<Kratos::Element>,
+std::allocator<std::shared_ptr<Kratos::Element> > > >
+
+2. GetElements(self: Kratos.ModelPart, arg0: int) ->
+Kratos::PointerVectorSet<Kratos::Element, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Element>,
+std::vector<std::shared_ptr<Kratos::Element>,
+std::allocator<std::shared_ptr<Kratos::Element> > > >
+
+**GetMesh**(...)
+    GetMesh(*args, **kwargs)  
+Overloaded function.
+
+1. GetMesh(self: Kratos.ModelPart) -> Kratos::Mesh<Kratos::Node<3ul,
+Kratos::Dof<double> >, Kratos::Properties, Kratos::Element, Kratos::Condition>
+
+2. GetMesh(self: Kratos.ModelPart, arg0: int) ->
+Kratos::Mesh<Kratos::Node<3ul, Kratos::Dof<double> >, Kratos::Properties,
+Kratos::Element, Kratos::Condition>
+
+**GetNodalSolutionStepDataSize**(...)
+    GetNodalSolutionStepDataSize(self: Kratos.ModelPart) -> int
+
+**GetNodalSolutionStepTotalDataSize**(...)
+    GetNodalSolutionStepTotalDataSize(self: Kratos.ModelPart) -> int
+
+**GetNode**(...)
+    GetNode(*args, **kwargs)  
+Overloaded function.
+
+1. GetNode(self: Kratos.ModelPart, arg0: int) -> Kratos::Node<3ul,
+Kratos::Dof<double> >
+
+2. GetNode(self: Kratos.ModelPart, arg0: int, arg1: int) -> Kratos::Node<3ul,
+Kratos::Dof<double> >
+
+**GetNodes**(...)
+    GetNodes(*args, **kwargs)  
+Overloaded function.
+
+1. GetNodes(self: Kratos.ModelPart) ->
+Kratos::PointerVectorSet<Kratos::Node<3ul, Kratos::Dof<double> >,
+Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::vector<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::allocator<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > > > > >
+
+2. GetNodes(self: Kratos.ModelPart, arg0: int) ->
+Kratos::PointerVectorSet<Kratos::Node<3ul, Kratos::Dof<double> >,
+Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::vector<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::allocator<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > > > > >
+
+**GetProperties**(...)
+    GetProperties(*args, **kwargs)  
+Overloaded function.
+
+1. GetProperties(self: Kratos.ModelPart, arg0: int, arg1: int) ->
+Kratos::Properties
+
+2. GetProperties(self: Kratos.ModelPart) ->
+Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Properties>,
+std::vector<std::shared_ptr<Kratos::Properties>,
+std::allocator<std::shared_ptr<Kratos::Properties> > > >
+
+3. GetProperties(self: Kratos.ModelPart, arg0: int) ->
+Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Properties>,
+std::vector<std::shared_ptr<Kratos::Properties>,
+std::allocator<std::shared_ptr<Kratos::Properties> > > >
+
+**GetRootModelPart**(...)
+    GetRootModelPart(self: Kratos.ModelPart) -> Kratos.ModelPart
+
+**GetSubModelPart**(...)
+    GetSubModelPart(self: Kratos.ModelPart, arg0: str) -> Kratos.ModelPart
+
+**GetTable**(...)
+    GetTable(self: Kratos.ModelPart, arg0: int) -> Kratos::Table<double, double, 1ul>
+
+**HasSubModelPart**(...)
+    HasSubModelPart(self: Kratos.ModelPart, arg0: str) -> bool
+
+**IsSubModelPart**(...)
+    IsSubModelPart(self: Kratos.ModelPart) -> bool
+
+**NodesArray**(...)
+    NodesArray(self: Kratos.ModelPart, arg0: int) -> List[Kratos::Node<3ul, Kratos::Dof<double> >]
+
+**NumberOfConditions**(...)
+    NumberOfConditions(*args, **kwargs)  
+Overloaded function.
+
+1. NumberOfConditions(self: Kratos.ModelPart) -> int
+
+2. NumberOfConditions(self: Kratos.ModelPart, arg0: int) -> int
+
+**NumberOfElements**(...)
+    NumberOfElements(*args, **kwargs)  
+Overloaded function.
+
+1. NumberOfElements(self: Kratos.ModelPart) -> int
+
+2. NumberOfElements(self: Kratos.ModelPart, arg0: int) -> int
+
+**NumberOfMeshes**(...)
+    NumberOfMeshes(self: Kratos.ModelPart) -> int
+
+**NumberOfNodes**(...)
+    NumberOfNodes(*args, **kwargs)  
+Overloaded function.
+
+1. NumberOfNodes(self: Kratos.ModelPart, arg0: int) -> int
+
+2. NumberOfNodes(self: Kratos.ModelPart) -> int
+
+**NumberOfProperties**(...)
+    NumberOfProperties(*args, **kwargs)  
+Overloaded function.
+
+1. NumberOfProperties(self: Kratos.ModelPart, arg0: int) -> int
+
+2. NumberOfProperties(self: Kratos.ModelPart) -> int
+
+**NumberOfSubModelParts**(...)
+    NumberOfSubModelParts(self: Kratos.ModelPart) -> int
+
+**NumberOfTables**(...)
+    NumberOfTables(self: Kratos.ModelPart) -> int
+
+**OverwriteSolutionStepData**(...)
+    OverwriteSolutionStepData(self: Kratos.ModelPart, arg0: int, arg1: int) -> None
+
+**PropertiesArray**(...)
+    PropertiesArray(self: Kratos.ModelPart, arg0: int) -> List[Kratos::Properties]
+
+**ReduceTimeStep**(...)
+    ReduceTimeStep(self: Kratos.ModelPart, arg0: Kratos.ModelPart, arg1: float) -> None
+
+**RemoveCondition**(...)
+    RemoveCondition(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveCondition(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemoveCondition(self: Kratos.ModelPart, arg0: int, arg1: int) -> None
+
+3. RemoveCondition(self: Kratos.ModelPart, arg0: Kratos::Condition) -> None
+
+4. RemoveCondition(self: Kratos.ModelPart, arg0: Kratos::Condition, arg1: int)
+-> None
+
+**RemoveConditionFromAllLevels**(...)
+    RemoveConditionFromAllLevels(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveConditionFromAllLevels(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemoveConditionFromAllLevels(self: Kratos.ModelPart, arg0: int, arg1: int)
+-> None
+
+3. RemoveConditionFromAllLevels(self: Kratos.ModelPart, arg0:
+Kratos::Condition) -> None
+
+4. RemoveConditionFromAllLevels(self: Kratos.ModelPart, arg0:
+Kratos::Condition, arg1: int) -> None
+
+**RemoveElement**(...)
+    RemoveElement(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveElement(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemoveElement(self: Kratos.ModelPart, arg0: int, arg1: int) -> None
+
+3. RemoveElement(self: Kratos.ModelPart, arg0: Kratos::Element) -> None
+
+4. RemoveElement(self: Kratos.ModelPart, arg0: Kratos::Element, arg1: int) ->
+None
+
+**RemoveElementFromAllLevels**(...)
+    RemoveElementFromAllLevels(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveElementFromAllLevels(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemoveElementFromAllLevels(self: Kratos.ModelPart, arg0: int, arg1: int) ->
+None
+
+3. RemoveElementFromAllLevels(self: Kratos.ModelPart, arg0: Kratos::Element)
+-> None
+
+4. RemoveElementFromAllLevels(self: Kratos.ModelPart, arg0: Kratos::Element,
+arg1: int) -> None
+
+**RemoveElements**(...)
+    RemoveElements(self: Kratos.ModelPart, arg0: Kratos.Flags) -> None
+
+**RemoveElementsFromAllLevels**(...)
+    RemoveElementsFromAllLevels(self: Kratos.ModelPart, arg0: Kratos.Flags) -> None
+
+**RemoveNode**(...)
+    RemoveNode(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveNode(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemoveNode(self: Kratos.ModelPart, arg0: int, arg1: int) -> None
+
+3. RemoveNode(self: Kratos.ModelPart, arg0: Kratos::Node<3ul,
+Kratos::Dof<double> >) -> None
+
+4. RemoveNode(self: Kratos.ModelPart, arg0: Kratos::Node<3ul,
+Kratos::Dof<double> >, arg1: int) -> None
+
+**RemoveNodeFromAllLevels**(...)
+    RemoveNodeFromAllLevels(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveNodeFromAllLevels(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemoveNodeFromAllLevels(self: Kratos.ModelPart, arg0: int, arg1: int) ->
+None
+
+3. RemoveNodeFromAllLevels(self: Kratos.ModelPart, arg0: Kratos::Node<3ul,
+Kratos::Dof<double> >) -> None
+
+4. RemoveNodeFromAllLevels(self: Kratos.ModelPart, arg0: Kratos::Node<3ul,
+Kratos::Dof<double> >, arg1: int) -> None
+
+**RemoveNodesFromAllLevels**(...)
+    RemoveNodesFromAllLevels(self: Kratos.ModelPart, arg0: Kratos.Flags) -> None
+
+**RemoveProperties**(...)
+    RemoveProperties(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveProperties(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemoveProperties(self: Kratos.ModelPart, arg0: int, arg1: int) -> None
+
+3. RemoveProperties(self: Kratos.ModelPart, arg0: Kratos::Properties) -> None
+
+4. RemoveProperties(self: Kratos.ModelPart, arg0: Kratos::Properties, arg1:
+int) -> None
+
+**RemovePropertiesFromAllLevels**(...)
+    RemovePropertiesFromAllLevels(*args, **kwargs)  
+Overloaded function.
+
+1. RemovePropertiesFromAllLevels(self: Kratos.ModelPart, arg0: int) -> None
+
+2. RemovePropertiesFromAllLevels(self: Kratos.ModelPart, arg0: int, arg1: int)
+-> None
+
+3. RemovePropertiesFromAllLevels(self: Kratos.ModelPart, arg0:
+Kratos::Properties) -> None
+
+4. RemovePropertiesFromAllLevels(self: Kratos.ModelPart, arg0:
+Kratos::Properties, arg1: int) -> None
+
+**RemoveSubModelPart**(...)
+    RemoveSubModelPart(*args, **kwargs)  
+Overloaded function.
+
+1. RemoveSubModelPart(self: Kratos.ModelPart, arg0: str) -> None
+
+2. RemoveSubModelPart(self: Kratos.ModelPart, arg0: Kratos.ModelPart) -> None
+
+**SetBufferSize**(...)
+    SetBufferSize(self: Kratos.ModelPart, arg0: int) -> None
+
+**SetConditions**(...)
+    SetConditions(*args, **kwargs)  
+Overloaded function.
+
+1. SetConditions(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Condition, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Condition>,
+std::vector<std::shared_ptr<Kratos::Condition>,
+std::allocator<std::shared_ptr<Kratos::Condition> > > >) -> None
+
+2. SetConditions(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Condition, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Condition>,
+std::vector<std::shared_ptr<Kratos::Condition>,
+std::allocator<std::shared_ptr<Kratos::Condition> > > >, arg1: int) -> None
+
+**SetElements**(...)
+    SetElements(*args, **kwargs)  
+Overloaded function.
+
+1. SetElements(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Element, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Element>,
+std::vector<std::shared_ptr<Kratos::Element>,
+std::allocator<std::shared_ptr<Kratos::Element> > > >) -> None
+
+2. SetElements(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Element, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Element>,
+std::vector<std::shared_ptr<Kratos::Element>,
+std::allocator<std::shared_ptr<Kratos::Element> > > >, arg1: int) -> None
+
+**SetNodes**(...)
+    SetNodes(*args, **kwargs)  
+Overloaded function.
+
+1. SetNodes(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Node<3ul, Kratos::Dof<double> >,
+Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::vector<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::allocator<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > > > >
+>) -> None
+
+2. SetNodes(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Node<3ul, Kratos::Dof<double> >,
+Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::vector<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
+std::allocator<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > > > >
+>, arg1: int) -> None
+
+**SetProperties**(...)
+    SetProperties(*args, **kwargs)  
+Overloaded function.
+
+1. SetProperties(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Properties>,
+std::vector<std::shared_ptr<Kratos::Properties>,
+std::allocator<std::shared_ptr<Kratos::Properties> > > >) -> None
+
+2. SetProperties(self: Kratos.ModelPart, arg0:
+Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject,
+std::less<unsigned long>, std::equal_to<unsigned long>,
+std::shared_ptr<Kratos::Properties>,
+std::vector<std::shared_ptr<Kratos::Properties>,
+std::allocator<std::shared_ptr<Kratos::Properties> > > >, arg1: int) -> None
+
+**__init__**(...)
+    __init__(*args, **kwargs)  
+Overloaded function.
+
+1. __init__(self: Kratos.ModelPart, arg0: str) -> None
+
+2. __init__(self: Kratos.ModelPart) -> None
+
+**__repr__**(...)
+    __repr__(self: Kratos.ModelPart) -> str
+
+* * *
+
+Data descriptors defined here:
+
+**Conditions**
+
+**Elements**
+
+**Name**
+
+**Nodes**
+
+**ProcessInfo**
+
+**Properties**
+
+**SubModelParts**
+
+* * *
+
+Methods inherited from [DataValueContainer](KratosMultiphysics.DataValueContainer):
+
+**GetValue**(...)
+    GetValue(*args, **kwargs)  
+Overloaded function.
+
+1. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.BoolVariable) ->
+bool
+
+2. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.IntegerVariable) ->
+int
+
+3. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.DoubleVariable) ->
+float
+
+4. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable3) ->
+Kratos.Array3
+
+5. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable) ->
+Kratos.Vector
+
+6. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.MatrixVariable) ->
+Kratos.Matrix
+
+7. GetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.ConvectionDiffusionSettingsVariable) ->
+Kratos::ConvectionDiffusionSettings
+
+8. GetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.RadiationSettingsVariable) -> Kratos::RadiationSettings
+
+9. GetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.Array1DComponentVariable) -> float
+
+10. GetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.DoubleQuaternionVariable) -> Kratos::Quaternion<double>
+
+11. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.StringVariable) ->
+str
+
+**Has**(...)
+    Has(*args, **kwargs)  
+Overloaded function.
+
+1. Has(self: Kratos.DataValueContainer, arg0: Kratos.BoolVariable) -> bool
+
+2. Has(self: Kratos.DataValueContainer, arg0: Kratos.IntegerVariable) -> bool
+
+3. Has(self: Kratos.DataValueContainer, arg0: Kratos.DoubleVariable) -> bool
+
+4. Has(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable3) -> bool
+
+5. Has(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable) -> bool
+
+6. Has(self: Kratos.DataValueContainer, arg0: Kratos.MatrixVariable) -> bool
+
+7. Has(self: Kratos.DataValueContainer, arg0:
+Kratos.ConvectionDiffusionSettingsVariable) -> bool
+
+8. Has(self: Kratos.DataValueContainer, arg0:
+Kratos.RadiationSettingsVariable) -> bool
+
+9. Has(self: Kratos.DataValueContainer, arg0: Kratos.Array1DComponentVariable)
+-> bool
+
+10. Has(self: Kratos.DataValueContainer, arg0:
+Kratos.DoubleQuaternionVariable) -> bool
+
+11. Has(self: Kratos.DataValueContainer, arg0: Kratos.StringVariable) -> bool
+
+**SetValue**(...)
+    SetValue(*args, **kwargs)  
+Overloaded function.
+
+1. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.BoolVariable, arg1:
+bool) -> None
+
+2. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.IntegerVariable,
+arg1: int) -> None
+
+3. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.DoubleVariable,
+arg1: float) -> None
+
+4. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable3,
+arg1: Kratos.Array3) -> None
+
+5. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable,
+arg1: Kratos.Vector) -> None
+
+6. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.MatrixVariable,
+arg1: Kratos.Matrix) -> None
+
+7. SetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.ConvectionDiffusionSettingsVariable, arg1:
+Kratos::ConvectionDiffusionSettings) -> None
+
+8. SetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.RadiationSettingsVariable, arg1: Kratos::RadiationSettings) -> None
+
+9. SetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.Array1DComponentVariable, arg1: float) -> None
+
+10. SetValue(self: Kratos.DataValueContainer, arg0:
+Kratos.DoubleQuaternionVariable, arg1: Kratos::Quaternion<double>) -> None
+
+11. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.StringVariable,
+arg1: str) -> None
+
+**__contains__**(...)
+    __contains__(*args, **kwargs)  
+Overloaded function.
+
+1. __contains__(self: Kratos.DataValueContainer, arg0: Kratos.BoolVariable) ->
+bool
+
+2. __contains__(self: Kratos.DataValueContainer, arg0: Kratos.IntegerVariable)
+-> bool
+
+3. __contains__(self: Kratos.DataValueContainer, arg0: Kratos.DoubleVariable)
+-> bool
+
+4. __contains__(self: Kratos.DataValueContainer, arg0:
+Kratos.Array1DVariable3) -> bool
+
+5. __contains__(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable)
+-> bool
+
+6. __contains__(self: Kratos.DataValueContainer, arg0: Kratos.MatrixVariable)
+-> bool
+
+7. __contains__(self: Kratos.DataValueContainer, arg0:
+Kratos.ConvectionDiffusionSettingsVariable) -> bool
+
+8. __contains__(self: Kratos.DataValueContainer, arg0:
+Kratos.RadiationSettingsVariable) -> bool
+
+9. __contains__(self: Kratos.DataValueContainer, arg0:
+Kratos.Array1DComponentVariable) -> bool
+
+10. __contains__(self: Kratos.DataValueContainer, arg0:
+Kratos.DoubleQuaternionVariable) -> bool
+
+11. __contains__(self: Kratos.DataValueContainer, arg0: Kratos.StringVariable)
+-> bool
+
+**__getitem__**(...)
+    __getitem__(*args, **kwargs)  
+Overloaded function.
+
+1. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.BoolVariable) ->
+bool
+
+2. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.IntegerVariable)
+-> int
+
+3. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.DoubleVariable)
+-> float
+
+4. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable3)
+-> Kratos.Array3
+
+5. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable)
+-> Kratos.Vector
+
+6. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.MatrixVariable)
+-> Kratos.Matrix
+
+7. __getitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.ConvectionDiffusionSettingsVariable) ->
+Kratos::ConvectionDiffusionSettings
+
+8. __getitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.RadiationSettingsVariable) -> Kratos::RadiationSettings
+
+9. __getitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.Array1DComponentVariable) -> float
+
+10. __getitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.DoubleQuaternionVariable) -> Kratos::Quaternion<double>
+
+11. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.StringVariable)
+-> str
+
+**__len__**(...)
+    __len__(self: Kratos.DataValueContainer) -> int
+
+**__setitem__**(...)
+    __setitem__(*args, **kwargs)  
+Overloaded function.
+
+1. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.BoolVariable,
+arg1: bool) -> None
+
+2. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.IntegerVariable,
+arg1: int) -> None
+
+3. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.DoubleVariable,
+arg1: float) -> None
+
+4. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable3,
+arg1: Kratos.Array3) -> None
+
+5. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable,
+arg1: Kratos.Vector) -> None
+
+6. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.MatrixVariable,
+arg1: Kratos.Matrix) -> None
+
+7. __setitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.ConvectionDiffusionSettingsVariable, arg1:
+Kratos::ConvectionDiffusionSettings) -> None
+
+8. __setitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.RadiationSettingsVariable, arg1: Kratos::RadiationSettings) -> None
+
+9. __setitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.Array1DComponentVariable, arg1: float) -> None
+
+10. __setitem__(self: Kratos.DataValueContainer, arg0:
+Kratos.DoubleQuaternionVariable, arg1: Kratos::Quaternion<double>) -> None
+
+11. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.StringVariable,
+arg1: str) -> None
+
+* * *
+
+Methods inherited from [Flags](KratosMultiphysics.Flags):
+
+**Clear**(...)
+    Clear(self: Kratos.Flags) -> None
+
+**Flip**(...)
+    Flip(self: Kratos.Flags, arg0: Kratos.Flags) -> None
+
+**Is**(...)
+    Is(self: Kratos.Flags, arg0: Kratos.Flags) -> bool
+
+**IsDefined**(...)
+    IsDefined(self: Kratos.Flags, arg0: Kratos.Flags) -> bool
+
+**IsNot**(...)
+    IsNot(self: Kratos.Flags, arg0: Kratos.Flags) -> bool
+
+**IsNotDefined**(...)
+    IsNotDefined(self: Kratos.Flags, arg0: Kratos.Flags) -> bool
+
+**Reset**(...)
+    Reset(self: Kratos.Flags, arg0: Kratos.Flags) -> None
+
+**Set**(...)
+    Set(*args, **kwargs)  
+Overloaded function.
+
+1. Set(self: Kratos.Flags, arg0: Kratos.Flags) -> None
+
+2. Set(self: Kratos.Flags, arg0: Kratos.Flags, arg1: bool) -> None
+
+**__and__**(...)
+    __and__(self: Kratos.Flags, arg0: Kratos.Flags) -> Kratos.Flags
+
+**__or__**(...)
+    __or__(self: Kratos.Flags, arg0: Kratos.Flags) -> Kratos.Flags
+
+* * *
+
+Methods inherited from pybind11_builtins.pybind11_object:
+
+**__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
+    Create and return a new object. See help(type) for accurate signature.
+
