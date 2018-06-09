@@ -1,0 +1,2 @@
+**KratosMultiphysics.CONTACT_DOUBLE_CHECK** = CONTACT_DOUBLE_CHECK variable #2888262144 
+

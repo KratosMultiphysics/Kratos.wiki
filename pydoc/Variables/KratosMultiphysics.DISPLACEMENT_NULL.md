@@ -1,0 +1,2 @@
+**KratosMultiphysics.DISPLACEMENT_NULL** = DISPLACEMENT_NULL variable #1871080960 
+

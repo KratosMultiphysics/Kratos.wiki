@@ -1,0 +1,2 @@
+**KratosMultiphysics.NET_INPUT_MATERIAL** = NET_INPUT_MATERIAL variable #3514828032 
+

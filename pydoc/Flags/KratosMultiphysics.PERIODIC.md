@@ -1,0 +1,2 @@
+**KratosMultiphysics.PERIODIC** = Flags 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.VOLUME_ACCELERATION_Z** = VOLUME_ACCELERATION_Z component of VOLUME_ACCELERATION variable 
+

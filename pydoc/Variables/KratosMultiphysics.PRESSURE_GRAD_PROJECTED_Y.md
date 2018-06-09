@@ -1,0 +1,2 @@
+**KratosMultiphysics.PRESSURE_GRAD_PROJECTED_Y** = PRESSURE_GRAD_PROJECTED_Y component of PRESSURE_GRAD_PROJECTED variable 
+

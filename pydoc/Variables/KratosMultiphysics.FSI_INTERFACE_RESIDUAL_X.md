@@ -1,0 +1,2 @@
+**KratosMultiphysics.FSI_INTERFACE_RESIDUAL_X** = FSI_INTERFACE_RESIDUAL_X component of FSI_INTERFACE_RESIDUAL variable 
+

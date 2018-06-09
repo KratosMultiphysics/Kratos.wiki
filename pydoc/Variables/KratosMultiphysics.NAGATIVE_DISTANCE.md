@@ -1,0 +1,2 @@
+**KratosMultiphysics.NAGATIVE_DISTANCE** = NAGATIVE_DISTANCE variable #3516419072 
+

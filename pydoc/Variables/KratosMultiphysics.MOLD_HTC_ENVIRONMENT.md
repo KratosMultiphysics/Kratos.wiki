@@ -1,0 +1,2 @@
+**KratosMultiphysics.MOLD_HTC_ENVIRONMENT** = MOLD_HTC_ENVIRONMENT variable #2405432576 
+

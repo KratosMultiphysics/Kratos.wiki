@@ -1,0 +1,2 @@
+**KratosMultiphysics.SHEAR_MODULUS_GAMMA12_4** = SHEAR_MODULUS_GAMMA12_4 variable #3951314432 
+

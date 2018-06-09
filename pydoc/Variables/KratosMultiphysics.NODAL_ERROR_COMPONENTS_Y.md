@@ -1,0 +1,2 @@
+**KratosMultiphysics.NODAL_ERROR_COMPONENTS_Y** = NODAL_ERROR_COMPONENTS_Y component of NODAL_ERROR_COMPONENTS variable 
+

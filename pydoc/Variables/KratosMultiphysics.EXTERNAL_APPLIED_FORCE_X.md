@@ -1,0 +1,2 @@
+**KratosMultiphysics.EXTERNAL_APPLIED_FORCE_X** = EXTERNAL_APPLIED_FORCE_X component of EXTERNAL_APPLIED_FORCE variable 
+

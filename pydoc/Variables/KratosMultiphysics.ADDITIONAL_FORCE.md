@@ -1,0 +1,2 @@
+**KratosMultiphysics.ADDITIONAL_FORCE** = ADDITIONAL_FORCE variable #1741699072 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.ACCELERATION_EINS** = ACCELERATION_EINS variable #4156107520 
+

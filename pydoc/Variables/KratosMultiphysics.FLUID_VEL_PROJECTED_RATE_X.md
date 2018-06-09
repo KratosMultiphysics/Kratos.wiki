@@ -1,0 +1,2 @@
+**KratosMultiphysics.FLUID_VEL_PROJECTED_RATE_X** = FLUID_VEL_PROJECTED_RATE_X component of FLUID_VEL_PROJECTED_RATE variable 
+

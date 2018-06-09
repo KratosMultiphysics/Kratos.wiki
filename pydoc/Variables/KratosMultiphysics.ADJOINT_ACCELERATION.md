@@ -1,0 +1,2 @@
+**KratosMultiphysics.ADJOINT_ACCELERATION** = ADJOINT_ACCELERATION variable #2743097600 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.CONTACT_FORCES_VECTOR** = CONTACT_FORCES_VECTOR variable #1450444288 
+

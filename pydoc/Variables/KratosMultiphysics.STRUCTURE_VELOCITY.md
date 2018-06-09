@@ -1,0 +1,2 @@
+**KratosMultiphysics.STRUCTURE_VELOCITY** = STRUCTURE_VELOCITY variable #1822821376 
+

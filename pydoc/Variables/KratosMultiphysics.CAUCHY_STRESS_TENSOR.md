@@ -1,0 +1,2 @@
+**KratosMultiphysics.CAUCHY_STRESS_TENSOR** = CAUCHY_STRESS_TENSOR variable #132522240 
+

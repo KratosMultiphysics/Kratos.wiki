@@ -1,0 +1,2 @@
+**KratosMultiphysics.LAGRANGE_DISPLACEMENT_Y** = LAGRANGE_DISPLACEMENT_Y component of LAGRANGE_DISPLACEMENT variable 
+

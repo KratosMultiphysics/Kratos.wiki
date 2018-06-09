@@ -1,0 +1,2 @@
+**KratosMultiphysics.DRAG_COEFFICIENT** = DRAG_COEFFICIENT variable #516818176 
+

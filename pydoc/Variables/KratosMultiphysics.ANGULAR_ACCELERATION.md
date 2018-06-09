@@ -1,0 +1,2 @@
+**KratosMultiphysics.ANGULAR_ACCELERATION** = ANGULAR_ACCELERATION variable #1243873792 
+

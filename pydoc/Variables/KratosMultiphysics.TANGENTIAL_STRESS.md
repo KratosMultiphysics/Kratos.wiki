@@ -1,0 +1,2 @@
+**KratosMultiphysics.TANGENTIAL_STRESS** = TANGENTIAL_STRESS variable #1113211136 
+

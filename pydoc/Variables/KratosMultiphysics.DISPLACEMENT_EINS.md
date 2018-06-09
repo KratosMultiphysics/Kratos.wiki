@@ -1,0 +1,2 @@
+**KratosMultiphysics.DISPLACEMENT_EINS** = DISPLACEMENT_EINS variable #2546291200 
+

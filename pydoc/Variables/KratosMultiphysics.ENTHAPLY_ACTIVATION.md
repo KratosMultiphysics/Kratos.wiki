@@ -1,0 +1,2 @@
+**KratosMultiphysics.ENTHAPLY_ACTIVATION** = ENTHAPLY_ACTIVATION variable #4288869632 
+

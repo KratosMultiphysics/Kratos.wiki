@@ -1,0 +1,2 @@
+**KratosMultiphysics.INLET_TEMPERATURE** = INLET_TEMPERATURE variable #412770816 
+

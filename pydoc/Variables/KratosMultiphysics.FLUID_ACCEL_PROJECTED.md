@@ -1,0 +1,2 @@
+**KratosMultiphysics.FLUID_ACCEL_PROJECTED** = FLUID_ACCEL_PROJECTED variable #714787584 
+

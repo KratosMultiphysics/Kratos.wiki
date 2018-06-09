@@ -1,0 +1,2 @@
+**KratosMultiphysics.ACTIVE** = Flags 
+

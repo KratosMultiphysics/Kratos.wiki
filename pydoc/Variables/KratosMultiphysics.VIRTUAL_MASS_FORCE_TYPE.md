@@ -1,0 +1,2 @@
+**KratosMultiphysics.VIRTUAL_MASS_FORCE_TYPE** = VIRTUAL_MASS_FORCE_TYPE variable #2260051456 
+

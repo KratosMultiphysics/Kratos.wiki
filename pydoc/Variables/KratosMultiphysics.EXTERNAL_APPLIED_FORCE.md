@@ -1,0 +1,2 @@
+**KratosMultiphysics.EXTERNAL_APPLIED_FORCE** = EXTERNAL_APPLIED_FORCE variable #406082560 
+

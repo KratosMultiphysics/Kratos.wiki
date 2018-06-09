@@ -1,0 +1,2 @@
+**KratosMultiphysics.MATERIAL_ACCELERATION_X** = MATERIAL_ACCELERATION_X component of MATERIAL_ACCELERATION variable 
+

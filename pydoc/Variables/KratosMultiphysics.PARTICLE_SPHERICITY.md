@@ -1,0 +1,2 @@
+**KratosMultiphysics.PARTICLE_SPHERICITY** = PARTICLE_SPHERICITY variable #1437877760 
+

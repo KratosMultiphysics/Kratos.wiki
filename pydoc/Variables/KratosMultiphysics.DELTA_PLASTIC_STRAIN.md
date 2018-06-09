@@ -1,0 +1,2 @@
+**KratosMultiphysics.DELTA_PLASTIC_STRAIN** = DELTA_PLASTIC_STRAIN variable #2714253824 
+

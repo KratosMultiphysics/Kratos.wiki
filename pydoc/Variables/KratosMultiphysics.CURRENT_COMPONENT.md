@@ -1,0 +1,2 @@
+**KratosMultiphysics.CURRENT_COMPONENT** = CURRENT_COMPONENT variable #715684352 
+

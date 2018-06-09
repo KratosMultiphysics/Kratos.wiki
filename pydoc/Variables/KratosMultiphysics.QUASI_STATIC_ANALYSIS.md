@@ -1,0 +1,2 @@
+**KratosMultiphysics.QUASI_STATIC_ANALYSIS** = QUASI_STATIC_ANALYSIS variable #3680435200 
+

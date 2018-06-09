@@ -1,0 +1,2 @@
+**KratosMultiphysics.AUXILIARY_MATRIX_1** = AUXILIARY_MATRIX_1 variable #877640960 
+

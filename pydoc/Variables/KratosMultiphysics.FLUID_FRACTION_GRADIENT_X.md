@@ -1,0 +1,2 @@
+**KratosMultiphysics.FLUID_FRACTION_GRADIENT_X** = FLUID_FRACTION_GRADIENT_X component of FLUID_FRACTION_GRADIENT variable 
+

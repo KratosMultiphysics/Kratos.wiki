@@ -1,0 +1,2 @@
+**KratosMultiphysics.DRAG_MODIFIER_TYPE** = DRAG_MODIFIER_TYPE variable #2960649728 
+

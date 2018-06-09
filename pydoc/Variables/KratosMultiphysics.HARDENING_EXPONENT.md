@@ -1,0 +1,2 @@
+**KratosMultiphysics.HARDENING_EXPONENT** = HARDENING_EXPONENT variable #2671834368 
+

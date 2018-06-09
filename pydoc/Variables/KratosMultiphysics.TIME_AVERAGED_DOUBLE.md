@@ -1,0 +1,2 @@
+**KratosMultiphysics.TIME_AVERAGED_DOUBLE** = TIME_AVERAGED_DOUBLE variable #193792000 
+

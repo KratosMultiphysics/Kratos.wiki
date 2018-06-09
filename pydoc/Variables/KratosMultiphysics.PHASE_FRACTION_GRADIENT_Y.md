@@ -1,0 +1,2 @@
+**KratosMultiphysics.PHASE_FRACTION_GRADIENT_Y** = PHASE_FRACTION_GRADIENT_Y component of PHASE_FRACTION_GRADIENT variable 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.FRICTION_COEFFICIENT** = FRICTION_COEFFICIENT variable #1036602624 
+

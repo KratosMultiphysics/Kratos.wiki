@@ -1,0 +1,2 @@
+**KratosMultiphysics.INITIAL_SHEAR_MODULUS** = INITIAL_SHEAR_MODULUS variable #210922240 
+

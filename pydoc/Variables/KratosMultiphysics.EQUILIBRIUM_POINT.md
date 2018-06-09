@@ -1,0 +1,2 @@
+**KratosMultiphysics.EQUILIBRIUM_POINT** = EQUILIBRIUM_POINT variable #2933001728 
+

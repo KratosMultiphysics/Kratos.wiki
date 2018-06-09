@@ -1,0 +1,2 @@
+**KratosMultiphysics.MESH_ACCELERATION** = MESH_ACCELERATION variable #1649516800 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.PARTICLE_VEL_FILTERED_Y** = PARTICLE_VEL_FILTERED_Y component of PARTICLE_VEL_FILTERED variable 
+

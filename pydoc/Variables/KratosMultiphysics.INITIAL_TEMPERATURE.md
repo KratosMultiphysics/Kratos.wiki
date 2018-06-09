@@ -1,0 +1,2 @@
+**KratosMultiphysics.INITIAL_TEMPERATURE** = INITIAL_TEMPERATURE variable #831954432 
+

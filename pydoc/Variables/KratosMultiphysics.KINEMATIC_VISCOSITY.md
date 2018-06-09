@@ -1,0 +1,2 @@
+**KratosMultiphysics.KINEMATIC_VISCOSITY** = KINEMATIC_VISCOSITY variable #275489280 
+

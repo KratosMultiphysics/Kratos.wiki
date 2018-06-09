@@ -1,0 +1,2 @@
+**KratosMultiphysics.NEIGHBOURS_IDS_DOUBLE** = NEIGHBOURS_IDS_DOUBLE variable #70222848 
+

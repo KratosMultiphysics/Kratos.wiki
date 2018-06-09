@@ -1,0 +1,2 @@
+**KratosMultiphysics.PERMEABILITY_WATER** = PERMEABILITY_WATER variable #3224528896 
+

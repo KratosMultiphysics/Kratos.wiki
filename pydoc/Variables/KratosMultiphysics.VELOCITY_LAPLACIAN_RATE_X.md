@@ -1,0 +1,2 @@
+**KratosMultiphysics.VELOCITY_LAPLACIAN_RATE_X** = VELOCITY_LAPLACIAN_RATE_X component of VELOCITY_LAPLACIAN_RATE variable 
+

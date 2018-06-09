@@ -1,0 +1,2 @@
+**KratosMultiphysics.TEMPERATURE_GRADIENT_Y** = TEMPERATURE_GRADIENT_Y component of TEMPERATURE_GRADIENT variable 
+

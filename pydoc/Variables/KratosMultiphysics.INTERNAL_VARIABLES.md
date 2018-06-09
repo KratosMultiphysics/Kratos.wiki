@@ -1,0 +1,2 @@
+**KratosMultiphysics.INTERNAL_VARIABLES** = INTERNAL_VARIABLES variable #1994856960 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.RADIATIVE_INTENSITY_12** = RADIATIVE_INTENSITY_12 variable #4282190848 
+

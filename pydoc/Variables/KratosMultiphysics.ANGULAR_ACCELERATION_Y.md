@@ -1,0 +1,2 @@
+**KratosMultiphysics.ANGULAR_ACCELERATION_Y** = ANGULAR_ACCELERATION_Y component of ANGULAR_ACCELERATION variable 
+

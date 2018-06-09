@@ -1,0 +1,2 @@
+**KratosMultiphysics.ACCELERATION_NULL** = ACCELERATION_NULL variable #1217984256 
+

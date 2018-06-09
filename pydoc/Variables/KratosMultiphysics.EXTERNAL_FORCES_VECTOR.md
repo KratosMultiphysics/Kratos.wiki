@@ -1,0 +1,2 @@
+**KratosMultiphysics.EXTERNAL_FORCES_VECTOR** = EXTERNAL_FORCES_VECTOR variable #4230925056 
+

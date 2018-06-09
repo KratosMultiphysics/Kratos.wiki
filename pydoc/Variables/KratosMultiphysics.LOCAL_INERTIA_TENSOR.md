@@ -1,0 +1,2 @@
+**KratosMultiphysics.LOCAL_INERTIA_TENSOR** = LOCAL_INERTIA_TENSOR variable #3290624768 
+

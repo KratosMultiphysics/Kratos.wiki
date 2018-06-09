@@ -1,0 +1,2 @@
+**KratosMultiphysics.HYDRODYNAMIC_REACTION_X** = HYDRODYNAMIC_REACTION_X component of HYDRODYNAMIC_REACTION variable 
+

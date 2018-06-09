@@ -1,0 +1,2 @@
+**KratosMultiphysics.DELTA_TIME_QUADRATURE** = DELTA_TIME_QUADRATURE variable #3531480064 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.CONSTITUTIVE_LAW_NAME** = CONSTITUTIVE_LAW_NAME variable #555356416 
+

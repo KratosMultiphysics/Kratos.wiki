@@ -1,0 +1,2 @@
+**KratosMultiphysics.TIME_AVERAGED_ARRAY_3** = TIME_AVERAGED_ARRAY_3 variable #3104290816 
+

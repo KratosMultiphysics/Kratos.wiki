@@ -1,0 +1,2 @@
+**KratosMultiphysics.FRAME_OF_REFERENCE_TYPE** = FRAME_OF_REFERENCE_TYPE variable #3533323520 
+

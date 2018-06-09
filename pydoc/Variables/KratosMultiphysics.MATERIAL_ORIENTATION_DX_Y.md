@@ -1,0 +1,2 @@
+**KratosMultiphysics.MATERIAL_ORIENTATION_DX_Y** = MATERIAL_ORIENTATION_DX_Y component of MATERIAL_ORIENTATION_DX variable 
+

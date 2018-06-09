@@ -1,0 +1,2 @@
+**KratosMultiphysics.SLIP** = Flags 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.EXTERNAL_APPLIED_MOMENT_Z** = EXTERNAL_APPLIED_MOMENT_Z component of EXTERNAL_APPLIED_MOMENT variable 
+

@@ -1,0 +1,2 @@
+**KratosMultiphysics.MATERIAL_PARAMETERS** = MATERIAL_PARAMETERS variable #2565796096 
+

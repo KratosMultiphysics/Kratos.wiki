@@ -1,0 +1,2 @@
+**KratosMultiphysics.NORMAL_CONTACT_STRESS** = NORMAL_CONTACT_STRESS variable #1812141568 
+

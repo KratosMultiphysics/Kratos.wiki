@@ -1,0 +1,2 @@
+**KratosMultiphysics.THERMAL** = Flags 
+

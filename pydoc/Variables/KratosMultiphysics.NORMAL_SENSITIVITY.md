@@ -1,0 +1,2 @@
+**KratosMultiphysics.NORMAL_SENSITIVITY** = NORMAL_SENSITIVITY variable #2615230976 
+

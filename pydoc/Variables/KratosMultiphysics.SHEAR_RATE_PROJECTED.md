@@ -1,0 +1,2 @@
+**KratosMultiphysics.SHEAR_RATE_PROJECTED** = SHEAR_RATE_PROJECTED variable #169196032 
+

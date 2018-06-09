@@ -1,0 +1,2 @@
+**KratosMultiphysics.WRINKLING_APPROACH** = WRINKLING_APPROACH variable #448808192 
+

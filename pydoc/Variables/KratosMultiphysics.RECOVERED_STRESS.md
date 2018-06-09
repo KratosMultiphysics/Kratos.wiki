@@ -1,0 +1,2 @@
+**KratosMultiphysics.RECOVERED_STRESS** = RECOVERED_STRESS variable #1036629760 
+

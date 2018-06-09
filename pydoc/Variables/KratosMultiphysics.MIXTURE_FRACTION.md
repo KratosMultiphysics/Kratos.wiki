@@ -1,0 +1,2 @@
+**KratosMultiphysics.MIXTURE_FRACTION** = MIXTURE_FRACTION variable #2275442176 
+
