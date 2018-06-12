@@ -1,7 +1,6 @@
 # ATTENTION, this is WORK IN PROGRESS
 
-See current pull requests:
-- https://github.com/KratosMultiphysics/Kratos/pull/2068
+See current pull request:
 - https://github.com/KratosMultiphysics/Kratos/pull/2135
 
 # Overview
