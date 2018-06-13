@@ -1,8 +1,3 @@
-# ATTENTION, this is WORK IN PROGRESS
-
-See current pull request:
-- https://github.com/KratosMultiphysics/Kratos/pull/2135
-
 # Overview
 1. [Introduction](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#introduction)
 2. [AnalysisStage](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users#analysisstage)
