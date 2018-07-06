@@ -59,12 +59,14 @@
 * [How to use processes for BCs](How-to-use-Processes-In-the-application-of-BCs)
 * [How to use Parallel Utilities in futureproofing the code](Parallel-Utilities)
 * [Porting to Pybind11][pybind11porting]
+* [How to use Cotire][cotire]
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
 * [Model part colors utility][colorsutility]
 
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
+[cotire]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Cotire
 [Parallel-Utilities]: https://github.com/KratosMultiphysics/Kratos/wiki/Parallel-Utilities
 [valgrind]: https://github.com/KratosMultiphysics/Kratos/wiki/Checking-memory-usage-with-Valgrind
 [userinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Download-Kratos-for-user-purpose
