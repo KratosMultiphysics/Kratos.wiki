@@ -20,6 +20,7 @@
 
 ## Developers
 * [Style Guide](Style-Guide)
+* [Authorship of Kratos files](Authorship)
 * [Configure .gitignore][gitignore]
 * [How to configure clang-format][clangformat]
 * [How to use smart pointer in Kratos][smart_ptr]
@@ -77,6 +78,7 @@
 [licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
 [mmgprocess]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process
+[Authorship]: https://github.com/KratosMultiphysics/Kratos/wiki/Authorship-of-Kratos-files
 [kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies:-Stationary-heat-transfer
 [logger]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Logger
 [newapp]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-Create-a-New-Application-using-cmake
