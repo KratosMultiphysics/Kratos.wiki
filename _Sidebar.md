@@ -19,7 +19,7 @@
 * [List of classes and variables accessible via python](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-classes-accesible-via-python)
 
 ## Developers
-* [Style Guide][Style-Guide]
+* [Style Guide](Style-Guide)
 * [Authorship of Kratos files][authorship]
 * [Configure .gitignore][gitignore]
 * [How to configure clang-format][clangformat]
