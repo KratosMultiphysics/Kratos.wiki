@@ -32,7 +32,7 @@ Additionally, you can see all the tools, processes, classes, variables, etc... a
 
 ## Adding dynamic contribution to the element
 
-The equation to solve now will be:
+The equation to solve [now will be](https://en.wikipedia.org/wiki/Heat_equation):
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Kratos-For-Dummies/dynamic_equation.png)
 
