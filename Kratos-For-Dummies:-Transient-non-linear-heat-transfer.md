@@ -20,7 +20,7 @@ Additionally, you can see all the tools, processes, classes, variables, etc... a
 
 [dummiesnl1_1]: #adding-dynamic-contribution-to-the-element
 [dummiesnl1_2]: #updating-solver-to-non-linear-and-transient
-[dummiesnl1_20]: #creating-a-wrapper-of-convergence-criterion
+[dummiesnl1_20]: #adapt-our-solver-to-the-common-solver-interface
 [dummiesnl1_2a]: #creating-a-wrapper-of-convergence-criterion
 [dummiesnl1_2b]: #adding-the-transient-scheme
 [dummiesnl1_2c]: #using-the-newton-rahpson-strategy
@@ -28,9 +28,17 @@ Additionally, you can see all the tools, processes, classes, variables, etc... a
 
 ## Adding dynamic contribution to the element
 
+We have two different alternatives in order to compute the dynamic terms. Some elements compute internally the dynamic contribution. This is the case of the elements in the *ConvectionDiffusionApplication* and some fluid elements. The rest of the elements compute the contribution using mass and damping matrices (or the equivalent, depending of the physics being solved, the equivalent terms for the first and second time derivative). 
+
+Using the latter it is possible to use the interface of the existing *schemes*. The schemes are "utilities" used to compute the dynamic contributions of the problem. For this reason we will add the dynamic terms to our element.
+
 ## Updating solver to Non-linear and transient
 
+We will modify our solver in order to enhance the capabilities, making us possible to compute a non-linear transient problem.
+
 ### Adapt our solver to the common solver interface
+
+The base python interface can be found in *Kratos/kratos/python_scripts/python_solver.py*
 
 ### Creating a wrapper of convergence criteria
 
@@ -97,6 +105,12 @@ def _create_convergence_criterion(self):
 
 ### Adding the transient scheme
 
+Depending of the approach followed on the implementation of our element
+
 ### Using the *Newton-Rahpson* strategy
 
+Finally, with all these components we are ready to integrate them into 
+
 ## Integrate into an analysis stage
+
+The base python interface can be found in *Kratos/kratos/python_scripts/analysis_stage.py*
