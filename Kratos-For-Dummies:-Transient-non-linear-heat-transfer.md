@@ -1,3 +1,5 @@
+![](https://i.gifer.com/3jnq.gif)
+
 # Overview
 
 In this second part we will modify the element and the solver in order to compute a transient non-linear problem, in other words, compute the dynamic contribution of the element. We will use the tools already available on the Kratos framework (or KratosCore), like the *Newton-Rahpson* strategy, the convergence criterion and the **BDF** scheme. 
