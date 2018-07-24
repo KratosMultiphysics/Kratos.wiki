@@ -239,7 +239,34 @@ if __name__ == "__main__":
     simulation.Run()
 ~~~
 
+We save the file to the folder python_scripts with the name `poisson_analysis`.
+
 ## Using *.json parameters
 
 Once everything has been packed into the designed workflow, using analysis and solvers derived from the already existing scripts and classes, we can define our problem using directly the a pair of [*.json files](https://es.wikipedia.org/wiki/JSON), one for the configuration parameters and another for the material properties. In the following we will need to modify these files to modify our problem. Of course for more options we can always develop our own processes.
+
+Now our main python script will contain only the following:
+
+~~~py
+from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
+
+import KratosMultiphysics
+import KratosMultiphysics.MyLaplacianApplication as Poisson
+
+from poisson_analysis import PoissonAnalysis
+
+"""
+For user-scripting it is intended that a new class is derived
+from PoissonAnalysis to do modifications
+"""
+
+if __name__ == "__main__":
+
+    with open("ProjectParameters.json",'r') as parameter_file:
+        parameters = KratosMultiphysics.Parameters(parameter_file.read())
+
+    model = KratosMultiphysics.Model()
+    simulation = PoissonAnalysis(model,parameters)
+    simulation.Run()
+~~~
 
