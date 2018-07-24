@@ -6,6 +6,8 @@ In this second part we will modify the element and the solver in order to comput
 
 Finally all this will be integrated in one analysis stage file, that will replace the main script file. Helping in the future the development of coupled solver.
 
+Additionally, you can see all the tools, processes, classes, variables, etc... available on the pỳthon interface of the *KratosCore* [here](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-classes-accesible-via-python).
+
 # Contents
 
 1. [Adding dynamic contribution to the element][dummiesnl1_1]
@@ -16,11 +18,11 @@ Finally all this will be integrated in one analysis stage file, that will replac
 3. [Integrate into an analysis stage][dummiesnl1_3]
 
 [dummiesnl1_1]: #adding-dynamic-contribution-to-the-element
-[dummiesnl1_2]: #components
-[dummiesnl1_2a]: #residualbased-builder-and-solver
-[dummiesnl1_2b]: #structure-of-the-problemtype-and-other-components
-[dummiesnl1_2c]: #structure-of-the-problemtype-and-other-components
-[dummiesnl1_3]: #structure-of-the-problemtype-and-other-components
+[dummiesnl1_2]: #updating-solver-to-non-linear-and-transient
+[dummiesnl1_2a]: #creating-a-wrapper-of-convergence-criterion
+[dummiesnl1_2b]: #adding-the-transient-scheme
+[dummiesnl1_2c]: #using-the-newton-rahpson-strategy
+[dummiesnl1_3]: #integrate-into-an-analysis-stage
 
 ## Adding dynamic contribution to the element
 
