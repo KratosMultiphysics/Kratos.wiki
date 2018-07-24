@@ -17,6 +17,7 @@ Additionally, you can see all the tools, processes, classes, variables, etc... a
     3. [Adding the transient scheme][dummiesnl1_2b]
     4. [Using the *Newton-Rahpson* strategy][dummiesnl1_2c]
 3. [Integrate into an analysis stage][dummiesnl1_3]
+4. [Using *.json parameters][dummiesnl1_4]
 
 [dummiesnl1_1]: #adding-dynamic-contribution-to-the-element
 [dummiesnl1_2]: #updating-solver-to-non-linear-and-transient
@@ -25,6 +26,7 @@ Additionally, you can see all the tools, processes, classes, variables, etc... a
 [dummiesnl1_2b]: #adding-the-transient-scheme
 [dummiesnl1_2c]: #using-the-newton-rahpson-strategy
 [dummiesnl1_3]: #integrate-into-an-analysis-stage
+[dummiesnl1_4]: #integrate-into-an-analysis-stage
 
 ## Adding dynamic contribution to the element
 
@@ -114,3 +116,5 @@ Finally, with all these components we are ready to integrate them into
 ## Integrate into an analysis stage
 
 The base python interface can be found in *Kratos/kratos/python_scripts/analysis_stage.py*
+
+## Using *.json parameters
