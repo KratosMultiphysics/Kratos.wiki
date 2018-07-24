@@ -55,6 +55,7 @@ We will modify our solver in order to enhance the capabilities, making us possib
 
 The base python interface can be found in *Kratos/kratos/python_scripts/python_solver.py*. Respect the previous script the following adds:
 
+* We use the `VariableUtils` which provide a performance boost in some operations.
 * 
 
 
