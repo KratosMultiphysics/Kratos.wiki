@@ -14,7 +14,7 @@ Finally all this will be integrated in one analysis stage file, that will replac
 3. [Integrate into an analysis stage][dummiesnl1_3]
 
 [dummiesnl1_1]: #basic-description-of-the-problem-and-main-tools-of-kratos-used
-[dummiesnl1_1]: #components
+[dummiesnl1_2]: #components
 [dummiesnl1_2a]: #residualbased-builder-and-solver
 [dummiesnl1_2b]: #structure-of-the-problemtype-and-other-components
 [dummiesnl1_2c]: #structure-of-the-problemtype-and-other-components
