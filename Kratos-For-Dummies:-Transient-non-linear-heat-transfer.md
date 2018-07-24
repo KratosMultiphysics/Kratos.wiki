@@ -53,7 +53,12 @@ We will modify our solver in order to enhance the capabilities, making us possib
 
 ### Adapt our solver to the common solver interface
 
-The base python interface can be found in *Kratos/kratos/python_scripts/python_solver.py*. In the following link the complete proposed script can be found.
+The base python interface can be found in *Kratos/kratos/python_scripts/python_solver.py*. Respect the previous script the following adds:
+
+* 
+
+
+In the following link the complete proposed script can be found.
 
 [Tutorial: Pure diffusion solver derived from main python solver](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Pure-diffusion-solver-derived-from-main-python-solver)
 
