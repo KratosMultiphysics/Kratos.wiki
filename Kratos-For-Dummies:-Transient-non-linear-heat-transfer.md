@@ -6,6 +6,8 @@ In this second part we will modify the element and the solver in order to comput
 
 In order to accommodate the interoperability with other applicatiion in *Kratos* we will show how to integrate the already developed solver into the common interface for all the solvers. Finally all this will be integrated in one analysis stage file, that will replace the main script file. Helping in the future the development of coupled solver.
 
+With all this components we will be able to run our problem in the same way it is designed and planned to be in the standard [*GiD* interface](https://github.com/KratosMultiphysics/GiDInterface). This will help you to integrate your developments into the *Kratos* ecosystem.
+
 Additionally, you can see all the tools, processes, classes, variables, etc... available on the pỳthon interface of the *KratosCore* [here](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-classes-accesible-via-python).
 
 # Contents
@@ -26,7 +28,7 @@ Additionally, you can see all the tools, processes, classes, variables, etc... a
 [dummiesnl1_2b]: #adding-the-transient-scheme
 [dummiesnl1_2c]: #using-the-newton-rahpson-strategy
 [dummiesnl1_3]: #integrate-into-an-analysis-stage
-[dummiesnl1_4]: #integrate-into-an-analysis-stage
+[dummiesnl1_4]: #using-json-parameters
 
 ## Adding dynamic contribution to the element
 
@@ -118,3 +120,5 @@ Finally, with all these components we are ready to integrate them into
 The base python interface can be found in *Kratos/kratos/python_scripts/analysis_stage.py*
 
 ## Using *.json parameters
+
+Once everything has been packed into the designed workflow
