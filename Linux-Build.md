@@ -40,7 +40,7 @@ sudo apt-get install python-dev python3-dev gcc g++ gfortran libblas-dev liblapa
 
 The next step will consist in downloading Boost. Kratos Multiphysics needs Boost libraries to support some of its functions ans you can found them here: http://www.boost.org/users/download/. 
 
-We recommend you to use boost 1.65 or newer but any version from 1.59 or greater should work. 
+We recommend you to use boost 1.67 or newer, earlier versions may cause compiling errors. 
 
 It's very important to add the correct path to the boost library in the configure.sh by setting the variable -DBOOST_ROOT. You will see an example in the configure section.
 
