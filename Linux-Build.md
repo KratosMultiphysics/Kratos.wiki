@@ -83,7 +83,7 @@ cmake ..                                                                      \
 -DCMAKE_CXX_COMPILER=/usr/bin/g++                                             \
 -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3"                                     \
 -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11"                      \
--DBOOST_ROOT="~/compiled_libraries/boost_1_59_0"                              \
+-DBOOST_ROOT="~/compiled_libraries/boost_1_67_0"                              \
 -DPYTHON_LIBRARY="/usr/lib/python3.5/config-3.5m-x86_64-linux-gnu/libpython3.5m.so" \
 -DPYTHON_INCLUDE_DIR="/usr/include/python3.5"                                 \
 -DMESHING_APPLICATION=ON                                                      \
