@@ -38,7 +38,9 @@ Download the latest version of Python 3 compatible with your mac from https://ww
 
 == Install Boost  ==
 
-Kratos Multiphysics needs Boost libraries to support some of its functions. Download the latest compatible version of Boost from its official website http://www.boost.org/users/history/ . We recommend you to use boost 1.65 or newer but any version from 1.59 or greater should work.
+Kratos Multiphysics needs Boost libraries to support some of its functions. Download the latest compatible version of Boost from its official website http://www.boost.org/users/history/ .
+
+We recommend you to use boost 1.67 or newer, earlier versions may cause compiling errors.
 
 It's very important to add the correct path to the boost library in the configure.sh by setting the variable -DBOOST_ROOT. You will see an example in the configure section.
 
