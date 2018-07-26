@@ -26,8 +26,8 @@ A basic knowledge of Windows is assumed ( execute commands in cmd, create direct
 
 '''Tested and working configurations:'''
 
-* Visual Studio 2015 (Update3) Community with Python 3.4 and Boost 1.59.<br>
-* Visual Studio 2017 Community with python 3.6 and Boost 1.66.
+* Visual Studio 2015 (Update3) Community with Python 3.4 and Boost 1.67.<br>
+* Visual Studio 2017 Community with python 3.6 and Boost 1.67.
 
 '''We strongly recommend you to use a 64 bit system as some files may require large amounts of ram to compile.''' 
 
@@ -113,7 +113,7 @@ Additionally, you will need some extra dependencies for these libs. The easiest 
 * Objectives:
 ** Download boost libraries
 
-The next step will consist in obtain Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.54''' onward.
+The next step will consist in obtain Boost. Kratos Multiphysics needs Boost libraries to support some of its functions. You can use any version from '''version 1.67''' onward.
 * [http://www.boost.org/users/download/ Boost]
 
 Extract boost, and note the path as it will be needed in the configure stage to set the -DBOOST_ROOT variable.
@@ -153,7 +153,7 @@ You can find more info and a list of available generators here:
 Once the generator is correctly set, you have to make sure that the paths to all libraries are correctly set. Please make sure that you configure.bat
 file has the following lines with the correct path:
 
-  -DBOOST_ROOT="example/boost_1_59_0/" ^
+  -DBOOST_ROOT="example/boost_1_67_0/" ^
   -DBLAS_LIBRARIES="example/libblas.lib" ^
   -DLAPACK_LIBRARIES="example/liblapack.lib" ^
 
@@ -177,7 +177,7 @@ Here we present a full example using these assumptions:
 
 * You want a x64 build
 * You use VisualStudio 2015
-* You have boost in "C:\boost_1_59_0"
+* You have boost in "C:\boost_1_67_0"
 * You have blas and lapack in "C:\external_libraries"
 * You have Python33 in "C:\Python33"
 * You downloaded Kratos in "C:\Kratos"
@@ -187,7 +187,7 @@ Here we present a full example using these assumptions:
   cmake -G "Visual Studio 14 2015 Win64"                                              ^
   -DCMAKE_BUILD_TYPE=Release                                                          ^
   -DCMAKE_CXX_FLAGS=" -D_SCL_SECURE_NO_WARNINGS "                                     ^
-  -DBOOST_ROOT="C:\boost_1_59_0"                                                      ^
+  -DBOOST_ROOT="C:\boost_1_67_0"                                                      ^
   -DPYTHON_EXECUTABLE="C:\Python33\python.exe"                                        ^
   -DLAPACK_LIBRARIES="C:\external_libraries\liblapack.lib"                            ^
   -DBLAS_LIBRARIES="C:\external_libraries\libblas.lib"                                ^
