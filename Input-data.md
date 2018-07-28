@@ -1,4 +1,7 @@
+# Overview 
 The current input data consist of one archive with .mdpa extension. The input file is free format and the reading is not depend to the spaces, tabs, endlines etc.
+
+# MDPA file structure format
 
 This format contains all ModelPart's data in a minimalistic block form:
 
@@ -98,8 +101,8 @@ End SubModelPart
 
 Each block starts with a Begin statement following by the block name and ends with the End statement again following by the block name. Some block may have some additional parameter like id or variable in their definitions.
 
-# ModelPartData Block
-## Example
+## ModelPartData Block
+### Example
 Here is an example of mdpa file:
 
 ```
