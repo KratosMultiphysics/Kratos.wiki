@@ -8,7 +8,7 @@ The mesh ordering can be consulted in [here](https://github.com/KratosMultiphysi
 
 This format contains all ModelPart's data in a minimalistic block form:
 
-```
+```c++
 Begin ModelPartData
   //  VARIABLE_NAME value
 End ModelPartData
@@ -108,7 +108,7 @@ Each block starts with a Begin statement following by the block name and ends wi
 ### Example
 Here is an example of mdpa file:
 
-```
+```c++
 Begin ModelPartData
   //  VARIABLE_NAME value
   AMBIENT_TEMPERATURE 250.00
