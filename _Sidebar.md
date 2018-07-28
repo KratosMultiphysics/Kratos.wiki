@@ -30,6 +30,7 @@
 * [General Structure][generalstructure]
 * [Kratos kernel and application approach][kernelappapr]
 * [Input data][inputdata]
+* [Mesh node ordering](https://github.com/KratosMultiphysics/Kratos/wiki/Mesh-node-ordering)
 
 **Conventions**
 * [Local Axes Orientation](Local-axes-orientation)
