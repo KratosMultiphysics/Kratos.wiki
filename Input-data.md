@@ -241,3 +241,34 @@ End SubModelPart // Outlet
 ```
 
 The old format for data file is still supported due to the backward compatibility but without further improvement. The old format description can be found here
+
+# Importing your meshes from a different code
+
+If you want to import your mesh from a different code, there is an initial support for *.mdpa* format file in the utility [meshio](https://github.com/nschloe/meshio). The list of compatible meshes are:
+
+ * [Abaqus](http://abaqus.software.polimi.it/v6.14/index.html)
+ * [ANSYS msh](http://www.afs.enea.it/fluent/Public/Fluent-Doc/PDF/chp03.pdf)
+ * [DOLFIN XML](http://manpages.ubuntu.com/manpages/wily/man1/dolfin-convert.1.html)
+ * [Exodus](https://cubit.sandia.gov/public/13.2/help_manual/WebHelp/finite_element_model/exodus/block_specification.htm)
+ * [H5M](https://www.mcs.anl.gov/~fathom/moab-docs/h5mmain.html)
+ * [Medit](https://people.sc.fsu.edu/~jburkardt/data/medit/medit.html)
+ * [MED/Salome](http://docs.salome-platform.org/latest/dev/MEDCoupling/med-file.html)
+ * [Gmsh](http://gmsh.info/doc/texinfo/gmsh.html#File-formats)
+ * [OFF](http://segeval.cs.princeton.edu/public/off_format.html)
+ * [PERMAS](http://www.intes.de)
+ * [STL](https://en.wikipedia.org/wiki/STL_(file_format))
+ * [VTK](https://www.vtk.org/wp-content/uploads/2015/04/file-formats.pdf)
+ * [VTU](https://www.vtk.org/Wiki/VTK_XML_Formats)
+ * [XDMF](http://www.xdmf.org/index.php/XDMF_Model_and_Format)
+
+## Example
+
+Let's say we want to import an VTK mesh.
+
+~~~py
+import meshio
+mesh = meshio.read("test.vtk")
+meshio.write("test.mdpa", mesh)
+~~~
+
+Additionally, due to the support of *meshio* it is possible to create a mesh using [pygmsh](https://github.com/nschloe/pygmsh). Check the link for examples.
