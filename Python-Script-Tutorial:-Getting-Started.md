@@ -24,7 +24,7 @@ export PYTHONPATH=$HOME/GiDx64/GiD14.0.0/problemtypes/kratos.gid/exec/Kratos
 ```
 # Windows
 
-To create the path on *Windows 10* and having installed *Kratos* through *GiD*, follow these steps:
+To create the path on *Windows 10* and having installed *Kratos* through *GiD* or either downloaded manually, follow these steps:
 
 - In the search bar type `system` and select `System (Control Panel)`
 - In the left menu, click the `Advanced system settings` link.
