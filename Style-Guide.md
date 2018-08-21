@@ -154,7 +154,7 @@ A property consists of name and value:
 Here are some basic hints to keep in mind while developing inside Kratos:
 * Performance is really important but modularity is a must.
 * Avoid using raw pointers and C-arrays 
-* Do not use the structure new/delete or even worst malloc/free. Do memory management via Kratos::shared_ptr & Kratos::unique_ptr (declared [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/includes/shared_pointers.h))
+* Do not use the structure new/delete or even worst malloc/free. Do memory management via `Kratos::shared_ptr` & `Kratos::unique_ptr` (declared [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/includes/shared_pointers.h))
 * Do not re-implement linear algebra! use ublas instead
 * Use the Kratos data structures as much as possible. They will simplify your life.
 * Use the const attribute as much as you can ... it will avoid many errors
