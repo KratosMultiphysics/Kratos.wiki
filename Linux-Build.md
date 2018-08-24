@@ -69,7 +69,7 @@ cp example_configure.sh.do_not_touch configure.sh
 ```
 
 Then, open configure.sh with any text editor and modify the lines that tell cmake where some components are located.
-You will need to provide at least '''BOOST_ROOT''', '''PYTHON_LIBRARY''' and '''PYTHON_INCLUDE_DIR'''.
+You will need to provide at least '''BOOST_ROOT'' and '''PYTHON_EXECUTABLE'''.
 
 Kratos has moved to C++11 recently, Please mind to add the "-std=c++11" to your compiler of choice. If you follow the example below, it is already present ( notice the flag in CMAKE_CXX_FLAGS, highlighted in bold)
 
@@ -84,8 +84,7 @@ cmake ..                                                                      \
 -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3"                                     \
 -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11"                      \
 -DBOOST_ROOT="~/compiled_libraries/boost_1_67_0"                              \
--DPYTHON_LIBRARY="/usr/lib/python3.5/config-3.5m-x86_64-linux-gnu/libpython3.5m.so" \
--DPYTHON_INCLUDE_DIR="/usr/include/python3.5"                                 \
+-DPYTHON_EXECUTABLE="/usr/bin/python3"       \
 -DMESHING_APPLICATION=ON                                                      \
 -DEXTERNAL_SOLVERS_APPLICATION=ON                                             \
     
