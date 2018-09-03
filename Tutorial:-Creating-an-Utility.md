@@ -21,37 +21,27 @@ To begin with we have to tell Kratos that we have an Utility. Doing so is straig
 
 // System includes
 
-
 // External includes
-#include <boost/python.hpp>
-
 
 // Project includes
 #include "includes/define.h"
-#include "processes/process.h"
+#include "includes/define_python.h"
 #include "custom_python/add_custom_utilities_to_python.h"
-#include "spaces/ublas_space.h"
-#include "linear_solvers/linear_solver.h"
 #include "custom_utilities/calculate_mean_temp.h"
-
 
 namespace Kratos
 {
 
 namespace Python
 {
+using namespace pybind11;
 
-  void  AddCustomUtilitiesToPython()
+  void  AddCustomUtilitiesToPython(pybind11::module& m)
   {
-    using namespace boost::python;
-
-    //typedef UblasSpace<double, CompressedMatrix, Vector> SparseSpaceType;
-    //typedef UblasSpace<double, Matrix, Vector> LocalSpaceType;
-    //typedef LinearSolver<SparseSpaceType, LocalSpaceType > LinearSolverType;
-
-    class_<CalculateMeanTemperature > ("CalculateMeanTemperature", init<ModelPart& >())  // The input parameters is a model part 
-        .def("Execute", &CalculateMeanTemperature::Calculate)  // When we call "Execute" in python, Calculate is called in C++. Notice we don't write the input parameters here 
-        ;
+    class_<CalculateMeanTemperature, typename CalculateMeanTemperature::Pointer>(m, "CalculateMeanTemperature")
+    .def(init<ModelPart&>()) // The input parameters is a model part 
+    .def("Execute",&CalculateMeanTemperature::Calculate) // When we call "Execute" in python, Calculate is called in C++. Notice we don't write the input parameters here 
+    ;
 
   }
 
