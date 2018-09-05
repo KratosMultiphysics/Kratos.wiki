@@ -252,7 +252,6 @@ This does not have any impact on the final code, but if you want a cleaner outpu
 # Compiling with MPI
 If you want to compile the MPI-version of Kratos, you need to 
 * Have a MPI installation (e.g. [OpenMPI](http://www.open-mpi.de/) or [Intel MPI](https://software.intel.com/en-us/intel-mpi-library))
-* compile boost with MPI-support
 * Install [ParMETIS](http://glaros.dtc.umn.edu/gkhome/metis/parmetis/overview)
 * Install [Trilinos](https://trilinos.org/)
 ### OpenMPI
