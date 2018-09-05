@@ -94,13 +94,14 @@ void MyLaplacianElement::GetDofList(DofsVectorType& rElementalDofList, ProcessIn
 void MyLaplacianElement::CalculateLocalSystem(
     MatrixType& rLeftHandSideMatrix,
     VectorType& rRightHandSideVector,
-    ProcessInfo& rCurrentProcessInfo) 
-    {
+    ProcessInfo& rCurrentProcessInfo
+    ) 
+{
 
     KRATOS_TRY
 
-    bounded_matrix<double,3,2> DN_DX;  // Gradients matrix 
-    bounded_matrix<double,2,2> D;      // Conductivity matrix 
+    BoundedMatrix<double,3,2> DN_DX;  // Gradients matrix 
+    BoundedMatrix<double,2,2> D;      // Conductivity matrix 
     D = ZeroMatrix(2,2); //initializing the matrix as zero
     array_1d<double,3> N; //dimension = number of nodes . Position of the gauss point 
     array_1d<double,3> temp; //dimension = number of nodes . . since we are using a residualbased approach 
@@ -113,23 +114,21 @@ void MyLaplacianElement::CalculateLocalSystem(
     if(rRightHandSideVector.size() != number_of_points)
         rRightHandSideVector.resize(number_of_points,false);
 
-    //getting data for the given geometry
+    // Getting data for the given geometry
     double area;
     GeometryUtils::CalculateGeometryData(GetGeometry(), DN_DX, N, area); //asking for gradients and other info 
 
-    //reading properties and conditions
-    double permittivity = GetProperties()[CONDUCTIVITY];
-    D(0,0)=permittivity;
-    D(1,1)=permittivity;
+    // Reading properties and conditions
+    const double integrated_permittivity = area * GetProperties()[CONDUCTIVITY];
+    D(0,0)=integrated_permittivity;
+    D(1,1)=integrated_permittivity;
 
-    // main loop (one Gauss point)
+    // Main loop (one Gauss point)
     //const GeometryType::IntegrationPointsArrayType& integration_points = GetGeometry().IntegrationPoints();
 
     noalias(rLeftHandSideMatrix) = prod(DN_DX, Matrix(prod(D, trans(DN_DX))));  // Bt D B
 
-    rLeftHandSideMatrix *= area;
-
-    //subtracting the dirichlet term
+    // Subtracting the dirichlet term
     // RHS -= LHS*DUMMY_UNKNOWNs
     for(unsigned int iii = 0; iii<number_of_points; iii++)
         temp[iii] = GetGeometry()[iii].FastGetSolutionStepValue(TEMPERATURE);
