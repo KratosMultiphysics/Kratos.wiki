@@ -257,15 +257,7 @@ If you want to compile the MPI-version of Kratos, you need to
 * Install [Trilinos](https://trilinos.org/)
 ### OpenMPI
 The latest version tested is 2.1.1
-### Boost with MPI-support
-For general information about the usable version, see the [beginning of this page](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install#boost). Use the following three commands to compile boost with MPI-support. You might have to adjust the version of python that you are using
 
-1. `./bootstrap.sh --with-python-version=3.5 --with-libraries=python,mpi,serialization`
-
-Add "using mpi ;" at the end of "project-configure.jam" ([Source and more Info](http://www.boost.org/doc/libs/1_61_0/doc/html/mpi/getting_started.html))
-
-2. `./b2 stage --with-python --with-serialization --with-mpi variant=release cxxflags="-std=c++11" link=shared`
-3. `./b2 install`
 
 ### ParMETIS
 The latest version working with Kratos is 3.2.0. Edit the makefile `Makefile.in` to look like this:
