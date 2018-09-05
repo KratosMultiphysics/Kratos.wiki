@@ -1,0 +1,2 @@
+**KratosMultiphysics.RELAXED_ACCELERATION_X** = RELAXED_ACCELERATION_X component of RELAXED_ACCELERATION variable 
+

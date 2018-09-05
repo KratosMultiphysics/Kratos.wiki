@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.DoubleQuaternionVariable** = class DoubleQuaternionVariable(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,18 +11,18 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **__init__**(self, /, *args, **kwargs)
-    Initialize self. See help(type(self)) for accurate signature.
+    `Initialize self. See help(type(self)) for accurate signature.`
 
 **__repr__**(...)
-    __repr__(self: Kratos.DoubleQuaternionVariable) -> str
+    `__repr__(self: Kratos.DoubleQuaternionVariable) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

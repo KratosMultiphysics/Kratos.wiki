@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.PythonGenericFunctionUtility** = class PythonGenericFunctionUtility(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,33 +11,33 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **CallFunction**(...)
-    CallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float) -> float
+    `CallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float) -> float`
 
 **DependsOnSpace**(...)
-    DependsOnSpace(self: Kratos.PythonGenericFunctionUtility) -> bool
+    `DependsOnSpace(self: Kratos.PythonGenericFunctionUtility) -> bool`
 
 **RotateAndCallFunction**(...)
-    RotateAndCallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float) -> float
+    `RotateAndCallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float) -> float`
 
 **UseLocalSystem**(...)
-    UseLocalSystem(self: Kratos.PythonGenericFunctionUtility) -> bool
+    `UseLocalSystem(self: Kratos.PythonGenericFunctionUtility) -> bool`
 
 **__init__**(...)
-    __init__(*args, **kwargs)  
-Overloaded function.
-
-1. __init__(self: Kratos.PythonGenericFunctionUtility, arg0: str) -> None
-
-2. __init__(self: Kratos.PythonGenericFunctionUtility, arg0: str, arg1:
-Kratos::Parameters) -> None
+    `__init__(*args, **kwargs)  
+Overloaded function.  
+  
+1\. __init__(self: Kratos.PythonGenericFunctionUtility, arg0: str) -> None  
+  
+2\. __init__(self: Kratos.PythonGenericFunctionUtility, arg0: str, arg1:
+Kratos::Parameters) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

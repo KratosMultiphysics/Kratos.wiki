@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.IntervalUtility** = class IntervalUtility(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,24 +11,24 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **GetIntervalBegin**(...)
-    GetIntervalBegin(self: Kratos.IntervalUtility) -> float
+    `GetIntervalBegin(self: Kratos.IntervalUtility) -> float`
 
 **GetIntervalEnd**(...)
-    GetIntervalEnd(self: Kratos.IntervalUtility) -> float
+    `GetIntervalEnd(self: Kratos.IntervalUtility) -> float`
 
 **IsInInterval**(...)
-    IsInInterval(self: Kratos.IntervalUtility, arg0: float) -> bool
+    `IsInInterval(self: Kratos.IntervalUtility, arg0: float) -> bool`
 
 **__init__**(...)
-    __init__(self: Kratos.IntervalUtility, arg0: Kratos::Parameters) -> None
+    `__init__(self: Kratos.IntervalUtility, arg0: Kratos::Parameters) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.VariationalDistanceCalculationProcess3D** = class VariationalDistanceCalculationProcess3D([Process](KratosMultiphysics.Process))
+
+` `
 
 Method resolution order:
 
@@ -9,46 +12,46 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **__init__**(...)
-    __init__(self: Kratos.VariationalDistanceCalculationProcess3D, arg0: Kratos.ModelPart, arg1: Kratos::LinearSolver<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::Reorderer<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > > >, arg2: int) -> None
+    `__init__(self: Kratos.VariationalDistanceCalculationProcess3D, arg0: Kratos.ModelPart, arg1: Kratos::LinearSolver<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::Reorderer<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > > >, arg2: int) -> None`
 
 * * *
 
-Methods inherited from [Process](KratosMultiphysics.Process):
+Methods inherited from [Process](KratosMultiphysics.Process):  
 
 **Execute**(...)
-    Execute(self: Kratos.Process) -> None
+    `Execute(self: Kratos.Process) -> None`
 
 **ExecuteAfterOutputStep**(...)
-    ExecuteAfterOutputStep(self: Kratos.Process) -> None
+    `ExecuteAfterOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeOutputStep**(...)
-    ExecuteBeforeOutputStep(self: Kratos.Process) -> None
+    `ExecuteBeforeOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeSolutionLoop**(...)
-    ExecuteBeforeSolutionLoop(self: Kratos.Process) -> None
+    `ExecuteBeforeSolutionLoop(self: Kratos.Process) -> None`
 
 **ExecuteFinalize**(...)
-    ExecuteFinalize(self: Kratos.Process) -> None
+    `ExecuteFinalize(self: Kratos.Process) -> None`
 
 **ExecuteFinalizeSolutionStep**(...)
-    ExecuteFinalizeSolutionStep(self: Kratos.Process) -> None
+    `ExecuteFinalizeSolutionStep(self: Kratos.Process) -> None`
 
 **ExecuteInitialize**(...)
-    ExecuteInitialize(self: Kratos.Process) -> None
+    `ExecuteInitialize(self: Kratos.Process) -> None`
 
 **ExecuteInitializeSolutionStep**(...)
-    ExecuteInitializeSolutionStep(self: Kratos.Process) -> None
+    `ExecuteInitializeSolutionStep(self: Kratos.Process) -> None`
 
 **__repr__**(...)
-    __repr__(self: Kratos.Process) -> str
+    `__repr__(self: Kratos.Process) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.ComplexDirectSolver** = class ComplexDirectSolver([ComplexLinearSolver](KratosMultiphysics.ComplexLinearSolver))
+
+` `
 
 Method resolution order:
 
@@ -9,37 +12,37 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **__init__**(...)
-    __init__(*args, **kwargs)  
-Overloaded function.
-
-1. __init__(self: Kratos.ComplexDirectSolver) -> None
-
-2. __init__(self: Kratos.ComplexDirectSolver, arg0: Kratos::Parameters) ->
-None
+    `__init__(*args, **kwargs)  
+Overloaded function.  
+  
+1\. __init__(self: Kratos.ComplexDirectSolver) -> None  
+  
+2\. __init__(self: Kratos.ComplexDirectSolver, arg0: Kratos::Parameters) ->
+None`
 
 **__repr__**(...)
-    __repr__(self: Kratos.ComplexDirectSolver) -> str
+    `__repr__(self: Kratos.ComplexDirectSolver) -> str`
 
 * * *
 
-Methods inherited from [ComplexLinearSolver](KratosMultiphysics.ComplexLinearSolver):
+Methods inherited from [ComplexLinearSolver](KratosMultiphysics.ComplexLinearSolver):  
 
 **Clear**(...)
-    Clear(self: Kratos.ComplexLinearSolver) -> None
+    `Clear(self: Kratos.ComplexLinearSolver) -> None`
 
 **Initialize**(...)
-    Initialize(self: Kratos.ComplexLinearSolver, arg0: boost::numeric::ublas::compressed_matrix<std::complex<double>, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg1: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg2: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >) -> None
+    `Initialize(self: Kratos.ComplexLinearSolver, arg0: boost::numeric::ublas::compressed_matrix<std::complex<double>, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg1: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg2: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >) -> None`
 
 **Solve**(...)
-    Solve(self: Kratos.ComplexLinearSolver, arg0: boost::numeric::ublas::compressed_matrix<std::complex<double>, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg1: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg2: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >) -> bool
+    `Solve(self: Kratos.ComplexLinearSolver, arg0: boost::numeric::ublas::compressed_matrix<std::complex<double>, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg1: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >, arg2: boost::numeric::ublas::vector<std::complex<double>, boost::numeric::ublas::unbounded_array<std::complex<double>, std::allocator<std::complex<double> > > >) -> bool`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

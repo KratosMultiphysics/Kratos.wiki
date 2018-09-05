@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.IsosurfacePrinterApplication** = class IsosurfacePrinterApplication(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,33 +11,33 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **AddScalarVarIsosurface**(...)
-    AddScalarVarIsosurface(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.DoubleVariable, arg1: float) -> None
+    `AddScalarVarIsosurface(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.DoubleVariable, arg1: float) -> None`
 
 **AddScalarVarIsosurfaceAndHigher**(...)
-    AddScalarVarIsosurfaceAndHigher(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.DoubleVariable, arg1: float) -> None
+    `AddScalarVarIsosurfaceAndHigher(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.DoubleVariable, arg1: float) -> None`
 
 **AddScalarVarIsosurfaceAndLower**(...)
-    AddScalarVarIsosurfaceAndLower(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.DoubleVariable, arg1: float) -> None
+    `AddScalarVarIsosurfaceAndLower(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.DoubleVariable, arg1: float) -> None`
 
 **AddSkinConditions**(...)
-    AddSkinConditions(self: Kratos.IsosurfacePrinterApplication) -> None
+    `AddSkinConditions(self: Kratos.IsosurfacePrinterApplication) -> None`
 
 **ClearData**(...)
-    ClearData(self: Kratos.IsosurfacePrinterApplication) -> None
+    `ClearData(self: Kratos.IsosurfacePrinterApplication) -> None`
 
 **CreateNodesArray**(...)
-    CreateNodesArray(self: Kratos.IsosurfacePrinterApplication) -> Kratos.NodesArray
+    `CreateNodesArray(self: Kratos.IsosurfacePrinterApplication) -> Kratos.NodesArray`
 
 **__init__**(...)
-    __init__(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.ModelPart) -> None
+    `__init__(self: Kratos.IsosurfacePrinterApplication, arg0: Kratos.ModelPart) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

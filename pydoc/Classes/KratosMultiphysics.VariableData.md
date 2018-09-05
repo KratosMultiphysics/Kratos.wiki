@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.VariableData** = class VariableData(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,21 +11,21 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **Name**(...)
-    Name(self: Kratos.VariableData) -> str
+    `Name(self: Kratos.VariableData) -> str`
 
 **__init__**(self, /, *args, **kwargs)
-    Initialize self. See help(type(self)) for accurate signature.
+    `Initialize self. See help(type(self)) for accurate signature.`
 
 **__repr__**(...)
-    __repr__(self: Kratos.VariableData) -> str
+    `__repr__(self: Kratos.VariableData) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.PiecewiseLinearTable** = class PiecewiseLinearTable(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,35 +11,35 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **AddRow**(...)
-    AddRow(self: Kratos.PiecewiseLinearTable, arg0: float, arg1: float) -> None
+    `AddRow(self: Kratos.PiecewiseLinearTable, arg0: float, arg1: float) -> None`
 
 **GetDerivative**(...)
-    GetDerivative(self: Kratos.PiecewiseLinearTable, arg0: float) -> float
+    `GetDerivative(self: Kratos.PiecewiseLinearTable, arg0: float) -> float`
 
 **GetNearestValue**(...)
-    GetNearestValue(self: Kratos.PiecewiseLinearTable, arg0: float) -> float
+    `GetNearestValue(self: Kratos.PiecewiseLinearTable, arg0: float) -> float`
 
 **GetValue**(...)
-    GetValue(self: Kratos.PiecewiseLinearTable, arg0: float) -> float
+    `GetValue(self: Kratos.PiecewiseLinearTable, arg0: float) -> float`
 
 **__init__**(...)
-    __init__(*args, **kwargs)  
-Overloaded function.
-
-1. __init__(self: Kratos.PiecewiseLinearTable) -> None
-
-2. __init__(self: Kratos.PiecewiseLinearTable, arg0: Kratos.Matrix) -> None
+    `__init__(*args, **kwargs)  
+Overloaded function.  
+  
+1\. __init__(self: Kratos.PiecewiseLinearTable) -> None  
+  
+2\. __init__(self: Kratos.PiecewiseLinearTable, arg0: Kratos.Matrix) -> None`
 
 **__repr__**(...)
-    __repr__(self: Kratos.PiecewiseLinearTable) -> str
+    `__repr__(self: Kratos.PiecewiseLinearTable) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

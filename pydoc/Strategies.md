@@ -7,6 +7,7 @@
 * [**ResidualBasedIncrementalUpdateStaticScheme**](KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme)
 * [**ResidualBasedIncrementalUpdateStaticSchemeSlip**](KratosMultiphysics.ResidualBasedIncrementalUpdateStaticSchemeSlip)
 * [**ResidualBasedNewmarkDisplacementScheme**](KratosMultiphysics.ResidualBasedNewmarkDisplacementScheme)
+* [**ResidualBasedPseudoStaticDisplacementScheme**](KratosMultiphysics.ResidualBasedPseudoStaticDisplacementScheme)
 * [**Scheme**](KratosMultiphysics.Scheme)
 
 ## Convergence criteria: 

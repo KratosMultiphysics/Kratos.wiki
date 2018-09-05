@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.MortarUtilities** = class MortarUtilities(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,18 +11,26 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **ComputeNodesMeanNormalModelPart**(...)
-    ComputeNodesMeanNormalModelPart(self: Kratos.ModelPart) -> None
+    `ComputeNodesMeanNormalModelPart(self: Kratos.ModelPart) -> None`
+
+**InvertNormal**(...)
+    `InvertNormal(*args, **kwargs)  
+Overloaded function.  
+  
+1\. InvertNormal(self: Kratos.ElementsArray) -> None  
+  
+2\. InvertNormal(self: Kratos.ConditionsArray) -> None`
 
 **__init__**(...)
-    __init__(self: Kratos.MortarUtilities) -> None
+    `__init__(self: Kratos.MortarUtilities) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

@@ -8,7 +8,6 @@
 * [**VariableData**](KratosMultiphysics.VariableData)
 
 ## Mesh containers: 
-* [**Buffer**](KratosMultiphysics.Buffer)
 * [**Condition**](KratosMultiphysics.Condition)
 * [**Dof**](KratosMultiphysics.Dof)
 * [**Element**](KratosMultiphysics.Element)

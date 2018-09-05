@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.Dof** = class Dof([IndexedObject](KratosMultiphysics.IndexedObject))
+
+` `
 
 Method resolution order:
 
@@ -9,28 +12,29 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **__init__**(self, /, *args, **kwargs)
-    Initialize self. See help(type(self)) for accurate signature.
+    `Initialize self. See help(type(self)) for accurate signature.`
 
 * * *
 
-Methods inherited from [IndexedObject](KratosMultiphysics.IndexedObject):
+Methods inherited from [IndexedObject](KratosMultiphysics.IndexedObject):  
 
 **__repr__**(...)
-    __repr__(self: Kratos.IndexedObject) -> str
+    `__repr__(self: Kratos.IndexedObject) -> str`
 
 * * *
 
-Data descriptors inherited from [IndexedObject](KratosMultiphysics.IndexedObject):
+Data descriptors inherited from [IndexedObject](KratosMultiphysics.IndexedObject):  
 
 **Id**
+    ``
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

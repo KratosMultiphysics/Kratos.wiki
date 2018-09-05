@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.DofsArrayType** = class DofsArrayType(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,15 +11,15 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **__init__**(...)
-    __init__(self: Kratos.DofsArrayType) -> None
+    `__init__(self: Kratos.DofsArrayType) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 

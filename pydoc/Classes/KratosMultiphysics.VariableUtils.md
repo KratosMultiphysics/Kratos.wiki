@@ -1,4 +1,7 @@
+  
 **KratosMultiphysics.VariableUtils** = class VariableUtils(pybind11_builtins.pybind11_object)
+
+` `
 
 Method resolution order:
 
@@ -8,294 +11,612 @@ Method resolution order:
 
 * * *
 
-Methods defined here:
+Methods defined here:  
 
 **AddDof**(...)
-    AddDof(*args, **kwargs)  
-Overloaded function.
-
-1. AddDof(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
-Kratos.ModelPart) -> None
-
-2. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1DComponentVariable,
-arg1: Kratos.ModelPart) -> None
-
-3. AddDof(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
-Kratos.DoubleVariable, arg2: Kratos.ModelPart) -> None
-
-4. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1DComponentVariable,
-arg1: Kratos.Array1DComponentVariable, arg2: Kratos.ModelPart) -> None
+    `AddDof(*args, **kwargs)  
+Overloaded function.  
+  
+1\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
+Kratos.ModelPart) -> None  
+  
+2\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1DComponentVariable,
+arg1: Kratos.ModelPart) -> None  
+  
+3\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1D4ComponentVariable,
+arg1: Kratos.ModelPart) -> None  
+  
+4\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1D6ComponentVariable,
+arg1: Kratos.ModelPart) -> None  
+  
+5\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1D9ComponentVariable,
+arg1: Kratos.ModelPart) -> None  
+  
+6\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
+Kratos.DoubleVariable, arg2: Kratos.ModelPart) -> None  
+  
+7\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1DComponentVariable,
+arg1: Kratos.Array1DComponentVariable, arg2: Kratos.ModelPart) -> None  
+  
+8\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1D4ComponentVariable,
+arg1: Kratos.Array1D4ComponentVariable, arg2: Kratos.ModelPart) -> None  
+  
+9\. AddDof(self: Kratos.VariableUtils, arg0: Kratos.Array1D6ComponentVariable,
+arg1: Kratos.Array1D6ComponentVariable, arg2: Kratos.ModelPart) -> None  
+  
+10\. AddDof(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: Kratos.Array1D9ComponentVariable,
+arg2: Kratos.ModelPart) -> None`
 
 **ApplyFixity**(...)
-    ApplyFixity(*args, **kwargs)  
-Overloaded function.
-
-1. ApplyFixity(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
-bool, arg2: Kratos.NodesArray) -> None
-
-2. ApplyFixity(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DComponentVariable, arg1: bool, arg2: Kratos.NodesArray) -> None
+    `ApplyFixity(*args, **kwargs)  
+Overloaded function.  
+  
+1\. ApplyFixity(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
+bool, arg2: Kratos.NodesArray) -> None  
+  
+2\. ApplyFixity(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: bool, arg2: Kratos.NodesArray) -> None  
+  
+3\. ApplyFixity(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: bool, arg2: Kratos.NodesArray) -> None  
+  
+4\. ApplyFixity(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: bool, arg2: Kratos.NodesArray) -> None  
+  
+5\. ApplyFixity(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: bool, arg2: Kratos.NodesArray) ->
+None`
 
 **ApplyVector**(...)
-    ApplyVector(*args, **kwargs)  
-Overloaded function.
-
-1. ApplyVector(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
-Kratos.Vector, arg2: Kratos.NodesArray) -> None
-
-2. ApplyVector(self: Kratos.VariableUtils, arg0:
+    `ApplyVector(*args, **kwargs)  
+Overloaded function.  
+  
+1\. ApplyVector(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
+Kratos.Vector, arg2: Kratos.NodesArray) -> None  
+  
+2\. ApplyVector(self: Kratos.VariableUtils, arg0:
 Kratos.Array1DComponentVariable, arg1: Kratos.Vector, arg2: Kratos.NodesArray)
--> None
+-> None  
+  
+3\. ApplyVector(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: Kratos.Vector, arg2:
+Kratos.NodesArray) -> None  
+  
+4\. ApplyVector(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: Kratos.Vector, arg2:
+Kratos.NodesArray) -> None  
+  
+5\. ApplyVector(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: Kratos.Vector, arg2:
+Kratos.NodesArray) -> None`
 
 **CheckDofs**(...)
-    CheckDofs(self: Kratos.VariableUtils, arg0: Kratos.ModelPart) -> bool
+    `CheckDofs(self: Kratos.VariableUtils, arg0: Kratos.ModelPart) -> bool`
 
 **CheckVariableKeys**(...)
-    CheckVariableKeys(self: Kratos.VariableUtils) -> bool
+    `CheckVariableKeys(self: Kratos.VariableUtils) -> bool`
 
 **CopyModelPartElementalVar**(...)
-    CopyModelPartElementalVar(*args, **kwargs)  
-Overloaded function.
-
-1. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
-Kratos.BoolVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) -> None
-
-2. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) -> None
-
-3. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+    `CopyModelPartElementalVar(*args, **kwargs)  
+Overloaded function.  
+  
+1\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+Kratos.BoolVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) -> None  
+  
+2\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) -> None  
+  
+3\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
 Kratos.Array1DVariable3, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) ->
-None
-
-4. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
-Kratos.VectorVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) -> None
-
-5. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
-Kratos.MatrixVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) -> None
+None  
+  
+4\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) ->
+None  
+  
+5\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) ->
+None  
+  
+6\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) ->
+None  
+  
+7\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+Kratos.VectorVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) -> None  
+  
+8\. CopyModelPartElementalVar(self: Kratos.VariableUtils, arg0:
+Kratos.MatrixVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart) ->
+None`
 
 **CopyModelPartNodalVar**(...)
-    CopyModelPartNodalVar(*args, **kwargs)  
-Overloaded function.
-
-1. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+    `CopyModelPartNodalVar(*args, **kwargs)  
+Overloaded function.  
+  
+1\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
 Kratos.BoolVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
-int) -> None
-
-2. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+int) -> None  
+  
+2\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
 Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
-int) -> None
-
-3. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+int) -> None  
+  
+3\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
 Kratos.Array1DVariable3, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
-int) -> None
-
-4. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+int) -> None  
+  
+4\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
+int) -> None  
+  
+5\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
+int) -> None  
+  
+6\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
+int) -> None  
+  
+7\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
 Kratos.VectorVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
-int) -> None
-
-5. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
+int) -> None  
+  
+8\. CopyModelPartNodalVar(self: Kratos.VariableUtils, arg0:
 Kratos.MatrixVariable, arg1: Kratos.ModelPart, arg2: Kratos.ModelPart, arg3:
-int) -> None
+int) -> None`
 
 **CopyScalarVar**(...)
-    CopyScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable, arg2: Kratos.NodesArray) -> None
+    `CopyScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable, arg2: Kratos.NodesArray) -> None`
 
 **CopyVectorVar**(...)
-    CopyVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array1DVariable3, arg2: Kratos.NodesArray) -> None
+    `CopyVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array1DVariable3, arg2: Kratos.NodesArray) -> None`
 
 **SaveScalarNonHistoricalVar**(...)
-    SaveScalarNonHistoricalVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable, arg2: Kratos.NodesArray) -> None
+    `SaveScalarNonHistoricalVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable, arg2: Kratos.NodesArray) -> None`
 
 **SaveScalarVar**(...)
-    SaveScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable, arg2: Kratos.NodesArray) -> None
+    `SaveScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable, arg2: Kratos.NodesArray) -> None`
 
 **SaveVectorNonHistoricalVar**(...)
-    SaveVectorNonHistoricalVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array1DVariable3, arg2: Kratos.NodesArray) -> None
+    `SaveVectorNonHistoricalVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array1DVariable3, arg2: Kratos.NodesArray) -> None`
 
 **SaveVectorVar**(...)
-    SaveVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array1DVariable3, arg2: Kratos.NodesArray) -> None
+    `SaveVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array1DVariable3, arg2: Kratos.NodesArray) -> None`
 
 **SelectNodeList**(...)
-    SelectNodeList(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: float, arg2: Kratos.NodesArray) -> Kratos.NodesArray
+    `SelectNodeList(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: float, arg2: Kratos.NodesArray) -> Kratos.NodesArray`
 
 **SetFlag**(...)
-    SetFlag(*args, **kwargs)  
-Overloaded function.
-
-1. SetFlag(self: Kratos.VariableUtils, arg0: Kratos.Flags, arg1: bool, arg2:
-Kratos.NodesArray) -> None
-
-2. SetFlag(self: Kratos.VariableUtils, arg0: Kratos.Flags, arg1: bool, arg2:
-Kratos.ConditionsArray) -> None
-
-3. SetFlag(self: Kratos.VariableUtils, arg0: Kratos.Flags, arg1: bool, arg2:
-Kratos.ElementsArray) -> None
+    `SetFlag(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SetFlag(self: Kratos.VariableUtils, arg0: Kratos.Flags, arg1: bool, arg2:
+Kratos.NodesArray) -> None  
+  
+2\. SetFlag(self: Kratos.VariableUtils, arg0: Kratos.Flags, arg1: bool, arg2:
+Kratos.ConditionsArray) -> None  
+  
+3\. SetFlag(self: Kratos.VariableUtils, arg0: Kratos.Flags, arg1: bool, arg2:
+Kratos.ElementsArray) -> None  
+  
+4\. SetFlag(self: Kratos.VariableUtils, arg0: Kratos.Flags, arg1: bool, arg2:
+Kratos.MasterSlaveConstraintsArray) -> None`
 
 **SetNonHistoricalScalarVar**(...)
-    SetNonHistoricalScalarVar(*args, **kwargs)  
-Overloaded function.
-
-1. SetNonHistoricalScalarVar(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: float, arg2: Kratos.NodesArray) -> None
-
-2. SetNonHistoricalScalarVar(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DComponentVariable, arg1: float, arg2: Kratos.NodesArray) -> None
+    `SetNonHistoricalScalarVar(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SetNonHistoricalScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: float, arg2: Kratos.NodesArray) -> None  
+  
+2\. SetNonHistoricalScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: float, arg2: Kratos.NodesArray) -> None  
+  
+3\. SetNonHistoricalScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: float, arg2: Kratos.NodesArray) ->
+None  
+  
+4\. SetNonHistoricalScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: float, arg2: Kratos.NodesArray) ->
+None  
+  
+5\. SetNonHistoricalScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: float, arg2: Kratos.NodesArray) ->
+None`
 
 **SetNonHistoricalVariable**(...)
-    SetNonHistoricalVariable(*args, **kwargs)  
-Overloaded function.
-
-1. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.BoolVariable, arg1: bool, arg2: Kratos.NodesArray) -> None
-
-2. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: float, arg2: Kratos.NodesArray) -> None
-
-3. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None
-
-4. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.VectorVariable, arg1: Kratos.Vector, arg2: Kratos.NodesArray) -> None
-
-5. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.MatrixVariable, arg1: Kratos.Matrix, arg2: Kratos.NodesArray) -> None
-
-6. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.BoolVariable, arg1: bool, arg2: Kratos.ConditionsArray) -> None
-
-7. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: float, arg2: Kratos.ConditionsArray) -> None
-
-8. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+    `SetNonHistoricalVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.BoolVariable, arg1: bool, arg2: Kratos.NodesArray) -> None  
+  
+2\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: float, arg2: Kratos.NodesArray) -> None  
+  
+3\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None  
+  
+4\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos::array_1d<double, 4ul>, arg2:
+Kratos.NodesArray) -> None  
+  
+5\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos::array_1d<double, 6ul>, arg2:
+Kratos.NodesArray) -> None  
+  
+6\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos::array_1d<double, 9ul>, arg2:
+Kratos.NodesArray) -> None  
+  
+7\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.VectorVariable, arg1: Kratos.Vector, arg2: Kratos.NodesArray) -> None  
+  
+8\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.MatrixVariable, arg1: Kratos.Matrix, arg2: Kratos.NodesArray) -> None  
+  
+9\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.BoolVariable, arg1: bool, arg2: Kratos.ConditionsArray) -> None  
+  
+10\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: float, arg2: Kratos.ConditionsArray) -> None  
+  
+11\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
 Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.ConditionsArray) ->
-None
-
-9. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+None  
+  
+12\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos::array_1d<double, 4ul>, arg2:
+Kratos.ConditionsArray) -> None  
+  
+13\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos::array_1d<double, 6ul>, arg2:
+Kratos.ConditionsArray) -> None  
+  
+14\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos::array_1d<double, 9ul>, arg2:
+Kratos.ConditionsArray) -> None  
+  
+15\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
 Kratos.VectorVariable, arg1: Kratos.Vector, arg2: Kratos.ConditionsArray) ->
-None
-
-10. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+None  
+  
+16\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
 Kratos.MatrixVariable, arg1: Kratos.Matrix, arg2: Kratos.ConditionsArray) ->
-None
-
-11. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.BoolVariable, arg1: bool, arg2: Kratos.ElementsArray) -> None
-
-12. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: float, arg2: Kratos.ElementsArray) -> None
-
-13. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+None  
+  
+17\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.BoolVariable, arg1: bool, arg2: Kratos.ElementsArray) -> None  
+  
+18\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: float, arg2: Kratos.ElementsArray) -> None  
+  
+19\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
 Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.ElementsArray) ->
-None
-
-14. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+None  
+  
+20\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos::array_1d<double, 4ul>, arg2:
+Kratos.ElementsArray) -> None  
+  
+21\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos::array_1d<double, 6ul>, arg2:
+Kratos.ElementsArray) -> None  
+  
+22\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos::array_1d<double, 9ul>, arg2:
+Kratos.ElementsArray) -> None  
+  
+23\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
 Kratos.VectorVariable, arg1: Kratos.Vector, arg2: Kratos.ElementsArray) ->
-None
-
-15. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+None  
+  
+24\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
 Kratos.MatrixVariable, arg1: Kratos.Matrix, arg2: Kratos.ElementsArray) ->
-None
+None  
+  
+25\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.BoolVariable, arg1: bool, arg2: Kratos.NodesArray, arg3: Kratos.Flags,
+arg4: bool) -> None  
+  
+26\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: float, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+27\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+28\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos::array_1d<double, 4ul>, arg2:
+Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+29\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos::array_1d<double, 6ul>, arg2:
+Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+30\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos::array_1d<double, 9ul>, arg2:
+Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+31\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.VectorVariable, arg1: Kratos.Vector, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+32\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.MatrixVariable, arg1: Kratos.Matrix, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+33\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.BoolVariable, arg1: bool, arg2: Kratos.ConditionsArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+34\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: float, arg2: Kratos.ConditionsArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+35\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.ConditionsArray,
+arg3: Kratos.Flags, arg4: bool) -> None  
+  
+36\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos::array_1d<double, 4ul>, arg2:
+Kratos.ConditionsArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+37\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos::array_1d<double, 6ul>, arg2:
+Kratos.ConditionsArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+38\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos::array_1d<double, 9ul>, arg2:
+Kratos.ConditionsArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+39\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.VectorVariable, arg1: Kratos.Vector, arg2: Kratos.ConditionsArray,
+arg3: Kratos.Flags, arg4: bool) -> None  
+  
+40\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.MatrixVariable, arg1: Kratos.Matrix, arg2: Kratos.ConditionsArray,
+arg3: Kratos.Flags, arg4: bool) -> None  
+  
+41\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.BoolVariable, arg1: bool, arg2: Kratos.ElementsArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+42\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: float, arg2: Kratos.ElementsArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+43\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.ElementsArray,
+arg3: Kratos.Flags, arg4: bool) -> None  
+  
+44\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable4, arg1: Kratos::array_1d<double, 4ul>, arg2:
+Kratos.ElementsArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+45\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable6, arg1: Kratos::array_1d<double, 6ul>, arg2:
+Kratos.ElementsArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+46\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DVariable9, arg1: Kratos::array_1d<double, 9ul>, arg2:
+Kratos.ElementsArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+47\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.VectorVariable, arg1: Kratos.Vector, arg2: Kratos.ElementsArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+48\. SetNonHistoricalVariable(self: Kratos.VariableUtils, arg0:
+Kratos.MatrixVariable, arg1: Kratos.Matrix, arg2: Kratos.ElementsArray, arg3:
+Kratos.Flags, arg4: bool) -> None`
 
 **SetNonHistoricalVectorVar**(...)
-    SetNonHistoricalVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None
+    `SetNonHistoricalVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None`
 
 **SetScalarVar**(...)
-    SetScalarVar(*args, **kwargs)  
-Overloaded function.
-
-1. SetScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
-float, arg2: Kratos.NodesArray) -> None
-
-2. SetScalarVar(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DComponentVariable, arg1: float, arg2: Kratos.NodesArray) -> None
+    `SetScalarVar(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SetScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable,
+arg1: float, arg2: Kratos.NodesArray) -> None  
+  
+2\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: float, arg2: Kratos.NodesArray) -> None  
+  
+3\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: float, arg2: Kratos.NodesArray) ->
+None  
+  
+4\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: float, arg2: Kratos.NodesArray) ->
+None  
+  
+5\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: float, arg2: Kratos.NodesArray) ->
+None  
+  
+6\. SetScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable,
+arg1: float, arg2: Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+7\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: float, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+8\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: float, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+9\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: float, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+10\. SetScalarVar(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: float, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None`
 
 **SetToZero_ScalarVar**(...)
-    SetToZero_ScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.NodesArray) -> None
+    `SetToZero_ScalarVar(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1: Kratos.NodesArray) -> None`
 
 **SetToZero_VectorVar**(...)
-    SetToZero_VectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.NodesArray) -> None
+    `SetToZero_VectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.NodesArray) -> None`
 
 **SetVariable**(...)
-    SetVariable(*args, **kwargs)  
-Overloaded function.
-
-1. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.BoolVariable, arg1:
-bool, arg2: Kratos.NodesArray) -> None
-
-2. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
-float, arg2: Kratos.NodesArray) -> None
-
-3. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3,
-arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None
-
-4. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.VectorVariable, arg1:
-Kratos.Vector, arg2: Kratos.NodesArray) -> None
-
-5. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.MatrixVariable, arg1:
-Kratos.Matrix, arg2: Kratos.NodesArray) -> None
+    `SetVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.BoolVariable, arg1:
+bool, arg2: Kratos.NodesArray) -> None  
+  
+2\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
+float, arg2: Kratos.NodesArray) -> None  
+  
+3\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3,
+arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None  
+  
+4\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.VectorVariable, arg1:
+Kratos.Vector, arg2: Kratos.NodesArray) -> None  
+  
+5\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.MatrixVariable, arg1:
+Kratos.Matrix, arg2: Kratos.NodesArray) -> None  
+  
+6\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.BoolVariable, arg1:
+bool, arg2: Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+7\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.DoubleVariable, arg1:
+float, arg2: Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool) -> None  
+  
+8\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3,
+arg1: Kratos.Array3, arg2: Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool)
+-> None  
+  
+9\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable4,
+arg1: Kratos::array_1d<double, 4ul>, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+10\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable6,
+arg1: Kratos::array_1d<double, 6ul>, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+11\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable9,
+arg1: Kratos::array_1d<double, 9ul>, arg2: Kratos.NodesArray, arg3:
+Kratos.Flags, arg4: bool) -> None  
+  
+12\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.VectorVariable,
+arg1: Kratos.Vector, arg2: Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool)
+-> None  
+  
+13\. SetVariable(self: Kratos.VariableUtils, arg0: Kratos.MatrixVariable,
+arg1: Kratos.Matrix, arg2: Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool)
+-> None`
 
 **SetVectorVar**(...)
-    SetVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None
+    `SetVectorVar(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SetVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3,
+arg1: Kratos.Array3, arg2: Kratos.NodesArray) -> None  
+  
+2\. SetVectorVar(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3,
+arg1: Kratos.Array3, arg2: Kratos.NodesArray, arg3: Kratos.Flags, arg4: bool)
+-> None`
 
 **SumConditionScalarVariable**(...)
-    SumConditionScalarVariable(*args, **kwargs)  
-Overloaded function.
-
-1. SumConditionScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart) -> float
-
-2. SumConditionScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart) -> float
+    `SumConditionScalarVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SumConditionScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: Kratos.ModelPart) -> float  
+  
+2\. SumConditionScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+3\. SumConditionScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+4\. SumConditionScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+5\. SumConditionScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: Kratos.ModelPart) -> float`
 
 **SumConditionVectorVariable**(...)
-    SumConditionVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart) -> Kratos.Array3
+    `SumConditionVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart) -> Kratos.Array3`
 
 **SumElementScalarVariable**(...)
-    SumElementScalarVariable(*args, **kwargs)  
-Overloaded function.
-
-1. SumElementScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart) -> float
-
-2. SumElementScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart) -> float
+    `SumElementScalarVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SumElementScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: Kratos.ModelPart) -> float  
+  
+2\. SumElementScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+3\. SumElementScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+4\. SumElementScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+5\. SumElementScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: Kratos.ModelPart) -> float`
 
 **SumElementVectorVariable**(...)
-    SumElementVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart) -> Kratos.Array3
+    `SumElementVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart) -> Kratos.Array3`
 
 **SumHistoricalNodeScalarVariable**(...)
-    SumHistoricalNodeScalarVariable(*args, **kwargs)  
-Overloaded function.
-
-1. SumHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: int) -> float
-
-2. SumHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart, arg2: int) -> float
+    `SumHistoricalNodeScalarVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SumHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: int) -> float  
+  
+2\. SumHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart, arg2: int) -> float  
+  
+3\. SumHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: Kratos.ModelPart, arg2: int) -> float  
+  
+4\. SumHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: Kratos.ModelPart, arg2: int) -> float  
+  
+5\. SumHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: Kratos.ModelPart, arg2: int) -> float`
 
 **SumHistoricalNodeVectorVariable**(...)
-    SumHistoricalNodeVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart, arg2: int) -> Kratos.Array3
+    `SumHistoricalNodeVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart, arg2: int) -> Kratos.Array3`
 
 **SumNonHistoricalNodeScalarVariable**(...)
-    SumNonHistoricalNodeScalarVariable(*args, **kwargs)  
-Overloaded function.
-
-1. SumNonHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart) -> float
-
-2. SumNonHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
-Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart) -> float
+    `SumNonHistoricalNodeScalarVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SumNonHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.DoubleVariable, arg1: Kratos.ModelPart) -> float  
+  
+2\. SumNonHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1DComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+3\. SumNonHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D4ComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+4\. SumNonHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D6ComponentVariable, arg1: Kratos.ModelPart) -> float  
+  
+5\. SumNonHistoricalNodeScalarVariable(self: Kratos.VariableUtils, arg0:
+Kratos.Array1D9ComponentVariable, arg1: Kratos.ModelPart) -> float`
 
 **SumNonHistoricalNodeVectorVariable**(...)
-    SumNonHistoricalNodeVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart) -> Kratos.Array3
+    `SumNonHistoricalNodeVectorVariable(self: Kratos.VariableUtils, arg0: Kratos.Array1DVariable3, arg1: Kratos.ModelPart) -> Kratos.Array3`
 
 **__init__**(...)
-    __init__(self: Kratos.VariableUtils) -> None
+    `__init__(self: Kratos.VariableUtils) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:
+Methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    Create and return a new object. See help(type) for accurate signature.
+    `Create and return a new object. See help(type) for accurate signature.`
 
