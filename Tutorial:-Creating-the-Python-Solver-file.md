@@ -90,11 +90,12 @@ class PureDiffusionSolver(object):
 
         self.time_scheme = KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme()
 
-        builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolver(self.linear_solver)
+        self.builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolver(self.linear_solver)
 
         self.solver = KratosMultiphysics.ResidualBasedLinearStrategy(self.model_part,
                                                                      self.time_scheme,
                                                                      self.linear_solver,
+                                                                     self.builder_and_solver,
                                                                      self.settings["compute_reactions"].GetBool(),
                                                                      self.settings["reform_dofs_at_each_step"].GetBool(),
                                                                      self.settings["calculate_norm_dx"].GetBool(),
