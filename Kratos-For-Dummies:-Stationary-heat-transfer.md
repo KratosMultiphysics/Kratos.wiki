@@ -277,13 +277,15 @@ import KratosMultiphysics.MyLaplacianApplication as Poisson       #and now our a
 domain_size = 2  # 2D problem  
 
 #defining a model part
-model_part = ModelPart("ExampleModelPart");  #we create a model part  
+model = Model()
+model_part = ModelPart("Main");  #we create a model part  
+model.AddModelPart(model_part)
 
 import pure_diffusion_solver           #we import the python file that includes the commands that we need 
 parameter_file = open("ProjectParameters.json",'r')  # we read the ProjectParameters.json file
 custom_settings = Parameters(parameter_file.read())
 
-pure_diffusion_solver = pure_diffusion_solver.CreateSolver(model_part, custom_settings)
+pure_diffusion_solver = pure_diffusion_solver.CreateSolver(model, custom_settings)
 pure_diffusion_solver.AddVariables()  #from the static_poisson_solver.py we call the function Addvariables so that the model part we have just created has the needed variables 
 
  # (note that our model part does not have nodes or elements yet) 
