@@ -12,17 +12,15 @@ import KratosMultiphysics.MyLaplacianApplication as Poisson
 # Check that KratosMultiphysics was imported in the main script
 KratosMultiphysics.CheckForPreviousImport()
 
-def CreateSolver(model_part, custom_settings):
+def CreateSolver(Model, custom_settings):
     return PureDiffusionSolver(model_part, custom_settings)
 
 class PureDiffusionSolver(object):
-    def __init__(self, model_part, custom_settings):  # Constructor of the class
-        self.model_part  = model_part
-        self.domain_size = self.model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE]
-
+    def __init__(self, Model, custom_settings):  # Constructor of the class
         ## Settings string in json format
         default_settings = KratosMultiphysics.Parameters("""
         {
+            "model_part_name"              : "Main",
             "model_import_settings"        : {
                 "input_type"          : "mdpa",
                 "input_filename"      : "unknown_name"
@@ -41,10 +39,13 @@ class PureDiffusionSolver(object):
             }
         }""")
 
-        
         ## Overwrite the default settings with user-provided parameters
         self.settings = custom_settings
         self.settings.ValidateAndAssignDefaults(default_settings)
+
+        # We get the model part
+        self.model_part  = Model[self.settings["model_part_name"].GetString()]
+        self.domain_size = self.model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE]
 
         ## Construct the linear solver
         import linear_solver_factory
