@@ -36,7 +36,7 @@ Download the latest version of Python 3 compatible with your mac from https://ww
 
  python3 --version
 
-== Install Boost  ==
+== Download Boost  ==
 
 Kratos Multiphysics needs Boost libraries to support some of its functions. Download the latest compatible version of Boost from its official website http://www.boost.org/users/history/ .
 
