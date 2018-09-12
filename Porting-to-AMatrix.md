@@ -53,14 +53,15 @@ In file included from /home/jcotela/Kratos/kratos/includes/ublas_interface.h:35,
        ^~~~~~
 ```
 
-If this happens, just declare your local MatrixType using the complete type name:
+If this happens, declare your local MatrixType using the complete type name:
 ```c++
 namespace Kratos
 {
     namespace Internals
     {
         //...
-        //...
+        typedef Kratos::Matrix MatrixType;
+        typedef Kratos::Vector VectorType;
         //...
     }
 }
