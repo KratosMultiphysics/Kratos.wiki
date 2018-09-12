@@ -33,6 +33,35 @@ There are differences in interface and also behavior of these to libraries. The 
 
 In order to maintain the backward compatibility until all applications are migrated a A new `KRATOS_USE_AMATRIX` macro is added which is used when the AMatrix interface is different than Ublas. The idea is to remove `KRATOS_USE_AMATRIX` macro after the migration, so please use it wisely and as less as possible.
 
+## Tips and tricks
 
+### Using Matrix and Vector from within an Internals namespace
 
+Sometimes you may want to use `Matrix` and `Vector` types within an `Internals` namespace for your class, but the names `Kratos::Internals::Matrix` and `Kratos::Internals::Vectors` are already taken when you compile Kratos with AMatrix. The name clash may manifest with an error like:
 
+```
+error: invalid use of template-name ‘Kratos::Internals::Matrix’ without an argument list
+     typedef Matrix MatrixType;
+             ^~~~~~
+/home/jcotela/Kratos/kratos/utilities/helper_classes_for_constraint_builder.h:431:13: note: class template argument deduction is only available with -std=c++17 or -std=gnu++17
+In file included from /home/jcotela/Kratos/kratos/includes/ublas_interface.h:35,
+                 from /home/jcotela/Kratos/kratos/includes/serializer.h:31,
+                 from /home/jcotela/Kratos/kratos/includes/model_part.h:33,
+                 from /home/jcotela/Kratos/kratos/python/add_strategies_to_python.cpp:25:
+/home/jcotela/Kratos/kratos/includes/amatrix_interface.h:39:7: note: ‘template<class TDataType, long unsigned int TSize1, long unsigned int TSize2> class Kratos::Internals::Matrix’ declared here
+ class Matrix : public AMatrix::MatrixExpression<Matrix<TDataType, TSize1, TSize2>,
+       ^~~~~~
+```
+
+If this happens, just declare your local MatrixType using the complete type name:
+```c++
+namespace Kratos
+{
+    namespace Internals
+    {
+        //...
+        //...
+        //...
+    }
+}
+```
