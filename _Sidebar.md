@@ -61,7 +61,7 @@
 * [How to use processes for BCs](How-to-use-Processes-In-the-application-of-BCs)
 * [How to use Parallel Utilities in futureproofing the code](Parallel-Utilities)
 * [Porting to Pybind11 (LEGACY CODE)][pybind11porting]
-* [Porting to AAMatrix][amatrixporting]
+* [Porting to AMatrix][amatrixporting]
 * [How to use Cotire][cotire]
 
 **Utilities**
