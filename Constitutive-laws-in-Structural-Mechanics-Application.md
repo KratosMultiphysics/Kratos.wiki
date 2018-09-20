@@ -129,3 +129,26 @@ The parameters needed for the plasticity (neglecting the young modulus and poiss
 * MAXIMUM_STRESS: ONLY FOR CURVE 2, Defines the peak strength value
 * FRICTION_ANGLE: Defines the friction angle value in degrees
 * DILATANCY_ANGLE: Defines the dilatancy angle value in degrees (usually 0.5*friction_angle)
+
+# Small Strain Isotropic Damage 
+
+## General Description
+
+Continuum damage mechanics is a branch of continuum mechanics that describes the progressive loss of material integrity due to the propagation and coalescence of micro-cracks, micro-voids, and similar defects. These changes in the microstructure lead to an irreversible material degradation, characterized by a loss of stiffness that can be observed on the macro-scale.
+
+The structure of the damage constitutive law is analogous to the plasticity case. Indeed, the damage constitutive law (generic_small_strain_isotropic_plasticity.cpp) has a template of an integrator that calculates the damage internal variable and computes the integrated or real stress according to the degradation of the material. This damage CL uses the Yield Surfaces previously described in an identical way as the plasticity. If you want more information about the template structure i recommend you to see the plasticity chapter where it is detailed.
+
+## How to use it?
+
+The general StructuralMaterials.json have the following structure:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/jsondamage.PNG)
+
+The parameters are the following:
+* _yield_surface_ : Defines the yield surface to use
+* _plastic_potential_ : Defines the plastic potential to use (not used in damage)
+* FRACTURE_ENERGY: Defines the maximum energy that the system can dissipate
+* YIELD_STRESS_COMPRESSION: Maximum yield strength in compression
+* YIELD_STRESS_TENSION: Maximum yield strength in tension
+* FRICTION_ANGLE: Defines the friction angle value in degrees
+* SOFTENING_TYPE: Defines the softening type (linear softening=0, exponential softening=1)
