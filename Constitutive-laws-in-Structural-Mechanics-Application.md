@@ -113,3 +113,7 @@ In which each object is "templated" inside the bigger one. In this sense the reg
 I this case we have registered a Plasticity CL using the Von Mises YS and a Modified Mohr Coulomb PP.
 
 ## How to use it?
+
+This Constitutive law has some checks in order to verify that all the parameters are provided but, very briefly, we are going to describe those parameters in order to perform a calculation. The general StructuralMaterials.json have the following structure:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/jsonplast.PNG)
