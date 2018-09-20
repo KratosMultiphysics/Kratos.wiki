@@ -20,4 +20,4 @@ This is the most simple CL but also one of the most used. Isotropic materials re
   **σ**=**D : ε**
 
 being **D** the Elastic Isotropic Constitutive Matrix expressed as:
-
+![Constitutive Matrix .](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/CM.PNG)
