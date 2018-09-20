@@ -152,3 +152,58 @@ The parameters are the following:
 * YIELD_STRESS_TENSION: Maximum yield strength in tension
 * FRICTION_ANGLE: Defines the friction angle value in degrees
 * SOFTENING_TYPE: Defines the softening type (linear softening=0, exponential softening=1)
+
+# ViscoElasticity
+
+## General Description
+
+One of the behaviors responsible for the nonlinearity in the materials’ response over the
+time field is due to viscoelasticity. Viscoelasticity studies the rheological behavior of
+materials, in other words, behaviors affected by the course of time.
+
+Up to now, we have developed two viscous models: the Generalized Maxwell model (used to simulate the stress relaxation of materials) and the Generalized Kelvin model (used to simulate creep and delayed strains).
+
+## Generalized Maxwell model
+
+This viscoelastic model has been widely used when simulating the stress relaxation of materials subjected to a constant strain rate (like in pre-stressing tendons used in civil engineering). The spring-damper diagram is (see [1] for more information) as follows:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/maxwell.PNG)
+
+And the general behaviour of the model can be seen in the picture below [1]:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/mawell2.PNG)
+
+### How to use it?
+The general StructuralMaterials.json have the following structure:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/maxwell_json.PNG)
+
+The parameters are the following:
+* DELAY_TIME: Defines the initial slope of the curve (see previous figure)
+* VISCOUS_PARAMETER: Is the ratio between the stiffnesses C1/Cinf
+
+
+## Generalized Kelvin model
+
+This viscous model has been used in general to simulate delayed strains in materials such as the creep in concrete and soils. The spring-damper diagram is (see [1] for more information) as follows:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/kelvin.PNG)
+
+And the general behaviour of the model can be seen in the picture below [1]:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/kelvin2.PNG)
+
+### How to use it?
+The general StructuralMaterials.json have the following structure:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/kelvin_json.PNG)
+
+The parameters are the following:
+* DELAY_TIME: Defines the initial slope of the curve (see previous figure)
+
+# References
+[1] "Dinámica no lineal" by S. Oller
+
+# Contact us!
+
+If you have any doubts about the Constitutive Laws in the Structural Mechanics Application do not hesitate to contacta us at acornejo@cimne.upc.edu.
