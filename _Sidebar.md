@@ -68,7 +68,7 @@
 * [MMG remeshing process][mmgprocess]
 * [Model part colors utility][colorsutility]
 
-** Kratos Structural Mechanics API**
+**Kratos Structural Mechanics API**
 * [Documentation about the Constitutive Laws][StructuralCL]
 
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
