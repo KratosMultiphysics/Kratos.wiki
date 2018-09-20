@@ -21,4 +21,4 @@ This is the most simple CL but also one of the most used. Isotropic materials re
 
 being **D** the Elastic Isotropic Constitutive Matrix expressed as:
 
-![Constitutive Matrix](https://www.dropbox.com/s/gqrtlunhztcitph/CM.PNG?dl=0)
+<img src="https://www.dropbox.com/s/gqrtlunhztcitph/CM.PNG?dl=0" width="500">
