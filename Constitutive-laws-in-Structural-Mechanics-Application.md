@@ -13,4 +13,12 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 
 A description of the previous models will be done in the following paragraphs.
 
+# Isotropic Elasticity
 
+This is the most simple CL but also one of the most used. Isotropic materials require two material parameters only, the Young modulus E and the Poisson's ratio _v_. The constitutive matrix for isotropic materials can be directly written in global cartesian axes. If initial strains and stresses are taken into account we can write:
+
+  **σ**=**D : ε**
+
+being **D** the Elastic Isotropic Constitutive Matrix expressed as:
+
+![Constitutive Matrix](https://www.dropbox.com/s/gqrtlunhztcitph/CM.PNG?dl=0)
