@@ -68,6 +68,9 @@
 * [MMG remeshing process][mmgprocess]
 * [Model part colors utility][colorsutility]
 
+** Kratos Structural Mechanics API**
+* [Documentation about the Constitutive Laws][StructuralCL]
+
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
 [cotire]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Cotire
 [Parallel-Utilities]: https://github.com/KratosMultiphysics/Kratos/wiki/Parallel-Utilities
@@ -107,3 +110,4 @@
 [amatrixporting]: https://github.com/KratosMultiphysics/Kratos/wiki/Porting-to-AMatrix
 [colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
+[StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-laws
