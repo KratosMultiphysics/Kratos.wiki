@@ -117,3 +117,15 @@ I this case we have registered a Plasticity CL using the Von Mises YS and a Modi
 This Constitutive law has some checks in order to verify that all the parameters are provided but, very briefly, we are going to describe those parameters in order to perform a calculation. The general StructuralMaterials.json have the following structure:
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/jsonplast.PNG)
+
+The parameters needed for the plasticity (neglecting the young modulus and poisson ratio) are:
+* _yield_surface_ : Defines the yield surface to use
+* _plastic_potential_ : Defines the plastic potential to use
+* FRACTURE_ENERGY: Defines the maximum energy that the system can dissipate
+* YIELD_STRESS_COMPRESSION: Maximum yield strength in compression
+* YIELD_STRESS_TENSION: Maximum yield strength in tension
+* HARDENING_CURVE: Defines the flow rule to use (LinearSoft=0, ExpSoft=1, Hardening=2, PerfPlast=3)
+* MAXIMUM_STRESS_POSITION: ONLY FOR CURVE 2,  Defines the position of the peak strength (vale ranging 0-1)
+* MAXIMUM_STRESS: ONLY FOR CURVE 2, Defines the peak strength value
+* FRICTION_ANGLE: Defines the friction angle value in degrees
+* DILATANCY_ANGLE: Defines the dilatancy angle value in degrees (usually 0.5*friction_angle)
