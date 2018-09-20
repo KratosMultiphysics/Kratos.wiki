@@ -10,6 +10,7 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 * Isotropic Plasticity (3D)
 * Isotropic Damage (3D)
 * ViscoElasticity (3D)
+* ViscoPlasticity (3D)
 
 A description of the previous models will be done in the following paragraphs.
 
@@ -82,3 +83,33 @@ This object is used to compute the derivatives of the Plastic potential surfaces
 The general definition of the PP is:
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/pp.PNG)
+
+There are several classical plastic potential surfaces available:
+* Tresca
+* Von Mises (J2)
+* Modified Mohr Coulomb (see appendix)
+* Drucker-Prager
+
+### Flow Rules
+
+We have implemented a plasticity algorithm that allows the following evolution laws of the yield surface:
+* Linear Softening
+* Exponential Softening
+* Hardening + Softening
+* Perfect Plasticity
+
+The previous curves can be seen in the following graph:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/evolutionplast.PNG)
+
+### Brief Summary
+In order to understand the structure of the plasticity CL one can see the methodology as a set of Matryoshka dolls as shown in the following picture:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/matrioskas.jpg)
+
+In which each object is "templated" inside the bigger one. In this sense the registration of the Plasticity Laws follow the same idea:
+`GenericSmallStrainIsotropicPlasticity<GenericConstitutiveLawIntegratorPlasticity<VonMisesYieldSurface<ModifiedMohrCoulombPlasticPotential<6>>>>`
+
+I this case we have registered a Plasticity CL using the Von Mises YS and a Modified Mohr Coulomb PP.
+
+## How to use it?
