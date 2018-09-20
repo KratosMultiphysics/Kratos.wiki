@@ -19,7 +19,59 @@ This is the most simple CL but also one of the most used. Isotropic materials re
 
   **σ**=**D : ε**
 
-being **D** the Elastic Isotropic Constitutive Matrix expressed as:
+being **ε** the strain tensor assuming small strains and **D** the Elastic Isotropic Constitutive Matrix expressed as:
+
 ![Constitutive Matrix .](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/CM.PNG)
 
+
 The procedure is analogous with the 2D and axisymmetric case...
+
+# HyperElasticity
+
+TODO
+
+
+# Small Strain Plasticity
+
+## General Description
+
+The theory of plasticity is concerned with solids that, after being subjected to a loading
+programme, may sustain permanent (or plastic) deformations when completely unloaded.
+In particular, this theory is restricted to the description of materials (and conditions) for
+which the permanent deformations do not depend on the rate of application of loads and is
+often referred to as _rate-independent_ plasticity.
+
+It is important to remark that the modelpresented here is restricted to infinitesimal deformations but some large
+strain models are going to be implemented in the future.
+As usual, this constitutive law requires a _Yield Surface_ (YS) in order to detect de non-linear behaviour and a
+_Plastic Potential_ (PP) to describe the direction of the plastic strain.
+
+Since the quantity of YS and PP could be high and taking into account that can be combined in any way we have developed a way of combining them as required automatically by using a factory procedure.
+
+The more general file is called "generic_small_strain_isotropic_plasticity.cpp" and the main method is called _CalculateMaterialResponseCauchy_ as follows:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/plasticityCauchy.PNG)
+
+As can be seen in the previous figure, the Constitutive Law has a template named "TConstLawIntegratorType" which is the object that integrates the stress in order to return to the admissible stress level according to a certain yield stress.
+
+### Constitutive Law Integrator
+Inside this _Integrator_ the return mapping loop is performed. Since there are several procedures to do that was necessary to include the Integrator as a template. Currently we have implemented the so called _Backward Euler Return Mapping_.
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/integrator.PNG)
+
+
+As can be seen in the previous figure, the ConstitutiveLawIntegratorPlasticity has a template regarding the Yield Surface object. This was done in order to allow to use any kind of yield surface according to the preferences of the users.
+
+### Yield Surface
+This object is used to determine wether the strain/stress tensor is in elastic or plastice regime. There are several classical yield surfaces available rigth now:
+* Rankine
+* Tresca
+* Von Mises (J2)
+* Modified Mohr Coulomb (see appendix)
+* Drucker-Prager
+* Simo-Ju
+
+The general definition of the yield surface class is as follows:
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/yield.PNG)
+
+
