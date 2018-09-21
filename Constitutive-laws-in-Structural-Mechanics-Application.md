@@ -1,6 +1,6 @@
 # Overview
 
-The objective of this text is to describe qualitatively the general framework developed in the **Structural Mechanics Application** related to the "**Constitutive Law**" problem in engineering. Attention is focused on the description of various constitutive models – based on phenomenological hyperelasticity, elastoplasticity, damage, viscoelasticity and elasto-viscoplasticity.
+The objective of this text is to describe qualitatively the general framework developed in the **Structural Mechanics Application** related to the "**Constitutive Law**" problem in engineering. Attention is focused on the description of various constitutive models based on phenomenological hyperelasticity, elastoplasticity, damage, viscoelasticity and elasto-viscoplasticity.
 
 Since this is a work-in-progress, we are going to describe the present state of the Application but some other constitutive models will be added in the future, this is why we encourage you to propose new methodologies to be implemented, we are always willing to develop some useful tools for other engineers and professionals.
 
