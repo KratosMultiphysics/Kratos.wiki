@@ -201,6 +201,38 @@ The general StructuralMaterials.json have the following structure:
 The parameters are the following:
 * DELAY_TIME: Defines the initial slope of the curve (see previous figure)
 
+# Appendix
+
+## The Mohr-Coulomb modified yield surface
+
+The Mohr-Coulomb function cannot be used directly in frictional cohesive materials
+such as concrete, which has an internal friction angle of φ≅320. According to the Mohr-
+Coulomb classic formulation, a limit strength relation is obtained for this angle between a
+traction behavior and a uniaxial compression behavior of = tan[(π / 4) + (φ / 2)]= 3,25. This magnitude is very different from the concrete magnitude, which should be around 10. To solve this problem, either the friction angle can be increased causing a dilatancy excess or the original criterion can be modified. By this last
+option, the following expression is obtained,
+
+F(σ) = _f_(σ) - c
+
+where the stress function "_f_" is expressed as[1] (being θ the Lode's angle, I1, J2 the classical stress invariants and φ the friction angle):
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/MMC.PNG)
+
+Through this new Mohr-Coulomb modified function any strength relation required by
+the different materials can be established by only modifying **K**i , without increasing
+dilatancy. 
+
+The values of the **K**i and the parameters required can be seen in the figures below[1].
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/MMC2.PNG)
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/MMC3.PNG)
+
+
+
+
+
+
+
+
 # References
 [1] "Dinámica no lineal" by S. Oller
 
