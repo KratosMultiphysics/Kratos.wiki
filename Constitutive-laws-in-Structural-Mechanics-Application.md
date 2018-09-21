@@ -226,13 +226,6 @@ The values of the **K**i and the parameters required can be seen in the figures 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/MMC2.PNG)
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/MMC3.PNG)
 
-
-
-
-
-
-
-
 # References
 [1] "Dinámica no lineal" by S. Oller
 
