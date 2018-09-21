@@ -110,4 +110,4 @@
 [amatrixporting]: https://github.com/KratosMultiphysics/Kratos/wiki/Porting-to-AMatrix
 [colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
-[StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-laws
+[StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-laws-in-Structural-Mechanics-Application
