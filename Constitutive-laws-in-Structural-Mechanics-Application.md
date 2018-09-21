@@ -206,9 +206,9 @@ The parameters are the following:
 ## The Mohr-Coulomb modified yield surface
 
 The Mohr-Coulomb function cannot be used directly in frictional cohesive materials
-such as concrete, which has an internal friction angle of φ≅320. According to the Mohr-
+such as concrete, which has an internal friction angle of φ≅32 According to the Mohr-
 Coulomb classic formulation, a limit strength relation is obtained for this angle between a
-traction behavior and a uniaxial compression behavior of = tan[(π / 4) + (φ / 2)]= 3,25. This magnitude is very different from the concrete magnitude, which should be around 10. To solve this problem, either the friction angle can be increased causing a dilatancy excess or the original criterion can be modified. By this last
+traction behavior and a uniaxial compression behavior of tan[(π / 4) + (φ / 2)]= 3,25. This magnitude is very different from the concrete magnitude, which should be around 10. To solve this problem, either the friction angle can be increased causing a dilatancy excess or the original criterion can be modified. By this last
 option, the following expression is obtained,
 
 F(σ) = _f_(σ) - c
