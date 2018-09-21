@@ -201,6 +201,16 @@ The general StructuralMaterials.json have the following structure:
 The parameters are the following:
 * DELAY_TIME: Defines the initial slope of the curve (see previous figure)
 
+# ViscoPlasticity (work in progress)
+
+In this case we were seeking a constitutive law that allows the material to develop plastic strains as well as a certain stress relaxation along time. This can be achieved with the formulation proposed but some other procedures will be implemented to increase the variety and polivalence of the Structural Mechanics Application.
+
+The spring damper scheme for this methodolgy is shown below and allows the material to plastify and, in a viscous way, relax the stress along time.
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/viscoplas.png)
+
+
+
 # Appendix
 
 ## The Mohr-Coulomb modified yield surface
