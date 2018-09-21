@@ -231,4 +231,4 @@ The values of the **K**i and the parameters required can be seen in the figures 
 
 # Contact us!
 
-If you have any doubts about the Constitutive Laws in the Structural Mechanics Application do not hesitate to contacta us at acornejo@cimne.upc.edu.
+If you have any doubts about the Constitutive Laws in the Structural Mechanics Application do not hesitate to contact us at acornejo@cimne.upc.edu.
