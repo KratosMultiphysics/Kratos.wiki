@@ -125,7 +125,7 @@ The parameters needed for the plasticity (neglecting the young modulus and poiss
 * YIELD_STRESS_COMPRESSION: Maximum yield strength in compression
 * YIELD_STRESS_TENSION: Maximum yield strength in tension
 * HARDENING_CURVE: Defines the flow rule to use (LinearSoft=0, ExpSoft=1, Hardening=2, PerfPlast=3)
-* MAXIMUM_STRESS_POSITION: ONLY FOR CURVE 2,  Defines the position of the peak strength (vale ranging 0-1)
+* MAXIMUM_STRESS_POSITION: ONLY FOR CURVE 2,  Defines the position of the peak strength (value ranging 0-1)
 * MAXIMUM_STRESS: ONLY FOR CURVE 2, Defines the peak strength value
 * FRICTION_ANGLE: Defines the friction angle value in degrees
 * DILATANCY_ANGLE: Defines the dilatancy angle value in degrees (usually 0.5*friction_angle)
