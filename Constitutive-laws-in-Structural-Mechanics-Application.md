@@ -49,7 +49,7 @@ _Plastic Potential_ (PP) to describe the direction of the plastic strain.
 
 Since the quantity of YS and PP could be high and taking into account that can be combined in any way we have developed a way of combining them as required automatically by using a factory procedure.
 
-The more general file is called "generic_small_strain_isotropic_plasticity.cpp" and the main method is called _CalculateMaterialResponseCauchy_ as follows:
+The more general file is called "generic_small_strain_isotropic_plasticity.cpp" and the main method is _CalculateMaterialResponseCauchy_ as follows:
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/plasticityCauchy.PNG)
 
