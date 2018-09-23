@@ -42,7 +42,7 @@ In particular, this theory is restricted to the description of materials (and co
 which the permanent deformations do not depend on the rate of application of loads and is
 often referred to as _rate-independent_ plasticity.
 
-It is important to remark that the modelpresented here is restricted to infinitesimal deformations but some large
+It is important to remark that the model presented here is restricted to infinitesimal deformations but some large
 strain models are going to be implemented in the future.
 As usual, this constitutive law requires a _Yield Surface_ (YS) in order to detect de non-linear behaviour and a
 _Plastic Potential_ (PP) to describe the direction of the plastic strain.
