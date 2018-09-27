@@ -25,7 +25,7 @@ being **ε** the strain tensor assuming small strains and **D** the Elastic Isot
 ![Constitutive Matrix .](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/CM.PNG)
 
 
-The procedure is analogous with the 2D and axisymmetric case...
+The procedure is analogous with the 2D and axisymmetric case.
 
 # HyperElasticity
 
