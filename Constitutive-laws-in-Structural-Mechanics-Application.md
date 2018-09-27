@@ -1,8 +1,8 @@
 # Overview
 
-The objective of this text is to describe qualitatively the general framework developed in the **Structural Mechanics Application** related to the "**Constitutive Law**" problem in engineering. Attention is focused on the description of various constitutive models based on phenomenological hyperelasticity, elastoplasticity, damage, viscoelasticity and elasto-viscoplasticity.
+The objective of this text is to describe qualitatively the general framework developed in the **Structural Mechanics Application** related to the "**Constitutive Law**" problem in engineering. The main point of focus is the description of various constitutive models based on phenomenological hyperelasticity, elastoplasticity, damage, viscoelasticity and elasto-viscoplasticity.
 
-Since this is a work-in-progress, we are going to describe the present state of the Application but some other constitutive models will be added in the future, this is why we encourage you to propose new methodologies to be implemented, we are always willing to develop some useful tools for other engineers and professionals.
+Since this is a work-in-progress, we are going to describe the present state of the Application but some other constitutive models will be added in the future. This is why we encourage you to propose new methodologies to be implemented. We are always willing to develop some useful tools for other engineers and professionals.
 
 At this point, there are some Constitutive Laws (CL from now on) that are available and ready to use:
 * Isotropic Elasticity (2D, 3D, Axisymmetric, truss, beam)
@@ -47,7 +47,7 @@ strain models are going to be implemented in the future.
 As usual, this constitutive law requires a _Yield Surface_ (YS) in order to detect de non-linear behaviour and a
 _Plastic Potential_ (PP) to describe the direction of the plastic strain.
 
-Since the quantity of YS and PP could be high and taking into account that can be combined in any way we have developed a way of combining them as required automatically by using a factory procedure.
+Since there are several options to be used for YS and PP and taking into account that they can be combined in any way, we have developed a method of assembling them as required, automatically, by using a factory procedure.
 
 The more general file is called "generic_small_strain_isotropic_plasticity.cpp" and the main method is _CalculateMaterialResponseCauchy_ as follows:
 
@@ -56,7 +56,7 @@ The more general file is called "generic_small_strain_isotropic_plasticity.cpp" 
 As can be seen in the previous figure, the Constitutive Law has a template named "TConstLawIntegratorType" which is the object that integrates the stress in order to return to the admissible stress level according to a certain yield stress.
 
 ### Constitutive Law Integrator
-Inside this _Integrator_ the return mapping loop is performed. Since there are several procedures to do that was necessary to include the Integrator as a template. Currently we have implemented the so called _Backward Euler Return Mapping_.
+Inside this _Integrator_ the return mapping loop is performed. Since there are several procedures to do that, it was necessary to include the Integrator as a template. Currently we have implemented the so called _Backward Euler Return Mapping_.
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/integrator.PNG)
 
@@ -64,7 +64,7 @@ Inside this _Integrator_ the return mapping loop is performed. Since there are s
 As can be seen in the previous figure, the ConstitutiveLawIntegratorPlasticity has a template regarding the Yield Surface object. This was done in order to allow to use any kind of yield surface according to the preferences of the users.
 
 ### Yield Surface
-This object is used to determine wether the strain/stress tensor is in elastic or plastice regime. There are several classical yield surfaces available rigth now:
+This object is used to determine whether the strain/stress tensor is in elastic or plastice regime. There are several classical yield surfaces available right now:
 * Rankine
 * Tresca
 * Von Mises (J2)
@@ -75,7 +75,7 @@ This object is used to determine wether the strain/stress tensor is in elastic o
 The general definition of the yield surface class is as follows:
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/yield.PNG)
 
-As explained before, the Plasticity constitutive Law could use one yield surface and a different plastic potential surface (so-called non-associative plasticity) so we had to develop a strategy to allow different YS-PP combinations without repeating code. This was done by, another time, including the PP as a template for the Yield Surface.
+As explained before, the Plasticity constitutive Law could use one yield surface and a different plastic potential surface (so-called non-associative plasticity) so we had to develop a strategy to allow different YS-PP combinations without repeating code. This was done again, by including the PP as a template for the Yield Surface.
 
 ### Plastic Potential
 
@@ -107,10 +107,10 @@ In order to understand the structure of the plasticity CL one can see the method
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/matrioskas.jpg)
 
-In which each object is "templated" inside the bigger one. In this sense the registration of the Plasticity Laws follow the same idea:
+In which each object is "templated" inside the bigger one. In this sense the registration of the Plasticity Laws follows the same idea:
 `GenericSmallStrainIsotropicPlasticity<GenericConstitutiveLawIntegratorPlasticity<VonMisesYieldSurface<ModifiedMohrCoulombPlasticPotential<6>>>>`
 
-I this case we have registered a Plasticity CL using the Von Mises YS and a Modified Mohr Coulomb PP.
+In this case we have registered a Plasticity CL using the Von Mises YS and a Modified Mohr Coulomb PP.
 
 ## How to use it?
 
@@ -118,10 +118,10 @@ This Constitutive law has some checks in order to verify that all the parameters
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/jsonplast.PNG)
 
-The parameters needed for the plasticity (neglecting the young modulus and poisson ratio) are:
+The parameters needed for the plasticity (neglecting the young modulus and poisson ratio) are (use International System):
 * _yield_surface_ : Defines the yield surface to use
 * _plastic_potential_ : Defines the plastic potential to use
-* FRACTURE_ENERGY: Defines the maximum energy that the system can dissipate
+* FRACTURE_ENERGY: Defines the maximum energy that the system can dissipate at each integration point
 * YIELD_STRESS_COMPRESSION: Maximum yield strength in compression
 * YIELD_STRESS_TENSION: Maximum yield strength in tension
 * HARDENING_CURVE: Defines the flow rule to use (LinearSoft=0, ExpSoft=1, Hardening=2, PerfPlast=3)
@@ -144,10 +144,10 @@ The general StructuralMaterials.json have the following structure:
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/jsondamage.PNG)
 
-The parameters are the following:
+The parameters are the following (use International System):
 * _yield_surface_ : Defines the yield surface to use
 * _plastic_potential_ : Defines the plastic potential to use (not used in damage)
-* FRACTURE_ENERGY: Defines the maximum energy that the system can dissipate
+* FRACTURE_ENERGY: Defines the maximum energy that the system can dissipate at each integration point
 * YIELD_STRESS_COMPRESSION: Maximum yield strength in compression
 * YIELD_STRESS_TENSION: Maximum yield strength in tension
 * FRICTION_ANGLE: Defines the friction angle value in degrees
