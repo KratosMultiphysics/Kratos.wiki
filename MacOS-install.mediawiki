@@ -1,14 +1,14 @@
 == Introduction ==
 
-This section is devoted to explain the necessary steps for the installation of Kratos in macOS. The tutorial has been tested in macOS High Sierra, macOS Sierra and OS X El Capitan.
+This section is devoted to explain the necessary steps for the installation of Kratos in macOS. The tutorial has been tested in all operating systems from OS X El Capitan to macOS Mojave.
 
 We assume that the user has a basic knowledge of macOS and Unix (navigate between directories in Terminal, copy files, execute commands...).
 
 == Install Xcode ==
 
-The first step is to obtain the latest version of Xcode. Open the App Store and look for "xcode" in the search box. Select Xcode and start the installation. Bear in mind that all the packages require 4.4 GB of disk space and so this step can take quite a lot of time. 
+The first step is to obtain the latest version of Xcode. Open the App Store and look for "xcode" in the search box. Select Xcode and start the installation. Bear in mind that all the packages require almost 6 GB of disk space and so this step can take quite a lot of time. 
 
-If you had previously installed Xcode, it is advisable to open the App Store and go to Updates to check whether you have the latest version of Xcode. In the moment of writing this tutorial, the latest version was Xcode 8.0.
+If you had previously installed Xcode, it is advisable to open the App Store and go to Updates to check whether you have the latest version of Xcode.
 
 Once the installation finishes, open Xcode in order to agree the terms of the software license agreements and complete the installation of components. After that you can quit Xcode (''cmd+q''). Before going on, it is also recommended to verify that the Command Line Tools are properly installed. To do so, open a Terminal (press ''cmd+space'', write "terminal" and hit ''enter'') and use the following command:
 
@@ -32,7 +32,7 @@ Agree if you are asked to download necessary additional packages and, after a wh
 
 == Install Python  ==
 
-Download the latest version of Python 3 compatible with your mac from https://www.python.org/downloads/mac-osx/ . In this tutorial we used Python 3.6.2. Right-click on the downloaded file, e.g. "python-3.6.2-macosx10.6.pkg", and open it to initialise the installation wizard of Python. Once Python 3 is installed, you can erase the downloaded package to save space. Moreover, to check that Python 3 is properly configured, open a Terminal and run the following command to see the version 
+Download the latest version of Python 3 compatible with your mac from https://www.python.org/downloads/mac-osx/ . In this tutorial we used Python 3.6.6. Right-click on the downloaded file, e.g. "python-3.6.6-macosx10.9.pkg", and open it to initialise the installation wizard of Python. Once Python 3 is installed, you can erase the downloaded package to save space. Moreover, to check that Python 3 is properly configured, open a Terminal and run the following command to see the version 
 
  python3 --version
 
@@ -46,7 +46,7 @@ It's very important to add the correct path to the boost library in the configur
 
 == Install CMake  ==
 
-CMake is the tool used to compile Kratos. Download the CMake latest release for your Mac version in https://cmake.org/download/ . In our case it was CMake 3.7.1. Open the downloaded file, e.g. "cmake-3.7.1-Darwin-x86_64.dmg", and agree the License Agreement terms. Then drag and drop the CMake application into your Applications folder.  After that you can eject "cmake-3.7.1-Darwin-x86_64" and erase it to save space.
+CMake is the tool used to compile Kratos. Download the CMake latest release for your Mac version in https://cmake.org/download/ . Open the downloaded file, e.g. "cmake-3.12.2-Darwin-x86_64.dmg", and agree the License Agreement terms. Then drag and drop the CMake application into your Applications folder.  After that you can eject "cmake-3.12.2-Darwin-x86_64" and erase it to save space.
 
 Finally go to your Applications folder and right-click CMake.app to open it. Then you can quit CMake (''cmd+q'').
 
@@ -134,14 +134,14 @@ Furthermore, the introduction of the path to the libraries of Clang in the CMAKE
 
  clang-3.9: warning: argument unused during compilation: '-L/usr/local/opt/llvm/lib'
 
-One may suppress such warning by adding the flag '''"-Qunused-arguments"''' to the configuration file. 
+One may suppress such warning by adding the flag '''"-Wno-unused-command-line-argument"''' to the configuration file. 
 
 Moreover since the flag "-Wundefined-var-template" is set by default in Clang, one may see many other warnings appearing during the compilation of Kratos. To disable them, one just needs to add the flag '''"-Wno-undefined-var-template"''' to the configuration file.
 
 Taking that into account, the CMAKE_CXX_FLAGS and CMAKE_C_FLAGS could be finally defined as follows:
 
- -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib -Qunused-arguments -Wno-undefined-var-template" \
- -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib -Qunused-arguments -Wno-undefined-var-template"                \
+ -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib -Wno-unused-command-line-argument -Wno-undefined-var-template" \
+ -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib -Wno-unused-command-line-argument -Wno-undefined-var-template"                \
 
 == Set up your shell environment ==
 
