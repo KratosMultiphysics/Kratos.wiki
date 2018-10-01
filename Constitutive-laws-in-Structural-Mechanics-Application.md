@@ -78,7 +78,11 @@ This object is used to determine whether the strain/stress tensor is in elastic 
 * Simo-Ju
 
 The general definition of the yield surface class is as follows:
-![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/yield.PNG)
+
+~~~cpp
+template<class TPlasticPotentialType>
+class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) DruckerPragerYieldSurface
+~~~
 
 As explained before, the Plasticity constitutive Law could use one yield surface and a different plastic potential surface (so-called non-associative plasticity) so we had to develop a strategy to allow different YS-PP combinations without repeating code. This was done again, by including the PP as a template for the Yield Surface.
 
@@ -87,7 +91,10 @@ As explained before, the Plasticity constitutive Law could use one yield surface
 This object is used to compute the derivatives of the Plastic potential surfaces in order to calculate the direction of the plastic strain.
 The general definition of the PP is:
 
-![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/pp.PNG)
+~~~cpp
+template <SizeType TVoigtSize = 6>
+class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) DruckerPragerPlasticPotential
+~~~
 
 There are several classical plastic potential surfaces available:
 * Tresca
