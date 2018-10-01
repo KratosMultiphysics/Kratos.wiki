@@ -51,15 +51,20 @@ Since there are several options to be used for YS and PP and taking into account
 
 The more general file is called "generic_small_strain_isotropic_plasticity.cpp" and the main method is _CalculateMaterialResponseCauchy_ as follows:
 
-![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/plasticityCauchy.PNG)
+~~~cpp
+template <class TConstLawIntegratorType>
+void GenericSmallStrainIsotropicPlasticity<TConstLawIntegratorType>::CalculateMaterialResponseCauchy(ConstitutiveLaw::Parameters& rValues)
+~~~
 
 As can be seen in the previous figure, the Constitutive Law has a template named "TConstLawIntegratorType" which is the object that integrates the stress in order to return to the admissible stress level according to a certain yield stress.
 
 ### Constitutive Law Integrator
 Inside this _Integrator_ the return mapping loop is performed. Since there are several procedures to do that, it was necessary to include the Integrator as a template. Currently we have implemented the so called _Backward Euler Return Mapping_.
 
-![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/integrator.PNG)
-
+~~~cpp
+template<class TYieldSurfaceType>
+class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) GenericConstitutiveLawIntegratorPlasticity
+~~~
 
 As can be seen in the previous figure, the ConstitutiveLawIntegratorPlasticity has a template regarding the Yield Surface object. This was done in order to allow to use any kind of yield surface according to the preferences of the users.
 
