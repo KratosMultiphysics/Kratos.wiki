@@ -54,14 +54,14 @@ sh configure.sh
 
 ~~~sh
 -DINCLUDE_MMG=ON                                                                  \
--DMMG_INCLUDE_DIR="~src/mmg/include/"\
--DMMG2D_INCLUDE_DIR="~src/mmg/include/mmg/mmg2d/"\
--DMMG3D_INCLUDE_DIR="~src/mmg/include/mmg/mmg3d/"\
--DMMGS_INCLUDE_DIR="~src/mmg/include/mmg/mmgs/"\
--DMMG_LIBRARY="~src/mmg/lib/libmmg.a"     \
--DMMG2D_LIBRARY="~src/mmg/lib/libmmg2d.a" \
--DMMG3D_LIBRARY="~src/mmg/lib/libmmg3d.a" \
--DMMGS_LIBRARY="~src/mmg/lib/libmmgs.a"   \
+-DMMG_INCLUDE_DIR="~/src/mmg/include/"\
+-DMMG2D_INCLUDE_DIR="~/src/mmg/include/mmg/mmg2d/"\
+-DMMG3D_INCLUDE_DIR="~/src/mmg/include/mmg/mmg3d/"\
+-DMMGS_INCLUDE_DIR="~/src/mmg/include/mmg/mmgs/"\
+-DMMG_LIBRARY="~/src/mmg/lib/libmmg.a"     \
+-DMMG2D_LIBRARY="~/src/mmg/lib/libmmg2d.a" \
+-DMMG3D_LIBRARY="~/src/mmg/lib/libmmg3d.a" \
+-DMMGS_LIBRARY="~/src/mmg/lib/libmmgs.a"   \
 ~~~
 
 * After that recompile Kratos using again:
