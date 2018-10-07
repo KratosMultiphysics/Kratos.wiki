@@ -11,6 +11,7 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 * Isotropic Damage (3D)
 * ViscoElasticity (3D)
 * ViscoPlasticity (3D)
+* d+d- Damage Model
 
 A description of the previous models will be done in the following paragraphs.
 
@@ -165,6 +166,33 @@ The parameters are the following (use International System):
 * FRICTION_ANGLE: Defines the friction angle value in degrees
 * SOFTENING_TYPE: Defines the softening type (linear softening=0, exponential softening=1)
 
+# Small Strain d+d- Damage 
+
+## General Description
+
+In this case, we have implemented a more sophisticated damage model that differentiates the behaviour of the material depending on the sign of the stresses. In other words, the damage behaviour is different in compression and tension.
+This is done by performing an Spectral Decomposition of the Stress Tensor (see constitutive_law_utilities.cpp) in which we separate the tension/compression states.
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/spectral_decomp.png)
+
+Once we have Decomposed the stress tensor we proceed to the calculation of the damage variables (now d+ and d- corresponding to the tension/compression damage) and compute the integrated stress tensor as:
+
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/integrated.png)
+
+In order to guarantee flexibility, we have design an structure capable of combining different yield surfaces in tension and in compression. This has been achieved by _templating_ two integrators named **TConstLawIntegratorTensionType** and 
+**TConstLawIntegratorCompressionType** which define the tension/compression yield surfaces and flow rules.
+
+The implementation is described below (generic_small_strain_d_plus_d_minus_damage.cpp):
+~~~cpp
+template <class TConstLawIntegratorTensionType, class TConstLawIntegratorCompressionType>
+class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) GenericSmallStrainDplusDminusDamage
+~~~
+
+## How to use it?
+TODO
+
+
+
 # ViscoElasticity
 
 ## General Description
@@ -249,7 +277,9 @@ The values of the **K**i and the parameters required can be seen in the figures 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/MMC3.PNG)
 
 # References
-[1] "Dinámica no lineal" by S. Oller
+[1] "Dinámica no lineal" by S. Oller.
+[2] "An Energy-Equivalent d+/d- Damage Model with Enhanced Microcrack Closure-Reopening Capabilities for Cohesive-Frictional Materials" by M. Cervera and C.Tesei.
+[3] "A Strain-Based Plastic Viscous-Damage Model for Massive Concrete Structures" by R. Faria, J. Oliver and M. Cervera.
 
 # Contact us!
 
