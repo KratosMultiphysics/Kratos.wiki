@@ -189,9 +189,22 @@ class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) GenericSmallStrainDplusDminus
 ~~~
 
 ## How to use it?
-TODO
+The general StructuralMaterials.json has the following form:
+![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/data_d+d-.png)
 
 
+The parameters required for this model have been explained previously and the way of combining yield surfaces is by calling the already registered combinations of them. For instance, in this example the name of the law is "SmallStrainDplusDminusDamageModifiedMohrCoulombVonMises3D" so it means that we are using a d+d- damage model using a Modified Mohr Coulomb yield surface for tension and Von Mises for compression. In this way we define the combinations by typing as "name":
+
+SmallStrainDplusDminusDamage**TensionYieldSurface**CompressionYieldSurface3D
+
+and the yield surfaces (keywords) available are, as explained before:
+
+* Rankine
+* Tresca
+* VonMises
+* ModifiedMohrCoulomb 
+* DruckerPrager
+* SimoJu
 
 # ViscoElasticity
 
