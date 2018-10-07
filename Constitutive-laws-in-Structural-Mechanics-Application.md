@@ -179,7 +179,7 @@ Once we have Decomposed the stress tensor we proceed to the calculation of the d
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/integrated.png)
 
-In order to guarantee flexibility, we have design an structure capable of combining different yield surfaces in tension and in compression. This has been achieved by _templating_ two integrators named **TConstLawIntegratorTensionType** and 
+In order to guarantee flexibility, we have designed an structure capable of combining different yield surfaces in tension and in compression. This has been achieved by _templating_ two integrators named **TConstLawIntegratorTensionType** and 
 **TConstLawIntegratorCompressionType** which define the tension/compression yield surfaces and flow rules.
 
 The implementation is described below (generic_small_strain_d_plus_d_minus_damage.cpp):
