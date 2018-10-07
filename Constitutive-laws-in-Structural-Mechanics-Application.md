@@ -171,7 +171,7 @@ The parameters are the following (use International System):
 ## General Description
 
 In this case, we have implemented a more sophisticated damage model that differentiates the behaviour of the material depending on the sign of the stresses. In other words, the damage behaviour is different in compression and tension.
-This is done by performing an Spectral Decomposition of the Stress Tensor (see constitutive_law_utilities.cpp) in which we separate the tension/compression states.
+This is done by performing an Spectral Decomposition of the Stress Tensor (see constitutive_law_utilities.cpp) in which we separate the tension/compression states [2,3].
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/spectral_decomp.png)
 
@@ -241,11 +241,11 @@ The general StructuralMaterials.json have the following structure:
 The parameters are the following:
 * DELAY_TIME: Defines the initial slope of the curve (see previous figure)
 
-# ViscoPlasticity (work in progress)
+# ViscoPlasticity
 
 In this case we were seeking a constitutive law that allows the material to develop plastic strains as well as a certain stress relaxation along time. This can be achieved with the formulation proposed but some other procedures will be implemented to increase the variety and polivalence of the Structural Mechanics Application.
 
-The spring damper scheme for this methodolgy is shown below and allows the material to plastify and, in a viscous way, relax the stress along time.
+The spring damper scheme for this methodology is shown below and allows the material to plastify and, in a viscous way, relax the stress along time.
 
 ![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/viscoplas.png)
 
