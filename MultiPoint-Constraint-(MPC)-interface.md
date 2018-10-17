@@ -22,20 +22,62 @@ The **MFC** implemented in *Kratos* is the *Master-Slave Elimination*, this will
 
 # Contents
 1. [Formulation][formulation]
+	1. [Problem introduction][problem_introduction]
+	2. [The Master-Slave method][master_slave_method]
 2. [Kratos interface (how to use it)][kratos_interface]
 3. [References][references]
 
 [formulation]: #formulation
+[problem_introduction]: #problem-introduction
+[master_slave_method]: #the-master-slave-method
 [kratos_interface]: #kratos-interface-how-to-use-it
 [references]: #references
 
 # Formulation
+
+## Problem introduction
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/bar_sctruture.png)
 
 We will use a very simple structure example in order to explain how the formulation works. This structure consists of six bar elements connected by seven nodes that can only displace in the x direction. Before imposing various multifreedom constraints discussed below, the master stiffness equations for this problem are assumed to be
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/kuf.png)
+
+Now let us specify a multifreedom constraint that states that nodes 2 and 6 are to move by the same
+amount:
+
+~~~
+u2 = u6
+~~~
+
+Passing all node displacements to the right hand side gives the canonical form:
+
+~~~
+u2-u6=0
+~~~
+
+Constraintconditionsofthistypearesometimescalled rigid links becausetheycanbemechanically
+interpreted as forcing node points 2 and 6 to move together as if they were tied by a rigid member.
+
+## The Master-Slave method
+
+To apply this method by hand, the *MFC*s are taken one at a time. For each constraint a slave degree of freedom is chosen. The freedoms remaining in that constraint are labeled master. A new set of degrees of freedom **u** is established by removing all slave freedoms from *u*. This new vector contains master freedoms as well as those that do not appear in the **MFC**s. A matrix transformation equation that relates *u* to **u** is generated. This equation is used to apply a congruential transformation to the master stiffness equations. This procedure yields a set of modified stiffness equations that are expressed in terms of the new freedom set **u**. Because the modified system does not contain the slave freedoms, these have been effectively eliminated.
+
+The mechanics of the process is best seen by going through an example.
+
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/eq1.png)
+
+This is the required transformation relation. In compact form:
+
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/eq2.png)
+
+Replacing and premultiplying by **T** yields the modified system:
+
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/eq3.png)
+
+Carrying out the indicated matrix multiplications yields:
+
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/eq4.png)
 
 # Kratos interface (how to use it)
 
