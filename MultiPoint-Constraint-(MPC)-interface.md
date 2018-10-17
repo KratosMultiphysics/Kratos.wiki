@@ -16,7 +16,7 @@ the presence of a fictitious elastic structural element called penalty element t
 
 These methods can be compared, the following table resumes the differences between them.
 
-![Comparison](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/mfc_comparison.png)
+![Comparison](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/mfc_comparison.png){ width=50% }
 
 The **MFC** implemented in *Kratos* is the *Master-Slave Elimination*, this will be the one presented in the [*Formulation*](#formulation) section.
 
@@ -40,4 +40,4 @@ The **MFC** implemented in *Kratos* is the *Master-Slave Elimination*, this will
 
 [2] "MultiFreedom Constraint II " by C. Felippa. [Link](http://kis.tu.kielce.pl/mo/COLORADO_FEM/colorado/IFEM.Ch09.pdf)
 
-[3] "MultiFreedom Constraint II " by C. Felippa. [Link](https://mashayekhi.iut.ac.ir/sites/mashayekhi.iut.ac.ir/files//files_course/lesson_16.pdf)
+[3] "Multi-Point Constraints". [Link](https://mashayekhi.iut.ac.ir/sites/mashayekhi.iut.ac.ir/files//files_course/lesson_16.pdf)
