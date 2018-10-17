@@ -16,7 +16,7 @@ the presence of a fictitious elastic structural element called penalty element t
 
 These methods can be compared, the following table resumes the differences between them.
 
-![Comparison](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/mfc_comparison.png){ width=50% }
+![Comparison](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/mfc_comparison.png)
 
 The **MFC** implemented in *Kratos* is the *Master-Slave Elimination*, this will be the one presented in the [*Formulation*](#formulation) section.
 
