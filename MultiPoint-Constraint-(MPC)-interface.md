@@ -22,4 +22,5 @@ An **MFC** of this form is called multipoint or multinode (**MPC**) if it involv
 
 # References
 [1] "MultiFreedom Constraint I " by C. Felippa. [Link](http://kis.tu.kielce.pl/mo/COLORADO_FEM/colorado/IFEM.Ch08.pdf)
+
 [2] "MultiFreedom Constraint II " by C. Felippa. [Link](http://kis.tu.kielce.pl/mo/COLORADO_FEM/colorado/IFEM.Ch09.pdf)
