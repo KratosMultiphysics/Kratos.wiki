@@ -138,24 +138,24 @@ mp = KratosMultiphysics.ModelPart("MainModelPart")
 mp.AddNodalSolutionStepVariable(KratosMultiphysics.DISPLACEMENT)
 mp.AddNodalSolutionStepVariable(KratosMultiphysics.REACTION)
 
-KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_X, KratosMultiphysics.REACTION_X,mp)
-KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_Y, KratosMultiphysics.REACTION_Y,mp)
-KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_Z, KratosMultiphysics.REACTION_Z, mp)
-
 mp.CreateNewNode(1, 0.00000, 0.00000, 0.00000)
 mp.CreateNewNode(2, 0.00000, 1.00000, 0.00000)
+
+KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_X, KratosMultiphysics.REACTION_X, mp)
+KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_Y, KratosMultiphysics.REACTION_Y, mp)
+KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_Z, KratosMultiphysics.REACTION_Z, mp)
 
 mp.CreateNewMasterSlaveConstraint("LinearMasterSlaveConstraint", 1, mp.Nodes[1], KratosMultiphysics.DISPLACEMENT_X, mp.Nodes[2], KratosMultiphysics.DISPLACEMENT_X, 1.0, 0) # This constructor already sets the falg, but in order to be general we set it again
 mp.Nodes[2].Set(KratosMultiphysics.SLAVE)
 
 # We impose the BC
-mp.Nodes[1].Fix(DISPLACEMENT_X)
-mp.Nodes[1].SetSolutionStepValue(DISPLACEMENT_X, 0.1)
+mp.Nodes[1].Fix(KratosMultiphysics.DISPLACEMENT_X)
+mp.Nodes[1].SetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X, 0.1)
 
 #define a minimal newton raphson solver
 linear_solver = KratosMultiphysics.SkylineLUFactorizationSolver()
 builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolverWithConstraints(linear_solver)
-scheme = KratosMultiphysics.ResidualBasedBossakDisplacementScheme(-0.01)
+scheme = KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme()
 convergence_criterion = KratosMultiphysics.ResidualCriteria(1e-10, 1e-12)
 convergence_criterion.SetEchoLevel(0)
 
@@ -173,7 +173,9 @@ strategy.Initialize()
 strategy.Check()
 strategy.Solve()
 
-assert mp.Nodes[2].GetSolutionStepValue(DISPLACEMENT_X) == mp.Nodes[1].GetSolutionStepValue(DISPLACEMENT_X)
+print(mp.Nodes[2].GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X))
+
+assert mp.Nodes[2].GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X) == mp.Nodes[1].GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X)
 ~~~
 
 **IMPORTANT: The slaves nodes must have the flag SLAVE set to true**
