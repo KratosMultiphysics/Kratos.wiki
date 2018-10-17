@@ -83,6 +83,50 @@ Carrying out the indicated matrix multiplications yields:
 
 The **MPC** are implemented in *Kratos* via the [*MasterSlaveConstraint* class](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/includes/master_slave_constraint.h), and particularly the linear kinematic relationship can be found in in the class [*LinearMasterSlaveConstraint* class](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/includes/linear_master_slave_constraint.h).
 
+The *LinearMasterSlaveConstraint* is defined by the following:
+
+* **Index**: The Id of the new created constraint
+* **Vector of master DoF**: The vector containing the *DoF* of the master side
+* **Vector of slave DoF**: The vector containing the *DoF* of the slave side
+* **A relation matrix** : The relation matrix between the master/slave *DoF*. This is **T** in the theoretical formulation.
+* **A constant vector**: The vector containing the additional kinematic relationship
+
+The *MasterSlaveConstraint* are part of the *Mesh* class, so they are stored in the [*ModelPart*](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/includes/model_part.h) as the elements and conditions do. Then the *ModelPart* has an interface to access and create them. Particularly the methods `CreateNewMasterSlaveConstraint` are of interest, there are three options:
+
+~~~cpp
+MasterSlaveConstraint::Pointer CreateNewMasterSlaveConstraint(const std::string& ConstraintName,
+                                                                                    IndexType Id, 
+                                                                                    DofsVectorType& rMasterDofsVector,
+                                                                                    DofsVectorType& rSlaveDofsVector,
+                                                                                    const MatrixType& RelationMatrix,
+                                                                                    const VectorType& ConstantVector,
+                                                                                    IndexType ThisIndex = 0);
+
+MasterSlaveConstraint::Pointer CreateNewMasterSlaveConstraint(const std::string& ConstraintName, 
+                                                                            IndexType Id, 
+                                                                            NodeType& rMasterNode,
+                                                                            const DoubleVariableType& rMasterVariable,
+                                                                            NodeType& rSlaveNode,
+                                                                            const DoubleVariableType& rSlaveVariable,
+                                                                            const double Weight,
+                                                                            const double Constant,
+                                                                            IndexType ThisIndex = 0);
+
+MasterSlaveConstraint::Pointer CreateNewMasterSlaveConstraint(const std::string& ConstraintName, 
+                                                                            IndexType Id, 
+                                                                            NodeType& rMasterNode,
+                                                                            const VariableComponentType& rMasterVariable,
+                                                                            NodeType& rSlaveNode,
+                                                                            const VariableComponentType& rSlaveVariable,
+                                                                            double Weight,
+                                                                            double Constant,
+									    IndexType ThisIndex = 0);
+~~~
+
+This can be seen in a simple example:
+
+
+
 # References
 [1] "MultiFreedom Constraint I " by C. Felippa. [Link](http://kis.tu.kielce.pl/mo/COLORADO_FEM/colorado/IFEM.Ch08.pdf)
 
