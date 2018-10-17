@@ -68,6 +68,9 @@
 * [MMG remeshing process][mmgprocess]
 * [Model part colors utility][colorsutility]
 
+**Kratos API**
+* [MultiPoint Constraint (MPC) interface][mpc]
+
 **Kratos Structural Mechanics API**
 * [Documentation about the Constitutive Laws][StructuralCL]
 
@@ -111,3 +114,4 @@
 [colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
 [StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-laws-in-Structural-Mechanics-Application
+[mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/MultiPoint-Constraint-(MPC)-interface
