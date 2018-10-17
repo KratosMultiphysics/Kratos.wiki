@@ -81,6 +81,8 @@ Carrying out the indicated matrix multiplications yields:
 
 # Kratos interface (how to use it)
 
+The **MPC** are implemented in *Kratos* via the [*MasterSlaveConstraint* class](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/includes/master_slave_constraint.h), and particularly the linear kinematic relationship can be found in in the class [*LinearMasterSlaveConstraint* class](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/includes/linear_master_slave_constraint.h).
+
 # References
 [1] "MultiFreedom Constraint I " by C. Felippa. [Link](http://kis.tu.kielce.pl/mo/COLORADO_FEM/colorado/IFEM.Ch08.pdf)
 
