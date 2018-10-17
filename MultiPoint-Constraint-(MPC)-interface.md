@@ -31,7 +31,11 @@ The **MFC** implemented in *Kratos* is the *Master-Slave Elimination*, this will
 
 # Formulation
 
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/bar_sctruture.png)
 
+We will use a very simple structure example in order to explain how the formulation works. This structure consists of six bar elements connected by seven nodes that can only displace in the x direction. Before imposing various multifreedom constraints discussed below, the master stiffness equations for this problem are assumed to be
+
+![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/kuf.png)
 
 # Kratos interface (how to use it)
 
