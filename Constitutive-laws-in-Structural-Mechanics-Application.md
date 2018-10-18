@@ -27,7 +27,7 @@ A description of the previous models will be done in the following paragraphs.
 
 # Isotropic Elasticity
 
-This is the most simple CL but also one of the most used. Isotropic materials require two material parameters only, the Young modulus E and the Poisson's ratio _v_. The constitutive matrix for isotropic materials can be directly written in global cartesian axes. If initial strains and stresses are taken into account we can write:
+This is the most simple CL but also one of the most used. Isotropic materials require two material parameters only, the *Young* modulus E and the Poisson's ratio _v_. The constitutive matrix for isotropic materials can be directly written in global cartesian axes. If initial strains and stresses are taken into account we can write:
 
   **σ**=**D : ε**
 
@@ -39,7 +39,32 @@ The procedure is analogous with the 2D and axisymmetric case.
 
 # HyperElasticity
 
-TODO
+## Common properties
+
+It can be shown that the stored strain energy (potential) for a hyperelastic material which is isotropic with respect to the initial, unstressed configuration can be written as a function of the principal invariants (*I1*, *I2*, *I3*) of the right *Cauchy–Green* deformation tensor. The principal invariants of a second-order tensor and their derivatives figure prominently in elastic and elastic–plastic constitutive relations. [5]
+
+## Kirchhoff Material
+
+Many engineering applications involve small strains and large rotations. In these problems the effects of large deformation are primarily due to rotations (such as in the bending of a marineriser or a fishing rod). The response of the material may then be modeled by a simple extension of the linear elastic laws by replacing the stress by the **PK2** stress and the linear strain by the *Green* strain. This is called a *Saint Venant–Kirchhoff* material, or a *Kirchhoff* material for brevity. The most general *Kirchhoff* model is:
+
+![kirchhoff.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/kirchoff.png)
+
+The definition of the of the constitutive tensor for the *Kirchoff* model is:
+
+![kirchhoffC.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/kirchoff_C.png)
+
+The two independent material constants l and m are called the *Lamé* constants. The stress–strain relation for an isotropic *Kirchhoff* material may therefore be written as:
+
+![kirchhoffS](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/kirchoff_S.png)
+
+The *Lamé* constants can be expressed in terms of other constants which are more closely related to physical measurements, the bulk modulus **K**, *Young*’s modulus **E** and *Poisson*’s ratio **v**, by:
+
+![lame.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/lame.png)
+
+## Neo-Hookean Material
+
+The Neo-Hookean material model is an extension of the isotropic linear law (Hooke’s law) to large deformations. The stored energy function for a compressible Neo-Hookean material (isotropic with respect to the initial, unstressed configuration) is
+
 
 # Isotropic Plasticity
 
@@ -241,22 +266,21 @@ Once we have Decomposed the stress tensor we proceed to the calculation of the d
 In order to guarantee flexibility, we have designed an structure capable of combining different yield surfaces in tension and in compression. This has been achieved by _templating_ two integrators named **TConstLawIntegratorTensionType** and 
 **TConstLawIntegratorCompressionType** which define the tension/compression yield surfaces and flow rules.
 
-The implementation is described below (generic_small_strain_d_plus_d_minus_damage.cpp):
+The implementation is described below (`generic_small_strain_d_plus_d_minus_damage.cpp`):
+
 ~~~cpp
 template <class TConstLawIntegratorTensionType, class TConstLawIntegratorCompressionType>
 class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) GenericSmallStrainDplusDminusDamage
 ~~~
 
 ## How to use it?
+
 The general StructuralMaterials.json has the following form:
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/data_d+d-.png)
 
+The parameters required for this model have been explained previously and the way of combining yield surfaces is by calling the already registered combinations of them. For instance, in this example the name of the law is `SmallStrainDplusDminusDamageModifiedMohrCoulombVonMises3D` so it means that we are using a d+d- damage model using a Modified Mohr Coulomb yield surface for tension and Von Mises for compression. In this way we define the combinations by typing as "name":
 
-The parameters required for this model have been explained previously and the way of combining yield surfaces is by calling the already registered combinations of them. For instance, in this example the name of the law is "SmallStrainDplusDminusDamageModifiedMohrCoulombVonMises3D" so it means that we are using a d+d- damage model using a Modified Mohr Coulomb yield surface for tension and Von Mises for compression. In this way we define the combinations by typing as "name":
-
-SmallStrainDplusDminusDamage**TensionYieldSurface**CompressionYieldSurface3D
-
-and the yield surfaces (keywords) available are, as explained before:
+SmallStrainDplusDminusDamage**TensionYieldSurface**CompressionYieldSurface3D and the yield surfaces (keywords) available are, as explained before:
 
 1. Rankine
 2. Tresca
@@ -308,7 +332,7 @@ The general StructuralMaterials.json have the following structure:
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/kelvin_json.PNG)
 
 The parameters are the following:
-* DELAY_TIME: Defines the initial slope of the curve (see previous figure)
+* `DELAY_TIME`: Defines the initial slope of the curve (see previous figure)
 
 # ViscoPlasticity
 
@@ -347,9 +371,14 @@ The values of the **K**i and the parameters required can be seen in the figures 
 
 # References
 [1] "Dinámica no lineal" by S. Oller.
+
 [2] "An Energy-Equivalent d+/d- Damage Model with Enhanced Microcrack Closure-Reopening Capabilities for Cohesive-Frictional Materials" by M. Cervera and C.Tesei.
+
 [3] "A Strain-Based Plastic Viscous-Damage Model for Massive Concrete Structures" by R. Faria, J. Oliver and M. Cervera.
+
 [4] "Computational methods for plasticity. Theory and applications" by EA de Souza Neto, D Perić and DRJ Owen
+
+[5] "Non-linear Finite Elements for continua and structures" by Ted Belytschko, Wing Kam Liu, Brian Moran and Khalil I. Elkhodary
 
 # Contact us!
 
