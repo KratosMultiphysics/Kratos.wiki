@@ -6,13 +6,22 @@ Since this is a work-in-progress, we are going to describe the present state of 
 
 At this point, there are some Constitutive Laws (CL from now on) that are available and ready to use:
 
-* [Isotropic Elasticity (2D, 3D, Axisymmetric, truss, beam)](#isotropic-elasticity)
-* [HyperElasticity (2D, 3D)](#hyperelasticity)
-* [Isotropic Plasticity (3D)](#isotropic-plasticity)
-* [Isotropic Damage (3D)](#isotropic-damage)
-* [ViscoElasticity (3D)](#)
-* [ViscoPlasticity (3D)](#)
-* [d+d- Damage Model](#d+d-damage-model)
+1. [Isotropic Elasticity (2D, 3D, Axisymmetric, truss, beam)](#isotropic-elasticity)
+2. [HyperElasticity (2D, 3D)](#hyperelasticity)
+3. [Isotropic Plasticity (3D)](#isotropic-plasticity)
+	1. [Brief summary of the modualr design](#brief-summary-of-the-modular-design)
+		1. [Introduction](#introduction)
+		2. [Yield Surface](#yield-surface)
+		3. [Plastic Potential](#plastic-potential)
+			1. [Flow Rules](#flow-rules)
+	2. [Small Strain Plasticity](#small-strain-plasticity)
+		1. [General description](#general-description)
+		2. [Constitutive Law Integrator](#constitutive-law-integrator)
+	3. [Finite Strain Plasticity](#finite-strain-plasticity)
+4. [Isotropic Damage (3D)](#isotropic-damage)
+5. [ViscoElasticity (3D)](#)
+6. [ViscoPlasticity (3D)](#)
+7. [d+d- Damage Model](#d+d-damage-model)
 
 A description of the previous models will be done in the following paragraphs.
 
@@ -26,7 +35,6 @@ being **ε** the strain tensor assuming small strains and **D** the Elastic Isot
 
 ![Constitutive Matrix .](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/CM.PNG)
 
-
 The procedure is analogous with the 2D and axisymmetric case.
 
 # HyperElasticity
@@ -35,37 +43,17 @@ TODO
 
 # Isotropic Plasticity
 
-## Small Strain Plasticity
+## Brief summary of the modular design
 
-### General Description
+### Introduction
+In order to understand the structure of the plasticity CL one can see the methodology as a set of *Matryoshka* dolls as shown in the following picture:
 
-The theory of plasticity is concerned with solids that, after being subjected to a loading programme, may sustain permanent (or plastic) deformations when completely unloaded. In particular, this theory is restricted to the description of materials (and conditions) for which the permanent deformations do not depend on the rate of application of loads and is often referred to as _rate-independent_ plasticity.
+![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/matrioskas.jpg)
 
-It is important to remark that the model presented here is restricted to infinitesimal deformations but some large
-strain models are going to be implemented in the future.
-As usual, this constitutive law requires a _Yield Surface_ (**YS**) in order to detect de non-linear behaviour and a
-_Plastic Potential_ (**PP**) to describe the direction of the plastic strain.
+In which each object is "templated" inside the bigger one. In this sense the registration of the Plasticity Laws follows the same idea:
+`GenericSmallStrainIsotropicPlasticity<GenericConstitutiveLawIntegratorPlasticity<VonMisesYieldSurface<ModifiedMohrCoulombPlasticPotential<6>>>>`
 
-Since there are several options to be used for **YS** and **PP** and taking into account that they can be combined in any way, we have developed a method of assembling them as required, automatically, by using a factory procedure.
-
-The more general file is called `generic_small_strain_isotropic_plasticity.cpp` and the main method is _CalculateMaterialResponseCauchy_ as follows:
-
-~~~cpp
-template <class TConstLawIntegratorType>
-void GenericSmallStrainIsotropicPlasticity<TConstLawIntegratorType>::CalculateMaterialResponseCauchy(ConstitutiveLaw::Parameters& rValues)
-~~~
-
-As can be seen in the previous figure, the Constitutive Law has a template named "TConstLawIntegratorType" which is the object that integrates the stress in order to return to the admissible stress level according to a certain yield stress.
-
-### Constitutive Law Integrator
-Inside this _Integrator_ the return mapping loop is performed. Since there are several procedures to do that, it was necessary to include the Integrator as a template. Currently we have implemented the so called _Backward Euler Return Mapping_.
-
-~~~cpp
-template<class TYieldSurfaceType>
-class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) GenericConstitutiveLawIntegratorPlasticity
-~~~
-
-As can be seen in the previous figure, the `ConstitutiveLawIntegratorPlasticity` has a template regarding the Yield Surface object. This was done in order to allow to use any kind of yield surface according to the preferences of the users.
+In this case we have registered a Plasticity CL using the Von Mises YS and a Modified Mohr Coulomb PP.
 
 ### Yield Surface
 This object is used to determine whether the strain/stress tensor is in elastic or plastice regime. There are several classical yield surfaces available right now:
@@ -114,17 +102,41 @@ The previous curves can be seen in the following graph:
 
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/evolutionplast.PNG)
 
-### Brief Summary
-In order to understand the structure of the plasticity CL one can see the methodology as a set of Matryoshka dolls as shown in the following picture:
+## Small Strain Plasticity
 
-![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/matrioskas.jpg)
+### General Description
 
-In which each object is "templated" inside the bigger one. In this sense the registration of the Plasticity Laws follows the same idea:
-`GenericSmallStrainIsotropicPlasticity<GenericConstitutiveLawIntegratorPlasticity<VonMisesYieldSurface<ModifiedMohrCoulombPlasticPotential<6>>>>`
+The theory of plasticity is concerned with solids that, after being subjected to a loading programme, may sustain permanent (or plastic) deformations when completely unloaded. In particular, this theory is restricted to the description of materials (and conditions) for which the permanent deformations do not depend on the rate of application of loads and is often referred to as _rate-independent_ plasticity.
 
-In this case we have registered a Plasticity CL using the Von Mises YS and a Modified Mohr Coulomb PP.
+It is important to remark that the model presented here is restricted to infinitesimal deformations but some large
+strain models are going to be implemented in the future.
+As usual, this constitutive law requires a _Yield Surface_ (**YS**) in order to detect de non-linear behaviour and a
+_Plastic Potential_ (**PP**) to describe the direction of the plastic strain.
 
-## FiniteS Strain Plasticity
+Since there are several options to be used for **YS** and **PP** and taking into account that they can be combined in any way, we have developed a method of assembling them as required, automatically, by using a factory procedure.
+
+The more general file is called `generic_small_strain_isotropic_plasticity.cpp` and the main method is _CalculateMaterialResponseCauchy_ as follows:
+
+~~~cpp
+template <class TConstLawIntegratorType>
+void GenericSmallStrainIsotropicPlasticity<TConstLawIntegratorType>::CalculateMaterialResponseCauchy(ConstitutiveLaw::Parameters& rValues)
+~~~
+
+As can be seen in the previous figure, the Constitutive Law has a template named "TConstLawIntegratorType" which is the object that integrates the stress in order to return to the admissible stress level according to a certain yield stress.
+
+### Constitutive Law Integrator
+Inside this _Integrator_ the return mapping loop is performed. Since there are several procedures to do that, it was necessary to include the Integrator as a template. Currently we have implemented the so called _Backward Euler Return Mapping_.
+
+~~~cpp
+template<class TYieldSurfaceType>
+class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) GenericConstitutiveLawIntegratorPlasticity
+~~~
+
+As can be seen in the previous figure, the `ConstitutiveLawIntegratorPlasticity` has a template regarding the Yield Surface object. This was done in order to allow to use any kind of yield surface according to the preferences of the users.
+
+## Finite Strain Plasticity
+
+TODO
 
 ## How to use it?
 
@@ -179,8 +191,6 @@ The structure of the damage constitutive law is analogous to the plasticity case
 ## How to use it?
 
 The general StructuralMaterials.json have the following structure:
-
-![plasti.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/jsondamage.PNG)
 
 ~~~json
 {
@@ -337,11 +347,8 @@ The values of the **K**i and the parameters required can be seen in the figures 
 
 # References
 [1] "Dinámica no lineal" by S. Oller.
-
 [2] "An Energy-Equivalent d+/d- Damage Model with Enhanced Microcrack Closure-Reopening Capabilities for Cohesive-Frictional Materials" by M. Cervera and C.Tesei.
-
 [3] "A Strain-Based Plastic Viscous-Damage Model for Massive Concrete Structures" by R. Faria, J. Oliver and M. Cervera.
-
 [4] "Computational methods for plasticity. Theory and applications" by EA de Souza Neto, D Perić and DRJ Owen
 
 # Contact us!
