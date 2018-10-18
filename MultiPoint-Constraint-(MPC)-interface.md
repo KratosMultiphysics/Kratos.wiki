@@ -133,7 +133,9 @@ This can be seen in a simple example:
 ~~~py
 import KratosMultiphysics
 
-mp = KratosMultiphysics.ModelPart("MainModelPart")
+# Define a Model
+current_model = KratosMultiphysics.Model()
+mp = current_model.CreateModelPart("Main")
 
 mp.AddNodalSolutionStepVariable(KratosMultiphysics.DISPLACEMENT)
 mp.AddNodalSolutionStepVariable(KratosMultiphysics.REACTION)
