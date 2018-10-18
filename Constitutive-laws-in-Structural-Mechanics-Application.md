@@ -8,6 +8,8 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 
 1. [Isotropic Elasticity (2D, 3D, Axisymmetric, truss, beam)](#isotropic-elasticity)
 2. [HyperElasticity (2D, 3D)](#hyperelasticity)
+	1. [Kirchhoff Material](#kirchhoff-material)
+	2. [Neo-Hookean Material](#neo-hookean-material)
 3. [Isotropic Plasticity (3D)](#isotropic-plasticity)
 	1. [Brief summary of the modualr design](#brief-summary-of-the-modular-design)
 		1. [Introduction](#introduction)
@@ -18,6 +20,7 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 		1. [General description](#general-description)
 		2. [Constitutive Law Integrator](#constitutive-law-integrator)
 	3. [Finite Strain Plasticity](#finite-strain-plasticity)
+		1. [General description](#general-description)
 4. [Isotropic Damage (3D)](#isotropic-damage)
 5. [ViscoElasticity (3D)](#)
 6. [ViscoPlasticity (3D)](#)
@@ -63,8 +66,17 @@ The *Lamé* constants can be expressed in terms of other constants which are mor
 
 ## Neo-Hookean Material
 
-The Neo-Hookean material model is an extension of the isotropic linear law (Hooke’s law) to large deformations. The stored energy function for a compressible Neo-Hookean material (isotropic with respect to the initial, unstressed configuration) is
+The *Neo-Hookean* material model is an extension of the isotropic linear law (*Hooke*’s law) to large deformations. The stored energy function for a compressible *Neo-Hookean* material (isotropic with respect to the initial, unstressed configuration) is:
 
+![neoh.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/neoh.png)
+
+The stresses are given by:
+
+![neoh_S.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/neoh_C.png)
+
+The elasticity tensors:
+
+![neoh_C.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/neoh_S.png)
 
 # Isotropic Plasticity
 
@@ -161,7 +173,11 @@ As can be seen in the previous figure, the `ConstitutiveLawIntegratorPlasticity`
 
 ## Finite Strain Plasticity
 
-TODO
+### General Description
+
+The main hypothesis underlying the finite strain elastoplasticity constitutive framework described here is the multiplicative decomposition of the deformation gradient, **F** , into elastic and plastic contributions; that is, it is assumed that the deformation gradient can be decomposed as the product **F = Fe x Fp**, where **F** and F are named, respectively, the elastic and plastic deformation gradients.
+
+The crucial difference between the discretisation of the large strain problem and the infinitesimal one lies in the numerical approximation of the plastic flow equation. The structure of the plastic flow equation makes algorithms based on exponential map integrators.
 
 ## How to use it?
 
@@ -238,7 +254,7 @@ The general StructuralMaterials.json have the following structure:
             },
             "Tables"           : {}
         }
-    }
+}
 ~~~
 
 The parameters are the following (use International System):
@@ -275,12 +291,36 @@ class KRATOS_API(STRUCTURAL_MECHANICS_APPLICATION) GenericSmallStrainDplusDminus
 
 ## How to use it?
 
-The general StructuralMaterials.json has the following form:
-![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/data_d+d-.png)
+The general `StructuralMaterials.json` has the following form:
 
-The parameters required for this model have been explained previously and the way of combining yield surfaces is by calling the already registered combinations of them. For instance, in this example the name of the law is `SmallStrainDplusDminusDamageModifiedMohrCoulombVonMises3D` so it means that we are using a d+d- damage model using a Modified Mohr Coulomb yield surface for tension and Von Mises for compression. In this way we define the combinations by typing as "name":
+~~~json
+{
+        "model_part_name" : "Parts_Shell",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "SmallStrainDplusDminusDamageModifiedMoshColulombVonMises3D"
+            },
+            "Variables"        : {
+                "DENSITY" : 7850.0,
+                "YOUNG_MODULUS" : 206900000000.0,
+                "POISSON_RATIO" : 0.29,
+                "FRACTURE_ENERGY" : 1.5e2,
+                "FRACTURE_ENERGY_COMPRESSION" : 1.0e2,
+                "YIELD_STRESS_TENSION" : 3.0e6,
+                "YIELD_STRESS_COMPRESSION" : 1.0e6,
+                "FRICTION_ANGLE" : 32.0,
+                "DILATANCY_ANGLE" : 16.0,
+                "SOFTENING_TYPE" : 1
+            },
+            "Tables"           : {}
+        }
+}
+~~~
 
-SmallStrainDplusDminusDamage**TensionYieldSurface**CompressionYieldSurface3D and the yield surfaces (keywords) available are, as explained before:
+The parameters required for this model have been explained previously and the way of combining yield surfaces is by calling the already registered combinations of them. For instance, in this example the name of the law is `SmallStrainDplusDminusDamageModifiedMohrCoulombVonMises3D` so it means that we are using a *d+d-* damage model using a *Modified Mohr Coulomb* yield surface for tension and *Von Mises* for compression. In this way we define the combinations by typing as "name":
+
+`SmallStrainDplusDminusDamage<TensionYieldSurface,CompressionYieldSurface>3D` and the yield surfaces (keywords) available are, as explained before:
 
 1. Rankine
 2. Tresca
@@ -308,9 +348,28 @@ And the general behaviour of the model can be seen in the picture below [1]:
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/mawell2.PNG)
 
 ### How to use it?
-The general StructuralMaterials.json have the following structure:
 
-![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/maxwell_json.PNG)
+The general `StructuralMaterials.json` have the following structure:
+
+~~~json
+{
+        "model_part_name" : "Parts_Shell",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "ViscousGeneralizedMaxwell3D"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7850.0,
+                "YOUNG_MODULUS" : 206900000000.0,
+                "POISSON_RATIO" : 0.29,
+                "VISCOUS_PARAMETER" : 0.15,
+                "DELAY_TIME" : 1.0
+            },
+            "Tables"           : {}
+        }
+}
+~~~
 
 The parameters are the following:
 * `DELAY_TIME`: Defines the initial slope of the curve (see previous figure)
@@ -327,9 +386,27 @@ And the general behaviour of the model can be seen in the picture below [1]:
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/kelvin2.PNG)
 
 ### How to use it?
-The general StructuralMaterials.json have the following structure:
 
-![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/kelvin_json.PNG)
+The general `StructuralMaterials.json` have the following structure:
+
+~~~json
+{
+        "model_part_name" : "Parts_Shell",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "ViscousGeneralizedKelvin3D"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7850.0,
+                "YOUNG_MODULUS" : 206900000000.0,
+                "POISSON_RATIO" : 0.29,
+                "DELAY_TIME" : 150.0
+            },
+            "Tables"           : {}
+        }
+}
+~~~
 
 The parameters are the following:
 * `DELAY_TIME`: Defines the initial slope of the curve (see previous figure)
