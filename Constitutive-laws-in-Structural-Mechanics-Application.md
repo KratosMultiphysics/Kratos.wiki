@@ -177,6 +177,8 @@ As can be seen in the previous figure, the `ConstitutiveLawIntegratorPlasticity`
 
 The main hypothesis underlying the finite strain elastoplasticity constitutive framework described here is the multiplicative decomposition of the deformation gradient, **F** , into elastic and plastic contributions; that is, it is assumed that the deformation gradient can be decomposed as the product **F = Fe x Fp**, where **F** and F are named, respectively, the elastic and plastic deformation gradients.
 
+![fefp.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/fefp.png)
+
 The crucial difference between the discretisation of the large strain problem and the infinitesimal one lies in the numerical approximation of the plastic flow equation. The structure of the plastic flow equation makes algorithms based on exponential map integrators.
 
 ## How to use it?
