@@ -17,7 +17,7 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
     2. [Editing the main files of the application and creating elements and conditions][dummies1_3b]
     3. [Creating a first problem to be solved][dummies1_3c]
         1. [Launching and viewing the postprocess file][dummies1_3ca]
-        2. [Using the GiD problemtype][dummies1_3cb]
+        2. [Using the *GiD* problemtype][dummies1_3cb]
 
 [dummies1_1]: #basic-description-of-the-problem-and-main-tools-of-kratos-used
 [dummies1_1a]: #components
@@ -182,7 +182,7 @@ Once you've followed all the steps and compilled the application you should be a
 
 ### Creating a first problem to be solved 
 
-Despite the [GiD](http://www.gidhome.com/)  interface can both create and launch the files needed to solve a problem, we'll start by writing 'by hand' a very simple example so that we understand the instruction we're giving KRATOS through the python interface we have just created in the previous step. Actually when you launch an example from the GiD interface of _Kratos_, this is what is going on behind: First GiD creates a geometry file that _Kratos_ can understand, the .mdpa , and then it executes a python scripts that contains all the instruction for kratos. Like read the geometry, add degrees of freedom, solve the system, print the results... 
+Despite the [*GiD*](http://www.gidhome.com/)  interface can both create and launch the files needed to solve a problem, we'll start by writing 'by hand' a very simple example so that we understand the instruction we're giving KRATOS through the python interface we have just created in the previous step. Actually when you launch an example from the *GiD* interface of _Kratos_, this is what is going on behind: First *GiD* creates a geometry file that _Kratos_ can understand, the .mdpa , and then it executes a python scripts that contains all the instruction for kratos. Like read the geometry, add degrees of freedom, solve the system, print the results... 
 
 So hands at work! We need these two files to launch an example:
 
@@ -278,8 +278,7 @@ domain_size = 2  # 2D problem
 
 #defining a model part
 model = Model()
-model_part = ModelPart("Main");  #we create a model part  
-model.AddModelPart(model_part)
+model_part = model.CreateModelPart("Main");  #we create a model part  
 
 import pure_diffusion_solver           #we import the python file that includes the commands that we need 
 parameter_file = open("ProjectParameters.json",'r')  # we read the ProjectParameters.json file
@@ -291,7 +290,7 @@ pure_diffusion_solver.AddVariables()  #from the static_poisson_solver.py we call
  # (note that our model part does not have nodes or elements yet) 
 
  #now we proceed to use the GID interface (both to import the infomation inside the .mdpa file and later print the results in a file  
-gid_mode = GiDPostMode.GiD_PostAscii  #we import the python file that includes the commands that we need  
+gid_mode = *GiD*PostMode.*GiD*_PostAscii  #we import the python file that includes the commands that we need  
 multifile = MultiFileFlag.SingleFile
 deformed_mesh_flag = WriteDeformedMeshFlag.WriteUndeformed
 write_conditions = WriteConditionsFlag.WriteElementsOnly
@@ -339,14 +338,14 @@ Once you have both files, you must open a console, go the directory where you cr
 python example.py
 ~~~
 
-This launches the script you've created and several files are created after it has finished. The ones we are interested in are **output.res** and **output.msh** (results and mesh respectively). They are ASCII files so you can view them using the text editor you prefer. Alternatively, you can open the **.res** with GiD to visualize them. The result should look like this: 
+This launches the script you've created and several files are created after it has finished. The ones we are interested in are **output.res** and **output.msh** (results and mesh respectively). They are ASCII files so you can view them using the text editor you prefer. Alternatively, you can open the **.res** with *GiD* to visualize them. The result should look like this: 
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Kratos-For-Dummies/temperature.png)
 
 Congratulations!, you have successfully created and launched your first python application. 
 
-#### Using the GiD problemtype 
+#### Using the *GiD* problemtype 
 
-**NOTE**: There is a new interface in GiD, the interface example is not implemented yet.
+**NOTE**: There is a new interface in *GiD*, the interface example is not implemented yet.
 
-Using the GiD interface allows you to manage much more complex geometries. Moreover, you can launch Kratos directly from the (visual) GiD interface, so there's no longer need to use a console. To do so simply download [File:PureDiffusion.gid.zip](http://kratos-wiki.cimne.upc.edu/index.php/File:PureDiffusion.gid.zip)  and unzip it inside the GiD problemtypes folder. The interface is really easy to use so you should have no problems understanding how to use it. 
+Using the *GiD* interface allows you to manage much more complex geometries. Moreover, you can launch Kratos directly from the (visual) *GiD* interface, so there's no longer need to use a console. To do so simply download [File:PureDiffusion.gid.zip](http://kratos-wiki.cimne.upc.edu/index.php/File:PureDiffusion.gid.zip)  and unzip it inside the *GiD* problemtypes folder. The interface is really easy to use so you should have no problems understanding how to use it. 
