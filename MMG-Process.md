@@ -98,7 +98,8 @@ from __future__ import print_function, absolute_import, division #makes KratosMu
 import KratosMultiphysics
 import KratosMultiphysics.MeshingApplication as MeshingApplication
 
-main_model_part = KratosMultiphysics.ModelPart("MainModelPart")
+current_model = KratosMultiphysics.Model()
+main_model_part = current_model.CreateModelPart("MainModelPart")
 main_model_part.ProcessInfo.SetValue(KratosMultiphysics.DOMAIN_SIZE, 3)
 
 # We add the variables needed 
@@ -183,7 +184,8 @@ import KratosMultiphysics
 import KratosMultiphysics.MeshingApplication as MeshingApplication
 
 # We create the model part
-main_model_part = KratosMultiphysics.ModelPart("MainModelPart")
+current_model = KratosMultiphysics.Model()
+main_model_part = current_model.CreateModelPart("MainModelPart")
 main_model_part.ProcessInfo.SetValue(KratosMultiphysics.DOMAIN_SIZE, 3)
 
 # We add the variables needed 
