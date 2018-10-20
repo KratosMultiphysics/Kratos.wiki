@@ -52,12 +52,13 @@ The best way to go is thus to postpone the decision on the choice of the solvers
 The concept here is simple: from the point of view of the coupling the two solvers are a black-box. We shall configure them as we would if we were to solve an uncoupled problem, by simply nesting the corresponding configuration file in the config being passed to the coupled solver. This is done in the class constructor by doing
 
 ```py
-    def __init__(self, main_model_part, custom_settings):
+    def __init__(self, model, custom_settings):
             
-        self.main_model_part = main_model_part 
+        self.model = model 
            
         default_settings = KratosMultiphysics.Parameters("""
         {
+             "model_part_name" : "MainModelPart",
              "solver_type" : "ThermallyCoupled",
              "fluid_solver_settings": {
                  "solver_type": "navier_stokes_solver_vmsmonolithic",
@@ -98,12 +99,15 @@ The concept here is simple: from the point of view of the coupling the two solve
          self.settings = custom_settings
          self.settings.ValidateAndAssignDefaults(default_settings)
 
+         model_part_name = self.settings["model_part_name"].GetString()
+         self.main_model_part = self.model[model_part_name]
          import python_solvers_wrapper_fluid
          self.fluid_solver = python_solvers_wrapper_fluid.CreateSolverByParameters(
              self.main_model_part, 
              self.settings["fluid_solver_settings"],"OpenMP")
             
-         self.thermal_model_part =  KratosMultiphysics.ModelPart("thermal_model_part")
+        
+         self.thermal_model_part = self.model.CreateModelPart("thermal_model_part")
          modeler = KratosMultiphysics.ConnectivityPreserveModeler()
          modeler.GenerateModelPart(
              self.main_model_part, 
