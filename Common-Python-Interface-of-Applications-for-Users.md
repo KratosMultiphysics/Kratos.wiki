@@ -48,7 +48,7 @@ The main **protected** functions that are supposed to be used in derived classes
 
 ## AnalysisStage: Usage
 In order to use the `AnalysisStage` it has to be constructed with specific objects:
-- `KratosMultiphysics.Model`: The model containing all the modelparts involved in a simulation (=> [WIP](https://github.com/KratosMultiphysics/Kratos/pull/2137))
+- `KratosMultiphysics.Model`: The model containing all the modelparts involved in a simulation
 - `KratosMultiphysics.Parameters`: The settings for the simulation. They are expecting that the following settings are present:
     * `problem_data` : general settings for the simulation
     * `solver_settings` : settings for the `PythonSolver`
@@ -151,7 +151,7 @@ import KratosMultiphysics
 
 ##construct all the stages  
 
-Model = KratosMultiphysics.Kernel().GetModel() #if we want it to be somewhere else more than fine
+Model = KratosMultiphysics.Model() #if we want it to be somewhere else more than fine
 list_of_analysis_stages = GenerateStages(Model, "ProjectParameters.json") #internally loads the applications needed
 
 model_manager.Read(list_of_analysis_stages, Model)
