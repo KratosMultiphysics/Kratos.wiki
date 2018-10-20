@@ -1,4 +1,4 @@
-The `ModelPart` represents an arbitrary part of the model to be simulated and stores the mesh and additional data for it. Most of the *Kratos* routines take a `ModelPart` as their argument. So always is necessary to create and fill a `ModelPart`. In this tutorial we will describe how to create and fill a model part from given input file.
+The `ModelPart` represents an arbitrary part of the `Model` to be simulated and stores the mesh and additional data for it. Most of the *Kratos* routines take a `ModelPart` as their argument. So always is necessary to create and fill a `ModelPart`. In this tutorial we will describe how to create and fill a model part from given input file.
 
 # Setup
 First of all we need to create a python file with following code to import the *Kratos*:
@@ -9,10 +9,11 @@ from KratosMultiphysics.FluidDynamicsApplication import *
 ```
 
 # Creating a ModelPart
-To create a `ModelPart`, one has to call its constructor passing the `ModelPart``s name as its argument:
+To create a `ModelPart`, one has to create a new `Model` first, and then to call its constructor passing the `ModelPart``s name as its argument:
 
 ```Python
-fluid_model_part = ModelPart("FluidPart")
+this_model = Model()
+fluid_model_part = this_model.CreateModelPart("FluidPart")
 ```
 
 You can print the fluid_model_part:
