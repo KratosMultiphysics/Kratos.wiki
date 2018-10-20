@@ -8,7 +8,8 @@ However let's try to make an example to explain this better.
 
 ~~~~py        
         #create a ModelPart root
-        model_part = ModelPart("Main")
+        current_model = Model()
+        model_part = current_model.CreateModelPart("Main")
 
         #now create a SubModelPart
         model_part.CreateSubModelPart("Inlets")
