@@ -8,7 +8,8 @@ First of all we need to create a python file with following code to import the *
 from KratosMultiphysics import *
 import KratosMultiphysics.FluidDynamicsApplication
 
-fluid_model_part = ModelPart("FluidPart")
+this_model = Model()
+fluid_model_part = this_model.CreateModelPart("FluidPart")
 
 fluid_model_part.AddNodalSolutionStepVariable(VELOCITY)
 fluid_model_part.AddNodalSolutionStepVariable(PRESSURE)
