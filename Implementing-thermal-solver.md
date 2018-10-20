@@ -22,11 +22,11 @@ import os
 
 # Constructing the solver
 
-We will create a `Solver`, following was is done in other applications `Solver`, for the sake of consistency, so in first place we define the function `CreateSolver`, which is common among all the solvers and therefore it is necessary to be called that way. This function will use as input a `ModelPart` and configuration `Parameters`:
+We will create a `Solver`, following was is done in other applications `Solver`, for the sake of consistency, so in first place we define the function `CreateSolver`, which is common among all the solvers and therefore it is necessary to be called that way. This function will use as input a `Model` and configuration `Parameters`:
 
 ~~~py
-def CreateSolver(main_model_part, custom_settings):
-    return ConvectionDiffusionSolver(main_model_part, custom_settings)
+def CreateSolver(model, custom_settings):
+    return ConvectionDiffusionSolver(model, custom_settings)
 ~~~
 
 As we see this function call a class called `ConvectionDiffusionSolver`, so we need to define our solver in first place, for that we define the constructor or `__init__` function:
@@ -37,9 +37,10 @@ class ConvectionDiffusionSolver(object):
     This class provides functions for importing and exporting models,
     adding nodal variables and dofs and solving each solution step.
     """
-    def __init__(self, main_model_part, custom_settings):
+    def __init__(self, model, custom_settings):
         default_settings = KratosMultiphysics.Parameters("""
         {
+            "model_part_name" : "ThermalModelPart",
             "echo_level": 0,
             "buffer_size": 2,
             "model_import_settings": {
@@ -74,7 +75,9 @@ class ConvectionDiffusionSolver(object):
         self.settings = custom_settings
         self.settings.ValidateAndAssignDefaults(default_settings)
 
-        self.main_model_part = main_model_part
+        self.model = model
+        model_part_name = self.settings["model_part_name"].GetString()
+        self.main_model_part = self.model[model_part_name]
         KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionSolver]:: ", "Construction finished")
 ~~~
 
@@ -158,10 +161,8 @@ def _execute_after_reading(self):
     if (materials_filename != ""):
         import read_materials_process
         # Create a dictionary of model parts.
-        Model = KratosMultiphysics.Model()
-        Model.AddModelPart(self.main_model_part)
         # Add constitutive laws and material properties from json file to model parts.
-        read_materials_process.ReadMaterialsProcess(Model, self.settings["material_import_settings"])
+        read_materials_process.ReadMaterialsProcess(self.model, self.settings["material_import_settings"])
         
         # We set the properties that are nodal
         self._assign_nodally_properties()
@@ -366,9 +367,10 @@ class ConvectionDiffusionSolver(object):
     This class provides functions for importing and exporting models,
     adding nodal variables and dofs and solving each solution step.
     """
-    def __init__(self, main_model_part, custom_settings):
+    def __init__(self, model, custom_settings):
         default_settings = KratosMultiphysics.Parameters("""
         {
+            "model_part_name" : "ThermalModelPart",
             "echo_level": 0,
             "buffer_size": 2,
             "model_import_settings": {
@@ -403,7 +405,9 @@ class ConvectionDiffusionSolver(object):
         self.settings = custom_settings
         self.settings.ValidateAndAssignDefaults(default_settings)
 
-        self.main_model_part = main_model_part
+        self.model = model
+        model_part_name = self.settings["model_part_name"].GetString()
+        self.main_model_part = self.model[model_part_name]
         KratosMultiphysics.Logger.PrintInfo("::[ConvectionDiffusionSolver]:: ", "Construction finished")
 
     def AddVariables(self):
@@ -442,11 +446,8 @@ class ConvectionDiffusionSolver(object):
         materials_filename = self.settings["material_import_settings"]["materials_filename"].GetString()
         if (materials_filename != ""):
             import read_materials_process
-            # Create a dictionary of model parts.
-            Model = KratosMultiphysics.Model()
-            Model.AddModelPart(self.main_model_part)
             # Add constitutive laws and material properties from json file to model parts.
-            read_materials_process.ReadMaterialsProcess(Model, self.settings["material_import_settings"])
+            read_materials_process.ReadMaterialsProcess(self.model, self.settings["material_import_settings"])
             
             # We set the properties that are nodal
             self._assign_nodally_properties()
