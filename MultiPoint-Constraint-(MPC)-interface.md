@@ -1,3 +1,11 @@
+# Content
+1. [Overview](#overview)
+2. [Formulation](#formulation)
+	1. [Problem introduction](#problem-introduction)
+	2. [The Master-Slave method](#the-master-slave-method)
+3. [Kratos interface (how to use it)]( #kratos-interface-how-to-use-it)
+4. [References](#references)
+
 # Overview
 MultiFreedom Constraints (**MFC**) are functional equations that connect two or more degrees of freedom components:
 
@@ -19,19 +27,6 @@ These methods can be compared, the following table resumes the differences betwe
 ![Comparison](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/MPC_wiki/mfc_comparison.png)
 
 The **MFC** implemented in *Kratos* is the *Master-Slave Elimination*, this will be the one presented in the [*Formulation*](#formulation) section.
-
-# Contents
-1. [Formulation][formulation]
-	1. [Problem introduction][problem_introduction]
-	2. [The Master-Slave method][master_slave_method]
-2. [Kratos interface (how to use it)][kratos_interface]
-3. [References][references]
-
-[formulation]: #formulation
-[problem_introduction]: #problem-introduction
-[master_slave_method]: #the-master-slave-method
-[kratos_interface]: #kratos-interface-how-to-use-it
-[references]: #references
 
 # Formulation
 
@@ -183,8 +178,8 @@ assert mp.Nodes[2].GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X) == mp
 **IMPORTANT: The slaves nodes must have the flag SLAVE set to true**
 
 # References
-[1] "MultiFreedom Constraint I " by C. Felippa. [Link](http://kis.tu.kielce.pl/mo/COLORADO_FEM/colorado/IFEM.Ch08.pdf)
+[1] "MultiFreedom Constraint I " by C. Felippa. [Link](https://github.com/KratosMultiphysics/Documentation/blob/master/Resources_files/Colorado%20IFEM%20course/IFEM.Ch08.pdf)
 
-[2] "MultiFreedom Constraint II " by C. Felippa. [Link](http://kis.tu.kielce.pl/mo/COLORADO_FEM/colorado/IFEM.Ch09.pdf)
+[2] "MultiFreedom Constraint II " by C. Felippa. [Link](https://github.com/KratosMultiphysics/Documentation/blob/master/Resources_files/Colorado%20IFEM%20course/IFEM.Ch09.pdf)
 
 [3] "Multi-Point Constraints". [Link](https://mashayekhi.iut.ac.ir/sites/mashayekhi.iut.ac.ir/files//files_course/lesson_16.pdf)
