@@ -181,6 +181,8 @@ The main hypothesis underlying the finite strain elastoplasticity constitutive f
 
 The crucial difference between the discretisation of the large strain problem and the infinitesimal one lies in the numerical approximation of the plastic flow equation. The structure of the plastic flow equation makes algorithms based on exponential map integrators.
 
+![exp.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/exp.png)
+
 ## How to use it?
 
 This Constitutive law has some checks in order to verify that all the parameters are provided but, very briefly, we are going to describe those parameters in order to perform a calculation. The general StructuralMaterials.json have the following structure:
