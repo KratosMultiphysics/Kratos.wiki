@@ -3,6 +3,8 @@ The Quaternion is a Kratos utility class used to represent 3D orientations and r
 _w_ + _x**i**_ + _y**j**_ + _z**k**_  
 where _w_, _x_, _y_ and _z_ are scalar coefficients (the only four members of the Quaternion class), and _**i**_, _**j**_, and _**k**_ are the fundamental quaternion units.
 
+You can find an interactive and funny way to learn about quaternions [here](https://eater.net/quaternions).
+
 # How to construct a Quaternion
 To instantiate a quaternion you can either use one of the constructors, or some ad-hoc static functions.  
 You can use the default constructor to instantiate a zero quaternion:
