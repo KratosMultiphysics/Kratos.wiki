@@ -423,8 +423,6 @@ The spring damper scheme for this methodology is shown below and allows the mate
 
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/viscoplas.png)
 
-
-
 # Appendix
 
 ## The Mohr-Coulomb modified yield surface
