@@ -303,7 +303,7 @@ The general `StructuralMaterials.json` has the following form:
         "properties_id"   : 1,
         "Material"        : {
             "constitutive_law" : {
-                "name" : "SmallStrainDplusDminusDamageModifiedMoshColulombVonMises3D"
+                "name" : "SmallStrainDplusDminusDamageModifiedMohrCoulombVonMises3D"
             },
             "Variables"        : {
                 "DENSITY" : 7850.0,
