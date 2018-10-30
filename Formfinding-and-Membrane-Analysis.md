@@ -13,7 +13,7 @@ Begin ElementalData MEMBRANE_PRESTRESS
 5	[3,1]((6.0),(3.0),(-5.0))
 End ElementalData 
 ```
-or from a projection (planar or rotational, see picture). The prestress, the projection type and the projection direction(s) are defined in the material:
+or from a projection (planar or rotational, see picture). The prestress, the projection type and the projection direction(s) are defined in the material. In the rotational case the variable PRESTRESS_AXIS_1_GLOBAL defines the axis of rotation. The entries in the PRESTRESS_VECTOR define ["radial prestress", "tangential_prestress", 0]:
 ```
 {
     "properties" : [{
@@ -30,10 +30,9 @@ or from a projection (planar or rotational, see picture). The prestress, the pro
     "properties" : [{
         "Material"        : {
             "Variables"        : {
-                "PRESTRESS_VECTOR": [6000,5000,0]
-                "PROJECTION_TYPE_COMBO": "planar"
-                "PRESTRESS_AXIS_1_GLOBAL: [1 0 0],
-                "PRESTRESS_AXIS_2_GLOBAL: [0 1 0]
+                "PRESTRESS_VECTOR"      : [100,0,0],
+                "PROJECTION_TYPE_COMBO" : "radial",
+                "PRESTRESS_AXIS_1_GLOBAL" : [0,0,1],
 }}}]}
 ```
 
