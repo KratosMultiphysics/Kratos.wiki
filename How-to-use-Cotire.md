@@ -20,7 +20,7 @@ cotiring.
 # How to compile with Cotire?
 
 Add `-DUSE_COTIRE=ON` to your configure file. This makes the compiler use precompiled headers.
-Then `substitute make install –j4` with `make all_unity install/fast -j4` to speed up the compilation.
+Then `substitute make install -j4` with `make all_unity install/fast -j4` to speed up the compilation.
 It will only work if your application was already adapted to Cotire through CMakeLists.txt.
 
 # How do I add compatibly with Cotire with my app?
