@@ -266,10 +266,9 @@ The Initialize function in particular is designed to be called exactly once, sam
         self.thermal_solver.Initialize()
 ```
 
-The "Solve" function is however defined as
+Each complete solution step is organized as
 
 ```py
-    def Solve(self):
         self.InitializeSolutionStep()
         self.Predict()
         self.SolveSolutionStep()
