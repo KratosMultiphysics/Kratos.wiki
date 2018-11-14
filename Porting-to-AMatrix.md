@@ -5,7 +5,7 @@ This page provides a list of common changes for migration from ublas to AMatrix
 In  order to compile AMatrix with Kratos add the following to your `configure.sh`:
 
 ~~~sh
--DAAMATRIX_DIR="/your_kratos_location/Kratos/external_libraries/a_matrix/" \
+-DAMATRIX_DIR="/your_kratos_location/Kratos/external_libraries/a_matrix/" \
 ~~~
 
 ## Using Kratos vector and matrix aliases
