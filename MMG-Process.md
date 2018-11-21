@@ -123,7 +123,7 @@ ZeroVector[3] = 0.0
 ZeroVector[4] = 0.0
 ZeroVector[5] = 0.0
 for node in main_model_part.Nodes:
-    node.SetValue(MeshingApplication.MMG_METRIC, ZeroVector)
+    node.SetValue(MeshingApplication.METRIC_TENSOR_3D, ZeroVector)
             
 # We define a metric using the ComputeLevelSetSolMetricProcess
 level_set_param = KratosMultiphysics.Parameters("""
@@ -237,7 +237,7 @@ for node in main_model_part.Nodes:
     MetricVector[3] = coeff0*(1.0 - v1v1) + coeff1*v1v1
     MetricVector[4] = coeff0*(    - v1v2) + coeff1*v1v2
     MetricVector[5] = coeff0*(1.0 - v2v2) + coeff1*v2v2
-    node.SetValue(MeshingApplication.MMG_METRIC, MetricVector)
+    node.SetValue(MeshingApplication.METRIC_TENSOR_3D, MetricVector)
 
 # We create the remeshing process
 remesh_param = KratosMultiphysics.Parameters("""{ }""")
