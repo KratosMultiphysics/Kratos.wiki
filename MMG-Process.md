@@ -53,15 +53,15 @@ sh configure.sh
 * Once the compilation is done go to the main *Kratos* folder and go to your `cmake_build` folder. Here you modify the `configure.sh` adding the following lines (modify the `kratos_dir` for your current *Kratos* installation directory): 
 
 ~~~sh
--DINCLUDE_MMG=ON                                                                  \
--DMMG_INCLUDE_DIR="~/src/mmg/build/include/"\
--DMMG2D_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmg2d/"\
--DMMG3D_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmg3d/"\
--DMMGS_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmgs/"\
--DMMG_LIBRARY="~/src/mmg/lib/libmmg.a"     \
--DMMG2D_LIBRARY="~/src/mmg/lib/libmmg2d.a" \
--DMMG3D_LIBRARY="~/src/mmg/lib/libmmg3d.a" \
--DMMGS_LIBRARY="~/src/mmg/lib/libmmgs.a"   \
+-DINCLUDE_MMG=ON                                                                    \
+-DMMG_INCLUDE_DIR="~/src/mmg/build/include"                                         \
+-DMMG2D_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmg2d/"                            \
+-DMMG3D_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmg3d/"                            \
+-DMMGS_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmgs/"                              \
+-DMMG_LIBRARY="~/src/mmg/build/lib/libmmg.so"                                       \
+-DMMG2D_LIBRARY="~/src/mmg/build/lib/libmmg2d.so"                                   \
+-DMMG3D_LIBRARY="~/src/mmg/build/lib/libmmg3d.so"                                   \
+-DMMGS_LIBRARY="~/src/mmg/build/lib/libmmgs.so"                                     \
 ~~~
 
 * After that recompile Kratos using again:
