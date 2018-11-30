@@ -73,7 +73,7 @@ sh configure.sh
 Once Kratos is compiled, you will have to tell the OS where to find the libraries. You can do that by executing this command.
 
 ```Shell
-echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/my/mmg/installation/build/lib" >> $HOME/.bashrc
+echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/my/src/folder/mmg/build/lib" >> $HOME/.bashrc
 ```
 
 # Once it is compiled
