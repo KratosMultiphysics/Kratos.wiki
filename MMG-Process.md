@@ -70,6 +70,12 @@ sh configure.sh
 sh configure.sh
 ~~~
 
+Once Kratos is compiled, you will have to tell the OS where to find the libraries. You can do that by executing this command.
+
+~~~sh
+echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/my/mmg/installation/build/lib" >> $HOME/.bashrc
+~~~
+
 # Once it is compiled
 
 Go to the folder tests in the `MeshingApplication` and run:
