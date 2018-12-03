@@ -63,6 +63,7 @@
 * [Porting to Pybind11 (LEGACY CODE)][pybind11porting]
 * [Porting to AMatrix][amatrixporting]
 * [How to use Cotire][cotire]
+* [Applications: Python-modules][python-modules]
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
@@ -111,6 +112,7 @@
 [serialization]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Serialization
 [pybind11porting]: https://github.com/KratosMultiphysics/Kratos/wiki/Porting-to-PyBind11---common-steps
 [amatrixporting]: https://github.com/KratosMultiphysics/Kratos/wiki/Porting-to-AMatrix
+[python-modules]: https://github.com/KratosMultiphysics/Kratos/wiki/Applications-as-python-modules
 [colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
 [StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-laws-in-Structural-Mechanics-Application
