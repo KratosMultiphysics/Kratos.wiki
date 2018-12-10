@@ -2,7 +2,7 @@
 It is the committee in charge of fostering the use and development of Kratos Multiphysics in academia, research centers and industry. It is also in charge of organizing the election process for the elected members in the Technical Committee(TC), of approving the new members of the TC appointed by industrial sponsors, and of establishing and maintaining the general Kratos project guidelines. A special focus is on social, cooperative and strategic aspects.
 ### Composition
 * Eugenio Oñate (UPC, CIMNE)
-* Pooyan Dadvand (CIMNE, UPC)
+* Pooyan Dadvand (Altair, UPC)
 * Riccardo Rossi (UPC, CIMNE)
 * Roland Wüchner (TUM, CIMNE)
 
