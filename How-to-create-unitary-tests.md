@@ -747,6 +747,7 @@ For the tests defined in C++ it is necessary to call the `Tester` from `KratosMu
 
 ~~~py
 from KratosMultiphysics import *
+
 # If you want to run tests defined in an application, import it here.
 
 Tester.SetVerbosity(Tester.Verbosity.TESTS_OUTPUTS) # Set the verbosity level
@@ -761,11 +762,11 @@ Tester.RunTestCases("Test_name_here") #Test a specific case
 But can consult the functioning of the C++ cases looking at the [code](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python/add_testing_to_python.cpp). In general the main arguements are:
 
 *  `SetVerbosity()` : To set the verbosity level. You can choose between:
-    * `QUITE`:
-    * `PROGRESS`:
-    * `TESTS_LIST`:
-    * `FAILED_TESTS_OUTPUTS`:
-    * `TESTS_OUTPUTS`:
+    * `QUITE`: No message will be shown
+    * `PROGRESS`: Only the progress of the tests run is shown 
+    * `TESTS_LIST`: Shows the list of tests
+    * `FAILED_TESTS_OUTPUTS`: It returns the tests outputs (only in the failing ones)
+    * `TESTS_OUTPUTS`: It returns all the tests outputs
 * `ProfileAllTestCases()`:
 * `ProfileTestSuite()`:
 * `ProfileAllTestCases()`:
@@ -871,6 +872,8 @@ You need to add your `KRATOS_NAME_YOUR_APPLICATION_TESTING_SOURCES` to your libr
 ~~~sh
 add_library(KratosYourApplicationApplication SHARED ${KRATOS_NAME_YOUR_APPLICATION_SOURCES} ${KRATOS_NAME_YOUR_APPLICATION_TESTING_SOURCES})
 ~~~
+
+It is recommended to put the tests files in a folder called `cpp_tests` inside the tests folder in order to follow the same structure as the **Core** and the **CoreApplications**.
 
 > **Please Note**
 >
