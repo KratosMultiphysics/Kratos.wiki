@@ -155,8 +155,8 @@ Model = KratosMultiphysics.Model() #if we want it to be somewhere else more than
 list_of_analysis_stages = GenerateStages(Model, "ProjectParameters.json") #internally loads the applications needed
 
 model_manager.Read(list_of_analysis_stages, Model)
-for solver in list_of_solvers:
-    solver.Initialize()
-    solver.Run()
-    solver.Finalize()
+for stage in list_of_stages:
+    stage.Initialize()
+    stage.Run()
+    stage.Finalize()
 ~~~
