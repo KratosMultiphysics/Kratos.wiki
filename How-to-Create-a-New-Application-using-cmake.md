@@ -1,5 +1,7 @@
 # Overview
 
+This method is outdated. Please go to https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application for the newer version of creating a new application.
+
 Using Cmake the creation of new application is a straightforward task. As an example we will create here an app that is empty. 
 # Content
 * [Downloading the 'TESTAPPLICATION.zip files to create your standard directories][link1]
