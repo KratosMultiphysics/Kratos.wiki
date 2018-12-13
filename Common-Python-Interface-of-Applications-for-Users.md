@@ -137,26 +137,29 @@ In order to use the `PythonSolver` it has to be constructed with specific object
 For importing the ModelPart it can also be necessary (depending on the details of the solver) to pass the name of the ModelPart such that it can interact correctly with the Model
 
 # Outlook (Kratos-Project, Multi-Stage Simulation)
-**Note** This is a collection of ideas, to be done AFTER AnalysisStage and Solver are implemented in a first version. Please note that the following is in a very early design phase.
+**Note** This is a collection of ideas. Please note that the following is in a very early design phase.
 
 In the future the objects presented here can be used in a larger context, e.g. a Multi-Stage Analysis.
 This means that e.g. a FormFinding Analysis can be performed with doing a FSI-simulation afterwards.
-The above mentioned objects are already designed for this, e.g. a ModelPart can be passed from outside to the AnalysisStage, this means that it can be used in severals AnalysisStages.
 
-The idea is that in the beginning all AnalysisStages are constructed (i.e. all necessary Variables are added to the ModelPart), then the ModelPart is being read. This can be done e.g. by a global ModelManager. For this to work the `Model` has to be enhanced, therefore it should be done later.
+The `Model` as container of `ModelPart`s plays an important role here, since it is being used in every stage.
+This is how data can be passed from one Stage to the next, i.e. if the `ModelPart` is the same then it will also contain e.g. the nodal-results from previous stages which can be reused then.
 
 This could look like this:
 ~~~py
 import KratosMultiphysics
+# if needed import the apps containing the stage
 
-##construct all the stages  
+model = KratosMultiphysics.Model()
+# reading ProjectParameters
 
-Model = KratosMultiphysics.Model() #if we want it to be somewhere else more than fine
-list_of_analysis_stages = GenerateStages(Model, "ProjectParameters.json") #internally loads the applications needed
+# construct all the stages
+stage_1 = FormFindingStage(model, project_params_formfinding)
+stage_2 = FSIStage(model, project_params_fsi)
+stage_3 = FatigueAnalysisStage(model, project_params_fatigue)
 
-model_manager.Read(list_of_analysis_stages, Model)
+list_of_stages = [stage_1, stage_2, stage_3]
+
 for stage in list_of_stages:
-    stage.Initialize()
     stage.Run()
-    stage.Finalize()
 ~~~
