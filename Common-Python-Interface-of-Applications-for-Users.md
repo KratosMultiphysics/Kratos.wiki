@@ -140,7 +140,7 @@ For importing the ModelPart it can also be necessary (depending on the details o
 **Note** This is a collection of ideas. Please note that the following is in a very early design phase.
 
 In the future the objects presented here can be used in a larger context, e.g. a Multi-Stage Analysis.
-This means that e.g. a FormFinding Analysis can be performed with doing a FSI-simulation afterwards.
+This means that e.g. a FormFinding Analysis can be performed with doing a FSI-simulation afterwards and finally a fatigue-analysis
 
 The `Model` as container of `ModelPart`s plays an important role here, since it is being used in every stage.
 This is how data can be passed from one Stage to the next, i.e. if the `ModelPart` is the same then it will also contain e.g. the nodal-results from previous stages which can be reused then.
@@ -150,7 +150,7 @@ This could look like this:
 import KratosMultiphysics
 # if needed import the apps containing the stage
 
-model = KratosMultiphysics.Model()
+model = KratosMultiphysics.Model() # only ONE for all stages!
 # reading ProjectParameters
 
 # construct all the stages
