@@ -100,6 +100,7 @@ This object is used to determine whether the strain/stress tensor is in elastic 
 4. Modified Mohr Coulomb (see appendix)
 5. Drucker-Prager
 6. Simo-Ju
+7. Classical Mohr-Coulomb
 
 The general definition of the yield surface class is as follows:
 
@@ -123,8 +124,11 @@ There are several classical plastic potential surfaces available:
 
 1. Tresca
 2. Von Mises (J2)
-3. Modified Mohr Coulomb (see appendix)
+3. Modified Mohr-Coulomb (see appendix)
 4. Drucker-Prager
+5. Classical Mohr-Coulomb
+
+It is important to mention that the Tresca, Modified Mohr-Coulomb and the classical Mohr-Coulomb have been smoothed when the stress state is close to the edges of the yield surface. In the case of Tresca the surface is smoothed with Von-Mises whereas in the case of Mohr-Coulomb is smoothed with Drucker-Prager.
 
 #### Flow Rules
 
@@ -134,6 +138,7 @@ We have implemented a plasticity algorithm that allows the following evolution l
 2. Exponential Softening
 3. Hardening + Softening
 4. Perfect Plasticity
+5. Curve fitting hardening
 
 The previous curves can be seen in the following graph:
 
