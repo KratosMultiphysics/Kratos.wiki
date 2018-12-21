@@ -337,6 +337,7 @@ The parameters required for this model have been explained previously and the wa
 4. ModifiedMohrCoulomb 
 5. DruckerPrager
 6. SimoJu
+7. Classical Mohr-Coulomb
 
 # ViscoElasticity
 
