@@ -10,7 +10,7 @@ import KratosMultiphysics.ExternalSolversApplication
 import KratosMultiphysics.MyLaplacianApplication as Poisson
 
 def CreateSolver(Model, custom_settings):
-    return PureDiffusionSolver(model_part, custom_settings)
+    return PureDiffusionSolver(Model, custom_settings)
 
 class PureDiffusionSolver(object):
     def __init__(self, Model, custom_settings):  # Constructor of the class
