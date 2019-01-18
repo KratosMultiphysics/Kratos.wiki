@@ -1,4 +1,4 @@
-The porpouse of this file is to act as an interface between your problem's script (also in python) file and the Kratos functions. We will create a class and functions already customized for our type of problem, so that the calls required in the .py from the problem become simpler. The file should be in the `/MyLaplacianApplication/python_scripts` folder.
+The purpose of this file is to act as an interface between your problem's script (also in python) file and the Kratos functions. We will create a class and functions already customized for our type of problem, so that the calls required in the .py from the problem become simpler. The file should be in the `/MyLaplacianApplication/python_scripts` folder.
 
 ## pure_diffusion_solver.py  
 
