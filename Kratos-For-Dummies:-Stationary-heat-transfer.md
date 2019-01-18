@@ -290,7 +290,7 @@ pure_diffusion_solver.AddVariables()  #from the static_poisson_solver.py we call
  # (note that our model part does not have nodes or elements yet) 
 
  #now we proceed to use the GID interface (both to import the infomation inside the .mdpa file and later print the results in a file  
-gid_mode = *GiD*PostMode.*GiD*_PostAscii  #we import the python file that includes the commands that we need  
+gid_mode = GiDPostMode.GiD_PostAscii  #we import the python file that includes the commands that we need  
 multifile = MultiFileFlag.SingleFile
 deformed_mesh_flag = WriteDeformedMeshFlag.WriteUndeformed
 write_conditions = WriteConditionsFlag.WriteElementsOnly
