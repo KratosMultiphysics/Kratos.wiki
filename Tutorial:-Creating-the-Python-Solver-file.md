@@ -9,9 +9,6 @@ import KratosMultiphysics
 import KratosMultiphysics.ExternalSolversApplication 
 import KratosMultiphysics.MyLaplacianApplication as Poisson
 
-# Check that KratosMultiphysics was imported in the main script
-KratosMultiphysics.CheckForPreviousImport()
-
 def CreateSolver(Model, custom_settings):
     return PureDiffusionSolver(model_part, custom_settings)
 
