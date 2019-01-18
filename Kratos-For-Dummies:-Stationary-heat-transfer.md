@@ -325,9 +325,12 @@ gid_io.FinalizeResults()
 
 # since we have already calculated the temp, we can get the mean value
 # first the constructor (it could have been called before)
-calc_mean = Poisson.CalculateMeanTemperature(model_part)
-# and we calculate!
-calc_mean.Execute()
+try:
+	calc_mean = Poisson.CalculateMeanTemperature(model_part)
+    # and we calculate!
+	calc_mean.Execute()
+except:
+	pass
 ~~~
 
 #### Launching and viewing the postprocess file 
