@@ -57,10 +57,10 @@ Two example cases are provided in the Examples repository under KratosMultiphyis
 1.  A structural example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/periodic_bc_examples/structural_mechanics/use_cases/periodic_bc_example). The example is of a disk with unit thickness fixed on its axis and is subjected to uniform and steady centrifugal force. Here instead of the whole disk only a quarter portion of the disk is modeled by specifying periodic boundary conditions.
 
 _Problem Setup_
-<img src="https://github.com/KratosMultiphysics/Examples/blob/periodic_bc_examples/structural_mechanics/use_cases/periodic_bc_example/data/centrifugal_force_vectors.jpg" width="300">
+<img src="https://github.com/KratosMultiphysics/Examples/blob/master/structural_mechanics/use_cases/periodic_bc_example/data/centrifugal_force_vectors.jpg" width="300">
 
 
-<img src="https://github.com/KratosMultiphysics/Examples/blob/periodic_bc_examples/structural_mechanics/use_cases/periodic_bc_example/data/result_periodic_viz.jpg" width="800">
+<img src="https://github.com/KratosMultiphysics/Examples/blob/master/structural_mechanics/use_cases/periodic_bc_example/data/result_periodic_viz.jpg" width="800">
 
 _Reconstructed Solution of Half Disk_
 
