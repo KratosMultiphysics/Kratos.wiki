@@ -54,7 +54,7 @@ The relationship between the nodes on the two specified (sub)modelparts is found
 ## Examples cases 
 
 Two example cases are provided in the Examples repository under KratosMultiphyiscs. 
-1.  A structural example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/periodic_bc_examples/structural_mechanics/use_cases/periodic_bc_example). The example is of a disk with unit thickness fixed on its axis and is subjected to uniform and steady centrifugal force. Here instead of the whole disk only a quarter portion of the disk is modeled by specifying periodic boundary conditions.
+1.  A structural example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/master/structural_mechanics/use_cases/periodic_bc_example). The example is of a disk with unit thickness fixed on its axis and is subjected to uniform and steady centrifugal force. Here instead of the whole disk only a quarter portion of the disk is modeled by specifying periodic boundary conditions.
 
 _Problem Setup_
 <img src="https://github.com/KratosMultiphysics/Examples/blob/master/structural_mechanics/use_cases/periodic_bc_example/data/centrifugal_force_vectors.jpg" width="300">
@@ -65,7 +65,7 @@ _Problem Setup_
 _Reconstructed Solution of Half Disk_
 
 
-2.  A fluid example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/periodic_bc_examples/fluid_dynamics/use_cases/kelvin_helmholtz_instability). The example is a simulation of Kelvin-Helmholtz [instability](https://en.wikipedia.org/wiki/Kelvin%E2%80%93Helmholtz_instability). This requires a infinitely long domain whose upper and lower halves move at different (usually opposite) velocities. In this example only a portion of the domain (unit square) is simulated with periodic boundary condition applied on the two sides.
+2.  A fluid example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/master/fluid_dynamics/use_cases/kelvin_helmholtz_instability). The example is a simulation of Kelvin-Helmholtz [instability](https://en.wikipedia.org/wiki/Kelvin%E2%80%93Helmholtz_instability). This requires a infinitely long domain whose upper and lower halves move at different (usually opposite) velocities. In this example only a portion of the domain (unit square) is simulated with periodic boundary condition applied on the two sides.
 
 <img src="https://github.com/KratosMultiphysics/Examples/blob/master/fluid_dynamics/use_cases/kelvin_helmholtz_instability/data/result_viz_with_more_eddies.gif" width="500">
 
