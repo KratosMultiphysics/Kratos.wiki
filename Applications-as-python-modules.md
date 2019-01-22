@@ -13,14 +13,14 @@ import KratosMultiphysics.FluidDynamicsApplication.navier_stokes_solver_vmsmonol
 
 The new way is the standard already for new applications created with the Application-Generator. For already existing applications currently both ways are supported, but it is recommended to the developers to use the new way (pythonic way) of importing python-scripts because at some point the old import-mechanism (which adds the python_scripts to the python-path) will be removed eventually, and then all python-files should be using the new way already.
 
-# The following two steps are recommended for developers:
-1. Modify the `CMakeLists.txt` in your Application (replacing `DummyApplication` with the real name of your Application):
+# The following three steps are recommended for developers:
+## 1. Modify the `CMakeLists.txt` in your Application (replacing `DummyApplication` with the real name of your Application):
 
 Change the location where the `DummyApplication.py` is being installed to: 
 - from: `install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/DummyApplication.py" DESTINATION KratosMultiphysics )` 
 - to `install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/DummyApplication.py" DESTINATION "KratosMultiphysics/DummyApplication" RENAME "__init__.py")`
 
-2. The second step **depends** if a large Application (which needs backwards-compatibility) **or** a small Application (where backwards-compatibility is not a problem e.g. because only few people use it)/Applications that have no python-files
+## 2. The second step **depends** if a large Application (which needs backwards-compatibility) **or** a small Application (where backwards-compatibility is not a problem e.g. because only few people use it)/Applications that have no python-files
 
 **Small Applications or Applications with no python-files (all Applications as a long-term goal)**
 
@@ -39,7 +39,6 @@ application_folder = "DummyApplication"
 KM._ImportApplicationAsModule(application, application_name, application_folder, __path__)
 ~~~
 
-
 **Large Applications (intermediate for transition-period)**
 
 The `DummyApplication.py` should look like this:
@@ -57,8 +56,10 @@ from .. import application_importer
 import inspect
 caller = inspect.stack()[1] # Information about the file that imported this, to check for unexpected imports
 application_importer.ImportApplication(application,application_name,application_folder,caller, __path__)
-
 ~~~
+
+## 3. Update all python-files to use the new/pythonic import-mechanism
+As shown above
 
 ## The changes result in the following structure in the **KratosMultiphysics**-Folder:
 
