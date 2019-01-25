@@ -33,7 +33,7 @@ There are differences in interface and also behavior of these to libraries. The 
 * The `array_1d` does not have constructor with size: `array_1d<double,3> a(3)` to `array_1d<double,3> a`
 * Changing the ublas `vector<double>`  to `Vector`
 * Changing the ublas `vector<other_type>` to `DenseVector<other_type>`
-* Amatrix classes does not have `oprator()` and please use the `[]` instead: `v(i)` to `v[i]`
+* Amatrix classes does not have operator `()`; use `[]` instead: `v(i)` to `v[i]`
 * `data()` method returns a raw pointer to the first member and not an iterator
 * when dealing with spaces please take care of using correctly the `SparseSpace::DenseVector` and `LocalSpace::DenseVector` as they are different types now.
 * There is no `project` function in amatrix. Instead there is a SubMatrix expression:  `AMatrix::SubMatrix<MatrixType>a_sub_matrix(original_matrix, sub_index1, sub_index2, sub_size1, sub_size2);` The arguments are different so it might be used with `KRATOS_USE_AMATRIX` macro in order to maintain the compatibility to ublas
