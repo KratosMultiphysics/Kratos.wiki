@@ -44,7 +44,7 @@ The installation of the library is fortunately quite straightforward thanks to t
 git clone https://github.com/MmgTools/mmg.git
 ~~~
 
-* Then copy the content of the `build` folder from the old `mmg` folder to the new `mmg` folder. Go to the build folder and execute:
+* Then copy the `build` folder from the old `mmg` folder to the new `mmg` folder. Go to the build folder and execute:
 
 ~~~sh
 sh configure.sh
