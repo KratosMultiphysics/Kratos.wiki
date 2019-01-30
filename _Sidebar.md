@@ -115,5 +115,5 @@
 [python-modules]: https://github.com/KratosMultiphysics/Kratos/wiki/Applications-as-python-modules
 [colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
-[StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-laws-in-Structural-Mechanics-Application
+[StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BKratosStructuralMechanicsAPI%5D-Constitutive-laws-in-Structural-Mechanics-Application
 [mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/[KratosAPI]-MultiPoint-Constraint-(MPC)-interface
