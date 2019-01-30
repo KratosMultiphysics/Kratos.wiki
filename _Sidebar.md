@@ -86,7 +86,7 @@
 [kernelappapr]: https://github.com/KratosMultiphysics/Kratos/wiki/Editing-Kratos-kernel-and-application-approach
 [licence]: https://github.com/KratosMultiphysics/Kratos/wiki/Licence
 [generalstructure]: https://github.com/KratosMultiphysics/Kratos/wiki/General-structure
-[mmgprocess]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process
+[mmgprocess]: https://github.com/KratosMultiphysics/Kratos/wiki/[Utilities]-MMG-Process
 [authorship]: https://github.com/KratosMultiphysics/Kratos/wiki/Authorship-of-Kratos-files
 [kratosdummies]: https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-For-Dummies:-Stationary-heat-transfer
 [logger]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Logger
