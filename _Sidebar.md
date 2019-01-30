@@ -116,4 +116,4 @@
 [colorsutility]: https://github.com/KratosMultiphysics/Kratos/wiki/Colors-utility
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
 [StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-laws-in-Structural-Mechanics-Application
-[mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/MultiPoint-Constraint-(MPC)-interface
+[mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/[KratosAPI]-MultiPoint-Constraint-(MPC)-interface
