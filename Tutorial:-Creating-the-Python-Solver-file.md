@@ -45,14 +45,8 @@ class PureDiffusionSolver(object):
         self.domain_size = self.model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE]
 
         ## Construct the linear solver
-        import linear_solver_factory
-        self.linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
-
-        ## Construct the linear solver
-        import linear_solver_factory
-        self.linear_solver = linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
-
-
+        import python_linear_solver_factory
+        self.linear_solver = python_linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
 
     def AddVariables(self):
         self.model_part.AddNodalSolutionStepVariable(KratosMultiphysics.TEMPERATURE);
