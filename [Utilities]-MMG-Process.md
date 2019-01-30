@@ -288,54 +288,96 @@ As said before, the re-meshing is based in a process structure, in this case the
 default_parameters = KratosMultiphysics.Parameters("""
 {
     "mesh_id"                          : 0,
-    "filename"                         : "out",
-    "model_part_name"                  : "MainModelPart",
-    "strategy"                         : "LevelSet",
-    "level_set_strategy_parameters"              :{
-        "scalar_variable"                  : "DISTANCE",
-        "gradient_variable"                : "DISTANCE_GRADIENT"
-    },
-    "framework"                            : "Eulerian",
-    "internal_variables_parameters"        :
-    {
-        "allocation_size"                      : 1000, 
-        "bucket_size"                          : 4, 
-        "search_factor"                        : 2, 
-        "interpolation_type"                   : "LST",
-        "internal_variable_interpolation_list" :[]
-    },
-    "hessian_strategy_parameters"              :{
-        "metric_variable"                  : ["DISTANCE"],
-        "interpolation_error"              : 0.04,
-        "mesh_dependent_constant"          : 0.0
-    },
-    "enforce_current"                  : true,
-    "initial_step"                     : 1,
-    "step_frequency"                   : 0,
-    "automatic_remesh"                 : true,
-    "automatic_remesh_parameters"      :{
-        "automatic_remesh_type"            : "Ratio",
-        "min_size_ratio"                   : 1.0,
-        "max_size_ratio"                   : 3.0,
-        "refer_type"                       : "Mean",
-        "min_size_current_percentage"      : 50.0,
-        "max_size_current_percentage"      : 98.0
-    },
-    "initial_remeshing"                : true,
-    "fix_contour_model_parts"          : [],
-    "minimal_size"                     : 0.1,
-    "maximal_size"                     : 10.0,
-    "anisotropy_remeshing"             : true,
-    "anisotropy_parameters":{
-        "hmin_over_hmax_anisotropic_ratio" : 0.01,
-        "boundary_layer_max_distance"      : 1.0,
-        "boundary_layer_min_size_ratio"    : 2.0,
-        "interpolation"                    : "Linear"
-    },
-    "save_external_files"              : false,
-    "max_number_of_searchs"            : 1000,
-    "debug_mode"                       : false,
-    "echo_level"                       : 3
+            "filename"                         : "out",
+            "model_part_name"                  : "MainModelPart",
+            "strategy"                         : "LevelSet",
+            "level_set_strategy_parameters"              :{
+                "scalar_variable"                  : "DISTANCE",
+                "gradient_variable"                : "DISTANCE_GRADIENT"
+            },
+            "error_strategy_parameters"              :{
+                "compute_error_extra_parameters":
+                {
+                    "stress_vector_variable"              : "CAUCHY_STRESS_VECTOR"
+                },
+                "error_metric_parameters"                 :
+                {
+                    "error_threshold"                       : 0.05,
+                    "interpolation_error"                   : 0.04
+                },
+                "set_target_number_of_elements"       : false,
+                "target_number_of_elements"           : 1000,
+                "perform_nodal_h_averaging"           : false,
+                "max_iterations"                      : 3
+            },
+            "framework"                            : "Eulerian",
+            "internal_variables_parameters"        :
+            {
+                "allocation_size"                      : 1000,
+                "bucket_size"                          : 4,
+                "search_factor"                        : 2,
+                "interpolation_type"                   : "LST",
+                "internal_variable_interpolation_list" :[]
+            },
+            "hessian_strategy_parameters"              :{
+                "metric_variable"                  : ["DISTANCE"],
+                "estimate_interpolation_error"     : false,
+                "interpolation_error"              : 0.04,
+                "mesh_dependent_constant"          : 0.28125
+            },
+            "enforce_current"                  : true,
+            "initial_step"                     : 1,
+            "step_frequency"                   : 0,
+            "automatic_remesh"                 : true,
+            "automatic_remesh_parameters"      :{
+                "automatic_remesh_type"            : "Ratio",
+                "min_size_ratio"                   : 1.0,
+                "max_size_ratio"                   : 3.0,
+                "refer_type"                       : "Mean",
+                "min_size_current_percentage"      : 50.0,
+                "max_size_current_percentage"      : 98.0
+            },
+            "initial_remeshing"                : false,
+            "fix_contour_model_parts"          : [],
+            "fix_conditions_model_parts"       : [],
+            "fix_elements_model_parts"         : [],
+            "force_min"                        : false,
+            "minimal_size"                     : 0.1,
+            "force_max"                        : false,
+            "maximal_size"                     : 10.0,
+            "advanced_parameters"                  :
+            {
+                "force_hausdorff_value"               : false,
+                "hausdorff_value"                     : 0.0001,
+                "no_move_mesh"                        : false,
+                "no_surf_mesh"                        : false,
+                "no_insert_mesh"                      : false,
+                "no_swap_mesh"                        : false,
+                "deactivate_detect_angle"             : false,
+                "force_gradation_value"               : false,
+                "gradation_value"                     : 1.3
+            },
+            "anisotropy_remeshing"             : true,
+            "anisotropy_parameters":{
+                "reference_variable_name"          : "DISTANCE",
+                "hmin_over_hmax_anisotropic_ratio" : 0.01,
+                "boundary_layer_max_distance"      : 1.0,
+                "boundary_layer_min_size_ratio"    : 2.0,
+                "interpolation"                    : "Linear"
+            },
+            "save_external_files"              : false,
+            "max_number_of_searchs"            : 1000,
+            "interpolate_non_historical"       : true,
+            "extrapolate_contour_values"       : true,
+            "search_parameters"                : {
+                "allocation_size"                  : 1000,
+                "bucket_size"                      : 4,
+                "search_factor"                    : 2.0
+            },
+            "debug_mode"                       : false,
+            "debug_result_mesh"                : false,
+            "initialize_entities"              : true,
+            "echo_level"                       : 3
 }
 """)
 ~~~
@@ -372,8 +414,20 @@ The meaning of each of the parameters is the following one:
 	* `refer_type`: This can be chosen between the mean or the median, the mean is the default value.
 	* `min_size_current_percentage`: When the minimum size is defined statistically, this is the minimum size percentile
 	* `max_size_current_percentage`: When the maximum size is defined statistically, this is the maximum size percentile
+* `advanced_parameters`  : These are advanced *MMG* parameters
+	* `force_hausdorff_value`:  If the *Hausdorff* is set. This parameter controls the smoothness of the contour
+	* `hausdorff_value`: Global *Hausdorff* value (default value = 0.01) applied on the whole boundary
+	* `no_move_mesh`: Avoid/allow point relocation
+	* `no_surf_mesh`: Avoid/allow surface modifications
+	* `no_insert_mesh`: Don't insert nodes on mesh
+	* `no_swap_mesh`: Don't swap mesh
+	* `deactivate_detect_angle`: Set the angle detection as activated
+	* `force_gradation_value`:  If the gradation of the mesh will be enforced
+	* `gradation_value` : Set the gradation
 * `initial_remeshing`: If to perform some remeshing in the initialization process
 * `fix_contour_model_parts`: This is a list with the submodelparts of the contour where you desire to fix the nodes.
+* `fix_conditions_model_parts` : The same, but applied for conditions
+* `fix_elements_model_parts` : Idem, but in this case for elements
 * `minimal_size`: When the minimum size is specified manually
 * `maximal_size`: When the maximum size is specified manually
 * `anisotropy_remeshing`: If the anisotropy should be considered in the computation of the remeshing
