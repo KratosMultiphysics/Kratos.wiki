@@ -1,3 +1,4 @@
+<!--
 # How to compile Kratos: Windows Automatic
 
 If you already have **VisualStudio** 2010 or 2012 in your system, there are a couple of automatic compiler/installer both for **32** and **64** bits that will set up all the libraries required by *Kratos* and perform the compilation process automatically. The process is fully automated and you will only have to specify the install directory and click "next" You can found the installers here:
@@ -14,6 +15,7 @@ Notice that these installers will overwrite any previous version of the prerequi
 - SVN 1.8.0.1
 - CMake 3.0.2 
 - ACML 4.4
+-->
 
 # How to compile Kratos: Windows
 
