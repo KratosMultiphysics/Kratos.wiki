@@ -139,7 +139,7 @@ Another important observation is that not all Kratos objects can be used as PyCO
 
 
 [diffusion-eq]: https://latex.codecogs.com/svg.latex?\nabla\cdot(K\nabla~u)=\varepsilon~f\qquad~u\in\Omega
-[boundary-cond]: https://latex.codecogs.com/svg.latex?u=0\qquad\qquad~u\in\partial(\Omega)
+[boundary-cond]: https://latex.codecogs.com/svg.latex?u=0\qquad~u\in\partial(\Omega)
 [domain]: https://latex.codecogs.com/svg.latex?\Omega=[0,1]^{2}
 [rand-variable-distribution]:  https://latex.codecogs.com/svg.latex?\varepsilon\sim~Beta(2,6)
 [qoi]:  https://latex.codecogs.com/svg.latex?QoI=\int_{\Omega}u(x,y)dx~dy
