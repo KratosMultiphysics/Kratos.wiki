@@ -106,7 +106,7 @@ gives
 ~~~
 Therefore it is clear the importance of this command for the visualization of the results.
 
-On the other hand, we should not abuse of the `compss_wait_on` command. In fact, what this command does is synchronizing `qoi` with our local machine, thus it is a synchronization point and we should limit its use as much as possible to fully exploit the distribution potential!
+On the other hand, we should not abuse of the `compss_wait_on` command. In fact, what this command does is synchronizing `qoi` with our local machine, thus it is a synchronization point and we should limit its usage as much as possible to fully exploit the distribution potential!
 
 ### Running with PyCOMPSs
 The [reference problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs) of this tutorial can be directly run without diffuculties using python3
