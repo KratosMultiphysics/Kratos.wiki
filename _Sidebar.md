@@ -64,6 +64,7 @@
 * [Porting to AMatrix][amatrixporting]
 * [How to use Cotire][cotire]
 * [Applications: Python-modules][python-modules]
+* [How to run multiple cases using PyCOMPSs]
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
