@@ -1,15 +1,15 @@
 # Overview
 
 # Content
-* [What is PyCOMPSs?]([what])
-* [How to install PyCOMPSs?]([how-to-install])
-* [How can I use this library?]([how-to-use])
-	* [Problem definition]([problem-def])
-	* [Integration of PyCOMPSs]([integration-pycompss])
-		* [Task definition]([task])
-		* [Use and abuse of compss_wait_on]([compss_wait_on])
-		* [Running with PyCOMPSs]([runcompss])
-* [Important observations]([observations])
+* [What is PyCOMPSs?][what]
+* [How to install PyCOMPSs?][how-to-install]
+* [How can I use this library?][how-to-use]
+	* [Problem definition][problem-def]
+	* [Integration of PyCOMPSs][integration-pycompss]
+		* [Task definition][task]
+		* [Use and abuse of compss_wait_on][compss_wait_on]
+		* [Running with PyCOMPSs][runcompss]
+* [Important observations][observations]
 
 [what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#what-is-pycompss
 [how-to-install]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-to-install-pycompss
