@@ -1,0 +1,1 @@
+This tutorial explains how to run multiple cases inside Kratos using PyCOMPSs.
