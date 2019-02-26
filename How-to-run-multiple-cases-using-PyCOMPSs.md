@@ -25,6 +25,7 @@ This tutorial gives a brief but exhaustive overview about the integration of PyC
 # What is PyCOMPSs?
 COMP Superscalar [(COMPSs)](https://www.bsc.es/research-and-development/software-and-apps/software-list/comp-superscalar) is a framework developed at Barcelona Supercomputing Center ([BSC](https://www.bsc.es/)) whose aim is to ease the running of applications in distributed environments.
 Exploiting this structure, the developer can program following the sequential programming paradigm and avoid considering parallelization, distribution, data distribution, etc.
+PyCOMPSs is the python library required in order to use COMPSs in a python environment.
 
 # How to install PyCOMPSs?
 This part is temporarily left blank.
@@ -111,7 +112,7 @@ Therefore it is clear the importance of this command for the visualization of th
 On the other hand, we should not abuse of the `compss_wait_on` command. In fact, what this command does is synchronizing `qoi` with our local machine, thus it is a synchronization point and we should minimize its usage and locate it as in the and as possible in our code to fully exploit the distribution potential!
 
 ### Running with PyCOMPSs
-The [reference problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs) of this tutorial can be directly run without diffuculties using python3:
+The [reference problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs) of this tutorial can be directly run without difficulties using python3:
 ~~~sh
 python3 launch-multiple-simulations-pycompss.py
 ~~~
