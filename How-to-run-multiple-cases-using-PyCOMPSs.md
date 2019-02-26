@@ -1,4 +1,5 @@
 # Overview
+This tutorial gives a brief but exhaustive overview about the integration of PyCOMPSs inside the Kratos environment in order to launch multiple cases of a problem at once.
 
 # Content
 * [What is PyCOMPSs?][what]
@@ -52,7 +53,7 @@ We report [here](https://github.com/KratosMultiphysics/Documentation/blob/master
 We want to highlight that in the `SimulationScenario` class we added the `EvaluateQuantityOfInterest(self)` function with respect to the `AnalysisStage` base class. This function computes the QoI, given the results of the analysis.
 
 ## Integration of PyCOMPSs
-We start now analyzing how PyCOMPSs is defined inside our code. First of all we observe the import statements
+We start now analyzing how PyCOMPSs is defined inside our code. First of all we observe the import statements:
 
 ~~~sh
 from pycompss.api.task import task
@@ -77,7 +78,7 @@ and
 def ExecuteInstance_Task(pickled_model,pickled_parameters,source_term_list,instance):
 ~~~
 
-Many different attributes can be given to customize each task, in this case we only describe the ones used in our problem. In a task definition we always have to define the number of returns of the task, e.g.
+Many different attributes can be given to customize each task, in this tutorial we only describe the ones used in our problem. In a task definition we always have to define the number of returns of the task, e.g.
 ~~~sh
 returns=2
 ~~~
@@ -90,9 +91,9 @@ denotes that the string `parameter_file_name` is read-only.
 For more parameter options we refer to the [COMPSs user manual](http://compss.bsc.es/releases/compss/latest/docs/COMPSs_User_Manual_App_Development.pdf), chapter 3 "Python Binding".
 
 ### Use and abuse of compss_wait_on
-This command brings the `pycompss.runtime.binding.Future` back to its "real" nature, i.e. if from the task we return `qoi` that is a float, `qoi` remains a `pycompss.runtime.binding.Future` until the execution of the `compss_wait_on` command.
-To clarify what we have just said, we report the following example, taken from our [problem](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py)
-From each task we return a single float number, whose format is `pycompss.runtime.binding.Future`. We append each of this values in the `qoi` list, and we print the type and the value of the first member of `qoi` before and after the call of `compss_wait_on`.
+This command brings the `pycompss.runtime.binding.Future` back to its "real" nature, i.e. if in the task we compute `qoi` that is a float, and then we return this variable, `qoi` is a `pycompss.runtime.binding.Future`. Only the execution of the `compss_wait_on` command convert it from `pycompss.runtime.binding.Future` to `float`.
+To clarify what we have just said, we report the following example, taken from our [problem](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py).
+From each task we return a single float number, whose type is, as we have seen above, `pycompss.runtime.binding.Future`. We append each of this values in the `qoi` list, and we print the type and the value of the first member of `qoi` before and after the call of `compss_wait_on`.
 
 ~~~sh
 print(type(qoi[0]),qoi[0])
@@ -102,14 +103,15 @@ print(type(qoi[0]),qoi[0])
 gives
 ~~~sh
 <class 'pycompss.runtime.binding.Future'> <pycompss.runtime.binding.Future object at 0x7f7f1ff766a0>
-<class 'float'> 1.12
+<class 'float'> 1.14
 ~~~
+where `1.14` is just the value of the variable for the first instance.
 Therefore it is clear the importance of this command for the visualization of the results.
 
-On the other hand, we should not abuse of the `compss_wait_on` command. In fact, what this command does is synchronizing `qoi` with our local machine, thus it is a synchronization point and we should limit its usage as much as possible to fully exploit the distribution potential!
+On the other hand, we should not abuse of the `compss_wait_on` command. In fact, what this command does is synchronizing `qoi` with our local machine, thus it is a synchronization point and we should minimize its usage and locate it as in the and as possible in our code to fully exploit the distribution potential!
 
 ### Running with PyCOMPSs
-The [reference problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs) of this tutorial can be directly run without diffuculties using python3
+The [reference problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs) of this tutorial can be directly run without diffuculties using python3:
 ~~~sh
 python3 launch-multiple-simulations-pycompss.py
 ~~~
@@ -123,9 +125,8 @@ runcompss \
     $TEST_DIR/launch-multiple-simulations-pycompss.py
 ~~~
 
-
 # Important observations
-To launch simulation using PyCOMPSs we must always use the ABSOLUTE referring to our [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133) and [model_part.mdpa](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411f7e238763fb498cdd55a791551ed3fa/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18) files.
+To launch simulation using PyCOMPSs we must always use the ABSOLUTE path referring to our [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133) and [model_part.mdpa](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411f7e238763fb498cdd55a791551ed3fa/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18) files.
 Thus we should have in [here](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133)
 ~~~sh
 parameter_file_name = "/ABSOLUTE/PATH/TO/project_parameters.json"
@@ -135,7 +136,7 @@ and in [here](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411
 "input_filename": "/ABSOLUTE/PATH/TO/model_part"
 ~~~
 
-Another important observation is that not all Kratos objects can be used as PyCOMPSs inputs, e.g., `KratosMultiphysics.Model` and `KratosMultiphysics.Parameters` classes cannot. To overcome this issue, we exploit the `KratosMultiphysics.StreamSerializer` class, which can serialize all the Kratos classes, and this class can be used as input in a task.
+Another important observation is that not all Kratos objects can be used as PyCOMPSs inputs, e.g., `KratosMultiphysics.Model` and `KratosMultiphysics.Parameters` classes cannot. To overcome this issue, we exploit the `KratosMultiphysics.StreamSerializer` class, which can serialize all the Kratos classes, and this class can be used as input in a task. In our problem, the function taking care of the serialization is `SerializeModelParameters_Task(parameter_file_name)`.
 
 
 [diffusion-eq]: https://latex.codecogs.com/svg.latex?\nabla\cdot(K\nabla~u)=\varepsilon~f\qquad~u\in\Omega
