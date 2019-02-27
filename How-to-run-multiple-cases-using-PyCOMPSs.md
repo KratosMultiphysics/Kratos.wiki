@@ -37,7 +37,7 @@ Since the goal of this section is to describe how to implement COMPSs inside Kra
 Suppose you have to run many times the same simulation changing only few parameters between different scenarios. To avoid launching many times the same simulation, that can be highly time-consuming, we can launch all the simulations required together exploiting PyCOMPSs.
 
 ## Problem definition
-Let's consider the stationary heat equation with a varying source term, a square two-dimensional domain and Dirichlet boundary conditions. Thus the problem reads as:
+Let's consider the stationary heat equation with a varying heat flux, a square two-dimensional domain and Dirichlet boundary conditions. Thus the problem reads as:
 
 ![diffusion-eq]
 
@@ -47,11 +47,11 @@ where ![domain], ![forcing] and ![rand-variable-distribution], i.e. ![rand-varia
 
 ![qoi] .
 
-In this problem we have a source term that varies following a beta distribution, but it is also possible to define a list of values for the source term and at each iteration to consider that value.
+In this problem we have a heat flux that varies following a beta distribution, but it is also possible to define a list of values for the heat flux and at each iteration to consider that value.
 
 We report [here](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py) the python file containing the `SimulationScenario` (the `AnalysisStage` of the problem), the main and the functions needed to solve the problem.
 
-We want to highlight that in the `SimulationScenario` class we added the `EvaluateQuantityOfInterest(self)` function with respect to the `AnalysisStage` base class. This function computes the QoI, given the results of the analysis.
+We want to highlight that in the `SimulationScenario` class we added the `EvaluateQuantityOfInterest(self)` function with respect to the `AnalysisStage` base class. This function computes the QoI, given the results of the analysis. In addition, `ModifyInitialProperties(self)` introduces the modified property (`KratosMultiphysics.HEAT_FLUX`) into the problem.
 
 ## Integration of PyCOMPSs
 We start now analyzing how PyCOMPSs is defined inside our code. First of all we observe the import statements:
@@ -76,7 +76,7 @@ def SerializeModelParameters_Task(parameter_file_name):
 and
 ~~~sh
 @task(returns=1)
-def ExecuteInstance_Task(pickled_model,pickled_parameters,source_term_list,instance):
+def ExecuteInstance_Task(pickled_model,pickled_parameters,heat_flux_list,instance):
 ~~~
 
 Many different attributes can be given to customize each task, in this tutorial we only describe the ones used in our problem. In a task definition we always have to define the number of returns of the task, e.g.
