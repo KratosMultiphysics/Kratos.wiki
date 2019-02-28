@@ -31,10 +31,10 @@ PyCOMPSs is the python library required in order to use COMPSs in a python envir
 This part is temporarily left blank.
 
 # How can I use this library?
-The PyCOMPSs library can be used inside the python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
-Since the goal of this section is to describe how to implement COMPSs inside Kratos, we choose to solve a very simple [problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs), like a two-dimensional Poisson equation.
+The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
+Since the goal of this section is to describe how to implement COMPSs inside Kratos, we choose to solve a very simple [problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs): a two-dimensional Poisson equation.
 
-Suppose you have to run many times the same simulation changing only few parameters between different scenarios. To avoid launching many times the same simulation, that can be highly time-consuming, we can launch all the simulations required together exploiting PyCOMPSs.
+Suppose we have to run many times the same simulation changing only few parameters between different scenarios. To avoid launching many times the same simulation, that can be highly time-consuming, we can launch all the simulations required together exploiting PyCOMPSs.
 
 ## Problem definition
 Let's consider the stationary heat equation with a varying heat flux, a square two-dimensional domain and Dirichlet boundary conditions. Thus the problem reads as:
@@ -47,11 +47,11 @@ where ![domain], ![forcing] and ![rand-variable-distribution], i.e. ![rand-varia
 
 ![qoi] .
 
-In this problem we have a heat flux that varies following a beta distribution, but it is also possible to define a list of values for the heat flux and at each iteration to consider that value.
+In this problem we have a heat flux that varies following a beta distribution, but it is also possible to define a list of values for the heat flux and at each iteration to use one of them.
 
-We report [here](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py) the python file containing the `SimulationScenario` (the `AnalysisStage` of the problem), the main and the functions needed to solve the problem.
+We report [here](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py) the python file containing the `SimulationScenario` (the `AnalysisStage` of the problem), the main and the functions needed to run the tutorial.
 
-We want to highlight that in the `SimulationScenario` class we added the `EvaluateQuantityOfInterest(self)` function with respect to the `AnalysisStage` base class. This function computes the QoI, given the results of the analysis. In addition, `ModifyInitialProperties(self)` introduces the modified property (`KratosMultiphysics.HEAT_FLUX`) into the problem.
+We want to highlight that in the `SimulationScenario` class we added the `EvaluateQuantityOfInterest(self)` function with respect to the `AnalysisStage` base class. This function computes the QoI, given the results of the analysis. In addition, we see `ModifyInitialProperties(self)` modifies the property `KratosMultiphysics.HEAT_FLUX` of our PDE.
 
 ## Integration of PyCOMPSs
 We start now analyzing how PyCOMPSs is defined inside our code. First of all we observe the import statements:
@@ -79,7 +79,7 @@ and
 def ExecuteInstance_Task(pickled_model,pickled_parameters,heat_flux_list,instance):
 ~~~
 
-Many different attributes can be given to customize each task, in this tutorial we only describe the ones used in our problem. In a task definition we always have to define the number of returns of the task, e.g.
+Many different attributes can be given to customize each task, in this tutorial we only describe the ones we used here. In a task definition we always have to define the number of returns of the task, e.g.
 ~~~sh
 returns=2
 ~~~
@@ -88,13 +88,13 @@ On the other hand,
 ~~~sh
 parameter_file_name=FILE_IN
 ~~~
-denotes that the string `parameter_file_name` is read-only.
-For more parameter options we refer to the [COMPSs user manual](http://compss.bsc.es/releases/compss/latest/docs/COMPSs_User_Manual_App_Development.pdf), chapter 3 "Python Binding".
+says that the string `parameter_file_name` is read-only.
+For more parameter options we leave as a reference the [COMPSs user manual](http://compss.bsc.es/releases/compss/latest/docs/COMPSs_User_Manual_App_Development.pdf), chapter 3 "Python Binding".
 
 ### Use and abuse of compss_wait_on
 This command brings the `pycompss.runtime.binding.Future` back to its "real" nature, i.e. if in the task we compute `qoi` that is a float, and then we return this variable, `qoi` is a `pycompss.runtime.binding.Future`. Only the execution of the `compss_wait_on` command convert it from `pycompss.runtime.binding.Future` to `float`.
-To clarify what we have just said, we report the following example, taken from our [problem](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py).
-From each task we return a single float number, whose type is, as we have seen above, `pycompss.runtime.binding.Future`. We append each of this values in the `qoi` list, and we print the type and the value of the first member of `qoi` before and after the call of `compss_wait_on`.
+To clarify what we have just said, we report the following example taken from our problem.
+From each `ExecuteInstance_Task` task we return a single float number, whose type is `pycompss.runtime.binding.Future`. We append each of these values in the `qoi` list, and we print type and value of the first member of `qoi` before and after the call of `compss_wait_on`.
 
 ~~~sh
 print(type(qoi[0]),qoi[0])
@@ -112,7 +112,7 @@ Therefore it is clear the importance of this command for the visualization of th
 On the other hand, we should not abuse of the `compss_wait_on` command. In fact, what this command does is synchronizing `qoi` with our local machine, thus it is a synchronization point and we should minimize its usage and locate it as in the and as possible in our code to fully exploit the distribution potential!
 
 ### Running with PyCOMPSs
-The [reference problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs) of this tutorial can be directly run without difficulties using python3:
+The problem of this tutorial can be directly run without difficulties using python3:
 ~~~sh
 python3 launch-multiple-simulations-pycompss.py
 ~~~
@@ -126,13 +126,17 @@ runcompss \
     $TEST_DIR/launch-multiple-simulations-pycompss.py
 ~~~
 
+The graph of our simulation is
+![graph]
+and shows the parallelism of the execution. The blue circles are the `ExecuteInstance_Task` tasks, while the red hexagon is the synchronization point.
+
 # Important observations
-To launch simulation using PyCOMPSs we must always use the ABSOLUTE path referring to our [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133) and [model_part.mdpa](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411f7e238763fb498cdd55a791551ed3fa/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18) files.
-Thus we should have in [here](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133)
+To launch simulation using PyCOMPSs we must always use the ABSOLUTE path referring to any file, that in our case are [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133) and [model_part.mdpa](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411f7e238763fb498cdd55a791551ed3fa/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18) files.
+Thus we should have
 ~~~sh
 parameter_file_name = "/ABSOLUTE/PATH/TO/project_parameters.json"
 ~~~
-and in [here](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411f7e238763fb498cdd55a791551ed3fa/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18)
+and
 ~~~sh
 "input_filename": "/ABSOLUTE/PATH/TO/model_part"
 ~~~
@@ -149,3 +153,4 @@ Another important observation is that not all Kratos objects can be used as PyCO
 [rand-variable-symbol]:  https://latex.codecogs.com/svg.latex?\varepsilon
 [thermal-diffusivity-value]:  https://latex.codecogs.com/svg.latex?K=1
 [temperature-symbol]: https://latex.codecogs.com/svg.latex?u
+[graph]: https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/complete_graph.png
