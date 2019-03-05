@@ -28,7 +28,8 @@ Exploiting this structure, the developer can program following the sequential pr
 PyCOMPSs is the python library required in order to use COMPSs in a python environment.
 
 # How to install PyCOMPSs?
-This part is temporarily left blank.
+The following part guides the user to the installation of the PyCOMPSs library.
+
 
 # How can I use this library?
 The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
