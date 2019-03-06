@@ -51,10 +51,6 @@ sudo bash -c "export DEBIAN_FRONTEND=noninteractive && apt-get install -y --no-i
 sudo apt-get -y --no-install-recommends install libxml2 libxml2-dev gfortran libpapi-dev papi-tools
 sudo apt-get -y --no-install-recommends install openmpi-bin openmpi-doc libopenmpi-dev uuid-runtime curl bc git
 ~~~
-Set Java path.
-~~~sh
-echo "export JAVA_HOME=\"/usr/lib/jvm/java-8-openjdk-amd64/\"" >> "$HOME"/newbashrc
-~~~
 Download and install COMPSs.
 ~~~sh
 # setup COMPSs version and path
