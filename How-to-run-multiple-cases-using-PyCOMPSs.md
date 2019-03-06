@@ -66,7 +66,6 @@ echo "export JAVA_HOME=\"/usr/lib/jvm/java-8-openjdk-amd64/\"" >> "$HOME"/newbas
 echo "export PYTHONPATH=$PYTHONPATH:\"/opt/COMPSs/Bindings/python/3/\"" >> "$HOME"/newbashrc
 echo "source /etc/profile.d/compss.sh" >> "$HOME"/newbashrc
 mv "$HOME"/newbashrc "$HOME"/.bashrc
-#cat ~/.bashrc
 export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
 # download COMPSs
 sudo rm -rf "${compss_path}"
