@@ -183,7 +183,7 @@ On the  other hand, to run with PyCOMPSs the command is the following:
 ~~~sh
 runcompss \
     --lang=python \
-    --python-interpreter=python3 \
+    --python_interpreter=python3 \
     --pythonpath=$TEST_DIR \
     $TEST_DIR/launch-multiple-simulations-pycompss.py
 ~~~
