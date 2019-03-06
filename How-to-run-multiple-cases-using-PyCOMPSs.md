@@ -179,7 +179,7 @@ The problem of this tutorial can be directly run without difficulties using pyth
 python3 launch-multiple-simulations-pycompss.py
 ~~~
 
-On the  other hand, to run with PyCOMPs the command is the following:
+On the  other hand, to run with PyCOMPSs the command is the following:
 ~~~sh
 runcompss \
     --lang=python \
