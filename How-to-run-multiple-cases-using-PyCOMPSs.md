@@ -28,8 +28,74 @@ Exploiting this structure, the developer can program following the sequential pr
 PyCOMPSs is the python library required in order to use COMPSs in a python environment.
 
 # How to install PyCOMPSs?
-The following part guides the user to the installation of the PyCOMPSs library.
+The following part guides the user toward the installation of the PyCOMPSs library.
+Start checking the presence of `apt-get` and all the usual Ubuntu installers. In general these commands should not be needed.
+~~~sh
+# clean APT
+sudo -E apt-get update ; sudo apt-get install -y --no-install-recommends apt-utils
+~~~
+COMPSs needs Java 8. With other versions does not work. So we uninstall any existing Java version and we install Java 8 to be sure that the used Java is the one with version 8.
+~~~sh
+# remove any Java version
+dpkg-query -W -f='${binary:Package}\n' | grep -E -e '^(ia32-)?(sun|oracle)-java' -e '^openjdk-' -e '^icedtea' -e '^(default|gcj)-j(re|dk)' -e '^gcj-(.*)-j(re|dk)' | xargs sudo apt-get -y remove
+~~~
+Install all the dependencies.
+~~~sh
+# install basic COMPSs dependencies
+sudo apt-get -y --no-install-recommends install openjdk-8-jre openjdk-8-jdk
+sudo apt-get -y --no-install-recommends install python
+sudo apt-get -y --no-install-recommends install maven subversion
+sudo apt-get -y --no-install-recommends install graphviz xdg-utils
+sudo apt-get -y --no-install-recommends install libtool automake build-essential
+sudo bash -c "export DEBIAN_FRONTEND=noninteractive && apt-get install -y --no-install-recommends openssh-server openssh-client"
+sudo apt-get -y --no-install-recommends install libxml2 libxml2-dev gfortran libpapi-dev papi-tools
+sudo apt-get -y --no-install-recommends install openmpi-bin openmpi-doc libopenmpi-dev uuid-runtime curl bc git
+~~~
+Set Java path.
+~~~sh
+echo "export JAVA_HOME=\"/usr/lib/jvm/java-8-openjdk-amd64/\"" >> "$HOME"/newbashrc
+~~~
+COMPSs download and installation.
+~~~sh
+# setup COMPSs version and path
+compss_version="2.4"
+compss_path="$HOME"/"${compss_version}"
+# setup bash environment
+grep -v "JAVA_HOME" "$HOME"/.bashrc > "$HOME"/newbashrc
+echo "export JAVA_HOME=\"/usr/lib/jvm/java-8-openjdk-amd64/\"" >> "$HOME"/newbashrc
+echo "export PYTHONPATH=$PYTHONPATH:\"/opt/COMPSs/Bindings/python/3/\"" >> "$HOME"/newbashrc
+echo "source /etc/profile.d/compss.sh" >> "$HOME"/newbashrc
+mv "$HOME"/newbashrc "$HOME"/.bashrc
+#cat ~/.bashrc
+export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
+# download COMPSs
+sudo rm -rf "${compss_path}"
+cd "$HOME"
+git clone https://github.com/bsc-wdc/compss.git -b exaQUte "${compss_version}"
+cd "${compss_path}"
+./submodules_get.sh
+./submodules_patch.sh
+cd -
+# install COMPSs
+cd "${compss_path}"/builders
+sudo -E ./buildlocal -M -P
+cd -
+~~~
 
+In addition to the previous steps, you need to be able to `ssh` to localhost without password in the local machine you run compss. You already have this in a cluster but in local it is not always the case. The steps to follow are the followings.
+Check if you already have an ssh key:
+~~~sh
+ls ~/.ssh
+~~~
+In case the file "id_rsa.pub" exists, that means that you already have ssh keys. Otherwise, you should run the following command:
+~~~sh
+ssh-keygen
+~~~
+Once the id_rsa.pub file has been generated, you should run this command in orther to be able to have passwordless ssh to localhost:
+~~~sh
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+~~~
+This is because COMPSs neeeds passwordless ssh connection between all the nodes used in a computation.
 
 # How can I use this library?
 The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
