@@ -29,12 +29,12 @@ PyCOMPSs is the python library required in order to use COMPSs in a python envir
 
 # How to install PyCOMPSs?
 The following part guides the user toward the installation of the PyCOMPSs library.
-Start checking the presence of `apt-get` and all the usual Ubuntu installers. In general these commands should not be needed.
+Check the presence of `apt-get` and all the usual Ubuntu installers. In general these commands should not be needed.
 ~~~sh
 # clean APT
 sudo -E apt-get update ; sudo apt-get install -y --no-install-recommends apt-utils
 ~~~
-COMPSs needs Java 8. With other versions does not work. So we uninstall any existing Java version and we install Java 8 to be sure that the used Java is the one with version 8.
+COMPSs needs Java 8, with other versions does not work. So we uninstall any existing Java version and we install Java 8 to be sure that the used Java is the one with version 8.
 ~~~sh
 # remove any Java version
 dpkg-query -W -f='${binary:Package}\n' | grep -E -e '^(ia32-)?(sun|oracle)-java' -e '^openjdk-' -e '^icedtea' -e '^(default|gcj)-j(re|dk)' -e '^gcj-(.*)-j(re|dk)' | xargs sudo apt-get -y remove
@@ -55,7 +55,7 @@ Set Java path.
 ~~~sh
 echo "export JAVA_HOME=\"/usr/lib/jvm/java-8-openjdk-amd64/\"" >> "$HOME"/newbashrc
 ~~~
-COMPSs download and installation.
+Download and install COMPSs.
 ~~~sh
 # setup COMPSs version and path
 compss_version="2.4"
@@ -82,16 +82,16 @@ sudo -E ./buildlocal -M -P
 cd -
 ~~~
 
-In addition to the previous steps, you need to be able to `ssh` to localhost without password in the local machine you run compss. You already have this in a cluster but in local it is not always the case. The steps to follow are the followings.
-Check if you already have a ssh key:
+In addition to the previous steps, we need to be able to `ssh` to localhost without password in the local machine we run compss. We already have this in a cluster but in local it is not always the case. The steps to follow are the followings.
+Check if we already have a ssh key:
 ~~~sh
 ls ~/.ssh
 ~~~
-In case the file "id_rsa.pub" exists, that means that you already have ssh keys. Otherwise, you should run the following command:
+In case the file "id_rsa.pub" exists, that means that we already have ssh keys. Otherwise, we should run the following command:
 ~~~sh
 ssh-keygen
 ~~~
-Once the id_rsa.pub file has been generated, you should run this command in orther to be able to have passwordless ssh to localhost:
+Once the "id_rsa.pub" file has been generated, we should run this command in order to be able to have passwordless ssh to localhost:
 ~~~sh
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ~~~
@@ -159,7 +159,7 @@ says that the string `parameter_file_name` is read-only.
 For more parameter options we leave as a reference the [COMPSs user manual](http://compss.bsc.es/releases/compss/latest/docs/COMPSs_User_Manual_App_Development.pdf), chapter 3 "Python Binding".
 
 ### Use and abuse of compss_wait_on
-This command brings the `pycompss.runtime.binding.Future` back to its "real" nature, i.e. if in the task we compute `qoi` that is a float, and then we return this variable, `qoi` is a `pycompss.runtime.binding.Future`. Only the execution of the `compss_wait_on` command convert it from `pycompss.runtime.binding.Future` to `float`.
+The `compss_wait_on` command brings the `pycompss.runtime.binding.Future` back to its "real" nature, i.e. if in the task we compute `qoi` that is a float, and then we return this variable, `qoi` is a `pycompss.runtime.binding.Future`. Only the execution of the `compss_wait_on` command convert it from `pycompss.runtime.binding.Future` to `float`.
 To clarify what we have just said, we report the following example taken from our problem.
 From each `ExecuteInstance_Task` task we return a single float number, whose type is `pycompss.runtime.binding.Future`. We append each of these values in the `qoi` list, and we print type and value of the first member of `qoi` before and after the call of `compss_wait_on`.
 
