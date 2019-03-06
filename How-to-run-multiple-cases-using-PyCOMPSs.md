@@ -83,7 +83,7 @@ cd -
 ~~~
 
 In addition to the previous steps, you need to be able to `ssh` to localhost without password in the local machine you run compss. You already have this in a cluster but in local it is not always the case. The steps to follow are the followings.
-Check if you already have an ssh key:
+Check if you already have a ssh key:
 ~~~sh
 ls ~/.ssh
 ~~~
@@ -95,7 +95,7 @@ Once the id_rsa.pub file has been generated, you should run this command in orth
 ~~~sh
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ~~~
-This is because COMPSs neeeds passwordless ssh connection between all the nodes used in a computation.
+This final steps are needed because COMPSs neeeds passwordless ssh connection between all the nodes used in a computation.
 
 # How can I use this library?
 The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
