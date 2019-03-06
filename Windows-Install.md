@@ -247,16 +247,9 @@ Please, make sure that the project is set to `Release` and  `Win32` or `x64` and
 	- Finish last details
 	- Copying necessary files
 
-Once the compilation process has finished, you will find are your files in the selected installation directory. You should see a directory `libs` inside. To finish the process, please copy the following files to the `libs` directory:
-
-- libblas.dll
-- liblapack.dll
-
-Finally, copy all the .dll located in your MinGW binary dir. For example:
-
-```bash
-C:\MinGW\bin
-```
+Once the compilation process has finished, you will need to add a couple of directories to your system path:
+- The folder with the blas and lapack libraries (For example: C:\external_libraries)
+- The bin folder of the MinGW installation (For example C:\Program Files\ming-gw\x86_64-6.4.0\mingw64\bin)
 
 # Test and Usage
 
