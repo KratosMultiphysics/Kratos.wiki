@@ -64,6 +64,7 @@
 * [Porting to AMatrix][amatrixporting]
 * [How to use Cotire][cotire]
 * [Applications: Python-modules][python-modules]
+* [How to run multiple cases using PyCOMPSs][multiple-cases-pycompss]
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
@@ -117,3 +118,4 @@
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
 [StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BKratosStructuralMechanicsAPI%5D-Constitutive-laws-in-Structural-Mechanics-Application
 [mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/[KratosAPI]-MultiPoint-Constraint-(MPC)-interface
+[multiple-cases-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs
