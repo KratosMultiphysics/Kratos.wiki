@@ -90,7 +90,7 @@ Once the "id_rsa.pub" file has been generated, we should run this command in ord
 ~~~sh
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ~~~
-This final steps are needed because COMPSs neeeds passwordless ssh connection between all the nodes used in a computation.
+These final steps are needed because COMPSs needs passwordless ssh connection between all the nodes used in a computation.
 
 # How can I use this library?
 The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
