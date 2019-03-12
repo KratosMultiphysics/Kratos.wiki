@@ -84,7 +84,7 @@ This construct no longer exists in pybind11. Its previous use was to print a str
 .def(self_ns::str(self))
 ```
 
-beecomes 
+becomes 
 
 ```C++
 .def("__str__", &Class::ToStrFunction)
