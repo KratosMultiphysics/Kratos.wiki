@@ -3,7 +3,7 @@ This page covers the process of downloading a compiled version of Kratos for Win
 
 ## Minimum requirements 
 
-* Windows 7 x67 or greater
+* Windows 7 x64 or greater
 * Advanced text editor is recommended
 
 ## Download and Installation
