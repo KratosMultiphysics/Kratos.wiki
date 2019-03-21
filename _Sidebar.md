@@ -11,9 +11,10 @@
     * [Windows Build][windowsinstall]
     * [MacOS Build][macosinstall]
 * Getting Kratos
-    * [Getting Kratos binaries for Windows](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Windows)
-    * [Getting Kratos binaries for Linux](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Linux)
-    * [Getting Kratos binaries (via GiD)](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
+    * [Kratos for Linux](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Linux)
+    * [Kratos for Windows](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Windows)
+    * Kratos for Mac
+    * [Kratos for GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
 
 ## Applications Tutorial
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
