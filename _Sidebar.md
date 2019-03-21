@@ -16,7 +16,15 @@
     * Kratos for Mac
     * [Kratos for GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
 
-## Applications Tutorial
+## Workshop 2019 tutorials
+* [Running an example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Running-an-example-from-gid)
+* [Kratos input files and I/O](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Kratos-input-files-and-io)
+* [Data management](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Data-management)
+* [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Solving-strategies)
+* [Manipulating solution values](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Manipulating-solution-values)
+* [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Multiphysics)
+
+## How To
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
 * [Python Tutorials](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Tutorials)
 * [Kratos For Dummies (I)][kratosdummies]
