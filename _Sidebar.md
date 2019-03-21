@@ -17,12 +17,12 @@
     * [Kratos for GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
 
 ## Workshop 2019 tutorials
-* [Running an example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Running-an-example-from-gid)
-* [Kratos input files and I/O](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Kratos-input-files-and-io)
-* [Data management](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Data-management)
-* [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Solving-strategies)
-* [Manipulating solution values](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Manipulating-solution-values)
-* [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Workshop-Multiphysics)
+* [Running an example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD)
+* [Kratos input files and I/O](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-input-files-and-IO)
+* [Data management](https://github.com/KratosMultiphysics/Kratos/wiki/Data-management)
+* [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Solving-strategies)
+* [Manipulating solution values](https://github.com/KratosMultiphysics/Kratos/wiki/Manipulating-solution-values)
+* [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Multiphysics-example)
 
 ## How To
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
