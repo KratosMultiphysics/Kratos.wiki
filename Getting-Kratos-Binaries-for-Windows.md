@@ -1,9 +1,14 @@
 This page is under construction
 This page covers the process of downloading a compiled version of Kratos for Windows and how to use it to run an example. 
 
+## Minimum requirements 
+
+* Windows 7 x67 or greater
+* Advanced text editor is recommended
+
 ## Download and Installation
 
-You can find the Kratos binaries for Windows in the [Release Section](https://github.com/KratosMultiphysics/Kratos/releases/tag/7.0)
+You can find the Kratos binaries for Windows in the [Release Section](https://github.com/KratosMultiphysics/Kratos/releases/tag/7.0).
 
 1 - Download the zip file for windows
 
