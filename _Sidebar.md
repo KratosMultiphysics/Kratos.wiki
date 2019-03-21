@@ -13,7 +13,7 @@
 * Getting Kratos
     * [Kratos for Linux](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Linux)
     * [Kratos for Windows](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Windows)
-    * Kratos for Mac
+    * [Kratos for Mac](https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-install)
     * [Kratos for GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
 
 ## Workshop 2019 tutorials
