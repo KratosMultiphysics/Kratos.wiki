@@ -14,7 +14,7 @@ You can find the Kratos binaries for Windows in the [Release Section](https://gi
 
 2 - Extract the contents of the zip in a location of your choice
 
-That finalizes the installation process. In order to use Kratos.
+This finalizes the installation process.
 
 ## Usage
 
