@@ -9,11 +9,11 @@ This page covers the process of downloading a compiled version of Kratos for Lin
 
 You can find the Kratos binaries for Linux in the [Release Section](https://github.com/KratosMultiphysics/Kratos/releases/tag/7.0)
 
-1 - Download the zip file for linux
+1 - Download the tgz file for linux
 
-2 - Extract the contents of the zip in a location of your choice
+2 - Extract the contents of the tgz in a location of your choice
 
-That finalizes the installation process. In order to use Kratos.
+This finalizes the installation process.
 
 ## Usage
 
