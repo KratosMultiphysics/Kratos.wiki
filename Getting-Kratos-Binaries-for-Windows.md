@@ -18,8 +18,11 @@ This finalizes the installation process.
 
 ## Usage
 
-1 - Open the `runner.bat` and set the `KRATOS_ROOT` variable to your Kratos folder. You can now use this script to run any Kratos example.
+1 - Open the `Kratos` command line.
 
 2 - Download any example of your interest from the [Examples Repo](https://github.com/KratosMultiphysics/Examples) any copy the `runner.bat` script there. 
 
-3 - Drag and drop your python script into the `runner.bat`, or execute it by using the command-line
+3 - Navigate to the folder and execute the script using kratos
+```cmd
+kratos MainKratos.py
+```
