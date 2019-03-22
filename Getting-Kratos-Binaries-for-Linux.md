@@ -29,7 +29,7 @@ This finalizes the installation process.
 
 If you prefer to skip the installation part, or have multiple versions of kratos installed simultaneously:
 
-1 - Copy this `runner.sh` script and edit the contents of the `KRATOS_ROOT` variable:
+1 - Copy this `runner.sh` script and edit the contents of the `KRATOS_ROOT` variable. Also give it execution rights:
 
 ```Bash
 KRATOS_ROOT=/path/to/kratos   # Please change this variable
@@ -40,8 +40,14 @@ export LD_LIBRARY_PATH=${KRATOS_ROOT}/libs:${KRATOS_ROOT}/OpenMPI/lib:/home/roig
 ${KRATOS_ROOT}/runkratos $*
 ```
 
-2 - Open the terminal and execute use the runner.sh script to execute the problem:
+`chmod +x runner.sh`
+
+2 - Make an alias for the script
+
+`echo "alias kratos=runner.sh" >> $HOME/.bashrc`
+
+3 - Open the terminal and execute use the runner.sh script to execute the problem:
 
 ```bash
-sh runner.sh MainKratos.py
+kratos MainKratos.py
 ```
