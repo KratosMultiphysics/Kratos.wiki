@@ -23,7 +23,7 @@ This finalizes the installation process.
 
 1 - Download any example of your interest from the [Examples Repo](https://github.com/KratosMultiphysics/Examples) and execute:
 
-```$ kratos MainKratos.py```
+```kratos MainKratos.py```
 
 ### Method B
 
@@ -40,11 +40,11 @@ export LD_LIBRARY_PATH=${KRATOS_ROOT}/libs:${KRATOS_ROOT}/OpenMPI/lib:/home/roig
 ${KRATOS_ROOT}/runkratos $*
 ```
 
-`chmod +x runner.sh`
+```chmod +x runner.sh```
 
 2 - Make an alias for the script
 
-`echo "alias kratos=runner.sh" >> $HOME/.bashrc`
+```echo "alias kratos=runner.sh" >> $HOME/.bashrc```
 
 3 - Open the terminal and execute use the runner.sh script to execute the problem:
 
