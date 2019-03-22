@@ -39,14 +39,14 @@ Now that we are in the 2D CFD interface we can load the predefined high-rise bui
 
 (this case can be also retrieved from this [link](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/1_running_an_example_from_GID/1_running_an_example_from_GID.zip))
 
-### 3.3. Main aspects of the GUI
+### 3.3. Main features of the GUI
 After loading the case, the interface will look as the image below.
 
 <p align="center">
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/high_rise_building_example.png" alt="High-rise building example" title="High rise building example"/>
 </p>
 
-Main things to remark in the previous image are are:
+The most important features in the previous image are:
 
 _LEFT SIDE:_
 
@@ -62,14 +62,32 @@ _RIGHT SIDE:_
 * **Group check**: By clicking this button the contained entities in the selected group are highlighted.
 
 ### 3.4 Mesh and run
+Before meshing the problem, GiD will ask to save it, so **save the case** as usual by doing `Files` &rightarrow; `Save`. 
 
-- Save
-- Explain how to mesh it (say that the mesh settings are already programmed but can be customized)
-- Explain how to run it (comment on the files that are generated when running): mdpa geometry, json as a translation of 
-the tree to the input and a main script to be run which calls Kratos. Info window, rocket icon...
+Once the case has been saved, it is time to mesh it. To simplify things, this predefined example already contains suitable mesh settings, which can be of course customized. The default mesh settings can be checked by doing **`Mesh` &rightarrow; `Draw` &rightarrow; Sizes &rightarrow; All types**.
+
+For the sake of simplicity, we will assume this predefined mesh settings to be good enough. Thus, the problem can be meshed by doing **`Mesh` &rightarrow; `Generate mesh`** (`Ctrl` + `G`). A pop-up window asking for the mesh size will appear. Since we have the predefined mesh sizes, any number can be put in this window as such predefined settings prevail over it.
+
+Finally, **the problem is run** by clicking on the **rocket button** (or **`Calculate` &rightarrow; `Calculate`** (`F5`)). In the folder in where we have saved the case, the next Kratos source files will appear:
+
+* *.mdpa: File containing the mesh geometry
+* ProjectParameters.json: File containing the problem settings and BCs
+* MainKratos.py: Main script to run the simulation
+* (eventually *Materials.json: File containing the material properties. Only used in some applications (e.g. StructuralMechanicsAplication)
+
+(in the next exercises of the course we will play around with these source files)
+
+The terminal output can be check by clicking the **i button** below the rocket (or **`Calculate` &rightarrow; `View process info..`**). In case it is needed, the simulation can be interrupted by clicking the **red cross button** (or **`Calculate` &rightarrow; `Cancel process`**).
 
 ### 3.5 Results post-processing
-- Explain how to visualize the results (go to post-process)
+Once the simulation is finished, a new pop-up window reporting it will appear. We can directly access to the post-process by clicking on either the `Postprocess` button of such pop-up window or the rainbow button in the top right part of the screen (see the image below).
+
+<p align="center">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/go_to_postprocess.png" alt="High-rise building example" title="High rise building example"/>
+</p>
+
+
+
 - Say how to see contour fields and vector fields
 
 ## 4. Set a Structural Mechanics problem
