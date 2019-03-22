@@ -18,15 +18,13 @@ This finalizes the installation process.
 
 ## Usage
 
-### Method A
-
 1 - Download any example of your interest from the [Examples Repo](https://github.com/KratosMultiphysics/Examples) and execute:
 
 ```
 kratos MainKratos.py
 ```
 
-### Method B
+## Advanced
 
 If you prefer to skip the installation part, or have multiple versions of kratos installed simultaneously:
 
