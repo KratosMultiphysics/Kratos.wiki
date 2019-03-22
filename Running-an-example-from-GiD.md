@@ -10,19 +10,48 @@ Since the aim of this Workshop course is to learn the basics Kratos Multiphysics
 ## Get Kratos GiD GUI
 First of all it is needed to have GiD installed in your machine. The installer of Windows and Linux official versions can be downloaded from this [link](https://www.gidhome.com/download/official-versions/). 
 
-Provided that you have already installed GiD, Kratos Multiphysics can be obtained using GiD internet retrieve tool. To do that, search for `Data` tab in the top toolbar and click on `Data` &rightarrow; `Problem type` &rightarrow; `Kratos` to start the download.
+Provided that you have already installed GiD, Kratos Multiphysics can be obtained using GiD internet retrieve tool. To do that, search for `Data` tab in the top toolbar and click on **`Data` &rightarrow; `Problem type` &rightarrow; `Kratos` to start the download**.
 
 Once it is finished, you will have the Kratos Multiphysics GiD GUI together with a pre-compiled version of the current release, which allows to run the cases directly from GiD.
 
 ## Set a Fluid Dynamics problem
-- Load the GUI
-- Use the predefined example
+### 1. Load the CFD GUI
+To set a CFD problem we firstly need to load the Kratos GiD GUI. This is done by doing the previous sequence of commands **`Data` &rightarrow; `Problem type` &rightarrow; `Kratos` in the top toolbar**. Then the Kratos application market will appear in where the **Fluid** application must be selected.
+
+<p align="center">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/application_market.png" alt="Application market" title="Application market"/>
+</p>
+
+After this, the fluid dynamics application market will appear. Among all the fluid related applications in Kratos, we will select the standard body-fitted Navier-Stokes CFD application by clicking on the **Fluid** button again.
+
+<p align="center">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/application_market_fluid.png" alt="Fluid application market" title="Fluid application market"/>
+</p>
+
+Finally we select the domain size by clicking on the **2D** icon.
+
+### 2. Load the high-rise building example
+Now that we are in the 2D CFD interface we can load the predefined high-rise building example. To do that, it is only needed to **click on the image below highlighted button** to automatically generate the case. 
+
+<p align="center">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/high_rise_building_example_button.png" alt="High-rise building example button" title="High rise building example button"/>
+</p>
+
+(this case can be also retrieved from this [link](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/1_running_an_example_from_GID/1_running_an_example_from_GID.zip))
+
+### 3. Main aspects of the GUI
+
+
 - Explain the geometry and domain parts
 - Explain the boundary conditions
 - Explain the solver settings
-- Explain how to mesh it
+4. Mesh and run
+- Save
+- Explain how to mesh it (say that the mesh settings are already programmed but can be customized)
 - Explain how to run it (comment on the files that are generated when running): mdpa geometry, json as a translation of the tree to the input and a main script to be run which calls Kratos
-- Explain how to visualize the results (post-process) 
+5. results postprocessing
+- Explain how to visualize the results (go to post-process)
+- Say how to see contour fields and vector fields
 
 ## Set a Structural Mechanics problem
 (briefly since it is similar to the previous)
