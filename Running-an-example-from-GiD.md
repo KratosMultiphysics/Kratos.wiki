@@ -64,7 +64,7 @@ _RIGHT SIDE:_
 ### 3.4 Mesh and run
 Before meshing the problem, GiD will ask to save it, so **save the case** as usual by doing `Files` &rightarrow; `Save`. 
 
-Once the case has been saved, it is time to mesh it. To simplify things, this predefined example already contains suitable mesh settings, which can be of course customized. The default mesh settings can be checked by doing **`Mesh` &rightarrow; `Draw` &rightarrow; Sizes &rightarrow; All types**.
+Once the case has been saved, it is time to mesh it. To simplify things, this predefined example already contains suitable mesh settings, which can be of course customized. The default mesh settings can be checked by doing **`Mesh` &rightarrow; `Draw` &rightarrow; `Sizes` &rightarrow; `All types`**.
 
 For the sake of simplicity, we will assume this predefined mesh settings to be good enough. Thus, the problem can be meshed by doing **`Mesh` &rightarrow; `Generate mesh`** (`Ctrl` + `G`). A pop-up window asking for the mesh size will appear. Since we have the predefined mesh sizes, any number can be put in this window as such predefined settings prevail over it.
 
