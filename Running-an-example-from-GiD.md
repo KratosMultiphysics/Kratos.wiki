@@ -86,9 +86,15 @@ Once the simulation is finished, a new pop-up window reporting it will appear. W
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/go_to_postprocess.png" alt="High-rise building example" title="High rise building example"/>
 </p>
 
+The image below highlights the basic tools of the postprocess environment:
+* Time step selection
+* Contour field visualization
+* Vector field visualization
+* Animation
 
-
-- Say how to see contour fields and vector fields
+<p align="center">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/postprocess.png" alt="High-rise building example" title="High rise building example"/>
+</p>
 
 ## 4. Set a Structural Mechanics problem
 (briefly since it is similar to the previous)
