@@ -31,11 +31,13 @@ After this, the fluid dynamics application market will appear. Among all the flu
 Finally we select the domain size by clicking on the **2D** icon.
 
 ### 3.2. Load the high-rise building example
-Now that we are in the 2D CFD interface we can load the predefined high-rise building example. To do that, it is only needed to **click on the image below highlighted button** to automatically generate the case. 
+Now that we are in the 2D CFD interface we can load the predefined high-rise building example. To do that, it is only needed to **click on the button highlighted in image below ** to automatically generate the case. 
 
 <p align="center">
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/high_rise_building_example_button.png" alt="High-rise building example button" title="High rise building example button"/>
 </p>
+
+The problem consists in a channel emulating the surroundings of the building placement. A constant inlet velocity of 25 m/s is applied along the left edge. The top and bottom walls are considered to be slip while the building walls are considered to be stick. The pressure is fixed to zero along the right edge.
 
 (this case can be also retrieved from this [link](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/1_running_an_example_from_GID/1_running_an_example_from_GID.zip))
 
@@ -83,7 +85,7 @@ The terminal output can be check by clicking the **i button** below the rocket (
 Once the simulation is finished, a new pop-up window reporting it will appear. We can directly access to the post-process by clicking on either the `Postprocess` button of such pop-up window or the rainbow button in the top right part of the screen (see the image below).
 
 <p align="center">
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/go_to_postprocess.png" alt="High-rise building example" title="High rise building example"/>
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/go_to_postprocess.png" alt="Go to postprocess" title="Go to postprocess"/>
 </p>
 
 The image below highlights the basic tools of the postprocess environment:
@@ -93,23 +95,40 @@ The image below highlights the basic tools of the postprocess environment:
 * Animation
 
 <p align="center">
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/postprocess.png" alt="High-rise building example" title="High rise building example"/>
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/postprocess.png" alt="postprocess" title="postprocess"/>
 </p>
 
 ## 4. Set a Structural Mechanics problem
-(briefly since it is similar to the previous)
-- Use the predefined example
-- Explain the geometry and domain parts
-- Explain the boundary conditions
-- Explain the solver settings
+Similarly to the previous section, we can load the **Structural** application in the application market and then select the **2D** problem size option.
+
+Among the all the structural mechanics predefined examples, we can **select the high-rise building** one. Note that if the mouse pointer is placed on any example icon a brief description to identify it appears.
+
+The image below depicts the appearance of the Structural GUI after loading the high-rise building example. It can be noted that the structure of the GUI is the same as the Fluid one (strategy settings, parts settings, interval settings ,...) but with the particularities associated to the resolution of a CSM problem.
+
+<p align="center">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/high_rise_building_example_2.png" alt="High-rise building example 2" title="High rise building example 2"/>
+</p>
+
+As it can be observed the problem to solve consists in a steel cantilever beam, which intends to simulate the building. The beam its clamped along its inferior edge and an horizontal load of 50 N is applied in the rest of the edges to emulate the wind effect.
+
+The simulation can be meshed, launched and postprocessed by following the same steps explained in the previous section.
+
+(this case can be also retrieved from this [link](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/1_running_an_example_from_GID/1_running_an_example_from_GID.zip))
 
 ## 5. Set a Fluid-Structure Interaction problem
-(briefly since it is similar to the previous)
-- Use the predefined example
-- Explain the tree as a coupling of both previous tree plus the coupling stuff
+Finally, we can couple the physics of both problems by using the Kratos FSI GUI. Therefore, by following the previously explained steps the prepared example can be loaded, meshed and run. Once the it is loaded, the GiD window will look as the image below.
+
+<p align="center">
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/high_rise_building_example_2.png" alt="High-rise building example 3" title="High rise building example 2"/>
+</p>
+
+Due to the coupled nature of the posed problem, it is important to point out some minor aspects:
+* The interface is thought as the union of the CFD and the CSM interfaces plus a coupling section. This is always the case for all the Kratos coupled problems GUIs.
+* Since the structure and the fluid meshes will be written in different geometry input files, one needs to duplicate the interface lines since the fluid and the structure need to be independent geometrical entities. Besides it is also needed to assign them to the interface condition in the BCs section of fluid and structure.
+
+(this case can be also retrieved from this [link](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/1_running_an_example_from_GID/1_running_an_example_from_GID.zip))
 
 ## 6. Conclude
-We have shown how to set some examples with the GiD GUI.
-There are more predefined examples to serve as example of other multiphysics problems in the GUI.
-To set or import custom geometries, we refer to GiD user manual (put the link)
-There are other post processors that can be used.
+In this tutorial it is explained how to generate some simple simulation cases by using the Kratos GUI. For the sake of simplicity and to serve as a base for the upcoming exercises, only the automatically generated examples have been used. To create specific geometries and to customize the mesh settings we refer to the [GiD user manuals](https://www.gidhome.com/support/gid-manuals/). Furthermore, it is important to mention that there are more predefined examples besides these ones, both in the presented applications as well as in the rest of available ones.
+
+Finally, we strongly encourage you to open an issue in either the [Kratos](https://github.com/KratosMultiphysics/Kratos/issues) repository or the [GiD interface](https://github.com/KratosMultiphysics/GiDInterface/issues) to discuss any arising doubt or suggestion.
