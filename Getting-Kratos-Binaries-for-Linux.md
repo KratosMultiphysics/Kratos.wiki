@@ -13,7 +13,7 @@ You can find the Kratos binaries for Linux in the [Release Section](https://gith
 
 2 - Extract the contents of the tgz in a location of your choice
 
-3 - Optional: Execute the ´install.sh´ script
+3 - Recommended: Execute the `install.sh` script
 
 This finalizes the installation process.
 
