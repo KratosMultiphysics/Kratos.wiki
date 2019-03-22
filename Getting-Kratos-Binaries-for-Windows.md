@@ -1,4 +1,3 @@
-This page is under construction
 This page covers the process of downloading a compiled version of Kratos for Windows and how to use it to run an example. 
 
 ## Minimum requirements 
@@ -18,9 +17,9 @@ This finalizes the installation process.
 
 ## Usage
 
-1 - Open the `Kratos` command line.
+1 - Download any example of your interest from the [Examples Repo](https://github.com/KratosMultiphysics/Examples)
 
-2 - Download any example of your interest from the [Examples Repo](https://github.com/KratosMultiphysics/Examples) any copy the `runner.bat` script there. 
+2 - Open the `Kratos` command line.
 
 3 - Navigate to the folder and execute the script using kratos
 ```cmd
