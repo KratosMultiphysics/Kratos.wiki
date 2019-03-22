@@ -119,7 +119,7 @@ The simulation can be meshed, launched and postprocessed by following the same s
 Finally, we can couple the physics of both problems by using the Kratos FSI GUI. Therefore, by following the previously explained steps the prepared example can be loaded, meshed and run. Once the it is loaded, the GiD window will look as the image below.
 
 <p align="center">
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/high_rise_building_example_2.png" alt="High-rise building example 3" title="High rise building example 2"/>
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/running_an_example_from_GiD/high_rise_building_example_3.png" alt="High-rise building example 3" title="High rise building example 3"/>
 </p>
 
 Due to the coupled nature of the posed problem, it is important to point out some minor aspects:
