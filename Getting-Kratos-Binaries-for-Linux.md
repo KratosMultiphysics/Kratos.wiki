@@ -53,7 +53,7 @@ chmod +x runner.sh
 echo "alias kratos=runner.sh" >> $HOME/.bashrc
 ```
 
-3 - Open the terminal and execute use the runner.sh script to execute the problem:
+3 - Open the terminal and execute the problem script using kratos:
 
 ```bash
 kratos MainKratos.py
