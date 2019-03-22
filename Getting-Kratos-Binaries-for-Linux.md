@@ -42,14 +42,14 @@ export LD_LIBRARY_PATH=${KRATOS_ROOT}/libs:${KRATOS_ROOT}/OpenMPI/lib:/home/roig
 ${KRATOS_ROOT}/runkratos $*
 ```
 
- Don't forget to give the script execution rights:
-```
+Do not forget to give the script execution rights:
+```bash
 chmod +x runner.sh
 ```
 
 2 - Make an alias for the script
 
-```
+```bash
 echo "alias kratos=runner.sh" >> $HOME/.bashrc
 ```
 
