@@ -23,7 +23,7 @@ This finalizes the installation process.
 
 1 - Download any example of your interest from the [Examples Repo](https://github.com/KratosMultiphysics/Examples) and execute:
 
-`$ kratos MainKratos.py`
+```$ kratos MainKratos.py```
 
 ### Method B
 
