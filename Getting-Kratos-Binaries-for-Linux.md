@@ -1,4 +1,3 @@
-This page is under construction
 This page covers the process of downloading a compiled version of Kratos for Linux and how to use it to run an example. 
 
 ## Minimum requirements
