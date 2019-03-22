@@ -31,7 +31,7 @@ kratos MainKratos.py
 
 If you prefer to skip the installation part, or have multiple versions of kratos installed simultaneously:
 
-1 - Copy this `runner.sh` script and edit the contents of the `KRATOS_ROOT` variable. Also give it execution rights:
+1 - Copy this `runner.sh` script and edit the contents of the `KRATOS_ROOT` variable:
 
 ```Bash
 KRATOS_ROOT=/path/to/kratos   # Please change this variable
@@ -42,6 +42,7 @@ export LD_LIBRARY_PATH=${KRATOS_ROOT}/libs:${KRATOS_ROOT}/OpenMPI/lib:/home/roig
 ${KRATOS_ROOT}/runkratos $*
 ```
 
+ Don't forget to give the script execution rights:
 ```
 chmod +x runner.sh
 ```
