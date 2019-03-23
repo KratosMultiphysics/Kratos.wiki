@@ -106,4 +106,6 @@ As we see here, a custom fluid dynamics analysis is derived from the actual `Flu
 
 This `CustomFluidDynamicsAnalysis` can be used to modify the properties of the simulation, even those specified in the JSON file.
 
-## 4. Accessing the sub modelparts of the boundaries
+## 4. Accessing the sub modelparts of the inlet boundary
+
+The sub-modelparts can be accessed from the model, which is stored in the base fluid dynamics analysis. The following line in python will 
