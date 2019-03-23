@@ -103,3 +103,7 @@ if __name__ == "__main__":
 
 ``` 
 As we see here, a custom fluid dynamics analysis is derived from the actual `FluidDynamicsAnalysis` to make a `CustomFluidDynamicsAnalysis` class and uses it for the simulation. 
+
+This `CustomFluidDynamicsAnalysis` can be used to modify the properties of the simulation, even those specified in the JSON file.
+
+## 4. Accessing the sub modelparts of the boundaries
