@@ -1,5 +1,8 @@
 # **Manipulating solution values**
 
+## Objective
+To apply a time dependent parabolic (space dependent) inlet (pointing in positive X direction) on the CFD domain by accessing and setting the VELOCTIY variable.
+
 ## 1. Introduction
 This tutorial session is intended to illustrate how the Kratos' data structure, when accessed form Python, can be used to manipulate and set custom boundary conditions, solutions over the computational domain in a given problem. The following explanation builds upon the previous sessions of [Data management](https://github.com/KratosMultiphysics/Kratos/wiki/Data-management) and [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Solving-strategies).
 
@@ -108,4 +111,17 @@ This `CustomFluidDynamicsAnalysis` can be used to modify the properties of the s
 
 ## 4. Accessing the sub modelparts of the inlet boundary
 
-The sub-modelparts can be accessed from the model, which is stored in the base fluid dynamics analysis. The following line in python will 
+The sub-modelparts can be accessed from the model, which is stored in the base fluid dynamics analysis. The following lines of python code 
+
+```python
+self.inlet_sub_modelpart = self.model['FluidModelPart.AutomaticInlet2D_Inlet']
+```
+
+will fetch the sub-modelpart and gives access to the entities (nodes, conditions) on the inlet. In this problem, since the inlet is a line, we will have nodes and line conditions. Knowing this, now the question is where do we access and set the parabolic inlet boundary condition. For this we first save the inlet_sub_modelpart in the `CustomFluidDynamicsAnalysis` this is done by overriding the `Initialize` function of the base fluid dynamics analysis as follows 
+
+```python
+def Initialize(self):
+    super(CustomFluidDynamicsAnalysis, self).Initialize()
+    inlet_sub_modelpart = self.model['FluidModelPart.AutomaticInlet2D_Inlet']
+
+```
