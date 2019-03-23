@@ -63,5 +63,43 @@ Please run the example by using the method described in the previous tutorials. 
 
 
 ## 3. The MainKratos.py Script
-As illustrated in the previous tutorial 
+This is the script that instantiates the fluid dynamics analysis and calls the `Run` function of the solver class to solve the CFD problem with applied boundary conditions.
 
+
+```python
+
+from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
+
+import KratosMultiphysics
+from KratosMultiphysics.FluidDynamicsApplication.fluid_dynamics_analysis import FluidDynamicsAnalysis
+
+import sys
+import time
+
+class CustomFluidDynamicsAnalysis(FluidDynamicsAnalysis):
+
+    def __init__(self,model,project_parameters,flush_frequency=10.0):
+        super(CustomFluidDynamicsAnalysis,self).__init__(model,project_parameters)
+        self.flush_frequency = flush_frequency
+        self.last_flush = time.time()
+
+    def FinalizeSolutionStep(self):
+        super(CustomFluidDynamicsAnalysis,self).FinalizeSolutionStep()
+
+        if self.parallel_type == "OpenMP":
+            now = time.time()
+            if now - self.last_flush > self.flush_frequency:
+                sys.stdout.flush()
+                self.last_flush = now
+
+if __name__ == "__main__":
+
+    with open("ProjectParameters.json",'r') as parameter_file:
+        parameters = KratosMultiphysics.Parameters(parameter_file.read())
+
+    model = KratosMultiphysics.Model()
+    simulation = CustomFluidDynamicsAnalysis(model,parameters)
+    simulation.Run()
+
+``` 
+As we see here, a custom fluid dynamics analysis is derived from the actual `FluidDynamicsAnalysis` to make a `CustomFluidDynamicsAnalysis` class and uses it for the simulation. 
