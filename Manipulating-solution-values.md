@@ -1,7 +1,9 @@
 # **Manipulating solution values**
 
 ## Objective
-To apply a time dependent parabolic (space dependent) inlet (pointing in positive X direction) on the CFD domain by accessing and setting the VELOCTIY variable.
+To apply a time dependent parabolic (space dependent) inlet (pointing in positive X direction) on the CFD domain by accessing and setting the VELOCTIY variable. The magnitude of the velocity inlet varies with time with the following relation 
+
+VELOCITY_MAG = (25.0*TIME)/(10.0)
 
 ## 1. Introduction
 This tutorial session is intended to illustrate how the Kratos' data structure, when accessed form Python, can be used to manipulate and set custom boundary conditions, solutions over the computational domain in a given problem. The following explanation builds upon the previous sessions of [Data management](https://github.com/KratosMultiphysics/Kratos/wiki/Data-management) and [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Solving-strategies).
@@ -110,7 +112,7 @@ As we see here, a custom fluid dynamics analysis is derived from the actual `Flu
 
 This `CustomFluidDynamicsAnalysis` can be used to modify the properties of the simulation, even those specified in the JSON file.
 
-## 4. Accessing the sub-modelparts of the inlet boundary
+## 4. Accessing the sub-modelpart of the inlet boundary
 
 The sub-modelparts can be accessed from the model, which is stored in the base fluid dynamics analysis. The following lines of python code 
 
@@ -128,6 +130,6 @@ def Initialize(self):
 ```
 
 ## 5.Computing and setting the inlet boundary condition
-
+Since the inlet boundary condition is changing every time step 
 
 
