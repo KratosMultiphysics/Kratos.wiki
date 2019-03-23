@@ -12,6 +12,7 @@ Here the CFD problem described in the first tutorial of [Running an example from
 As the first step of this tutorial, we understand the CFD example problem setup and run the simulation to observe the initial result. The CFD problem setup is illustrated below 
 
 
+
 As illustrated, a no slip condition is applied on the top and bottom walls of the 2D fluid domain. A uniform and constant velocity inlet is applied on the left hand side and a pressure outlet (0 pressure) is applied on the right hand side of the domain. These boundary condition are defined in the ProjectParameters.json. The following lines from the ProjectPrameters.json reflect the same 
 
 ```json     
@@ -109,7 +110,7 @@ As we see here, a custom fluid dynamics analysis is derived from the actual `Flu
 
 This `CustomFluidDynamicsAnalysis` can be used to modify the properties of the simulation, even those specified in the JSON file.
 
-## 4. Accessing the sub modelparts of the inlet boundary
+## 4. Accessing the sub-modelparts of the inlet boundary
 
 The sub-modelparts can be accessed from the model, which is stored in the base fluid dynamics analysis. The following lines of python code 
 
@@ -122,6 +123,11 @@ will fetch the sub-modelpart and gives access to the entities (nodes, conditions
 ```python
 def Initialize(self):
     super(CustomFluidDynamicsAnalysis, self).Initialize()
-    inlet_sub_modelpart = self.model['FluidModelPart.AutomaticInlet2D_Inlet']
+    self.inlet_sub_modelpart = self.model['FluidModelPart.AutomaticInlet2D_Inlet']
 
 ```
+
+## 5.Computing and setting the inlet boundary condition
+
+
+
