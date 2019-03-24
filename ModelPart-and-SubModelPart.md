@@ -18,7 +18,7 @@ this_model = KratosMultiphysics.Model()
 
 # Create ModelPart
 
-Now we can create a `ModelPart`. For now we create the *Main* model part, which will store the successive submodelparts.
+Now we can create a `ModelPart`. The `ModelPart` is the object containing `Element`, `Conditions`, `Nodes` and `Properties`. For now we create the *Main* model part, which will store the successive submodelparts.
 
 ~~~python
 main_model_part = this_model.CreateModelPart("Main")
@@ -42,12 +42,8 @@ main_model_part_again = this_model.GetModelPart("Main") # Getting again
 Let's output what is there:
 
 ~~~python
-    print(main_model_part)
+print(main_model_part)
 ~~~
-
-# Create sub ModelPart
-
-We can create a submodelpart with the following:
 
 ~~~sh
 -Main- model part
@@ -64,8 +60,58 @@ We can create a submodelpart with the following:
         Number of Constraints : 0
 ~~~
 
+Some other operations we can do are:
+
+~~~python
+print(this_model.NumberOfNodes()) # It will return 0
+print(this_model.NumberOfElements()) # It will return 0
+print(this_model.NumberOfConditions()) # It will return 0
+print(this_model.NumberOfMasterSlaveConstraints()) # It will return 0
+print(this_model.NumberOfProperties()) # It will return 0
+print(this_model.NumberOfMeshes()) # It will return 1
+print(this_model.GetBufferSize()) # It will return 2
+this_model.SetBufferSize(3) # Set the buffer size to 3 instead of 2
+~~~G
+
+# Create sub ModelPart
+
+A fundamental feature is that it can also hierarchically contain *SubModelParts* intended as other `ModelParts` which belong to the same parent. This relation can be repeated recursively, so that each "root" `ModelPart` can actually own a tree of SubModelParts. We can create a submodelpart with the following:
+
 ~~~python
 bc_model_part = main_model_part.CreateSubModelPart("BC")
+~~~
+
+Let's output what is there:
+
+~~~python
+print(main_model_part)
+~~~
+
+~~~sh
+-Main- model part
+    Buffer Size : 3
+    Number of tables : 0
+    Number of sub model parts : 1
+    Current solution step index : 0
+
+    Mesh 0 :
+        Number of Nodes       : 0
+        Number of Properties  : 0
+        Number of Elements    : 0
+        Number of Conditions  : 0
+        Number of Constraints : 0
+
+    -BC- model part
+        Number of tables : 0
+        Number of sub model parts : 0
+
+        Mesh 0 :
+            Number of Nodes       : 0
+            Number of Properties  : 0
+            Number of Elements    : 0
+            Number of Conditions  : 0
+            Number of Constraints : 0
+
 ~~~
 
 Now we can do several operations with this:
