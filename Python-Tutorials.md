@@ -12,7 +12,7 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 # Basic Structure of Python layer
 * [AnalysisStage & Solver class design](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
 * [Implementing thermal solver](https://github.com/KratosMultiphysics/Kratos/wiki/Implementing-thermal-solver)
-* [Using Kratos processes to customize a simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Using-Kratos-processes-to-customize-a-simulation)
+* [Using processes to customize a simulation](https://github.com/KratosMultiphysics/Kratos/wiki/Using-processes-to-customize-a-simulation)
 
 # Data Management in Python 
 * [ModelPart and SubModelPart](https://github.com/KratosMultiphysics/Kratos/wiki/ModelPart-and-SubModelPart)
