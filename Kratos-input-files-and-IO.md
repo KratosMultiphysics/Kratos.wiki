@@ -29,19 +29,32 @@ KRATOS TERMINATED CORRECTLY
 
 The `MainKratos.py` file from the test case is such a python script for Kratos. 
 The name `MainKratos.py` is a convention for all Kratos analysis, so you can easily identify the main script in any Kratos case you see.
-In our example creates a structural mechanics analysis and runs it. 
-This script tis the place for user defined customizations 
+In our example a structural mechanics analysis is created and runned. 
+This Kratos python script is the place for user defined - case specific - customizations, as you will see in the next tutorials.
 
 _Pro Tip: If you built Kratos yourself and set the paths properly as explained in the **Building Kratos** section of the Wiki, you can directly use python to execute your script._
 
 
 # 3. The Model part file
-The `.mdpa` file contains the model information in Kratos specific syntax.
-## Syntax
-* link to Wiki page?
-## Read a model part
-Exercise
-* Model
+The `.mdpa` file contains the model information in Kratos specific syntax. It contains blocks for the nodes, elements and conditions. In addition the mesh entities can be grouped into sub model parts and data values can be assigned to the entities. A detailed description of the syntax is given [here](https://github.com/KratosMultiphysics/Kratos/wiki/Input-data).
+
+## 3.1 Read a model part
+The following exercise is a short version of a more detailed [tutorial](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ModelPart-From-Input-File).
+
+A `ModelPart` has to be created via a `Model` object, which can contain several `ModelParts`. The empty `ModelPart` is then filled using the `ModelPartIO` that reads the informatison from an .mdpa file.
+
+```Python
+# Create a Model and an empty ModelPart
+this_model = Model()
+this_model_part = this_model.CreateModelPart("MyModelPart")
+
+
+model_part_io = KratosMultiphysics.ModelPartIO("KratosWorkshop2019_high_rise_building_CSM") #path to file without ".mdpa"
+model_part_io.ReadModelPart(this_model_part)
+```
+
+_Hint: You can_ ```>>> print(this_model_part)``` _to see its content._ 
+
 * create model part
 * read model part and print it
 
