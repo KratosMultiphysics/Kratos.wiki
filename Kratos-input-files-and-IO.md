@@ -1,53 +1,108 @@
 # 1. Introduction
 
-In the first tutorial you have successfully used Kratos to solve a few simple problems. The GiD preprocessor was used to create the input files for Kratos and the execution was also triggered via the GUI. In this tutorial we will have a closer look at the input files for Kratos and how to create and manipulate them. Also we will use Kratos without GUI but directly from the command line.
+In the first tutorial you have successfully used Kratos to solve a few simple problems. The GiD preprocessor was used to create the input files for Kratos. There are three different types of files that compose a Kratos case:
+* `.py`: A python script to run Kratos
+* `.json`: Contains settings for Kratos
+* `.mdpa`: Contains the model part information
 
-The goal of this tutorial is to explain the main IO functionalities in order to prepare for the following tutorials and the more sofisticated usage of Kratos beyond the GUI.
+These files where created by the GUI and used to directly start the simulation. In this tutorial we will have a closer look at the input files and their content. Also we will use Kratos without GUI but directly from the command line.
+This is a first step in order to customize the input files for Kratos to special use cases as it will be done in the following tutorials and the more flexible usage of Kratos beyond the GUI.
 
 **If you did not follow the [first tutorial](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD), you can download the input files for a simple structural mechanics case [here](https://github.com/KratosMultiphysics/Documentation/tree/master/Workshops_files/Kratos_Workshop_2019/Sources/2_Kratos_input_files_and_IO).**
 
 # 2. The Kratos python script
-The main file of a Kratos simulation is a python script. It is responsible to load the required Kratos applications and to call the main Kratos functionalities as desired by the user. As a first task you will create a minimalistic python script that simply loads the Kratos core.
+The main file of a Kratos simulation is a python script. It is responsible to load the required Kratos applications and to call the main Kratos functionalities as desired by the user. 
 
-Create a file named e.g. `my_python_script.py` and write the following line to import the Kratos core module.
+## 2.1 MainKratos.py
+The main python script for Kratos is commonly named `MainKratos.py`. Let's look at the content of this file for our structural analysis example:
+
 ```python
 import KratosMultiphysics
+from KratosMultiphysics.StructuralMechanicsApplication.structural_mechanics_analysis import StructuralMechanicsAnalysis
+
+if __name__ == "__main__":
+
+    with open("ProjectParameters.json", 'r') as parameter_file:
+        parameters = KratosMultiphysics.Parameters(parameter_file.read())
+
+    model = KratosMultiphysics.Model()
+    simulation = StructuralMechanicsAnalysis(model, parameters)
+    simulation.Run()
 ```
+In the first lines, Kratos and the structural analysis are imported. Then the settings are read from the `.json` file and used to create an object of the structural analysis. In the last line, the structural simulation executed. 
+
+## 2.2 Run Kratos from the command line
 Use the Kratos command prompt from your Kratos installation, navigate to the folder where your script is located and execute:
 ```
-kratos my_python_script.py
+kratos MainKratos.py
 ```
-you should see the following output in the terminal:
+_Pro Tip: If you built Kratos yourself and set the paths properly as explained in the **Building Kratos** section of the Wiki, you can directly use python to execute your script._
+
+## 2.3 Exercise 
+In order to show that the python script for Kratos indeed is just a simple python script, create a file named e.g. `my_python_script.py`. Import the Kratos core module and additionaly write some simple python commands.
+```python
+import KratosMultiphysics
+# Custom python code
+import math
+a = 3
+b = 4
+c = math.sqrt(3**2 + 4**2)
+print("-- Custom Code: c=", c, " --")
+```
+
+If you execute this script as described above you should see the following output in the terminal:
 ```
  |  /           |
  ' /   __| _` | __|  _ \   __|
  . \  |   (   | |   (   |\__ \
 _|\_\_|  \__,_|\__|\___/ ____/
            Multi-Physics 7.0.0
+-- Custom Code: c= 5.0  --
 KRATOS TERMINATED CORRECTLY
 ```
+The python script is a powerful tool to customize a Kratos simulation, as you will see in the next tutorials.
 
-The `MainKratos.py` file from the test case is such a python script for Kratos. 
-The name `MainKratos.py` is a convention for all Kratos analysis, so you can easily identify the main script in any Kratos case you see.
-In our example a structural mechanics analysis is created and runned. 
-This Kratos python script is the place for user defined - case specific - customizations, as you will see in the next tutorials.
 
-_Pro Tip: If you built Kratos yourself and set the paths properly as explained in the **Building Kratos** section of the Wiki, you can directly use python to execute your script._
+# 3. The project parameters file
+The settings for a Kratos simulation are stored in a `.json` file. JSON is an open-standard format that uses human-readable text to transmit data objects consisting of attribute–value pairs. Kratos uses a thin wrapper arround this syntax, the `Parameters` object. This section is a short version of a more detailed [description about the JSON syntax](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file) and a [tutorial on how to read and use it](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ProjectParameters).
 
+## 3.1 ProjectParameters.json
+The project parameters file for Kratos is commonly named `ProjectParameters.json`. Let's look at the content of this file for our structural analysis example. It contains four main blocks:
+* problem_data: General settings for the Kratos run
+* solver_settings: Settings for the solvers, like analysis type, linear solver, etc.
+* processes: Processes to e.g. apply boundary conditions.  
+* output_processes: Settings for the output
+
+## 3.2 Read the parameters from the .json file
+Extend your custom python script by parsing the `.json` file is parsed into a `Parameters` object:
+```
+with open("ProjectParameters.json",'r') as parameter_file:
+    parameters = KratosMultiphysics.Parameters(parameter_file.read())
+```
+Extracting fields from the `Parameters` object works similar to a python dictionary. To get and set the value of a field, you have to use specific functions for the data type. In order to get the file name (a string) of the `.mdpa` file you need to type:
+
+```python
+model_part_file_name = parameters["solver_settings"]["model_import_settings"]["input_filename"].GetString()
+```
 
 # 3. The Model part file
-The `.mdpa` file contains the model information in Kratos specific syntax. It contains blocks for the nodes, elements and conditions. In addition the mesh entities can be grouped into sub model parts and data values can be assigned to the entities. A detailed description of the syntax is given [here](https://github.com/KratosMultiphysics/Kratos/wiki/Input-data).
+The `.mdpa`(**M**o**d**el**Pa**rt) file contains the model information in Kratos specific syntax. It contains blocks for properties, nodes, elements and conditions and initial values. In addition the mesh entities can be grouped into sub model parts. A detailed description of the syntax is given [here](https://github.com/KratosMultiphysics/Kratos/wiki/Input-data).
 
-## 3.1 Read a model part
+## 3.1 Read a .mdpa file
 The following exercise is a short version of a more detailed [tutorial](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-Reading-ModelPart-From-Input-File).
 
-A `ModelPart` has to be created via a `Model` object, which can contain several `ModelParts`. The empty `ModelPart` is then filled using the `ModelPartIO` that reads the informatison from an .mdpa file.
+A `ModelPart` has to be created via a `Model` object, which can contain several `ModelParts`. Right after creating the empty `ModelPart`, the variables needed for the following calculations have to be added. The empty `ModelPart` is then filled using the `ModelPartIO` that reads the information from an .mdpa file. If the .mdpa file contains Application dependent elements, the corresponding Kratos application has to be imported. In our structural example, the elements are from the `StructuralMechanicsApplication`.
+
+Extend the small python script from the first part of the exercise with the following lines:
 
 ```Python
-# Create a Model and an empty ModelPart
+import KratosMultiphysics.StructuralMechanicsApplication
+
 this_model = Model()
 this_model_part = this_model.CreateModelPart("MyModelPart")
 
+# Adding variables BEFORE reading the .mdpa
+this_model_part.AddNodalSolutionStepVariable(KratosMultiphysics.DISPLACEMENT)
 
 model_part_io = KratosMultiphysics.ModelPartIO("KratosWorkshop2019_high_rise_building_CSM") #path to file without ".mdpa"
 model_part_io.ReadModelPart(this_model_part)
@@ -55,24 +110,6 @@ model_part_io.ReadModelPart(this_model_part)
 
 _Hint: You can_ ```>>> print(this_model_part)``` _to see its content._ 
 
-* create model part
-* read model part and print it
-
-# 4. The project parameters file
-## Syntax
-* link to existing Wiki
-
-## Read parameters
-Exercise 
-* write small json setting
-* read to Parameters object
-* get a value from it
-* change a value
-
 # 5. Output
-
-without results, only geometry - no need to explain how to add variables or values to the model part...
-
-## GiD
 
 ## VTK
