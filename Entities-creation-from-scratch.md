@@ -57,7 +57,7 @@ Multiple nodes can be removed at once (and from all levels) by flagging them:
 ~~~python
 for node in main_model_part.Nodes:
     if node.Id < 3:
-         node.Set(TO_ERASE,True)   
+         node.Set(KratosMultiphysics.TO_ERASE,True)   
 main_model_part.RemoveNodesFromAllLevels(KratosMultiphysics.TO_ERASE)
 ~~~
 
