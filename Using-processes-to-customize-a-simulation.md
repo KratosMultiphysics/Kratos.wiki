@@ -48,7 +48,7 @@ Since most applications have adapted the AnalysisStage from the KratosCore, it i
 import KratosMultiphysics as KM
 
 def Factory(settings, model):
-    if(isinstance(settings, KM.Parameters)):
+    if not isinstance(settings, KM.Parameters):
         raise Exception("expected input shall be a Parameters object, encapsulating a json string")
     return DummyPythonProcess(model, settings["Parameters"])
 
