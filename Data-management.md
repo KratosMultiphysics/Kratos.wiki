@@ -7,12 +7,14 @@ First we will introduce how to manipulate from scratch in order to understand th
 ## Some python manipulations from scratch
 
 - [Generating New Modelparts](https://github.com/KratosMultiphysics/Kratos/wiki/ModelPart-and-SubModelPart)
-- [ModelPart entities]()
-- [Nodes and Nodal Data]()
-- [Generating New Modelparts]()
+- [Entities creation from scratch](https://github.com/KratosMultiphysics/Kratos/wiki/Entities-creation-from-scratch)
 
-## Solving application case
+## Considering application case
 
 <img src="https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/workshop_2019_tutorials/data_management_tutorial/mesh.png" alt="drawing" width="200"/> <img src="https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/workshop_2019_tutorials/data_management_tutorial/deformation.png" alt="drawing" width="200"/>
 
 Files for the application case can be found in [link](https://github.com/KratosMultiphysics/Documentation/tree/master/Workshops_files/Kratos_Workshop_2019/Sources/3_data_management)
+
+- [ModelPart entities]()
+- [Nodes and Nodal Data]()
+- [Generating New Modelparts]()
