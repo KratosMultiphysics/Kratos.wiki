@@ -248,11 +248,4 @@ an error is thrown if i try to create an element with the same Id
         #model_part.CreateNewElement("Element2D3N", 1, [1,2,3], model_part.GetProperties()[1])
 ~~~~
 
-An identical interface is provided for Conditions, as well as functions equivalent to the nodes for removing from one level or from all the levels
-
-# Multiple "root" `ModelParts`.
-A new `ModelPart` created by calling the model part constructor does not have any parent, and is thus the "root" for a tree of submodelparts.
-
-`Modelparts` with different roots are completely uncoupled one to the other, HOWEVER they may share `Nodes`, `Elements`, `Conditions`, `ProcessInfo` etc with other modelparts.
-
-**In the future** root modelparts will be contained in a `Model` which will own them and will take care of their memory managment.
+An identical interface is provided for Conditions, as well as functions equivalent to the nodes for removing from one level or from all the levels.
