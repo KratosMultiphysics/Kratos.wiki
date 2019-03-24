@@ -1,9 +1,13 @@
 # **Manipulating solution values**
 
 ## Objective
-To apply a time dependent parabolic (space dependent) inlet (pointing in positive X direction) on the CFD domain by accessing and setting the VELOCTIY variable. The magnitude of the velocity inlet varies with time with the following relation 
+To apply a parabolic (space dependent) inlet (pointing in positive X direction) on the CFD domain by accessing and setting the VELOCTIY variable. The magnitude of the velocity inlet varies with time with the following relation 
 
 VELOCITY_MAG = (25.0*TIME)/(10.0)
+
+The equation for the parabolic inlet profile is 
+
+VELOCITY_MAG = VELOCITY_MAG * ( (y * y)/(600 * 600) )
 
 ## 1. Introduction
 This tutorial session is intended to illustrate how the Kratos' data structure, when accessed form Python, can be used to manipulate and set custom boundary conditions, solutions over the computational domain in a given problem. The following explanation builds upon the previous sessions of [Data management](https://github.com/KratosMultiphysics/Kratos/wiki/Data-management) and [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Solving-strategies).
