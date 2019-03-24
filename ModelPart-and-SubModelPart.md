@@ -1,4 +1,4 @@
-# Generate new ModelParts
+# Create and edit ModelParts
 
 Here we introduce the basics to create and access to model parts and submodelparts.
 
