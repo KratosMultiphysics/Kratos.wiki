@@ -128,7 +128,7 @@ Due to the coupled nature of the posed problem, it is important to point out som
 
 (this case can be also retrieved from this [link](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/1_running_an_example_from_GID/1_running_an_example_from_GID.zip))
 
-## 6. Conclude
+## 6. Conclusion
 In this tutorial it is explained how to generate some simple simulation cases by using the Kratos GUI. For the sake of simplicity and to serve as a base for the upcoming exercises, only the automatically generated examples have been used. To create specific geometries and to customize the mesh settings we refer to the [GiD user manuals](https://www.gidhome.com/support/gid-manuals/). Furthermore, it is important to mention that there are more predefined examples besides these ones, both in the presented applications as well as in the rest of available ones.
 
 Finally, we strongly encourage you to open an issue in either the [Kratos](https://github.com/KratosMultiphysics/Kratos/issues) repository or the [GiD interface](https://github.com/KratosMultiphysics/GiDInterface/issues) to discuss any arising doubt or suggestion.
