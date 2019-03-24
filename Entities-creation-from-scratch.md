@@ -75,3 +75,19 @@ main_model_part.CreateNewElement("Element2D3N", 1, [1,2,3], main_model_part.GetP
 An identical interface is provided for Conditions, as well as functions equivalent to the nodes for removing from one level or from all the levels.
 
 ## Creating MasterSlaveConstraints
+
+The case of the constraints, like it requires the existance of `DoF` we will create a new model part in order to avoid problems. This example will advance some methods that will be introduced in future sections, as `AddNodalSolutionStepVariable`. The current interface for python works directly with nodes, it is not possible to manipulate `DoF` manually.
+
+~~~python
+mp = this_model.CreateModelPart("constraint_example")
+
+mp.AddNodalSolutionStepVariable(KratosMultiphysics.DISPLACEMENT)
+mp.AddNodalSolutionStepVariable(KratosMultiphysics.REACTION)
+
+mp.CreateNewNode(1, 0.00000, 0.00000, 0.00000)
+mp.CreateNewNode(2, 0.00000, 1.00000, 0.00000)
+
+KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_X, KratosMultiphysics.REACTION_X, mp)
+
+mp.CreateNewMasterSlaveConstraint("LinearMasterSlaveConstraint", 1, mp.Nodes[1], KratosMultiphysics.DISPLACEMENT_X, mp.Nodes[2], KratosMultiphysics.DISPLACEMENT_X, 1.0, 0)
+~~~
