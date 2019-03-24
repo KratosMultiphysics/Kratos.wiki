@@ -29,7 +29,7 @@ As illustrated, a no slip condition is applied on the top and bottom walls of th
             "Parameters"    : {
                 "model_part_name" : "FluidModelPart.AutomaticInlet2D_Inlet",
                 "variable_name"   : "VELOCITY",
-                "modulus"         : "25.0",
+                "modulus"         : "25.0*t/10.0",
                 "direction"       : "automatic_inwards_normal",
                 "interval"        : [0,10.0]
             }
