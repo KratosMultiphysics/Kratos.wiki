@@ -13,6 +13,7 @@ Here the CFD problem described in the first tutorial of [Running an example from
 ## 2. The CFD example
 As the first step of this tutorial, we understand the CFD example problem setup and run the simulation to observe the initial result. The CFD problem setup is illustrated below 
 
+![CFD problem](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/solution_manipulation/problem_setup.png)
 
 
 As illustrated, a no slip condition is applied on the top and bottom walls of the 2D fluid domain. A uniform and constant velocity inlet is applied on the left hand side and a pressure outlet (0 pressure) is applied on the right hand side of the domain. These boundary condition are defined in the ProjectParameters.json. The following lines from the ProjectPrameters.json reflect the same 
@@ -129,7 +130,7 @@ def Initialize(self):
 
 ```
 
-## 5.Computing and setting the inlet boundary condition
+## 5. Computing and setting the inlet boundary condition
 
 Since the inlet boundary condition is changing every time step, the magnitude is to be reset at the beginning of every time step. This requires the `InitializeTimeStep` function of the fluid dynamics analysis is to be overridden and we set the inlet velocity in this function. 
 
