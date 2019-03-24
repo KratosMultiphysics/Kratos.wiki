@@ -132,6 +132,6 @@ def Initialize(self):
 
 ## 5. Computing and setting the inlet boundary condition
 
-Since the inlet boundary condition is changing every time step, the magnitude is to be reset at the beginning of every time step. This requires the `InitializeTimeStep` function of the fluid dynamics analysis is to be overridden and we set the inlet velocity in this function. 
+Since the inlet boundary condition is changing every time step, the magnitude is to be reset at the beginning of every time step. This requires the `InitializeSolutionStep` function of the fluid dynamics analysis is to be overridden and we set the inlet velocity in this function. 
 
 
