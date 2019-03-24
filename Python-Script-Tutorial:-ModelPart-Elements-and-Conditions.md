@@ -1,4 +1,3 @@
-# Python Script Tutorial: `ModelPart`, `Elements` and `Conditions`
 The elements and conditions are the main extension points of the *Kratos*. In input script accessing them improves the flexibility in dealing with complex problems.
 
 # Starting
