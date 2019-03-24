@@ -142,8 +142,7 @@ KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_X, Kra
 KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_Y, KratosMultiphysics.REACTION_Y, mp)
 KratosMultiphysics.VariableUtils().AddDof(KratosMultiphysics.DISPLACEMENT_Z, KratosMultiphysics.REACTION_Z, mp)
 
-mp.CreateNewMasterSlaveConstraint("LinearMasterSlaveConstraint", 1, mp.Nodes[1], KratosMultiphysics.DISPLACEMENT_X, mp.Nodes[2], KratosMultiphysics.DISPLACEMENT_X, 1.0, 0) # This constructor already sets the falg, but in order to be general we set it again
-mp.Nodes[2].Set(KratosMultiphysics.SLAVE)
+mp.CreateNewMasterSlaveConstraint("LinearMasterSlaveConstraint", 1, mp.Nodes[1], KratosMultiphysics.DISPLACEMENT_X, mp.Nodes[2], KratosMultiphysics.DISPLACEMENT_X, 1.0, 0)
 
 # We impose the BC
 mp.Nodes[1].Fix(KratosMultiphysics.DISPLACEMENT_X)
