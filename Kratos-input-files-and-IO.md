@@ -105,7 +105,7 @@ Extend the small python script from the first part of the exercise with the foll
 ```python
 import KratosMultiphysics.StructuralMechanicsApplication
 
-this_model = Model()
+this_model = KratosMultiphysics.Model()
 this_model_part = this_model.CreateModelPart("MyModelPart")
 
 # Adding variables BEFORE reading the .mdpa
@@ -125,7 +125,7 @@ The `vtk_output` block in the ProjectParameters.json gives you an impression on 
 ```python
 from vtk_output_process import VtkOutputProcess
 vtk_output_configuration = KratosMultiphysics.Parameters("""{
-        "model_part_name"        : \""""+model_part.Name+"""\",
+        "model_part_name"        : \""""+this_model_part.Name+"""\",
         "output_sub_model_parts" : false,
         "nodal_solution_step_data_variables" : ["DISPLACEMENT"]
     }""")
