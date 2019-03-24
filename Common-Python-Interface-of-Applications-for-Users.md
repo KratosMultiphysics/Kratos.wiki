@@ -43,8 +43,8 @@ The main **public** functions are listed together with a brief explanation in th
 
 The main **protected** functions that are supposed to be used in derived classes are:
 - **_GetSolver** : This function returns the `PythonSolver`. It also internally creates it if it does not exist yet
-- **_GetListOfProcesses** : This function returns the list of processes. It also internally creates it if it does not exist yet
-- **_GetListOfOutputProcesses** : This function returns the list of output processes. It also internally creates it if it does not exist yet
+- **_GetListOfProcesses** : This function returns the list of processes. It will throw an error if the processes have not yet been created, since the creation happens after the ModelParts were read.
+- **_GetListOfOutputProcesses** : This function returns the list of output processes. It will throw an error if the processes have not yet been created, since the creation happens after the ModelParts were read.
 
 ## AnalysisStage: Usage
 In order to use the `AnalysisStage` it has to be constructed with specific objects:
