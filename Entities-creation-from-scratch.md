@@ -15,14 +15,14 @@ However if we try to create a node with the same coordinates twice nothing is ac
 
 ~~~python
 main_model_part.CreateNewNode(1, 1.00,0.00,0.00) 
-print(main_model_part.NumberOfNodes()) #this still returns 1!!
+print(main_model_part.NumberOfNodes()) # This still returns 1!!
 ~~~
 
-We can now access the node as needed, for example
+We can now access the node as needed, for example:
 
 ~~~python
-main_model_part.GetNode(1).Id #gives 1
-main_model_part.GetNode(1,0).X #gives 1.0
+print(main_model_part.GetNode(1).Id) # Gives 1
+print(main_model_part.GetNode(1,0).X) # Gives 1.0
 ~~~
 
 `Nodes` can be created in every order
