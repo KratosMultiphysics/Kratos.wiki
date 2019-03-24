@@ -9,9 +9,10 @@ This part describes the basic building blocks of Kratos Python scripting in foll
 * [ModelPart Elements and Conditions](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Script-Tutorial:-ModelPart-Elements-and-Conditions)
 
 
-# Python Solvers and AnalysisStages 
+# Basic Structure of Python layer
 * [AnalysisStage & Solver class design](https://github.com/KratosMultiphysics/Kratos/wiki/Common-Python-Interface-of-Applications-for-Users)
 * [Implementing thermal solver](https://github.com/KratosMultiphysics/Kratos/wiki/Implementing-thermal-solver)
+* User-defined processes
 
 # Data Management in Python 
 * [ModelPart and SubModelPart](https://github.com/KratosMultiphysics/Kratos/wiki/ModelPart-and-SubModelPart)
