@@ -71,7 +71,7 @@ print(this_model.NumberOfProperties()) # It will return 0
 print(this_model.NumberOfMeshes()) # It will return 1
 print(this_model.GetBufferSize()) # It will return 2
 this_model.SetBufferSize(3) # Set the buffer size to 3 instead of 2
-~~~G
+~~~
 
 # Create sub ModelPart
 
@@ -116,3 +116,8 @@ print(main_model_part)
 
 Now we can do several operations with this:
 
+~~~python
+print(main_model_part.HasSubModelPart("BC")) #returns True
+print(main_model_part.NumberOfSubModelParts()) #returns 1
+print(main_model_part.GetSubModelPart("BC").Name) #returns the name --> BC
+~~~
