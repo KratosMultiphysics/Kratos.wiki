@@ -1,6 +1,8 @@
+# Generate new ModelParts
+
 Here we introduce the basics to create and access to model parts and submodelparts.
 
-# Starting
+## Starting
 
 First of all we need to create a python file with following code to import the `KratosMultiphysics`.
 
@@ -8,7 +10,7 @@ First of all we need to create a python file with following code to import the `
 import KratosMultiphysics
 ~~~
 
-# Create Model
+## Create Model
 
 Then we need to create the `Model`, which will be the resposible to manage the different `ModelPart`s that we will create.
 
@@ -16,7 +18,7 @@ Then we need to create the `Model`, which will be the resposible to manage the d
 this_model = KratosMultiphysics.Model()
 ~~~
 
-# Create ModelPart
+## Create ModelPart
 
 Now we can create a `ModelPart`. The `ModelPart` is the object containing `Element`, `Conditions`, `Nodes` and `Properties`. For now we create the *Main* model part, which will store the successive submodelparts.
 
@@ -73,7 +75,7 @@ print(this_model.GetBufferSize()) # It will return 2
 this_model.SetBufferSize(3) # Set the buffer size to 3 instead of 2
 ~~~
 
-# Create sub ModelPart
+## Create sub ModelPart
 
 A fundamental feature is that it can also hierarchically contain *SubModelParts* intended as other `ModelParts` which belong to the same parent. This relation can be repeated recursively, so that each "root" `ModelPart` can actually own a tree of SubModelParts. We can create a submodelpart with the following:
 
@@ -121,3 +123,9 @@ print(main_model_part.HasSubModelPart("BC")) #returns True
 print(main_model_part.NumberOfSubModelParts()) #returns 1
 print(main_model_part.GetSubModelPart("BC").Name) #returns the name --> BC
 ~~~
+
+## Data Ownership
+
+The parent-son relation is such that **anything that belongs to a given SubModelPart also belongs to the parent ModelPart**. 
+
+This implies that the ultimate *owner* of any `Node`, `Element`, etc, will be the *root* `ModelPart`. The consistency of the tree is ensured by the `ModelPart` **API**, which provides the tools needed for creating or removing anything any of the contained objects.
