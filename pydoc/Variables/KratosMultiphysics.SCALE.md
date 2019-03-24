@@ -1,2 +1,2 @@
-**KratosMultiphysics.SCALE** = SCALE variable #1865273600 
+**KratosMultiphysics.SCALE** = <Kratos.IntegerVariable object> 
 

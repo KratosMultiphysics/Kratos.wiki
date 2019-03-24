@@ -1,2 +1,2 @@
-**KratosMultiphysics.IMPOSED_PRESSURE** = IMPOSED_PRESSURE variable #2917227520 
+**KratosMultiphysics.IMPOSED_PRESSURE** = <Kratos.IntegerVariable object> 
 

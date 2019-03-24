@@ -1,2 +1,2 @@
-**KratosMultiphysics.ATOMIC_VOLUME** = ATOMIC_VOLUME variable #2431338240 
+**KratosMultiphysics.ATOMIC_VOLUME** = <Kratos.DoubleVariable object> 
 

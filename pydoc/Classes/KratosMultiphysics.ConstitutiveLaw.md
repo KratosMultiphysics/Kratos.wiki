@@ -29,6 +29,34 @@ Methods defined here:
 **CalculateMaterialResponsePK2**(...)
     `CalculateMaterialResponsePK2(self: Kratos.ConstitutiveLaw, arg0: Kratos.ConstitutiveLawParameters) -> None`
 
+**CalculateValue**(...)
+    `CalculateValue(*args, **kwargs)  
+Overloaded function.  
+  
+1\. CalculateValue(self: Kratos.ConstitutiveLaw, arg0:
+Kratos.ConstitutiveLawParameters, arg1: Kratos.BoolVariable, arg2: bool) ->
+bool  
+  
+2\. CalculateValue(self: Kratos.ConstitutiveLaw, arg0:
+Kratos.ConstitutiveLawParameters, arg1: Kratos.IntegerVariable, arg2: int) ->
+int  
+  
+3\. CalculateValue(self: Kratos.ConstitutiveLaw, arg0:
+Kratos.ConstitutiveLawParameters, arg1: Kratos.DoubleVariable, arg2: float) ->
+float  
+  
+4\. CalculateValue(self: Kratos.ConstitutiveLaw, arg0:
+Kratos.ConstitutiveLawParameters, arg1: Kratos.Array1DVariable3, arg2:
+Kratos.Array3) -> Kratos.Array3  
+  
+5\. CalculateValue(self: Kratos.ConstitutiveLaw, arg0:
+Kratos.ConstitutiveLawParameters, arg1: Kratos.VectorVariable, arg2:
+Kratos.Vector) -> Kratos.Vector  
+  
+6\. CalculateValue(self: Kratos.ConstitutiveLaw, arg0:
+Kratos.ConstitutiveLawParameters, arg1: Kratos.MatrixVariable, arg2:
+Kratos.Matrix) -> Kratos.Matrix`
+
 **Check**(...)
     `Check(self: Kratos.ConstitutiveLaw, arg0: Kratos.Properties, arg1: Kratos::Geometry<Kratos::Node<3ul, Kratos::Dof<double> > >, arg2: Kratos.ProcessInfo) -> int`
 
@@ -74,34 +102,39 @@ Overloaded function.
     `GetValue(*args, **kwargs)  
 Overloaded function.  
   
-1\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.IntegerVariable, arg1:
+1\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.BoolVariable, arg1:
+bool) -> bool  
+  
+2\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.IntegerVariable, arg1:
 int) -> int  
   
-2\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.DoubleVariable, arg1:
+3\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.DoubleVariable, arg1:
 float) -> float  
   
-3\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.Array1DVariable3,
+4\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.Array1DVariable3,
 arg1: Kratos.Array3) -> Kratos.Array3  
   
-4\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.VectorVariable, arg1:
+5\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.VectorVariable, arg1:
 Kratos.Vector) -> Kratos.Vector  
   
-5\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.MatrixVariable, arg1:
+6\. GetValue(self: Kratos.ConstitutiveLaw, arg0: Kratos.MatrixVariable, arg1:
 Kratos.Matrix) -> Kratos.Matrix`
 
 **Has**(...)
     `Has(*args, **kwargs)  
 Overloaded function.  
   
-1\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.IntegerVariable) -> bool  
+1\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.BoolVariable) -> bool  
   
-2\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.DoubleVariable) -> bool  
+2\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.IntegerVariable) -> bool  
   
-3\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.Array1DVariable3) -> bool  
+3\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.DoubleVariable) -> bool  
   
-4\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.VectorVariable) -> bool  
+4\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.Array1DVariable3) -> bool  
   
-5\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.MatrixVariable) -> bool`
+5\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.VectorVariable) -> bool  
+  
+6\. Has(self: Kratos.ConstitutiveLaw, arg0: Kratos.MatrixVariable) -> bool`
 
 **InitializeMaterial**(...)
     `InitializeMaterial(self: Kratos.ConstitutiveLaw, arg0: Kratos.Properties, arg1: Kratos::Geometry<Kratos::Node<3ul, Kratos::Dof<double> > >, arg2: Kratos.Vector) -> None`
@@ -264,12 +297,12 @@ Overloaded function.
 **__or__**(...)
     `__or__(self: Kratos.Flags, arg0: Kratos.Flags) -> Kratos.Flags`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Flags) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.Flags) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

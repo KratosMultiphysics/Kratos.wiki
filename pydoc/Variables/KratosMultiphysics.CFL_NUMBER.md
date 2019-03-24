@@ -1,2 +1,2 @@
-**KratosMultiphysics.CFL_NUMBER** = CFL_NUMBER variable #2039986176 
+**KratosMultiphysics.CFL_NUMBER** = <Kratos.DoubleVariable object> 
 

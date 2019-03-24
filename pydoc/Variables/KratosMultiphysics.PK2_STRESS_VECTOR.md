@@ -1,2 +1,2 @@
-**KratosMultiphysics.PK2_STRESS_VECTOR** = PK2_STRESS_VECTOR variable #504092416 
+**KratosMultiphysics.PK2_STRESS_VECTOR** = <Kratos.VectorVariable object> 
 

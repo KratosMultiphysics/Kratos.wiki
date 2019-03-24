@@ -1,2 +1,2 @@
-**KratosMultiphysics.KINEMATIC_HARDENING_MODULUS** = KINEMATIC_HARDENING_MODULUS variable #2331475200 
+**KratosMultiphysics.KINEMATIC_HARDENING_MODULUS** = <Kratos.DoubleVariable object> 
 

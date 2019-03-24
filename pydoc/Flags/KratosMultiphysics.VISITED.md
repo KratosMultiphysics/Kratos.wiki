@@ -1,2 +1,2 @@
-**KratosMultiphysics.VISITED** = Flags 
+**KratosMultiphysics.VISITED** = <Kratos.Flags object> 
 

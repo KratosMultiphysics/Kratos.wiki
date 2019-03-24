@@ -1,2 +1,2 @@
-**KratosMultiphysics.VELOCITY_Z_GRADIENT** = VELOCITY_Z_GRADIENT variable #1842391040 
+**KratosMultiphysics.VELOCITY_Z_GRADIENT** = <Kratos.Array1DVariable3 object> 
 

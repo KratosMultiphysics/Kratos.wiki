@@ -58,11 +58,11 @@ Overloaded function.
   
 4\. __mul__(self: Kratos.Matrix, arg0: Kratos.Array3) -> Kratos.Vector`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Matrix) -> str`
-
 **__setitem__**(...)
     `__setitem__(self: Kratos.Matrix, arg0: Tuple[int, int], arg1: float) -> None`
+
+**__str__**(...)
+    `__str__(self: Kratos.Matrix) -> str`
 
 **__sub__**(...)
     `__sub__(self: Kratos.Matrix, arg0: Kratos.Matrix) -> Kratos.Matrix`
@@ -70,9 +70,15 @@ Overloaded function.
 **__truediv__**(...)
     `__truediv__(self: Kratos.Matrix, arg0: float) -> Kratos.Matrix`
 
+**fill**(...)
+    `fill(self: Kratos.Matrix, arg0: float) -> None`
+
+**fill_identity**(...)
+    `fill_identity(self: Kratos.Matrix) -> None`
+
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

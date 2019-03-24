@@ -1,2 +1,2 @@
-**KratosMultiphysics.IMPOSED_ANGULAR_VELOCITY_Z** = IMPOSED_ANGULAR_VELOCITY_Z variable #129981952 
+**KratosMultiphysics.IMPOSED_ANGULAR_VELOCITY_Z** = <Kratos.IntegerVariable object> 
 

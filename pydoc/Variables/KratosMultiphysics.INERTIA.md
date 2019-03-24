@@ -1,2 +1,2 @@
-**KratosMultiphysics.INERTIA** = INERTIA variable #2686275840 
+**KratosMultiphysics.INERTIA** = <Kratos.MatrixVariable object> 
 

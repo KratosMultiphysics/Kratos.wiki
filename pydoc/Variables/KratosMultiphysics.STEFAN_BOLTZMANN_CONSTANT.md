@@ -1,2 +1,2 @@
-**KratosMultiphysics.STEFAN_BOLTZMANN_CONSTANT** = STEFAN_BOLTZMANN_CONSTANT variable #2846849280 
+**KratosMultiphysics.STEFAN_BOLTZMANN_CONSTANT** = <Kratos.DoubleVariable object> 
 

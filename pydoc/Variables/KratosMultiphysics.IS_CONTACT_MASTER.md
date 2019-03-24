@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_CONTACT_MASTER** = IS_CONTACT_MASTER variable #3725254912 
+**KratosMultiphysics.IS_CONTACT_MASTER** = <Kratos.IntegerVariable object> 
 

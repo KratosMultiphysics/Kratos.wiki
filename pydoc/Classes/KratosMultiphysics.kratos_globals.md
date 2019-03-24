@@ -12,20 +12,22 @@ ente/src/Kratos/KratosMultiphysics/kratos_globals.py)
 
 [builtins.object](builtins.html#object)
 
-[KratosGlobals](KratosMultiphysics.kratos_globals.html#KratosGlobals)
+[KratosGlobalsImpl](KratosMultiphysics.kratos_globals.html#KratosGlobalsImpl)
 
   
-class **KratosGlobals**([builtins.object](builtins.html#object))
+class **KratosGlobalsImpl**([builtins.object](builtins.html#object))
 
 ` `
+
+`KratosGlobalsImpl(ThisKernel, ApplicationsRoot)  
+  
+  
+`
 
 Methods defined here:  
 
 **GetConstitutiveLaw**(self, ConstitutiveLawName)
     `This method returns the constitutive law with the given name  
-It throws an error if the ConstitutiveLawName does not exist/is not  
-registered in KratosComponenets. In this case it prints the names  
-of the registeres constitutive laws  
   
 Keyword arguments:  
 self -- It signifies an instance of a class.  
@@ -66,7 +68,7 @@ Keyword arguments:
 self -- It signifies an instance of a class.  
 VarName -- The name of the variable to check`
 
-**__init__**(self, ThisKernel, ThisCaller, ApplicationsRoot)
+**__init__**(self, ThisKernel, ApplicationsRoot)
     `Initialize self. See help(type(self)) for accurate signature.`
 
 **__setattr__**(self, name, value)

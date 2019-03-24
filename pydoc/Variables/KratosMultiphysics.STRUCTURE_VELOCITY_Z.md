@@ -1,2 +1,2 @@
-**KratosMultiphysics.STRUCTURE_VELOCITY_Z** = STRUCTURE_VELOCITY_Z component of STRUCTURE_VELOCITY variable 
+**KratosMultiphysics.STRUCTURE_VELOCITY_Z** = <Kratos.Array1DComponentVariable object> 
 

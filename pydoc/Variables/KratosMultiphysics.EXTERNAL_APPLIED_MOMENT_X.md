@@ -1,2 +1,2 @@
-**KratosMultiphysics.EXTERNAL_APPLIED_MOMENT_X** = EXTERNAL_APPLIED_MOMENT_X component of EXTERNAL_APPLIED_MOMENT variable 
+**KratosMultiphysics.EXTERNAL_APPLIED_MOMENT_X** = <Kratos.Array1DComponentVariable object> 
 

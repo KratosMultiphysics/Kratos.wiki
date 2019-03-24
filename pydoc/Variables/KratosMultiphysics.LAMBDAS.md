@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAMBDAS** = LAMBDAS variable #2074573568 
+**KratosMultiphysics.LAMBDAS** = <Kratos.VectorVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.VORTICITY** = VORTICITY variable #287440896 
+**KratosMultiphysics.VORTICITY** = <Kratos.Array1DVariable3 object> 
 

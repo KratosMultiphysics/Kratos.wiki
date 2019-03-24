@@ -1,2 +1,2 @@
-**KratosMultiphysics.ANGULAR_ACCELERATION_X** = ANGULAR_ACCELERATION_X component of ANGULAR_ACCELERATION variable 
+**KratosMultiphysics.ANGULAR_ACCELERATION_X** = <Kratos.Array1DComponentVariable object> 
 

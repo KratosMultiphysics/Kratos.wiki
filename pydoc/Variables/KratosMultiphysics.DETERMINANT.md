@@ -1,2 +1,2 @@
-**KratosMultiphysics.DETERMINANT** = DETERMINANT variable #1153540096 
+**KratosMultiphysics.DETERMINANT** = <Kratos.Array1DVariable3 object> 
 

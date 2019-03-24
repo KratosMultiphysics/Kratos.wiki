@@ -1,2 +1,2 @@
-**KratosMultiphysics.PHASE_FRACTION_GRADIENT_X** = PHASE_FRACTION_GRADIENT_X component of PHASE_FRACTION_GRADIENT variable 
+**KratosMultiphysics.PHASE_FRACTION_GRADIENT_X** = <Kratos.Array1DComponentVariable object> 
 

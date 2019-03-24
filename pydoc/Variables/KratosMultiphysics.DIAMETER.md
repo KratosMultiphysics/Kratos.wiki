@@ -1,2 +1,2 @@
-**KratosMultiphysics.DIAMETER** = DIAMETER variable #2339781120 
+**KratosMultiphysics.DIAMETER** = <Kratos.DoubleVariable object> 
 

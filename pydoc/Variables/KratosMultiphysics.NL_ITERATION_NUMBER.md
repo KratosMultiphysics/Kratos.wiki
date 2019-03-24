@@ -1,2 +1,2 @@
-**KratosMultiphysics.NL_ITERATION_NUMBER** = NL_ITERATION_NUMBER variable #4074715392 
+**KratosMultiphysics.NL_ITERATION_NUMBER** = <Kratos.IntegerVariable object> 
 

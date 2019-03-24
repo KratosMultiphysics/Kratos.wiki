@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_SLIP** = IS_SLIP variable #1267210240 
+**KratosMultiphysics.IS_SLIP** = <Kratos.DoubleVariable object> 
 

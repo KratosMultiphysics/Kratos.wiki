@@ -1,2 +1,2 @@
-**KratosMultiphysics.SHRINKAGE_POROSITY** = SHRINKAGE_POROSITY variable #941819136 
+**KratosMultiphysics.SHRINKAGE_POROSITY** = <Kratos.DoubleVariable object> 
 

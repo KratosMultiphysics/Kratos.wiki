@@ -1,2 +1,2 @@
-**KratosMultiphysics.MASS** = MASS variable #226447616 
+**KratosMultiphysics.MASS** = <Kratos.Array1DVariable3 object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.ERROR_INTEGRATION_POINT** = ERROR_INTEGRATION_POINT variable #1082676480 
+**KratosMultiphysics.ERROR_INTEGRATION_POINT** = <Kratos.DoubleVariable object> 
 

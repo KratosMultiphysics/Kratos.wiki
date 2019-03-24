@@ -1,2 +1,2 @@
-**KratosMultiphysics.DAMAGE_THRESHOLD** = DAMAGE_THRESHOLD variable #3530010624 
+**KratosMultiphysics.DAMAGE_THRESHOLD** = <Kratos.DoubleVariable object> 
 

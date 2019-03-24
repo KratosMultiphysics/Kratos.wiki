@@ -55,11 +55,11 @@ Kratos.CompressedMatrix
 2\. __mul__(self: Kratos.CompressedMatrix, arg0: float) ->
 Kratos.CompressedMatrix`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.CompressedMatrix) -> str`
-
 **__setitem__**(...)
     `__setitem__(self: Kratos.CompressedMatrix, arg0: Tuple[int, int], arg1: float) -> None`
+
+**__str__**(...)
+    `__str__(self: Kratos.CompressedMatrix) -> str`
 
 **__sub__**(...)
     `__sub__(self: Kratos.CompressedMatrix, arg0: Kratos.CompressedMatrix) -> Kratos.CompressedMatrix`
@@ -69,7 +69,7 @@ Kratos.CompressedMatrix`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

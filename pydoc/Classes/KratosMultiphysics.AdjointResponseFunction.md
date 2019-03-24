@@ -14,7 +14,7 @@ Method resolution order:
 Methods defined here:  
 
 **CalculateValue**(...)
-    `CalculateValue(self: Kratos.AdjointResponseFunction) -> float`
+    `CalculateValue(self: Kratos.AdjointResponseFunction, arg0: Kratos.ModelPart) -> float`
 
 **FinalizeSolutionStep**(...)
     `FinalizeSolutionStep(self: Kratos.AdjointResponseFunction) -> None`
@@ -30,7 +30,7 @@ Methods defined here:
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

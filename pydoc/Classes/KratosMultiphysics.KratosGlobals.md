@@ -1,2 +1,2 @@
-**KratosMultiphysics.KratosGlobals** = <KratosMultiphysics.kratos_globals.KratosGlobals object> 
+**KratosMultiphysics.KratosGlobals** = <KratosMultiphysics.kratos_globals.KratosGlobalsImpl object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.CATION_CONCENTRATION** = CATION_CONCENTRATION variable #2776604928 
+**KratosMultiphysics.CATION_CONCENTRATION** = <Kratos.DoubleVariable object> 
 

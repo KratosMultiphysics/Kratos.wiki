@@ -136,15 +136,56 @@ Overloaded function.
 **SynchronizeNodalSolutionStepsData**(...)
     `SynchronizeNodalSolutionStepsData(self: Kratos.Communicator) -> bool`
 
+**SynchronizeNonHistoricalVariable**(...)
+    `SynchronizeNonHistoricalVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SynchronizeNonHistoricalVariable(self: Kratos.Communicator, arg0:
+Kratos.IntegerVariable) -> bool  
+  
+2\. SynchronizeNonHistoricalVariable(self: Kratos.Communicator, arg0:
+Kratos.DoubleVariable) -> bool  
+  
+3\. SynchronizeNonHistoricalVariable(self: Kratos.Communicator, arg0:
+Kratos.Array1DVariable3) -> bool  
+  
+4\. SynchronizeNonHistoricalVariable(self: Kratos.Communicator, arg0:
+Kratos.VectorVariable) -> bool  
+  
+5\. SynchronizeNonHistoricalVariable(self: Kratos.Communicator, arg0:
+Kratos.MatrixVariable) -> bool`
+
+**SynchronizeVariable**(...)
+    `SynchronizeVariable(*args, **kwargs)  
+Overloaded function.  
+  
+1\. SynchronizeVariable(self: Kratos.Communicator, arg0:
+Kratos.IntegerVariable) -> bool  
+  
+2\. SynchronizeVariable(self: Kratos.Communicator, arg0:
+Kratos.DoubleVariable) -> bool  
+  
+3\. SynchronizeVariable(self: Kratos.Communicator, arg0:
+Kratos.Array1DVariable3) -> bool  
+  
+4\. SynchronizeVariable(self: Kratos.Communicator, arg0:
+Kratos.VectorVariable) -> bool  
+  
+5\. SynchronizeVariable(self: Kratos.Communicator, arg0:
+Kratos.MatrixVariable) -> bool`
+
 **TotalProcesses**(...)
     `TotalProcesses(self: Kratos.Communicator) -> int`
 
 **__init__**(...)
     `__init__(self: Kratos.Communicator) -> None`
 
+**__str__**(...)
+    `__str__(self: Kratos.Communicator) -> str`
+
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

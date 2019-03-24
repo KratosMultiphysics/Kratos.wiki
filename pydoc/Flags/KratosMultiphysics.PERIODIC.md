@@ -1,2 +1,2 @@
-**KratosMultiphysics.PERIODIC** = Flags 
+**KratosMultiphysics.PERIODIC** = <Kratos.Flags object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.MARKER_MESHES** = MARKER_MESHES variable #3527250176 
+**KratosMultiphysics.MARKER_MESHES** = <Kratos.VectorVariable object> 
 

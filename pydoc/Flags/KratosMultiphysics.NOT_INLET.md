@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_INLET** = Flags 
+**KratosMultiphysics.NOT_INLET** = <Kratos.Flags object> 
 

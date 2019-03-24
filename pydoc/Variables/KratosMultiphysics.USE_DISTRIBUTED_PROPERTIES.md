@@ -1,2 +1,2 @@
-**KratosMultiphysics.USE_DISTRIBUTED_PROPERTIES** = USE_DISTRIBUTED_PROPERTIES variable #2107526656 
+**KratosMultiphysics.USE_DISTRIBUTED_PROPERTIES** = <Kratos.BoolVariable object> 
 

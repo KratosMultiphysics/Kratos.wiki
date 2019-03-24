@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORMAL_TO_WALL_X** = NORMAL_TO_WALL_X component of NORMAL_TO_WALL variable 
+**KratosMultiphysics.NORMAL_TO_WALL_X** = <Kratos.Array1DComponentVariable object> 
 

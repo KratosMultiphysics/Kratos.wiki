@@ -1,2 +1,2 @@
-**KratosMultiphysics.MASS_X** = MASS_X component of MASS variable 
+**KratosMultiphysics.MASS_X** = <Kratos.Array1DComponentVariable object> 
 

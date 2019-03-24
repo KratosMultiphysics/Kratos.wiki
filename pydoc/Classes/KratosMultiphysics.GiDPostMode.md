@@ -3,17 +3,6 @@
 
 ` `
 
-`Members:  
-  
-GiD_PostAscii  
-  
-GiD_PostAsciiZipped  
-  
-GiD_PostBinary  
-  
-GiD_PostHDF5  
-`
-
 Method resolution order:
 
     [GiDPostMode](KratosMultiphysics.GiDPostMode)
@@ -78,7 +67,7 @@ Data and other attributes defined here:
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

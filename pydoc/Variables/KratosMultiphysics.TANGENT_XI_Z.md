@@ -1,2 +1,2 @@
-**KratosMultiphysics.TANGENT_XI_Z** = TANGENT_XI_Z component of TANGENT_XI variable 
+**KratosMultiphysics.TANGENT_XI_Z** = <Kratos.Array1DComponentVariable object> 
 

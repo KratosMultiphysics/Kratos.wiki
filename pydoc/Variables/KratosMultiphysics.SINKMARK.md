@@ -1,2 +1,2 @@
-**KratosMultiphysics.SINKMARK** = SINKMARK variable #2902272768 
+**KratosMultiphysics.SINKMARK** = <Kratos.DoubleVariable object> 
 

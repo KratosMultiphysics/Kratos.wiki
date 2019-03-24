@@ -1,2 +1,2 @@
-**KratosMultiphysics.STEP** = STEP variable #2541571840 
+**KratosMultiphysics.STEP** = <Kratos.IntegerVariable object> 
 

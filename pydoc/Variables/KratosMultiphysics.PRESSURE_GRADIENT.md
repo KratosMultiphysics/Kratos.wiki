@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRESSURE_GRADIENT** = PRESSURE_GRADIENT variable #3810224896 
+**KratosMultiphysics.PRESSURE_GRADIENT** = <Kratos.Array1DVariable3 object> 
 

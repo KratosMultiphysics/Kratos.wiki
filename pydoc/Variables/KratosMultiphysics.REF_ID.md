@@ -1,2 +1,2 @@
-**KratosMultiphysics.REF_ID** = REF_ID variable #18762240 
+**KratosMultiphysics.REF_ID** = <Kratos.IntegerVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.DIRECTION** = DIRECTION variable #752159232 
+**KratosMultiphysics.DIRECTION** = <Kratos.Array1DVariable3 object> 
 

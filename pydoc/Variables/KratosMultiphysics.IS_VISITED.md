@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_VISITED** = IS_VISITED variable #3496780800 
+**KratosMultiphysics.IS_VISITED** = <Kratos.DoubleVariable object> 
 

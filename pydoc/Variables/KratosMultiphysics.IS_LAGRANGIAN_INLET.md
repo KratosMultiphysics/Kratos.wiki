@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_LAGRANGIAN_INLET** = IS_LAGRANGIAN_INLET variable #2702949120 
+**KratosMultiphysics.IS_LAGRANGIAN_INLET** = <Kratos.DoubleVariable object> 
 

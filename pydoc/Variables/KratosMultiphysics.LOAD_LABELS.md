@@ -1,2 +1,2 @@
-**KratosMultiphysics.LOAD_LABELS** = LOAD_LABELS variable #619647232 
+**KratosMultiphysics.LOAD_LABELS** = <Kratos.VectorVariable object> 
 

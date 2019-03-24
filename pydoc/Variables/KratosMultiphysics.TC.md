@@ -1,2 +1,2 @@
-**KratosMultiphysics.TC** = TC variable #4115726336 
+**KratosMultiphysics.TC** = <Kratos.DoubleVariable object> 
 

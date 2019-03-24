@@ -1,2 +1,2 @@
-**KratosMultiphysics.FRACT_VEL_X** = FRACT_VEL_X component of FRACT_VEL variable 
+**KratosMultiphysics.FRACT_VEL_X** = <Kratos.Array1DComponentVariable object> 
 

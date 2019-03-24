@@ -1,2 +1,2 @@
-**KratosMultiphysics.REACTION_Z** = REACTION_Z component of REACTION variable 
+**KratosMultiphysics.REACTION_Z** = <Kratos.Array1DComponentVariable object> 
 

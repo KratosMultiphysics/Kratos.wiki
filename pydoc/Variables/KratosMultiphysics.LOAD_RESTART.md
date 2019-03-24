@@ -1,2 +1,2 @@
-**KratosMultiphysics.LOAD_RESTART** = LOAD_RESTART variable #1597138176 
+**KratosMultiphysics.LOAD_RESTART** = <Kratos.IntegerVariable object> 
 

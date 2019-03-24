@@ -1,2 +1,2 @@
-**KratosMultiphysics.ROTATION** = ROTATION variable #3666960128 
+**KratosMultiphysics.ROTATION** = <Kratos.Array1DVariable3 object> 
 

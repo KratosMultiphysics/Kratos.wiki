@@ -1,2 +1,2 @@
-**KratosMultiphysics.SHAPE_SENSITIVITY_X** = SHAPE_SENSITIVITY_X component of SHAPE_SENSITIVITY variable 
+**KratosMultiphysics.SHAPE_SENSITIVITY_X** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.TO_REFINE** = Flags 
+**KratosMultiphysics.TO_REFINE** = <Kratos.Flags object> 
 

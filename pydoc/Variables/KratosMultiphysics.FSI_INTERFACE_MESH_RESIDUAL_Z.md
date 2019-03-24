@@ -1,2 +1,2 @@
-**KratosMultiphysics.FSI_INTERFACE_MESH_RESIDUAL_Z** = FSI_INTERFACE_MESH_RESIDUAL_Z component of FSI_INTERFACE_MESH_RESIDUAL variable 
+**KratosMultiphysics.FSI_INTERFACE_MESH_RESIDUAL_Z** = <Kratos.Array1DComponentVariable object> 
 

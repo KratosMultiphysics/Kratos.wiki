@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONVECTION_COEFFICIENT** = CONVECTION_COEFFICIENT variable #3054372608 
+**KratosMultiphysics.CONVECTION_COEFFICIENT** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORMAL_TO_WALL** = NORMAL_TO_WALL variable #2032280320 
+**KratosMultiphysics.NORMAL_TO_WALL** = <Kratos.Array1DVariable3 object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISPLACEMENT_DT_Y** = DISPLACEMENT_DT_Y component of DISPLACEMENT_DT variable 
+**KratosMultiphysics.DISPLACEMENT_DT_Y** = <Kratos.Array1DComponentVariable object> 
 

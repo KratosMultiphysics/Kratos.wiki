@@ -1,2 +1,2 @@
-**KratosMultiphysics.ACCELERATION_MOVING_FRAME_ORIGIN** = ACCELERATION_MOVING_FRAME_ORIGIN variable #2398492928 
+**KratosMultiphysics.ACCELERATION_MOVING_FRAME_ORIGIN** = <Kratos.Array1DVariable3 object> 
 

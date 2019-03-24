@@ -1,2 +1,2 @@
-**KratosMultiphysics.HYDRODYNAMIC_FORCE_X** = HYDRODYNAMIC_FORCE_X component of HYDRODYNAMIC_FORCE variable 
+**KratosMultiphysics.HYDRODYNAMIC_FORCE_X** = <Kratos.Array1DComponentVariable object> 
 

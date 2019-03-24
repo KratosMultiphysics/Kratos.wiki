@@ -1,2 +1,2 @@
-**KratosMultiphysics.VECTOR_LAGRANGE_MULTIPLIER_X** = VECTOR_LAGRANGE_MULTIPLIER_X component of VECTOR_LAGRANGE_MULTIPLIER variable 
+**KratosMultiphysics.VECTOR_LAGRANGE_MULTIPLIER_X** = <Kratos.Array1DComponentVariable object> 
 

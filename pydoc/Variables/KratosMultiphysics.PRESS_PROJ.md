@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRESS_PROJ** = PRESS_PROJ variable #113162752 
+**KratosMultiphysics.PRESS_PROJ** = <Kratos.Array1DVariable3 object> 
 

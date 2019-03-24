@@ -14,7 +14,16 @@ Method resolution order:
 Methods defined here:  
 
 **CalculateDistances**(...)
-    `CalculateDistances(self: Kratos.ParallelDistanceCalculator3D, arg0: Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable, arg3: int, arg4: float) -> None`
+    `CalculateDistances(*args, **kwargs)  
+Overloaded function.  
+  
+1\. CalculateDistances(self: Kratos.ParallelDistanceCalculator3D, arg0:
+Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable,
+arg3: int, arg4: float) -> None  
+  
+2\. CalculateDistances(self: Kratos.ParallelDistanceCalculator3D, arg0:
+Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable,
+arg3: int, arg4: float, arg5: Kratos.Flags) -> None`
 
 **CalculateDistancesLagrangianSurface**(...)
     `CalculateDistancesLagrangianSurface(self: Kratos.ParallelDistanceCalculator3D, arg0: Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable, arg3: int, arg4: float) -> None`
@@ -30,7 +39,15 @@ Methods defined here:
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Data descriptors defined here:  
+
+**CALCULATE_EXACT_DISTANCES_TO_PLANE**
+
+**NOT_CALCULATE_EXACT_DISTANCES_TO_PLANE**
+
+* * *
+
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

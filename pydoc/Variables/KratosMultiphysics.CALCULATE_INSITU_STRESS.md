@@ -1,2 +1,2 @@
-**KratosMultiphysics.CALCULATE_INSITU_STRESS** = CALCULATE_INSITU_STRESS variable #2690720000 
+**KratosMultiphysics.CALCULATE_INSITU_STRESS** = <Kratos.IntegerVariable object> 
 

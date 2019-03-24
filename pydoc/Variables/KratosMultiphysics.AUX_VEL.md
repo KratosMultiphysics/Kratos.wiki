@@ -1,2 +1,2 @@
-**KratosMultiphysics.AUX_VEL** = AUX_VEL variable #1235838208 
+**KratosMultiphysics.AUX_VEL** = <Kratos.Array1DVariable3 object> 
 

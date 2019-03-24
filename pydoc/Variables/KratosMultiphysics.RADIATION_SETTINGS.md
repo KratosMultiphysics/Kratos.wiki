@@ -1,2 +1,2 @@
-**KratosMultiphysics.RADIATION_SETTINGS** = RADIATION_SETTINGS variable #4088600576 
+**KratosMultiphysics.RADIATION_SETTINGS** = <Kratos.RadiationSettingsVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAGRANGE_TEMPERATURE** = LAGRANGE_TEMPERATURE variable #2795040000 
+**KratosMultiphysics.LAGRANGE_TEMPERATURE** = <Kratos.DoubleVariable object> 
 

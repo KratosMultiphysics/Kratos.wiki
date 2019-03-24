@@ -1,2 +1,2 @@
-**KratosMultiphysics.BOUNDARY** = Flags 
+**KratosMultiphysics.BOUNDARY** = <Kratos.Flags object> 
 

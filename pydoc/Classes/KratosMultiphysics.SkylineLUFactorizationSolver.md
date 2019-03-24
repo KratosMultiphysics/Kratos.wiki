@@ -24,8 +24,8 @@ Overloaded function.
 2\. __init__(self: Kratos.SkylineLUFactorizationSolver, arg0:
 Kratos::Parameters) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.SkylineLUFactorizationSolver) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.SkylineLUFactorizationSolver) -> str`
 
 * * *
 
@@ -49,7 +49,7 @@ Kratos.CompressedMatrix, arg2: Kratos.Vector, arg3: Kratos.Matrix) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

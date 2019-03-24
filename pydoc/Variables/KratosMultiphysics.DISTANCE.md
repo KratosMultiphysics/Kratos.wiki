@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISTANCE** = DISTANCE variable #594256384 
+**KratosMultiphysics.DISTANCE** = <Kratos.DoubleVariable object> 
 

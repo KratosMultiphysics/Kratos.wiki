@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISPERSE_FRACTION_PROJECTED** = DISPERSE_FRACTION_PROJECTED variable #1892832768 
+**KratosMultiphysics.DISPERSE_FRACTION_PROJECTED** = <Kratos.DoubleVariable object> 
 

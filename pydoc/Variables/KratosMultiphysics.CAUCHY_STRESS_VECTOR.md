@@ -1,2 +1,2 @@
-**KratosMultiphysics.CAUCHY_STRESS_VECTOR** = CAUCHY_STRESS_VECTOR variable #2817406720 
+**KratosMultiphysics.CAUCHY_STRESS_VECTOR** = <Kratos.VectorVariable object> 
 

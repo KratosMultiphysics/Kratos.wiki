@@ -1,2 +1,2 @@
-**KratosMultiphysics.Y** = Y variable #203199488 
+**KratosMultiphysics.Y** = <Kratos.Array1DVariable3 object> 
 

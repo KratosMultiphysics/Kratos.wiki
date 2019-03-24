@@ -1,2 +1,2 @@
-**KratosMultiphysics.ELASTIC_LEFT_CAUCHY_GREEN_OLD** = ELASTIC_LEFT_CAUCHY_GREEN_OLD variable #1243866112 
+**KratosMultiphysics.ELASTIC_LEFT_CAUCHY_GREEN_OLD** = <Kratos.MatrixVariable object> 
 

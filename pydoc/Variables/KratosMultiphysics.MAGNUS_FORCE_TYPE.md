@@ -1,2 +1,2 @@
-**KratosMultiphysics.MAGNUS_FORCE_TYPE** = MAGNUS_FORCE_TYPE variable #1442009856 
+**KratosMultiphysics.MAGNUS_FORCE_TYPE** = <Kratos.IntegerVariable object> 
 

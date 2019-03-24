@@ -1,2 +1,2 @@
-**KratosMultiphysics.REACTION_FLUX** = REACTION_FLUX variable #916355072 
+**KratosMultiphysics.REACTION_FLUX** = <Kratos.DoubleVariable object> 
 

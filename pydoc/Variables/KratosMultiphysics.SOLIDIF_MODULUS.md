@@ -1,2 +1,2 @@
-**KratosMultiphysics.SOLIDIF_MODULUS** = SOLIDIF_MODULUS variable #3684793600 
+**KratosMultiphysics.SOLIDIF_MODULUS** = <Kratos.DoubleVariable object> 
 

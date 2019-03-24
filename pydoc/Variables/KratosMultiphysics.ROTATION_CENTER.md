@@ -1,2 +1,2 @@
-**KratosMultiphysics.ROTATION_CENTER** = ROTATION_CENTER variable #2206718208 
+**KratosMultiphysics.ROTATION_CENTER** = <Kratos.Array1DVariable3 object> 
 

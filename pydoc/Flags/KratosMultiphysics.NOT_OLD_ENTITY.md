@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_OLD_ENTITY** = Flags 
+**KratosMultiphysics.NOT_OLD_ENTITY** = <Kratos.Flags object> 
 

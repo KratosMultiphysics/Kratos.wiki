@@ -1,2 +1,2 @@
-**KratosMultiphysics.EXTERNAL_FORCE_Z** = EXTERNAL_FORCE_Z component of EXTERNAL_FORCE variable 
+**KratosMultiphysics.EXTERNAL_FORCE_Z** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.VAUX_EQ_TRACTION** = VAUX_EQ_TRACTION variable #1647046912 
+**KratosMultiphysics.VAUX_EQ_TRACTION** = <Kratos.Array1DVariable3 object> 
 

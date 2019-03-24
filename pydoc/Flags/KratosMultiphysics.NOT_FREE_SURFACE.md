@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_FREE_SURFACE** = Flags 
+**KratosMultiphysics.NOT_FREE_SURFACE** = <Kratos.Flags object> 
 

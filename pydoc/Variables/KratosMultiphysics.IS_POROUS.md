@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_POROUS** = IS_POROUS variable #2792184832 
+**KratosMultiphysics.IS_POROUS** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.VORTICITY_Y** = VORTICITY_Y component of VORTICITY variable 
+**KratosMultiphysics.VORTICITY_Y** = <Kratos.Array1DComponentVariable object> 
 

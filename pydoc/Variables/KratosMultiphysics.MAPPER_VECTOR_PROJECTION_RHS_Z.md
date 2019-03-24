@@ -1,2 +1,2 @@
-**KratosMultiphysics.MAPPER_VECTOR_PROJECTION_RHS_Z** = MAPPER_VECTOR_PROJECTION_RHS_Z component of MAPPER_VECTOR_PROJECTION_RHS variable 
+**KratosMultiphysics.MAPPER_VECTOR_PROJECTION_RHS_Z** = <Kratos.Array1DComponentVariable object> 
 

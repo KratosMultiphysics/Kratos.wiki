@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAGRANGE_WATER_PRESSURE** = LAGRANGE_WATER_PRESSURE variable #3893608960 
+**KratosMultiphysics.LAGRANGE_WATER_PRESSURE** = <Kratos.DoubleVariable object> 
 

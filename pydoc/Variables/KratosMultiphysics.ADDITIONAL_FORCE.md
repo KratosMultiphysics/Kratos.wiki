@@ -1,2 +1,2 @@
-**KratosMultiphysics.ADDITIONAL_FORCE** = ADDITIONAL_FORCE variable #1741699072 
+**KratosMultiphysics.ADDITIONAL_FORCE** = <Kratos.Array1DVariable3 object> 
 

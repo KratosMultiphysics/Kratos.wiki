@@ -1,2 +1,2 @@
-**KratosMultiphysics.RELAXED_DISP_Z** = RELAXED_DISP_Z component of RELAXED_DISP variable 
+**KratosMultiphysics.RELAXED_DISP_Z** = <Kratos.Array1DComponentVariable object> 
 

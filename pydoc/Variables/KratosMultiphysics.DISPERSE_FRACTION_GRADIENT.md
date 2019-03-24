@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISPERSE_FRACTION_GRADIENT** = DISPERSE_FRACTION_GRADIENT variable #1273971200 
+**KratosMultiphysics.DISPERSE_FRACTION_GRADIENT** = <Kratos.Array1DVariable3 object> 
 

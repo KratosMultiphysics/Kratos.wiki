@@ -1,2 +1,2 @@
-**KratosMultiphysics.FACE_LOAD_Z** = FACE_LOAD_Z component of FACE_LOAD variable 
+**KratosMultiphysics.FACE_LOAD_Z** = <Kratos.Array1DComponentVariable object> 
 

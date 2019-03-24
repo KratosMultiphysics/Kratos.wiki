@@ -1,2 +1,2 @@
-**KratosMultiphysics.WRINKLING_APPROACH** = WRINKLING_APPROACH variable #448808192 
+**KratosMultiphysics.WRINKLING_APPROACH** = <Kratos.IntegerVariable object> 
 

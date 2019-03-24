@@ -13,6 +13,13 @@ Method resolution order:
 
 Methods defined here:  
 
+**__init__**(self, /, *args, **kwargs)
+    `Initialize self. See help(type(self)) for accurate signature.`
+
+* * *
+
+Static methods defined here:  
+
 **ConvertDistributedValuesToPoint**(...) from builtins.PyCapsule
     `ConvertDistributedValuesToPoint(*args, **kwargs)  
 Overloaded function.  
@@ -34,12 +41,9 @@ arg2: Kratos.DoubleVariable, arg3: float, arg4: int) -> None
 Kratos.Array1DVariable3, arg2: Kratos.Array1DVariable3, arg3: float, arg4:
 int) -> None`
 
-**__init__**(self, /, *args, **kwargs)
-    `Initialize self. See help(type(self)) for accurate signature.`
-
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

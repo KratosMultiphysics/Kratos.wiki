@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_DUPLICATED** = IS_DUPLICATED variable #290238720 
+**KratosMultiphysics.IS_DUPLICATED** = <Kratos.BoolVariable object> 
 

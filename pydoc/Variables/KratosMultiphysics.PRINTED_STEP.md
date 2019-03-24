@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRINTED_STEP** = PRINTED_STEP variable #1963638784 
+**KratosMultiphysics.PRINTED_STEP** = <Kratos.IntegerVariable object> 
 

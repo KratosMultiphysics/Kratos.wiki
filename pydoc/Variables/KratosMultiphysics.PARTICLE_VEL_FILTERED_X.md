@@ -1,2 +1,2 @@
-**KratosMultiphysics.PARTICLE_VEL_FILTERED_X** = PARTICLE_VEL_FILTERED_X component of PARTICLE_VEL_FILTERED variable 
+**KratosMultiphysics.PARTICLE_VEL_FILTERED_X** = <Kratos.Array1DComponentVariable object> 
 

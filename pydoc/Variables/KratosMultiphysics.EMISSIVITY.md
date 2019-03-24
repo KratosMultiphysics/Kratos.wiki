@@ -1,2 +1,2 @@
-**KratosMultiphysics.EMISSIVITY** = EMISSIVITY variable #3049791744 
+**KratosMultiphysics.EMISSIVITY** = <Kratos.DoubleVariable object> 
 

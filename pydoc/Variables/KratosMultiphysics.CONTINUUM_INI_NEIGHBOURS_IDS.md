@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONTINUUM_INI_NEIGHBOURS_IDS** = CONTINUUM_INI_NEIGHBOURS_IDS variable #2941579776 
+**KratosMultiphysics.CONTINUUM_INI_NEIGHBOURS_IDS** = <Kratos.IntegerVectorVariable object> 
 

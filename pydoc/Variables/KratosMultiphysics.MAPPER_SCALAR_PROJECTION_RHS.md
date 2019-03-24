@@ -1,2 +1,2 @@
-**KratosMultiphysics.MAPPER_SCALAR_PROJECTION_RHS** = MAPPER_SCALAR_PROJECTION_RHS variable #2378297088 
+**KratosMultiphysics.MAPPER_SCALAR_PROJECTION_RHS** = <Kratos.DoubleVariable object> 
 

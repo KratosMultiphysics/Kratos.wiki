@@ -1,2 +1,2 @@
-**KratosMultiphysics.ACCELERATION_MOVING_FRAME_ORIGIN_Y** = ACCELERATION_MOVING_FRAME_ORIGIN_Y component of ACCELERATION_MOVING_FRAME_ORIGIN variable 
+**KratosMultiphysics.ACCELERATION_MOVING_FRAME_ORIGIN_Y** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORMAL_COMPRESSION_SLOPE** = NORMAL_COMPRESSION_SLOPE variable #2553108224 
+**KratosMultiphysics.NORMAL_COMPRESSION_SLOPE** = <Kratos.DoubleVariable object> 
 

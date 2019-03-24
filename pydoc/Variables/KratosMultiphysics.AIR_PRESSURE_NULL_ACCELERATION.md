@@ -1,2 +1,2 @@
-**KratosMultiphysics.AIR_PRESSURE_NULL_ACCELERATION** = AIR_PRESSURE_NULL_ACCELERATION variable #962726400 
+**KratosMultiphysics.AIR_PRESSURE_NULL_ACCELERATION** = <Kratos.DoubleVariable object> 
 

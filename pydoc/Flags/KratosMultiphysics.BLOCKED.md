@@ -1,2 +1,2 @@
-**KratosMultiphysics.BLOCKED** = Flags 
+**KratosMultiphysics.BLOCKED** = <Kratos.Flags object> 
 

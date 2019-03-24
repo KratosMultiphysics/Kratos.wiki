@@ -1,2 +1,2 @@
-**KratosMultiphysics.DELTA_ROTATION** = DELTA_ROTATION variable #1420683264 
+**KratosMultiphysics.DELTA_ROTATION** = <Kratos.Array1DVariable3 object> 
 

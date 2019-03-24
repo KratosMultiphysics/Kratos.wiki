@@ -1,2 +1,0 @@
-**KratosMultiphysics.ADJOINT_ACCELERATION_Z** = ADJOINT_ACCELERATION_Z component of ADJOINT_ACCELERATION variable 
-

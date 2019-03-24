@@ -1,2 +1,2 @@
-**KratosMultiphysics.COOLING_RATE** = COOLING_RATE variable #1832348416 
+**KratosMultiphysics.COOLING_RATE** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.ACTIVATION_LEVEL** = ACTIVATION_LEVEL variable #3837039616 
+**KratosMultiphysics.ACTIVATION_LEVEL** = <Kratos.IntegerVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.GAPS** = GAPS variable #1538503680 
+**KratosMultiphysics.GAPS** = <Kratos.VectorVariable object> 
 

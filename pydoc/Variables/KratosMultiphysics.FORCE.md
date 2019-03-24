@@ -1,2 +1,2 @@
-**KratosMultiphysics.FORCE** = FORCE variable #314909696 
+**KratosMultiphysics.FORCE** = <Kratos.Array1DVariable3 object> 
 

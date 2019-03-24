@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_FLUID** = Flags 
+**KratosMultiphysics.NOT_FLUID** = <Kratos.Flags object> 
 

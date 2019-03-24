@@ -1,2 +1,2 @@
-**KratosMultiphysics.VELOCITY_LAPLACIAN_RATE_Y** = VELOCITY_LAPLACIAN_RATE_Y component of VELOCITY_LAPLACIAN_RATE variable 
+**KratosMultiphysics.VELOCITY_LAPLACIAN_RATE_Y** = <Kratos.Array1DComponentVariable object> 
 

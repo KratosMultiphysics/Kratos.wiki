@@ -1,2 +1,2 @@
-**KratosMultiphysics.OSS_SWITCH** = OSS_SWITCH variable #3855013120 
+**KratosMultiphysics.OSS_SWITCH** = <Kratos.IntegerVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.HYDRODYNAMIC_MOMENT_Z** = HYDRODYNAMIC_MOMENT_Z component of HYDRODYNAMIC_MOMENT variable 
+**KratosMultiphysics.HYDRODYNAMIC_MOMENT_Z** = <Kratos.Array1DComponentVariable object> 
 

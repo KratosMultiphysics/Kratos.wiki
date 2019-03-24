@@ -1,2 +1,2 @@
-**KratosMultiphysics.NEGATIVE_MAPPED_VECTOR_VARIABLE_X** = NEGATIVE_MAPPED_VECTOR_VARIABLE_X component of NEGATIVE_MAPPED_VECTOR_VARIABLE variable 
+**KratosMultiphysics.NEGATIVE_MAPPED_VECTOR_VARIABLE_X** = <Kratos.Array1DComponentVariable object> 
 

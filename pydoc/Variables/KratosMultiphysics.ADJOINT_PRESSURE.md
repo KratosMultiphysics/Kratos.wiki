@@ -1,2 +1,0 @@
-**KratosMultiphysics.ADJOINT_PRESSURE** = ADJOINT_PRESSURE variable #4286051840 
-

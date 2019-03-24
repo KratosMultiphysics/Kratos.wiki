@@ -1,2 +1,2 @@
-**KratosMultiphysics.VIRTUAL_MASS_FORCE** = VIRTUAL_MASS_FORCE variable #3636432128 
+**KratosMultiphysics.VIRTUAL_MASS_FORCE** = <Kratos.Array1DVariable3 object> 
 

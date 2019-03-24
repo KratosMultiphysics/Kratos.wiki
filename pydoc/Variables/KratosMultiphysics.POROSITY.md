@@ -1,2 +1,2 @@
-**KratosMultiphysics.POROSITY** = POROSITY variable #2096088064 
+**KratosMultiphysics.POROSITY** = <Kratos.DoubleVariable object> 
 

@@ -83,9 +83,6 @@ Overloaded function.
 **__rdiv__**(...)
     `__rdiv__(self: Kratos.Vector, arg0: float) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Vector) -> str`
-
 **__rmul__**(...)
     `__rmul__(self: Kratos.Vector, arg0: float) -> Kratos.Vector`
 
@@ -98,12 +95,24 @@ Overloaded function.
 2\. __setitem__(self: Kratos.Vector, arg0: slice, arg1: Kratos.Vector) ->
 None`
 
+**__str__**(...)
+    `__str__(self: Kratos.Vector) -> str`
+
 **__sub__**(...)
     `__sub__(self: Kratos.Vector, arg0: Kratos.Vector) -> Kratos.Vector`
 
+**fill**(...)
+    `fill(self: Kratos.Vector, arg0: float) -> None`
+
+**norm_1**(...)
+    `norm_1(self: Kratos.Vector) -> float`
+
+**norm_2**(...)
+    `norm_2(self: Kratos.Vector) -> float`
+
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

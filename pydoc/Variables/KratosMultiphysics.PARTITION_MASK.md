@@ -1,2 +1,2 @@
-**KratosMultiphysics.PARTITION_MASK** = PARTITION_MASK variable #1619757568 
+**KratosMultiphysics.PARTITION_MASK** = <Kratos.IntegerVariable object> 
 

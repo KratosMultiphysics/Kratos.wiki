@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_ESCAPED** = IS_ESCAPED variable #250498816 
+**KratosMultiphysics.IS_ESCAPED** = <Kratos.BoolVariable object> 
 

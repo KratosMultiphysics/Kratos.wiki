@@ -1,2 +1,2 @@
-**KratosMultiphysics.SECOND_SATURATION_PARAM** = SECOND_SATURATION_PARAM variable #4050163712 
+**KratosMultiphysics.SECOND_SATURATION_PARAM** = <Kratos.DoubleVariable object> 
 

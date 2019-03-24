@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONSTITUTIVE_LAW** = CONSTITUTIVE_LAW variable #503075072 
+**KratosMultiphysics.CONSTITUTIVE_LAW** = <Kratos.ConstitutuveLawVariable object> 
 

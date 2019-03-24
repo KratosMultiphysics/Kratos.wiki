@@ -1,2 +1,2 @@
-**KratosMultiphysics.SEARCH_RADIUS_INCREMENT_FOR_WALLS** = SEARCH_RADIUS_INCREMENT_FOR_WALLS variable #888015872 
+**KratosMultiphysics.SEARCH_RADIUS_INCREMENT_FOR_WALLS** = <Kratos.DoubleVariable object> 
 

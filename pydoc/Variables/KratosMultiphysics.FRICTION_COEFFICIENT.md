@@ -1,2 +1,2 @@
-**KratosMultiphysics.FRICTION_COEFFICIENT** = FRICTION_COEFFICIENT variable #1036602624 
+**KratosMultiphysics.FRICTION_COEFFICIENT** = <Kratos.DoubleVariable object> 
 

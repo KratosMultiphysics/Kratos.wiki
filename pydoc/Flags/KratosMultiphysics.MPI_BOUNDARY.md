@@ -1,2 +1,2 @@
-**KratosMultiphysics.MPI_BOUNDARY** = Flags 
+**KratosMultiphysics.MPI_BOUNDARY** = <Kratos.Flags object> 
 

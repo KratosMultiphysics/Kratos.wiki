@@ -13,6 +13,13 @@ Method resolution order:
 
 Methods defined here:  
 
+**__init__**(self, /, *args, **kwargs)
+    `Initialize self. See help(type(self)) for accurate signature.`
+
+* * *
+
+Static methods defined here:  
+
 **ListOfAllTestCases**(...) from builtins.PyCapsule
     `ListOfAllTestCases() -> None`
 
@@ -40,28 +47,15 @@ Methods defined here:
 **SetVerbosity**(...) from builtins.PyCapsule
     `SetVerbosity(arg0: Kratos::Testing::Tester::Verbosity) -> None`
 
-**__init__**(self, /, *args, **kwargs)
-    `Initialize self. See help(type(self)) for accurate signature.`
-
 * * *
 
 Data and other attributes defined here:  
 
-**Verbosity** = <class 'Kratos.Tester.Verbosity'>    `Members:  
-  
-QUITE  
-  
-PROGRESS  
-  
-TESTS_LIST  
-  
-FAILED_TESTS_OUTPUTS  
-  
-TESTS_OUTPUTS`
+**Verbosity** = <class 'Kratos.Tester.Verbosity'>
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

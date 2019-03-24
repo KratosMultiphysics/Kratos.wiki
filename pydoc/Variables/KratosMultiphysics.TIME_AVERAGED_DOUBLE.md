@@ -1,2 +1,2 @@
-**KratosMultiphysics.TIME_AVERAGED_DOUBLE** = TIME_AVERAGED_DOUBLE variable #193792000 
+**KratosMultiphysics.TIME_AVERAGED_DOUBLE** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.NEGATIVE_FACE_PRESSURE** = NEGATIVE_FACE_PRESSURE variable #719360000 
+**KratosMultiphysics.NEGATIVE_FACE_PRESSURE** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.ANGULAR_MOMENTUM** = ANGULAR_MOMENTUM variable #2880740352 
+**KratosMultiphysics.ANGULAR_MOMENTUM** = <Kratos.Array1DVariable3 object> 
 

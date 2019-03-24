@@ -1,2 +1,2 @@
-**KratosMultiphysics.MATERIAL_ORIENTATION_DZ_Y** = MATERIAL_ORIENTATION_DZ_Y component of MATERIAL_ORIENTATION_DZ variable 
+**KratosMultiphysics.MATERIAL_ORIENTATION_DZ_Y** = <Kratos.Array1DComponentVariable object> 
 

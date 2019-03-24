@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISPLACEMENT_DT** = DISPLACEMENT_DT variable #416156416 
+**KratosMultiphysics.DISPLACEMENT_DT** = <Kratos.Array1DVariable3 object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.BASSET_FORCE_X** = BASSET_FORCE_X component of BASSET_FORCE variable 
+**KratosMultiphysics.BASSET_FORCE_X** = <Kratos.Array1DComponentVariable object> 
 

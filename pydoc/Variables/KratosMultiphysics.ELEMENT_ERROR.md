@@ -1,2 +1,2 @@
-**KratosMultiphysics.ELEMENT_ERROR** = ELEMENT_ERROR variable #2661154304 
+**KratosMultiphysics.ELEMENT_ERROR** = <Kratos.DoubleVariable object> 
 

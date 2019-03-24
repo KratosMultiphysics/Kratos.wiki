@@ -1,2 +1,2 @@
-**KratosMultiphysics.xi_c** = xi_c variable #3223987200 
+**KratosMultiphysics.xi_c** = <Kratos.Array1DVariable3 object> 
 

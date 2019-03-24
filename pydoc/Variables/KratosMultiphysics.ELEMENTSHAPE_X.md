@@ -1,2 +1,2 @@
-**KratosMultiphysics.ELEMENTSHAPE_X** = ELEMENTSHAPE_X component of ELEMENTSHAPE variable 
+**KratosMultiphysics.ELEMENTSHAPE_X** = <Kratos.Array1DComponentVariable object> 
 

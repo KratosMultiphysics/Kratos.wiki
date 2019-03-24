@@ -1,2 +1,2 @@
-**KratosMultiphysics.NEIGHBOURS_IDS_DOUBLE** = NEIGHBOURS_IDS_DOUBLE variable #70222848 
+**KratosMultiphysics.NEIGHBOURS_IDS_DOUBLE** = <Kratos.VectorVariable object> 
 

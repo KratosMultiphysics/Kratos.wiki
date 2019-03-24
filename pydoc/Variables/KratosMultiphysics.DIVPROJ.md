@@ -1,2 +1,2 @@
-**KratosMultiphysics.DIVPROJ** = DIVPROJ variable #3354417920 
+**KratosMultiphysics.DIVPROJ** = <Kratos.DoubleVariable object> 
 

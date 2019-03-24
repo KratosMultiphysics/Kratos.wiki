@@ -1,2 +1,2 @@
-**KratosMultiphysics.ADVPROJ_X** = ADVPROJ_X component of ADVPROJ variable 
+**KratosMultiphysics.ADVPROJ_X** = <Kratos.Array1DComponentVariable object> 
 

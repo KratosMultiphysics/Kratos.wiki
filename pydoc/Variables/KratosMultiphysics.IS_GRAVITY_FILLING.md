@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_GRAVITY_FILLING** = IS_GRAVITY_FILLING variable #418667520 
+**KratosMultiphysics.IS_GRAVITY_FILLING** = <Kratos.IntegerVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.GREEN_LAGRANGE_STRAIN_VECTOR** = GREEN_LAGRANGE_STRAIN_VECTOR variable #3500781056 
+**KratosMultiphysics.GREEN_LAGRANGE_STRAIN_VECTOR** = <Kratos.VectorVariable object> 
 

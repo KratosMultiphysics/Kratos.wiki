@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONVECTION_DIFFUSION_SETTINGS** = CONVECTION_DIFFUSION_SETTINGS variable #154356480 
+**KratosMultiphysics.CONVECTION_DIFFUSION_SETTINGS** = <Kratos.ConvectionDiffusionSettingsVariable object> 
 

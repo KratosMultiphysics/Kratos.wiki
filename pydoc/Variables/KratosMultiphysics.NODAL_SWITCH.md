@@ -1,2 +1,2 @@
-**KratosMultiphysics.NODAL_SWITCH** = NODAL_SWITCH variable #977519616 
+**KratosMultiphysics.NODAL_SWITCH** = <Kratos.DoubleVariable object> 
 

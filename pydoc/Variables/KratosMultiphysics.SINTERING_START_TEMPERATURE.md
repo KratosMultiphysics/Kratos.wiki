@@ -1,2 +1,2 @@
-**KratosMultiphysics.SINTERING_START_TEMPERATURE** = SINTERING_START_TEMPERATURE variable #3802284544 
+**KratosMultiphysics.SINTERING_START_TEMPERATURE** = <Kratos.DoubleVariable object> 
 

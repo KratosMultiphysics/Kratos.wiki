@@ -1,2 +1,2 @@
-**KratosMultiphysics.HYDRO_TORQUE_TYPE** = HYDRO_TORQUE_TYPE variable #3382659328 
+**KratosMultiphysics.HYDRO_TORQUE_TYPE** = <Kratos.IntegerVariable object> 
 

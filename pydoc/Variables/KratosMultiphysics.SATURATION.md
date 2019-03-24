@@ -1,2 +1,2 @@
-**KratosMultiphysics.SATURATION** = SATURATION variable #58575104 
+**KratosMultiphysics.SATURATION** = <Kratos.DoubleVariable object> 
 

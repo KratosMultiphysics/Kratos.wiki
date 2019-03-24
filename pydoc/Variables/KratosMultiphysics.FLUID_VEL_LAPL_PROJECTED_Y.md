@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_VEL_LAPL_PROJECTED_Y** = FLUID_VEL_LAPL_PROJECTED_Y component of FLUID_VEL_LAPL_PROJECTED variable 
+**KratosMultiphysics.FLUID_VEL_LAPL_PROJECTED_Y** = <Kratos.Array1DComponentVariable object> 
 

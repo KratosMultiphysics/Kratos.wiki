@@ -1,2 +1,2 @@
-**KratosMultiphysics.LOCAL_CONSTITUTIVE_MATRIX** = LOCAL_CONSTITUTIVE_MATRIX variable #1058283008 
+**KratosMultiphysics.LOCAL_CONSTITUTIVE_MATRIX** = <Kratos.MatrixVariable object> 
 

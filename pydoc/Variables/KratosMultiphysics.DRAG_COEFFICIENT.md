@@ -1,2 +1,2 @@
-**KratosMultiphysics.DRAG_COEFFICIENT** = DRAG_COEFFICIENT variable #516818176 
+**KratosMultiphysics.DRAG_COEFFICIENT** = <Kratos.DoubleVariable object> 
 

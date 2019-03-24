@@ -1,2 +1,2 @@
-**KratosMultiphysics.IDENTIFIER** = IDENTIFIER variable #4110745088 
+**KratosMultiphysics.IDENTIFIER** = <Kratos.StringVariable object> 
 

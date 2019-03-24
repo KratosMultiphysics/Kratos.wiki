@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONV_PROJ** = CONV_PROJ variable #2322037504 
+**KratosMultiphysics.CONV_PROJ** = <Kratos.Array1DVariable3 object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.BUOYANCY_FORCE_TYPE** = BUOYANCY_FORCE_TYPE variable #2497515520 
+**KratosMultiphysics.BUOYANCY_FORCE_TYPE** = <Kratos.IntegerVariable object> 
 

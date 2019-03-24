@@ -1,2 +1,2 @@
-**KratosMultiphysics.PERIODIC_PAIR_INDEX** = PERIODIC_PAIR_INDEX variable #832336384 
+**KratosMultiphysics.PERIODIC_PAIR_INDEX** = <Kratos.IntegerVariable object> 
 

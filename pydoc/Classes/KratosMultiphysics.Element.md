@@ -90,6 +90,9 @@ None
 2\. GetFirstDerivativesVector(self: Kratos.Element, arg0: Kratos.Vector, arg1:
 int) -> None`
 
+**GetGeometry**(...)
+    `GetGeometry(self: Kratos.Element) -> Kratos::Geometry<Kratos::Node<3ul, Kratos::Dof<double> > >`
+
 **GetIntegrationPoints**(...)
     `GetIntegrationPoints(self: Kratos.Element) -> list`
 
@@ -117,13 +120,13 @@ Overloaded function.
 Kratos.Array3  
   
 2\. GetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable4) ->
-Kratos::array_1d<double, 4ul>  
+Kratos.Array4  
   
 3\. GetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable6) ->
-Kratos::array_1d<double, 6ul>  
+Kratos.Array6  
   
 4\. GetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable9) ->
-Kratos::array_1d<double, 9ul>  
+Kratos.Array9  
   
 5\. GetValue(self: Kratos.Element, arg0: Kratos.VectorVariable) ->
 Kratos.Vector  
@@ -139,7 +142,9 @@ Kratos.Matrix
   
 9\. GetValue(self: Kratos.Element, arg0: Kratos.DoubleVariable) -> float  
   
-10\. GetValue(self: Kratos.Element, arg0: Kratos.BoolVariable) -> bool`
+10\. GetValue(self: Kratos.Element, arg0: Kratos.BoolVariable) -> bool  
+  
+11\. GetValue(self: Kratos.Element, arg0: Kratos.StringVariable) -> str`
 
 **GetValuesOnIntegrationPoints**(...)
     `GetValuesOnIntegrationPoints(*args, **kwargs)  
@@ -182,7 +187,9 @@ Overloaded function.
   
 9\. Has(self: Kratos.Element, arg0: Kratos.DoubleVariable) -> bool  
   
-10\. Has(self: Kratos.Element, arg0: Kratos.BoolVariable) -> bool`
+10\. Has(self: Kratos.Element, arg0: Kratos.BoolVariable) -> bool  
+  
+11\. Has(self: Kratos.Element, arg0: Kratos.StringVariable) -> bool`
 
 **Initialize**(...)
     `Initialize(self: Kratos.Element) -> None`
@@ -197,44 +204,35 @@ Overloaded function.
 1\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable3, arg1:
 Kratos.Array3) -> None  
   
-2\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable3, arg1:
+2\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable4, arg1:
+Kratos.Array4) -> None  
+  
+3\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable6, arg1:
+Kratos.Array6) -> None  
+  
+4\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable9, arg1:
+Kratos.Array9) -> None  
+  
+5\. SetValue(self: Kratos.Element, arg0: Kratos.VectorVariable, arg1:
 Kratos.Vector) -> None  
   
-3\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable4, arg1:
-Kratos::array_1d<double, 4ul>) -> None  
-  
-4\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable4, arg1:
-Kratos.Vector) -> None  
-  
-5\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable6, arg1:
-Kratos::array_1d<double, 6ul>) -> None  
-  
-6\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable6, arg1:
-Kratos.Vector) -> None  
-  
-7\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable9, arg1:
-Kratos::array_1d<double, 9ul>) -> None  
-  
-8\. SetValue(self: Kratos.Element, arg0: Kratos.Array1DVariable9, arg1:
-Kratos.Vector) -> None  
-  
-9\. SetValue(self: Kratos.Element, arg0: Kratos.VectorVariable, arg1:
-Kratos.Vector) -> None  
-  
-10\. SetValue(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable, arg1:
+6\. SetValue(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable, arg1:
 boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int,
 std::allocator<int> > >) -> None  
   
-11\. SetValue(self: Kratos.Element, arg0: Kratos.MatrixVariable, arg1:
+7\. SetValue(self: Kratos.Element, arg0: Kratos.MatrixVariable, arg1:
 Kratos.Matrix) -> None  
   
-12\. SetValue(self: Kratos.Element, arg0: Kratos.IntegerVariable, arg1: int)
+8\. SetValue(self: Kratos.Element, arg0: Kratos.IntegerVariable, arg1: int) ->
+None  
+  
+9\. SetValue(self: Kratos.Element, arg0: Kratos.DoubleVariable, arg1: float)
 -> None  
   
-13\. SetValue(self: Kratos.Element, arg0: Kratos.DoubleVariable, arg1: float)
--> None  
+10\. SetValue(self: Kratos.Element, arg0: Kratos.BoolVariable, arg1: bool) ->
+None  
   
-14\. SetValue(self: Kratos.Element, arg0: Kratos.BoolVariable, arg1: bool) ->
+11\. SetValue(self: Kratos.Element, arg0: Kratos.StringVariable, arg1: str) ->
 None`
 
 **SetValuesOnIntegrationPoints**(...)
@@ -262,13 +260,13 @@ Overloaded function.
 Kratos.Array3  
   
 2\. __getitem__(self: Kratos.Element, arg0: Kratos.Array1DVariable4) ->
-Kratos::array_1d<double, 4ul>  
+Kratos.Array4  
   
 3\. __getitem__(self: Kratos.Element, arg0: Kratos.Array1DVariable6) ->
-Kratos::array_1d<double, 6ul>  
+Kratos.Array6  
   
 4\. __getitem__(self: Kratos.Element, arg0: Kratos.Array1DVariable9) ->
-Kratos::array_1d<double, 9ul>  
+Kratos.Array9  
   
 5\. __getitem__(self: Kratos.Element, arg0: Kratos.VectorVariable) ->
 Kratos.Vector  
@@ -284,13 +282,12 @@ Kratos.Matrix
   
 9\. __getitem__(self: Kratos.Element, arg0: Kratos.DoubleVariable) -> float  
   
-10\. __getitem__(self: Kratos.Element, arg0: Kratos.BoolVariable) -> bool`
+10\. __getitem__(self: Kratos.Element, arg0: Kratos.BoolVariable) -> bool  
+  
+11\. __getitem__(self: Kratos.Element, arg0: Kratos.StringVariable) -> str`
 
 **__init__**(...)
     `__init__(self: Kratos.Element, arg0: int) -> None`
-
-**__repr__**(...)
-    `__repr__(self: Kratos.Element) -> str`
 
 **__setitem__**(...)
     `__setitem__(*args, **kwargs)  
@@ -300,13 +297,13 @@ Overloaded function.
 Kratos.Array3) -> None  
   
 2\. __setitem__(self: Kratos.Element, arg0: Kratos.Array1DVariable4, arg1:
-Kratos::array_1d<double, 4ul>) -> None  
+Kratos.Array4) -> None  
   
 3\. __setitem__(self: Kratos.Element, arg0: Kratos.Array1DVariable6, arg1:
-Kratos::array_1d<double, 6ul>) -> None  
+Kratos.Array6) -> None  
   
 4\. __setitem__(self: Kratos.Element, arg0: Kratos.Array1DVariable9, arg1:
-Kratos::array_1d<double, 9ul>) -> None  
+Kratos.Array9) -> None  
   
 5\. __setitem__(self: Kratos.Element, arg0: Kratos.VectorVariable, arg1:
 Kratos.Vector) -> None  
@@ -325,7 +322,13 @@ Kratos.Matrix) -> None
 float) -> None  
   
 10\. __setitem__(self: Kratos.Element, arg0: Kratos.BoolVariable, arg1: bool)
+-> None  
+  
+11\. __setitem__(self: Kratos.Element, arg0: Kratos.StringVariable, arg1: str)
 -> None`
+
+**__str__**(...)
+    `__str__(self: Kratos.Element) -> str`
 
 * * *
 
@@ -382,7 +385,7 @@ Overloaded function.
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

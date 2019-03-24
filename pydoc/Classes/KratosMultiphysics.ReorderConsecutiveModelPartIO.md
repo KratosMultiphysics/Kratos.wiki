@@ -79,17 +79,21 @@ Overloaded function.
 
 Data and other attributes inherited from [IO](KratosMultiphysics.IO):  
 
-**APPEND** = Flags
+**APPEND** = <Kratos.Flags object>
 
-**IGNORE_VARIABLES_ERROR** = Flags
+**IGNORE_VARIABLES_ERROR** = <Kratos.Flags object>
 
-**READ** = Flags
+**MESH_ONLY** = <Kratos.Flags object>
 
-**WRITE** = Flags
+**READ** = <Kratos.Flags object>
+
+**SKIP_TIMER** = <Kratos.Flags object>
+
+**WRITE** = <Kratos.Flags object>
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

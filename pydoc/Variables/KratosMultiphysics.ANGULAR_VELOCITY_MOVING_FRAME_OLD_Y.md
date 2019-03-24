@@ -1,2 +1,2 @@
-**KratosMultiphysics.ANGULAR_VELOCITY_MOVING_FRAME_OLD_Y** = ANGULAR_VELOCITY_MOVING_FRAME_OLD_Y component of ANGULAR_VELOCITY_MOVING_FRAME_OLD variable 
+**KratosMultiphysics.ANGULAR_VELOCITY_MOVING_FRAME_OLD_Y** = <Kratos.Array1DComponentVariable object> 
 

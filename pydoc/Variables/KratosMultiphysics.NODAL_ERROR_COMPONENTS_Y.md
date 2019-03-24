@@ -1,2 +1,2 @@
-**KratosMultiphysics.NODAL_ERROR_COMPONENTS_Y** = NODAL_ERROR_COMPONENTS_Y component of NODAL_ERROR_COMPONENTS variable 
+**KratosMultiphysics.NODAL_ERROR_COMPONENTS_Y** = <Kratos.Array1DComponentVariable object> 
 

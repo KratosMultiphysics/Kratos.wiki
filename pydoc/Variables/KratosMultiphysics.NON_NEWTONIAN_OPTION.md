@@ -1,2 +1,2 @@
-**KratosMultiphysics.NON_NEWTONIAN_OPTION** = NON_NEWTONIAN_OPTION variable #3541812736 
+**KratosMultiphysics.NON_NEWTONIAN_OPTION** = <Kratos.IntegerVariable object> 
 

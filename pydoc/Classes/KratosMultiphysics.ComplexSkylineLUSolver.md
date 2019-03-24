@@ -24,8 +24,8 @@ Overloaded function.
 2\. __init__(self: Kratos.ComplexSkylineLUSolver, arg0: Kratos::Parameters) ->
 None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.ComplexSkylineLUSolver) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.ComplexSkylineLUSolver) -> str`
 
 * * *
 
@@ -42,7 +42,7 @@ Methods inherited from [ComplexLinearSolver](KratosMultiphysics.ComplexLinearSol
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

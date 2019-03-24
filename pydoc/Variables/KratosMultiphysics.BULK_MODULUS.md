@@ -1,2 +1,2 @@
-**KratosMultiphysics.BULK_MODULUS** = BULK_MODULUS variable #2530988800 
+**KratosMultiphysics.BULK_MODULUS** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.INTEGRATION_POINT_INDEX** = INTEGRATION_POINT_INDEX variable #3309837056 
+**KratosMultiphysics.INTEGRATION_POINT_INDEX** = <Kratos.IntegerVariable object> 
 

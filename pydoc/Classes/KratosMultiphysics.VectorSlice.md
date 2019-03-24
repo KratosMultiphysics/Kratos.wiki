@@ -64,9 +64,6 @@ Kratos.VectorSlice`
 **__rdiv__**(...)
     `__rdiv__(self: Kratos.VectorSlice, arg0: float) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.VectorSlice) -> str`
-
 **__rmul__**(...)
     `__rmul__(self: Kratos.VectorSlice, arg0: float) -> Kratos.VectorSlice`
 
@@ -84,12 +81,15 @@ boost::numeric::ublas::vector<double,
 boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >) ->
 None`
 
+**__str__**(...)
+    `__str__(self: Kratos.VectorSlice) -> str`
+
 **__sub__**(...)
     `__sub__(self: Kratos.VectorSlice, arg0: Kratos.VectorSlice) -> boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

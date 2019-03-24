@@ -1,2 +1,2 @@
-**KratosMultiphysics.Y1** = Y1 variable #286768896 
+**KratosMultiphysics.Y1** = <Kratos.DoubleVariable object> 
 

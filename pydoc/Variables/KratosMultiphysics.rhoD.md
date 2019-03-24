@@ -1,2 +1,2 @@
-**KratosMultiphysics.rhoD** = rhoD variable #2519168000 
+**KratosMultiphysics.rhoD** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONVERGENCE_ACCELERATOR_ITERATION** = CONVERGENCE_ACCELERATOR_ITERATION variable #407182848 
+**KratosMultiphysics.CONVERGENCE_ACCELERATOR_ITERATION** = <Kratos.IntegerVariable object> 
 

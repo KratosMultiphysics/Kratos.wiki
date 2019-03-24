@@ -1,2 +1,2 @@
-**KratosMultiphysics.CROSS_WIND_STABILIZATION_FACTOR** = CROSS_WIND_STABILIZATION_FACTOR variable #4103599104 
+**KratosMultiphysics.CROSS_WIND_STABILIZATION_FACTOR** = <Kratos.DoubleVariable object> 
 

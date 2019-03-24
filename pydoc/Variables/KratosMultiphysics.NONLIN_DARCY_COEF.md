@@ -1,2 +1,2 @@
-**KratosMultiphysics.NONLIN_DARCY_COEF** = NONLIN_DARCY_COEF variable #962621696 
+**KratosMultiphysics.NONLIN_DARCY_COEF** = <Kratos.DoubleVariable object> 
 

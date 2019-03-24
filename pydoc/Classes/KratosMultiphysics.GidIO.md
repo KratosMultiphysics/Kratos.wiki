@@ -42,19 +42,22 @@ Methods defined here:
     `PrintOnGaussPoints(*args, **kwargs)  
 Overloaded function.  
   
-1\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.DoubleVariable, arg1:
+1\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.BoolVariable, arg1:
 Kratos.ModelPart, arg2: float) -> None  
   
 2\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.IntegerVariable, arg1:
 Kratos.ModelPart, arg2: float) -> None  
   
-3\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.Array1DVariable3,
-arg1: Kratos.ModelPart, arg2: float) -> None  
-  
-4\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.VectorVariable, arg1:
+3\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.DoubleVariable, arg1:
 Kratos.ModelPart, arg2: float) -> None  
   
-5\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.MatrixVariable, arg1:
+4\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.Array1DVariable3,
+arg1: Kratos.ModelPart, arg2: float) -> None  
+  
+5\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.VectorVariable, arg1:
+Kratos.ModelPart, arg2: float) -> None  
+  
+6\. PrintOnGaussPoints(self: Kratos.GidIO, arg0: Kratos.MatrixVariable, arg1:
 Kratos.ModelPart, arg2: float) -> None`
 
 **WriteCircleMesh**(...)
@@ -108,12 +111,15 @@ Kratos.BoolVariable, arg1: Kratos.NodesArray, arg2: float) -> None
 Kratos.DoubleVariable, arg1: Kratos.NodesArray, arg2: float) -> None  
   
 3\. WriteNodalResultsNonHistorical(self: Kratos.GidIO, arg0:
-Kratos.Array1DVariable3, arg1: Kratos.NodesArray, arg2: float) -> None  
+Kratos.IntegerVariable, arg1: Kratos.NodesArray, arg2: float) -> None  
   
 4\. WriteNodalResultsNonHistorical(self: Kratos.GidIO, arg0:
-Kratos.VectorVariable, arg1: Kratos.NodesArray, arg2: float) -> None  
+Kratos.Array1DVariable3, arg1: Kratos.NodesArray, arg2: float) -> None  
   
 5\. WriteNodalResultsNonHistorical(self: Kratos.GidIO, arg0:
+Kratos.VectorVariable, arg1: Kratos.NodesArray, arg2: float) -> None  
+  
+6\. WriteNodalResultsNonHistorical(self: Kratos.GidIO, arg0:
 Kratos.MatrixVariable, arg1: Kratos.NodesArray, arg2: float) -> None`
 
 **WriteNodeMesh**(...)
@@ -180,17 +186,21 @@ Overloaded function.
 
 Data and other attributes inherited from [IO](KratosMultiphysics.IO):  
 
-**APPEND** = Flags
+**APPEND** = <Kratos.Flags object>
 
-**IGNORE_VARIABLES_ERROR** = Flags
+**IGNORE_VARIABLES_ERROR** = <Kratos.Flags object>
 
-**READ** = Flags
+**MESH_ONLY** = <Kratos.Flags object>
 
-**WRITE** = Flags
+**READ** = <Kratos.Flags object>
+
+**SKIP_TIMER** = <Kratos.Flags object>
+
+**WRITE** = <Kratos.Flags object>
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

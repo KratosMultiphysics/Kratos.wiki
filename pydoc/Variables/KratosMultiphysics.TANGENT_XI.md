@@ -1,2 +1,2 @@
-**KratosMultiphysics.TANGENT_XI** = TANGENT_XI variable #3256814592 
+**KratosMultiphysics.TANGENT_XI** = <Kratos.Array1DVariable3 object> 
 

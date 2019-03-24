@@ -1,2 +1,2 @@
-**KratosMultiphysics.STRAIN** = STRAIN variable #4107202560 
+**KratosMultiphysics.STRAIN** = <Kratos.VectorVariable object> 
 

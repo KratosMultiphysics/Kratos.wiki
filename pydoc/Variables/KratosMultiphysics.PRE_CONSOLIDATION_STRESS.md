@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRE_CONSOLIDATION_STRESS** = PRE_CONSOLIDATION_STRESS variable #220004864 
+**KratosMultiphysics.PRE_CONSOLIDATION_STRESS** = <Kratos.DoubleVariable object> 
 

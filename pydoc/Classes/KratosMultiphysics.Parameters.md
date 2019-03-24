@@ -13,6 +13,9 @@ Method resolution order:
 
 Methods defined here:  
 
+**AddEmptyArray**(...)
+    `AddEmptyArray(self: Kratos.Parameters, arg0: str) -> None`
+
 **AddEmptyList**(...)
     `AddEmptyList(self: Kratos.Parameters, arg0: str) -> None`
 
@@ -57,6 +60,9 @@ Overloaded function.
 
 **GetString**(...)
     `GetString(self: Kratos.Parameters) -> str`
+
+**GetStringArray**(...)
+    `GetStringArray(self: Kratos.Parameters) -> List[str]`
 
 **GetVector**(...)
     `GetVector(self: Kratos.Parameters) -> Kratos.Vector`
@@ -154,9 +160,6 @@ Overloaded function.
 **__iter__**(...)
     `__iter__(self: Kratos.Parameters) -> iterator`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Parameters) -> str`
-
 **__setitem__**(...)
     `__setitem__(*args, **kwargs)  
 Overloaded function.  
@@ -166,6 +169,9 @@ Overloaded function.
   
 2\. __setitem__(self: Kratos.Parameters, arg0: int, arg1: Kratos.Parameters)
 -> None`
+
+**__str__**(...)
+    `__str__(self: Kratos.Parameters) -> str`
 
 **items**(...)
     `items(self: Kratos.Parameters) -> list`
@@ -181,7 +187,7 @@ Overloaded function.
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

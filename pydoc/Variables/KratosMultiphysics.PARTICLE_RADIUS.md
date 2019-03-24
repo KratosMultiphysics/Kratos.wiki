@@ -1,2 +1,2 @@
-**KratosMultiphysics.PARTICLE_RADIUS** = PARTICLE_RADIUS variable #3033368064 
+**KratosMultiphysics.PARTICLE_RADIUS** = <Kratos.DoubleVariable object> 
 

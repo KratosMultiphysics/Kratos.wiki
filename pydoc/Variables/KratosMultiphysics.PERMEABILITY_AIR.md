@@ -1,2 +1,2 @@
-**KratosMultiphysics.PERMEABILITY_AIR** = PERMEABILITY_AIR variable #2016182016 
+**KratosMultiphysics.PERMEABILITY_AIR** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.PHASE_FRACTION_GRADIENT** = PHASE_FRACTION_GRADIENT variable #2482125824 
+**KratosMultiphysics.PHASE_FRACTION_GRADIENT** = <Kratos.Array1DVariable3 object> 
 

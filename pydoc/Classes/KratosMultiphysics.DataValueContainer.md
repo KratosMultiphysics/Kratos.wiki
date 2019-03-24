@@ -13,6 +13,44 @@ Method resolution order:
 
 Methods defined here:  
 
+**Clear**(...)
+    `Clear(*args, **kwargs)  
+Overloaded function.  
+  
+1\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+2\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+3\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+4\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+5\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+6\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+7\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+8\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+9\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+10\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+11\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+12\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+13\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+14\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+15\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+16\. Clear(self: Kratos.DataValueContainer) -> None  
+  
+17\. Clear(self: Kratos.DataValueContainer) -> None`
+
 **GetValue**(...)
     `GetValue(*args, **kwargs)  
 Overloaded function.  
@@ -30,13 +68,13 @@ float
 -> Kratos.Array3  
   
 5\. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable4)
--> Kratos::array_1d<double, 4ul>  
+-> Kratos.Array4  
   
 6\. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable6)
--> Kratos::array_1d<double, 6ul>  
+-> Kratos.Array6  
   
 7\. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable9)
--> Kratos::array_1d<double, 9ul>  
+-> Kratos.Array9  
   
 8\. GetValue(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable) ->
 Kratos.Vector  
@@ -136,13 +174,13 @@ arg1: float) -> None
 arg1: Kratos.Array3) -> None  
   
 5\. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable4,
-arg1: Kratos::array_1d<double, 4ul>) -> None  
+arg1: Kratos.Array4) -> None  
   
 6\. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable6,
-arg1: Kratos::array_1d<double, 6ul>) -> None  
+arg1: Kratos.Array6) -> None  
   
 7\. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.Array1DVariable9,
-arg1: Kratos::array_1d<double, 9ul>) -> None  
+arg1: Kratos.Array9) -> None  
   
 8\. SetValue(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable,
 arg1: Kratos.Vector) -> None  
@@ -247,13 +285,13 @@ bool
 Kratos.Array1DVariable3) -> Kratos.Array3  
   
 5\. __getitem__(self: Kratos.DataValueContainer, arg0:
-Kratos.Array1DVariable4) -> Kratos::array_1d<double, 4ul>  
+Kratos.Array1DVariable4) -> Kratos.Array4  
   
 6\. __getitem__(self: Kratos.DataValueContainer, arg0:
-Kratos.Array1DVariable6) -> Kratos::array_1d<double, 6ul>  
+Kratos.Array1DVariable6) -> Kratos.Array6  
   
 7\. __getitem__(self: Kratos.DataValueContainer, arg0:
-Kratos.Array1DVariable9) -> Kratos::array_1d<double, 9ul>  
+Kratos.Array1DVariable9) -> Kratos.Array9  
   
 8\. __getitem__(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable)
 -> Kratos.Vector  
@@ -292,9 +330,6 @@ Kratos.DoubleQuaternionVariable) -> Kratos::Quaternion<double>
 **__len__**(...)
     `__len__(self: Kratos.DataValueContainer) -> int`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.DataValueContainer) -> str`
-
 **__setitem__**(...)
     `__setitem__(*args, **kwargs)  
 Overloaded function.  
@@ -312,13 +347,13 @@ arg1: float) -> None
 Kratos.Array1DVariable3, arg1: Kratos.Array3) -> None  
   
 5\. __setitem__(self: Kratos.DataValueContainer, arg0:
-Kratos.Array1DVariable4, arg1: Kratos::array_1d<double, 4ul>) -> None  
+Kratos.Array1DVariable4, arg1: Kratos.Array4) -> None  
   
 6\. __setitem__(self: Kratos.DataValueContainer, arg0:
-Kratos.Array1DVariable6, arg1: Kratos::array_1d<double, 6ul>) -> None  
+Kratos.Array1DVariable6, arg1: Kratos.Array6) -> None  
   
 7\. __setitem__(self: Kratos.DataValueContainer, arg0:
-Kratos.Array1DVariable9, arg1: Kratos::array_1d<double, 9ul>) -> None  
+Kratos.Array1DVariable9, arg1: Kratos.Array9) -> None  
   
 8\. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.VectorVariable,
 arg1: Kratos.Vector) -> None  
@@ -351,9 +386,12 @@ Kratos.DoubleQuaternionVariable, arg1: Kratos::Quaternion<double>) -> None
 17\. __setitem__(self: Kratos.DataValueContainer, arg0: Kratos.StringVariable,
 arg1: str) -> None`
 
+**__str__**(...)
+    `__str__(self: Kratos.DataValueContainer) -> str`
+
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

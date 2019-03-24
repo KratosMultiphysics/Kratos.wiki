@@ -13,14 +13,29 @@ Method resolution order:
 
 Methods defined here:  
 
-**AddModelPart**(...)
-    `AddModelPart(self: Kratos.Model, arg0: Kratos.ModelPart) -> None`
+**CreateModelPart**(...)
+    `CreateModelPart(*args, **kwargs)  
+Overloaded function.  
+  
+1\. CreateModelPart(self: Kratos.Model, arg0: str) -> Kratos.ModelPart  
+  
+2\. CreateModelPart(self: Kratos.Model, arg0: str, arg1: int) ->
+Kratos.ModelPart`
+
+**DeleteModelPart**(...)
+    `DeleteModelPart(self: Kratos.Model, arg0: str) -> None`
 
 **GetModelPart**(...)
     `GetModelPart(self: Kratos.Model, arg0: str) -> Kratos.ModelPart`
 
+**GetModelPartNames**(...)
+    `GetModelPartNames(self: Kratos.Model) -> List[str]`
+
 **HasModelPart**(...)
     `HasModelPart(self: Kratos.Model, arg0: str) -> bool`
+
+**Reset**(...)
+    `Reset(self: Kratos.Model) -> None`
 
 **__getitem__**(...)
     `__getitem__(self: Kratos.Model, arg0: str) -> Kratos.ModelPart`
@@ -28,12 +43,12 @@ Methods defined here:
 **__init__**(...)
     `__init__(self: Kratos.Model) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Model) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.Model) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

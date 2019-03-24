@@ -1,2 +1,2 @@
-**KratosMultiphysics.TIME_AVERAGED_ARRAY_3** = TIME_AVERAGED_ARRAY_3 variable #3104290816 
+**KratosMultiphysics.TIME_AVERAGED_ARRAY_3** = <Kratos.Array1DVariable3 object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAST_TIME_APPENDING** = LAST_TIME_APPENDING variable #2455958528 
+**KratosMultiphysics.LAST_TIME_APPENDING** = <Kratos.DoubleVariable object> 
 

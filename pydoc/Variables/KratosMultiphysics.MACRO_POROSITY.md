@@ -1,2 +1,2 @@
-**KratosMultiphysics.MACRO_POROSITY** = MACRO_POROSITY variable #4175834368 
+**KratosMultiphysics.MACRO_POROSITY** = <Kratos.DoubleVariable object> 
 

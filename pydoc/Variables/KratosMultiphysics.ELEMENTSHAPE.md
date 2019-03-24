@@ -1,2 +1,2 @@
-**KratosMultiphysics.ELEMENTSHAPE** = ELEMENTSHAPE variable #195239936 
+**KratosMultiphysics.ELEMENTSHAPE** = <Kratos.Array1DVariable3 object> 
 

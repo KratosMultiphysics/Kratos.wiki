@@ -1,2 +1,2 @@
-**KratosMultiphysics.SOLIDFRACTION_RATE** = SOLIDFRACTION_RATE variable #3572259072 
+**KratosMultiphysics.SOLIDFRACTION_RATE** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.RADIATIVE_INTENSITY_15** = RADIATIVE_INTENSITY_15 variable #4282087680 
+**KratosMultiphysics.RADIATIVE_INTENSITY_15** = <Kratos.DoubleVariable object> 
 

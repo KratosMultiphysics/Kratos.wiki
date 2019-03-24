@@ -1,2 +1,2 @@
-**KratosMultiphysics.COMPUTE_LUMPED_MASS_MATRIX** = COMPUTE_LUMPED_MASS_MATRIX variable #3844577024 
+**KratosMultiphysics.COMPUTE_LUMPED_MASS_MATRIX** = <Kratos.BoolVariable object> 
 

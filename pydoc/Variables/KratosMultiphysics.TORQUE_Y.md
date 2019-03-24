@@ -1,2 +1,2 @@
-**KratosMultiphysics.TORQUE_Y** = TORQUE_Y component of TORQUE variable 
+**KratosMultiphysics.TORQUE_Y** = <Kratos.Array1DComponentVariable object> 
 

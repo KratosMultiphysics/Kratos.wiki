@@ -1,2 +1,2 @@
-**KratosMultiphysics.THAWONE** = THAWONE variable #2065870592 
+**KratosMultiphysics.THAWONE** = <Kratos.DoubleVariable object> 
 

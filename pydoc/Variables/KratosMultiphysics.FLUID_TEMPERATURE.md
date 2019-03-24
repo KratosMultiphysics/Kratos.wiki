@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_TEMPERATURE** = FLUID_TEMPERATURE variable #952372736 
+**KratosMultiphysics.FLUID_TEMPERATURE** = <Kratos.DoubleVariable object> 
 

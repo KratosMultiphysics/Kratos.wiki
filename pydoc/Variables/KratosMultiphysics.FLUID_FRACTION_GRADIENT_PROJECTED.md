@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_FRACTION_GRADIENT_PROJECTED** = FLUID_FRACTION_GRADIENT_PROJECTED variable #4196101120 
+**KratosMultiphysics.FLUID_FRACTION_GRADIENT_PROJECTED** = <Kratos.Array1DVariable3 object> 
 

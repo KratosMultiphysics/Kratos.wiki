@@ -1,2 +1,2 @@
-**KratosMultiphysics.THICKNESS** = THICKNESS variable #751432960 
+**KratosMultiphysics.THICKNESS** = <Kratos.DoubleVariable object> 
 

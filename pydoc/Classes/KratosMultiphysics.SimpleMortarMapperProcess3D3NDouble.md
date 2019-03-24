@@ -14,6 +14,9 @@ Method resolution order:
 
 Methods defined here:  
 
+**Map**(...)
+    `Map(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable, arg2: Kratos.Flags) -> None`
+
 **__init__**(...)
     `__init__(*args, **kwargs)  
 Overloaded function.  
@@ -22,10 +25,13 @@ Overloaded function.
 Kratos.ModelPart, arg1: Kratos.ModelPart, arg2: Kratos.DoubleVariable) -> None  
   
 2\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
+Kratos.ModelPart, arg1: Kratos.ModelPart, arg2: Kratos::Parameters) -> None  
+  
+3\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
 Kratos.ModelPart, arg1: Kratos.ModelPart, arg2: Kratos.DoubleVariable, arg3:
 Kratos::Parameters) -> None  
   
-3\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
+4\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
 Kratos.ModelPart, arg1: Kratos.ModelPart, arg2: Kratos.DoubleVariable, arg3:
 Kratos::Parameters, arg4: Kratos::LinearSolver<Kratos::UblasSpace<double,
 boost::numeric::ublas::compressed_matrix<double,
@@ -53,15 +59,15 @@ boost::numeric::ublas::vector<double,
 boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > >
 >) -> None  
   
-4\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
+5\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
 Kratos.ModelPart, arg1: Kratos.ModelPart, arg2: Kratos.DoubleVariable, arg3:
 Kratos.DoubleVariable) -> None  
   
-5\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
+6\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
 Kratos.ModelPart, arg1: Kratos.ModelPart, arg2: Kratos.DoubleVariable, arg3:
 Kratos.DoubleVariable, arg4: Kratos::Parameters) -> None  
   
-6\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
+7\. __init__(self: Kratos.SimpleMortarMapperProcess3D3NDouble, arg0:
 Kratos.ModelPart, arg1: Kratos.ModelPart, arg2: Kratos.DoubleVariable, arg3:
 Kratos.DoubleVariable, arg4: Kratos::Parameters, arg5:
 Kratos::LinearSolver<Kratos::UblasSpace<double,
@@ -94,6 +100,9 @@ boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > >
 
 Methods inherited from [Process](KratosMultiphysics.Process):  
 
+**Check**(...)
+    `Check(self: Kratos.Process) -> int`
+
 **Execute**(...)
     `Execute(self: Kratos.Process) -> None`
 
@@ -118,12 +127,12 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 **ExecuteInitializeSolutionStep**(...)
     `ExecuteInitializeSolutionStep(self: Kratos.Process) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Process) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.Process) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

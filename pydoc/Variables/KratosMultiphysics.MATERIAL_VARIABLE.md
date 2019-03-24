@@ -1,2 +1,2 @@
-**KratosMultiphysics.MATERIAL_VARIABLE** = MATERIAL_VARIABLE variable #425626880 
+**KratosMultiphysics.MATERIAL_VARIABLE** = <Kratos.DoubleVariable object> 
 

@@ -25,12 +25,12 @@ Methods defined here:
 **__init__**(...)
     `__init__(self: Kratos.ComplexLinearSolver) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.ComplexLinearSolver) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.ComplexLinearSolver) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

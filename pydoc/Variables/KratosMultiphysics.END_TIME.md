@@ -1,2 +1,2 @@
-**KratosMultiphysics.END_TIME** = END_TIME variable #3662118400 
+**KratosMultiphysics.END_TIME** = <Kratos.DoubleVariable object> 
 

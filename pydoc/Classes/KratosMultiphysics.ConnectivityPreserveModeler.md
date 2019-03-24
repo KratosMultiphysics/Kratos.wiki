@@ -30,12 +30,12 @@ Methods inherited from [Modeler](KratosMultiphysics.Modeler):
 **GenerateNodes**(...)
     `GenerateNodes(self: Kratos.Modeler, arg0: Kratos.ModelPart) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Modeler) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.Modeler) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

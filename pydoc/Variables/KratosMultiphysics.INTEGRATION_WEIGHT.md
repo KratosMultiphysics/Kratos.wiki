@@ -1,2 +1,2 @@
-**KratosMultiphysics.INTEGRATION_WEIGHT** = INTEGRATION_WEIGHT variable #2358541824 
+**KratosMultiphysics.INTEGRATION_WEIGHT** = <Kratos.DoubleVariable object> 
 

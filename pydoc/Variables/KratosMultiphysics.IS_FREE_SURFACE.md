@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_FREE_SURFACE** = IS_FREE_SURFACE variable #636919808 
+**KratosMultiphysics.IS_FREE_SURFACE** = <Kratos.DoubleVariable object> 
 

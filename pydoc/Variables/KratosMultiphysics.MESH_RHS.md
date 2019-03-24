@@ -1,2 +1,2 @@
-**KratosMultiphysics.MESH_RHS** = MESH_RHS variable #3809269760 
+**KratosMultiphysics.MESH_RHS** = <Kratos.Array1DVariable3 object> 
 

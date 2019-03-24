@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONTACT_NORMAL_Z** = CONTACT_NORMAL_Z component of CONTACT_NORMAL variable 
+**KratosMultiphysics.CONTACT_NORMAL_Z** = <Kratos.Array1DComponentVariable object> 
 

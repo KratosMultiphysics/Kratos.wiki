@@ -1,2 +1,2 @@
-**KratosMultiphysics.VELOCITY_PERIOD** = VELOCITY_PERIOD variable #3551725056 
+**KratosMultiphysics.VELOCITY_PERIOD** = <Kratos.DoubleVariable object> 
 

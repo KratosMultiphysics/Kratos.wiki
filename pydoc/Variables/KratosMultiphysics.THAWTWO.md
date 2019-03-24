@@ -1,2 +1,2 @@
-**KratosMultiphysics.THAWTWO** = THAWTWO variable #368896256 
+**KratosMultiphysics.THAWTWO** = <Kratos.DoubleVariable object> 
 

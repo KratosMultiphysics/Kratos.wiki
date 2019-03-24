@@ -1,2 +1,2 @@
-**KratosMultiphysics.ROTATION_CENTER_Y** = ROTATION_CENTER_Y component of ROTATION_CENTER variable 
+**KratosMultiphysics.ROTATION_CENTER_Y** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.VECTOR_PROJECTED** = VECTOR_PROJECTED variable #2734310656 
+**KratosMultiphysics.VECTOR_PROJECTED** = <Kratos.Array1DVariable3 object> 
 

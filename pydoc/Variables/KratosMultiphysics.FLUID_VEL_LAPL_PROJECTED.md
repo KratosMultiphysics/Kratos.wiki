@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_VEL_LAPL_PROJECTED** = FLUID_VEL_LAPL_PROJECTED variable #1254150144 
+**KratosMultiphysics.FLUID_VEL_LAPL_PROJECTED** = <Kratos.Array1DVariable3 object> 
 

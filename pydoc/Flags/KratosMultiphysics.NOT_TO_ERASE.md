@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_TO_ERASE** = Flags 
+**KratosMultiphysics.NOT_TO_ERASE** = <Kratos.Flags object> 
 

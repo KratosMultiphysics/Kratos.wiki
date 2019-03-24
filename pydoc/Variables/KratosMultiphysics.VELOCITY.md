@@ -1,2 +1,2 @@
-**KratosMultiphysics.VELOCITY** = VELOCITY variable #4042633728 
+**KratosMultiphysics.VELOCITY** = <Kratos.Array1DVariable3 object> 
 

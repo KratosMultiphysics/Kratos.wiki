@@ -1,2 +1,2 @@
-**KratosMultiphysics.TEMPERATURE_OLD_IT** = TEMPERATURE_OLD_IT variable #3287380224 
+**KratosMultiphysics.TEMPERATURE_OLD_IT** = <Kratos.DoubleVariable object> 
 

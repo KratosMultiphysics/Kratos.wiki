@@ -1,2 +1,2 @@
-**KratosMultiphysics.RELAXED_ACCELERATION_Z** = RELAXED_ACCELERATION_Z component of RELAXED_ACCELERATION variable 
+**KratosMultiphysics.RELAXED_ACCELERATION_Z** = <Kratos.Array1DComponentVariable object> 
 

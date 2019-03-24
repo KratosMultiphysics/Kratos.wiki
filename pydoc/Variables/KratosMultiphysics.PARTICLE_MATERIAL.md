@@ -1,2 +1,2 @@
-**KratosMultiphysics.PARTICLE_MATERIAL** = PARTICLE_MATERIAL variable #1051695360 
+**KratosMultiphysics.PARTICLE_MATERIAL** = <Kratos.IntegerVariable object> 
 

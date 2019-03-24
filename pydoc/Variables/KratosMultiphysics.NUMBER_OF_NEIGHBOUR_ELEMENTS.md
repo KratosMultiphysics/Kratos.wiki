@@ -1,2 +1,2 @@
-**KratosMultiphysics.NUMBER_OF_NEIGHBOUR_ELEMENTS** = NUMBER_OF_NEIGHBOUR_ELEMENTS variable #2749539328 
+**KratosMultiphysics.NUMBER_OF_NEIGHBOUR_ELEMENTS** = <Kratos.DoubleVariable object> 
 

@@ -25,8 +25,8 @@ arg1: Kratos.LinearSolver, arg2: float, arg3: int, arg4: int) -> None
 2\. __init__(self: Kratos.MixedUPLinearSolver, arg0: Kratos::Parameters, arg1:
 Kratos.LinearSolver, arg2: Kratos.LinearSolver) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.MixedUPLinearSolver) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.MixedUPLinearSolver) -> str`
 
 * * *
 
@@ -50,7 +50,7 @@ Kratos.CompressedMatrix, arg2: Kratos.Vector, arg3: Kratos.Matrix) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

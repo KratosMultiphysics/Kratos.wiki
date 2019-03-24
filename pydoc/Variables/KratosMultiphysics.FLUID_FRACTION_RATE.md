@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_FRACTION_RATE** = FLUID_FRACTION_RATE variable #2601052416 
+**KratosMultiphysics.FLUID_FRACTION_RATE** = <Kratos.DoubleVariable object> 
 

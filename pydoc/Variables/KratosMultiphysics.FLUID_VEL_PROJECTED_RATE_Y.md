@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_VEL_PROJECTED_RATE_Y** = FLUID_VEL_PROJECTED_RATE_Y component of FLUID_VEL_PROJECTED_RATE variable 
+**KratosMultiphysics.FLUID_VEL_PROJECTED_RATE_Y** = <Kratos.Array1DComponentVariable object> 
 

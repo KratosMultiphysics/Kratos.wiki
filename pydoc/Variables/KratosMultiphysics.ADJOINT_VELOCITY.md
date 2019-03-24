@@ -1,2 +1,0 @@
-**KratosMultiphysics.ADJOINT_VELOCITY** = ADJOINT_VELOCITY variable #3345155584 
-

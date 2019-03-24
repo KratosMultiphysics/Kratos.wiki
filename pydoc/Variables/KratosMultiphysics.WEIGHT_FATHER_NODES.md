@@ -1,2 +1,2 @@
-**KratosMultiphysics.WEIGHT_FATHER_NODES** = WEIGHT_FATHER_NODES variable #1598104064 
+**KratosMultiphysics.WEIGHT_FATHER_NODES** = <Kratos.DoubleVariable object> 
 

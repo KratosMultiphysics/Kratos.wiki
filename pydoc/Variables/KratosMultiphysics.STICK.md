@@ -1,2 +1,2 @@
-**KratosMultiphysics.STICK** = STICK variable #2991990528 
+**KratosMultiphysics.STICK** = <Kratos.VectorVariable object> 
 

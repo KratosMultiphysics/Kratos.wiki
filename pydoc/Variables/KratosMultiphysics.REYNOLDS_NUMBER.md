@@ -1,2 +1,2 @@
-**KratosMultiphysics.REYNOLDS_NUMBER** = REYNOLDS_NUMBER variable #3802005248 
+**KratosMultiphysics.REYNOLDS_NUMBER** = <Kratos.DoubleVariable object> 
 

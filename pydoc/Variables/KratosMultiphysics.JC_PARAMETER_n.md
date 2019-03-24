@@ -1,2 +1,2 @@
-**KratosMultiphysics.JC_PARAMETER_n** = JC_PARAMETER_n variable #1351575296 
+**KratosMultiphysics.JC_PARAMETER_n** = <Kratos.DoubleVariable object> 
 

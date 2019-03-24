@@ -1,2 +1,2 @@
-**KratosMultiphysics.VELOCITY_COMPONENT_GRADIENT_Z** = VELOCITY_COMPONENT_GRADIENT_Z component of VELOCITY_COMPONENT_GRADIENT variable 
+**KratosMultiphysics.VELOCITY_COMPONENT_GRADIENT_Z** = <Kratos.Array1DComponentVariable object> 
 

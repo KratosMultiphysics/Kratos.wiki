@@ -1,2 +1,2 @@
-**KratosMultiphysics.MOLD_VFACT** = MOLD_VFACT variable #2752855552 
+**KratosMultiphysics.MOLD_VFACT** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.ADVPROJ** = ADVPROJ variable #146223360 
+**KratosMultiphysics.ADVPROJ** = <Kratos.Array1DVariable3 object> 
 

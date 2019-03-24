@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_BOUNDARY** = IS_BOUNDARY variable #1132377088 
+**KratosMultiphysics.IS_BOUNDARY** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.SHEAR_MODULUS_GAMMA12** = SHEAR_MODULUS_GAMMA12 variable #291917056 
+**KratosMultiphysics.SHEAR_MODULUS_GAMMA12** = <Kratos.DoubleVariable object> 
 

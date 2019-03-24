@@ -1,2 +1,2 @@
-**KratosMultiphysics.DELTA_ROTATION_Z** = DELTA_ROTATION_Z component of DELTA_ROTATION variable 
+**KratosMultiphysics.DELTA_ROTATION_Z** = <Kratos.Array1DComponentVariable object> 
 

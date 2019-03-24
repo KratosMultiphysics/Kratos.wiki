@@ -1,2 +1,2 @@
-**KratosMultiphysics.DIRECTION_Y** = DIRECTION_Y component of DIRECTION variable 
+**KratosMultiphysics.DIRECTION_Y** = <Kratos.Array1DComponentVariable object> 
 

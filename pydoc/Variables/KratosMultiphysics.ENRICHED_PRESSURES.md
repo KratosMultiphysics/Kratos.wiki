@@ -1,2 +1,2 @@
-**KratosMultiphysics.ENRICHED_PRESSURES** = ENRICHED_PRESSURES variable #4228811264 
+**KratosMultiphysics.ENRICHED_PRESSURES** = <Kratos.VectorVariable object> 
 

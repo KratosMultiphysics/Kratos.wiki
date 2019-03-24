@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAST_AIR** = LAST_AIR variable #3701855744 
+**KratosMultiphysics.LAST_AIR** = <Kratos.DoubleVariable object> 
 

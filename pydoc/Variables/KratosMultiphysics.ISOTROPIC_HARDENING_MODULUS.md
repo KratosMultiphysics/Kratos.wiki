@@ -1,2 +1,2 @@
-**KratosMultiphysics.ISOTROPIC_HARDENING_MODULUS** = ISOTROPIC_HARDENING_MODULUS variable #940219392 
+**KratosMultiphysics.ISOTROPIC_HARDENING_MODULUS** = <Kratos.DoubleVariable object> 
 

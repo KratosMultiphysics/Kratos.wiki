@@ -1,2 +1,2 @@
-**KratosMultiphysics.REACTION_MOMENT** = REACTION_MOMENT variable #3526094592 
+**KratosMultiphysics.REACTION_MOMENT** = <Kratos.Array1DVariable3 object> 
 

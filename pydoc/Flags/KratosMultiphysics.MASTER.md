@@ -1,2 +1,2 @@
-**KratosMultiphysics.MASTER** = Flags 
+**KratosMultiphysics.MASTER** = <Kratos.Flags object> 
 

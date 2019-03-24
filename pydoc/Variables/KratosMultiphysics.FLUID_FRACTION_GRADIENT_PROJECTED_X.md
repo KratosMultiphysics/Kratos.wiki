@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_FRACTION_GRADIENT_PROJECTED_X** = FLUID_FRACTION_GRADIENT_PROJECTED_X component of FLUID_FRACTION_GRADIENT_PROJECTED variable 
+**KratosMultiphysics.FLUID_FRACTION_GRADIENT_PROJECTED_X** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.ALMANSI_STRAIN_TENSOR** = ALMANSI_STRAIN_TENSOR variable #2549581824 
+**KratosMultiphysics.ALMANSI_STRAIN_TENSOR** = <Kratos.MatrixVariable object> 
 

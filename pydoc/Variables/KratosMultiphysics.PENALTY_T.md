@@ -1,2 +1,2 @@
-**KratosMultiphysics.PENALTY_T** = PENALTY_T variable #3857419520 
+**KratosMultiphysics.PENALTY_T** = <Kratos.VectorVariable object> 
 

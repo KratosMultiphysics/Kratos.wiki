@@ -1,2 +1,2 @@
-**KratosMultiphysics.MEAN_HYDRODYNAMIC_REACTION_Z** = MEAN_HYDRODYNAMIC_REACTION_Z component of MEAN_HYDRODYNAMIC_REACTION variable 
+**KratosMultiphysics.MEAN_HYDRODYNAMIC_REACTION_Z** = <Kratos.Array1DComponentVariable object> 
 

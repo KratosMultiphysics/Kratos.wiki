@@ -1,2 +1,2 @@
-**KratosMultiphysics.INCIDENT_RADIATION_FUNCTION** = INCIDENT_RADIATION_FUNCTION variable #673894400 
+**KratosMultiphysics.INCIDENT_RADIATION_FUNCTION** = <Kratos.DoubleVariable object> 
 

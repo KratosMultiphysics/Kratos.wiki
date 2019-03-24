@@ -1,2 +1,2 @@
-**KratosMultiphysics.MATERIAL_FLUID_ACCEL_PROJECTED** = MATERIAL_FLUID_ACCEL_PROJECTED variable #992998144 
+**KratosMultiphysics.MATERIAL_FLUID_ACCEL_PROJECTED** = <Kratos.Array1DVariable3 object> 
 

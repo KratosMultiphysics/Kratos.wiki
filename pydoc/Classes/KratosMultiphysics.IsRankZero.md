@@ -1,2 +1,0 @@
-**KratosMultiphysics.IsRankZero** = IsRankZero()
-

@@ -1,2 +1,2 @@
-**KratosMultiphysics.GRAVITY** = GRAVITY variable #1416570112 
+**KratosMultiphysics.GRAVITY** = <Kratos.Array1DVariable3 object> 
 

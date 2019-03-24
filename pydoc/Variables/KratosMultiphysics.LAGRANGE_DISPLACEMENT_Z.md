@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAGRANGE_DISPLACEMENT_Z** = LAGRANGE_DISPLACEMENT_Z component of LAGRANGE_DISPLACEMENT variable 
+**KratosMultiphysics.LAGRANGE_DISPLACEMENT_Z** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.PARTICLE_ROTATE_SPRING_FAILURE_TYPE** = PARTICLE_ROTATE_SPRING_FAILURE_TYPE variable #2460152064 
+**KratosMultiphysics.PARTICLE_ROTATE_SPRING_FAILURE_TYPE** = <Kratos.VectorVariable object> 
 

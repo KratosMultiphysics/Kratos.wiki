@@ -1,2 +1,2 @@
-**KratosMultiphysics.HTC** = HTC variable #1778068992 
+**KratosMultiphysics.HTC** = <Kratos.DoubleVariable object> 
 

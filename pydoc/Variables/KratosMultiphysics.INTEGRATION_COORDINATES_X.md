@@ -1,2 +1,2 @@
-**KratosMultiphysics.INTEGRATION_COORDINATES_X** = INTEGRATION_COORDINATES_X component of INTEGRATION_COORDINATES variable 
+**KratosMultiphysics.INTEGRATION_COORDINATES_X** = <Kratos.Array1DComponentVariable object> 
 

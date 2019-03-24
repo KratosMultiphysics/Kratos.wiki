@@ -1,2 +1,2 @@
-**KratosMultiphysics.CHARACTERISTIC_LENGTH_MULTIPLIER** = CHARACTERISTIC_LENGTH_MULTIPLIER variable #1316322560 
+**KratosMultiphysics.CHARACTERISTIC_LENGTH_MULTIPLIER** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.NEWMARK_GAMMA** = NEWMARK_GAMMA variable #1284896256 
+**KratosMultiphysics.NEWMARK_GAMMA** = <Kratos.DoubleVariable object> 
 

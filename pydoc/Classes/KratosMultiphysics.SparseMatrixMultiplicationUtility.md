@@ -13,27 +13,31 @@ Method resolution order:
 
 Methods defined here:  
 
-**MatrixAdd**(...)
-    `MatrixAdd(self: Kratos.CompressedMatrix, arg0: Kratos.CompressedMatrix, arg1: float) -> None`
-
-**MatrixMultiplication**(...)
-    `MatrixMultiplication(self: Kratos.CompressedMatrix, arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix) -> None`
-
-**MatrixMultiplicationRMerge**(...)
-    `MatrixMultiplicationRMerge(self: Kratos.CompressedMatrix, arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix) -> None`
-
-**MatrixMultiplicationSaad**(...)
-    `MatrixMultiplicationSaad(self: Kratos.CompressedMatrix, arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix) -> None`
-
-**TransposeMatrix**(...)
-    `TransposeMatrix(self: Kratos.CompressedMatrix, arg0: Kratos.CompressedMatrix, arg1: float) -> None`
-
 **__init__**(...)
     `__init__(self: Kratos.SparseMatrixMultiplicationUtility) -> None`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods defined here:  
+
+**MatrixAdd**(...) from builtins.PyCapsule
+    `MatrixAdd(arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix, arg2: float) -> None`
+
+**MatrixMultiplication**(...) from builtins.PyCapsule
+    `MatrixMultiplication(arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix, arg2: Kratos.CompressedMatrix) -> None`
+
+**MatrixMultiplicationRMerge**(...) from builtins.PyCapsule
+    `MatrixMultiplicationRMerge(arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix, arg2: Kratos.CompressedMatrix) -> None`
+
+**MatrixMultiplicationSaad**(...) from builtins.PyCapsule
+    `MatrixMultiplicationSaad(arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix, arg2: Kratos.CompressedMatrix) -> None`
+
+**TransposeMatrix**(...) from builtins.PyCapsule
+    `TransposeMatrix(arg0: Kratos.CompressedMatrix, arg1: Kratos.CompressedMatrix, arg2: float) -> None`
+
+* * *
+
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

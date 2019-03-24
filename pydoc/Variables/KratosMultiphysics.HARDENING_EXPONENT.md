@@ -1,2 +1,2 @@
-**KratosMultiphysics.HARDENING_EXPONENT** = HARDENING_EXPONENT variable #2671834368 
+**KratosMultiphysics.HARDENING_EXPONENT** = <Kratos.DoubleVariable object> 
 

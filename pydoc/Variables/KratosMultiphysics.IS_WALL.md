@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_WALL** = IS_WALL variable #122654208 
+**KratosMultiphysics.IS_WALL** = <Kratos.DoubleVariable object> 
 

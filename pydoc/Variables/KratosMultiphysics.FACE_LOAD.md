@@ -1,2 +1,2 @@
-**KratosMultiphysics.FACE_LOAD** = FACE_LOAD variable #809932032 
+**KratosMultiphysics.FACE_LOAD** = <Kratos.Array1DVariable3 object> 
 

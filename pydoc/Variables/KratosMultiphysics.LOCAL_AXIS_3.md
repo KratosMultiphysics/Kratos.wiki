@@ -1,2 +1,2 @@
-**KratosMultiphysics.LOCAL_AXIS_3** = LOCAL_AXIS_3 variable #3219273216 
+**KratosMultiphysics.LOCAL_AXIS_3** = <Kratos.Array1DVariable3 object> 
 

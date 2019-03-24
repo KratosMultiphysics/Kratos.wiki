@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRE_EXP_DIFFUSION_COEFFICIENT** = PRE_EXP_DIFFUSION_COEFFICIENT variable #3239205888 
+**KratosMultiphysics.PRE_EXP_DIFFUSION_COEFFICIENT** = <Kratos.DoubleVariable object> 
 

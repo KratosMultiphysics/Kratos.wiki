@@ -1,2 +1,2 @@
-**KratosMultiphysics.TEMPERATURE_GRADIENT** = TEMPERATURE_GRADIENT variable #661158400 
+**KratosMultiphysics.TEMPERATURE_GRADIENT** = <Kratos.Array1DVariable3 object> 
 

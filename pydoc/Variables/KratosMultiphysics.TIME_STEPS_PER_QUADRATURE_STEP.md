@@ -1,2 +1,2 @@
-**KratosMultiphysics.TIME_STEPS_PER_QUADRATURE_STEP** = TIME_STEPS_PER_QUADRATURE_STEP variable #3324708864 
+**KratosMultiphysics.TIME_STEPS_PER_QUADRATURE_STEP** = <Kratos.IntegerVariable object> 
 

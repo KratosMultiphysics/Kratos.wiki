@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRESSUREAUX** = PRESSUREAUX variable #2253566976 
+**KratosMultiphysics.PRESSUREAUX** = <Kratos.DoubleVariable object> 
 

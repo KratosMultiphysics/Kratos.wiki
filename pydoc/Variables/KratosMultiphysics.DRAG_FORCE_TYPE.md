@@ -1,2 +1,2 @@
-**KratosMultiphysics.DRAG_FORCE_TYPE** = DRAG_FORCE_TYPE variable #953278464 
+**KratosMultiphysics.DRAG_FORCE_TYPE** = <Kratos.IntegerVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_RESTARTED** = IS_RESTARTED variable #2196756480 
+**KratosMultiphysics.IS_RESTARTED** = <Kratos.BoolVariable object> 
 

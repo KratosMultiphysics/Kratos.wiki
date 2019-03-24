@@ -1,2 +1,2 @@
-**KratosMultiphysics.DRAG_POROSITY_CORRECTION_TYPE** = DRAG_POROSITY_CORRECTION_TYPE variable #915881728 
+**KratosMultiphysics.DRAG_POROSITY_CORRECTION_TYPE** = <Kratos.IntegerVariable object> 
 

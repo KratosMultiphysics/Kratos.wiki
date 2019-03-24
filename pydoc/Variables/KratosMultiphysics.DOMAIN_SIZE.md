@@ -1,2 +1,2 @@
-**KratosMultiphysics.DOMAIN_SIZE** = DOMAIN_SIZE variable #1694847744 
+**KratosMultiphysics.DOMAIN_SIZE** = <Kratos.IntegerVariable object> 
 

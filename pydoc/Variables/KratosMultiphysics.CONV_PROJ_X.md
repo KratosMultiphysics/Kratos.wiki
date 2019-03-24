@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONV_PROJ_X** = CONV_PROJ_X component of CONV_PROJ variable 
+**KratosMultiphysics.CONV_PROJ_X** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISTANCE_GRADIENT** = DISTANCE_GRADIENT variable #635874048 
+**KratosMultiphysics.DISTANCE_GRADIENT** = <Kratos.Array1DVariable3 object> 
 

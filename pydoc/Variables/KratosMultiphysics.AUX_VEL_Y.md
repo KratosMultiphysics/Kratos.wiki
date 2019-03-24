@@ -1,2 +1,2 @@
-**KratosMultiphysics.AUX_VEL_Y** = AUX_VEL_Y component of AUX_VEL variable 
+**KratosMultiphysics.AUX_VEL_Y** = <Kratos.Array1DComponentVariable object> 
 

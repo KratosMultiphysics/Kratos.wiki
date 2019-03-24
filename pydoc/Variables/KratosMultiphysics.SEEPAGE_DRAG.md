@@ -1,2 +1,2 @@
-**KratosMultiphysics.SEEPAGE_DRAG** = SEEPAGE_DRAG variable #1259507200 
+**KratosMultiphysics.SEEPAGE_DRAG** = <Kratos.Array1DVariable3 object> 
 

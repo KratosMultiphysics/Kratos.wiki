@@ -1,2 +1,2 @@
-**KratosMultiphysics.GRAVITY_Y** = GRAVITY_Y component of GRAVITY variable 
+**KratosMultiphysics.GRAVITY_Y** = <Kratos.Array1DComponentVariable object> 
 

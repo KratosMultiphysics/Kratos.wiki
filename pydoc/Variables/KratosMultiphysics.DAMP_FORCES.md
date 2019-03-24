@@ -1,2 +1,2 @@
-**KratosMultiphysics.DAMP_FORCES** = DAMP_FORCES variable #1863105536 
+**KratosMultiphysics.DAMP_FORCES** = <Kratos.Array1DVariable3 object> 
 

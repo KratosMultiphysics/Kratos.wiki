@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_FRACTION_FILTERED** = FLUID_FRACTION_FILTERED variable #7173120 
+**KratosMultiphysics.FLUID_FRACTION_FILTERED** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.MAPPER_VECTOR_PROJECTION_RHS** = MAPPER_VECTOR_PROJECTION_RHS variable #2364111360 
+**KratosMultiphysics.MAPPER_VECTOR_PROJECTION_RHS** = <Kratos.Array1DVariable3 object> 
 

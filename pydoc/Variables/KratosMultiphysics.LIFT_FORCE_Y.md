@@ -1,2 +1,2 @@
-**KratosMultiphysics.LIFT_FORCE_Y** = LIFT_FORCE_Y component of LIFT_FORCE variable 
+**KratosMultiphysics.LIFT_FORCE_Y** = <Kratos.Array1DComponentVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.LOAD_MESHES** = LOAD_MESHES variable #1467398912 
+**KratosMultiphysics.LOAD_MESHES** = <Kratos.VectorVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.ANGULAR_VELOCITY** = ANGULAR_VELOCITY variable #3176458496 
+**KratosMultiphysics.ANGULAR_VELOCITY** = <Kratos.Array1DVariable3 object> 
 

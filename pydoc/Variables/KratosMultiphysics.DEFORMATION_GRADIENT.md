@@ -1,2 +1,2 @@
-**KratosMultiphysics.DEFORMATION_GRADIENT** = DEFORMATION_GRADIENT variable #2112949760 
+**KratosMultiphysics.DEFORMATION_GRADIENT** = <Kratos.MatrixVariable object> 
 

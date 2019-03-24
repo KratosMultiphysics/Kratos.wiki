@@ -35,7 +35,7 @@ arg1: Kratos.Array1DComponentVariable) -> Kratos::Table<double, double, 1ul>`
 Overloaded function.  
   
 1\. GetValue(self: Kratos.Properties, arg0: Kratos.Array1DVariable6) ->
-Kratos::array_1d<double, 6ul>  
+Kratos.Array6  
   
 2\. GetValue(self: Kratos.Properties, arg0: Kratos.Array1DVariable3) ->
 Kratos.Array3  
@@ -112,33 +112,30 @@ arg1: Kratos.Array1DComponentVariable, arg2: Kratos::Table<double, double,
 Overloaded function.  
   
 1\. SetValue(self: Kratos.Properties, arg0: Kratos.Array1DVariable6, arg1:
-Kratos::array_1d<double, 6ul>) -> None  
+Kratos.Array6) -> None  
   
 2\. SetValue(self: Kratos.Properties, arg0: Kratos.Array1DVariable3, arg1:
 Kratos.Array3) -> None  
   
-3\. SetValue(self: Kratos.Properties, arg0: Kratos.Array1DVariable3, arg1:
+3\. SetValue(self: Kratos.Properties, arg0: Kratos.VectorVariable, arg1:
 Kratos.Vector) -> None  
   
-4\. SetValue(self: Kratos.Properties, arg0: Kratos.VectorVariable, arg1:
-Kratos.Vector) -> None  
-  
-5\. SetValue(self: Kratos.Properties, arg0: Kratos.MatrixVariable, arg1:
+4\. SetValue(self: Kratos.Properties, arg0: Kratos.MatrixVariable, arg1:
 Kratos.Matrix) -> None  
   
-6\. SetValue(self: Kratos.Properties, arg0: Kratos.StringVariable, arg1: str)
+5\. SetValue(self: Kratos.Properties, arg0: Kratos.StringVariable, arg1: str)
 -> None  
   
-7\. SetValue(self: Kratos.Properties, arg0: Kratos.BoolVariable, arg1: bool)
+6\. SetValue(self: Kratos.Properties, arg0: Kratos.BoolVariable, arg1: bool)
 -> None  
   
-8\. SetValue(self: Kratos.Properties, arg0: Kratos.IntegerVariable, arg1: int)
+7\. SetValue(self: Kratos.Properties, arg0: Kratos.IntegerVariable, arg1: int)
 -> None  
   
-9\. SetValue(self: Kratos.Properties, arg0: Kratos.DoubleVariable, arg1:
+8\. SetValue(self: Kratos.Properties, arg0: Kratos.DoubleVariable, arg1:
 float) -> None  
   
-10\. SetValue(self: Kratos.Properties, arg0: Kratos.ConstitutuveLawVariable,
+9\. SetValue(self: Kratos.Properties, arg0: Kratos.ConstitutuveLawVariable,
 arg1: Kratos::ConstitutiveLaw) -> None`
 
 **__getitem__**(...)
@@ -146,7 +143,7 @@ arg1: Kratos::ConstitutiveLaw) -> None`
 Overloaded function.  
   
 1\. __getitem__(self: Kratos.Properties, arg0: Kratos.Array1DVariable6) ->
-Kratos::array_1d<double, 6ul>  
+Kratos.Array6  
   
 2\. __getitem__(self: Kratos.Properties, arg0: Kratos.Array1DVariable3) ->
 Kratos.Array3  
@@ -171,42 +168,39 @@ Kratos.Matrix
 **__init__**(...)
     `__init__(self: Kratos.Properties, arg0: int) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Properties) -> str`
-
 **__setitem__**(...)
     `__setitem__(*args, **kwargs)  
 Overloaded function.  
   
 1\. __setitem__(self: Kratos.Properties, arg0: Kratos.Array1DVariable6, arg1:
-Kratos::array_1d<double, 6ul>) -> None  
+Kratos.Array6) -> None  
   
 2\. __setitem__(self: Kratos.Properties, arg0: Kratos.Array1DVariable3, arg1:
 Kratos.Array3) -> None  
   
-3\. __setitem__(self: Kratos.Properties, arg0: Kratos.Array1DVariable3, arg1:
+3\. __setitem__(self: Kratos.Properties, arg0: Kratos.VectorVariable, arg1:
 Kratos.Vector) -> None  
   
-4\. __setitem__(self: Kratos.Properties, arg0: Kratos.VectorVariable, arg1:
-Kratos.Vector) -> None  
-  
-5\. __setitem__(self: Kratos.Properties, arg0: Kratos.MatrixVariable, arg1:
+4\. __setitem__(self: Kratos.Properties, arg0: Kratos.MatrixVariable, arg1:
 Kratos.Matrix) -> None  
   
-6\. __setitem__(self: Kratos.Properties, arg0: Kratos.StringVariable, arg1:
+5\. __setitem__(self: Kratos.Properties, arg0: Kratos.StringVariable, arg1:
 str) -> None  
   
-7\. __setitem__(self: Kratos.Properties, arg0: Kratos.BoolVariable, arg1:
+6\. __setitem__(self: Kratos.Properties, arg0: Kratos.BoolVariable, arg1:
 bool) -> None  
   
-8\. __setitem__(self: Kratos.Properties, arg0: Kratos.IntegerVariable, arg1:
+7\. __setitem__(self: Kratos.Properties, arg0: Kratos.IntegerVariable, arg1:
 int) -> None  
   
-9\. __setitem__(self: Kratos.Properties, arg0: Kratos.DoubleVariable, arg1:
+8\. __setitem__(self: Kratos.Properties, arg0: Kratos.DoubleVariable, arg1:
 float) -> None  
   
-10\. __setitem__(self: Kratos.Properties, arg0:
-Kratos.ConstitutuveLawVariable, arg1: Kratos::ConstitutiveLaw) -> None`
+9\. __setitem__(self: Kratos.Properties, arg0: Kratos.ConstitutuveLawVariable,
+arg1: Kratos::ConstitutiveLaw) -> None`
+
+**__str__**(...)
+    `__str__(self: Kratos.Properties) -> str`
 
 * * *
 
@@ -217,7 +211,7 @@ Data descriptors inherited from [IndexedObject](KratosMultiphysics.IndexedObject
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

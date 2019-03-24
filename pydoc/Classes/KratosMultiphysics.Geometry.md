@@ -16,29 +16,42 @@ Methods defined here:
 **Area**(...)
     `Area(self: Kratos.Geometry) -> float`
 
-**AreaNormal**(...)
-    `AreaNormal(self: Kratos.Geometry, arg0: Kratos.Array3) -> Kratos.Array3`
-
 **Center**(...)
     `Center(self: Kratos.Geometry) -> Kratos.Point`
 
 **DomainSize**(...)
     `DomainSize(self: Kratos.Geometry) -> float`
 
-**Info**(...)
-    `Info(self: Kratos.Geometry) -> str`
-
 **Length**(...)
     `Length(self: Kratos.Geometry) -> float`
+
+**LocalSpaceDimension**(...)
+    `LocalSpaceDimension(self: Kratos.Geometry) -> int`
+
+**Normal**(...)
+    `Normal(*args, **kwargs)  
+Overloaded function.  
+  
+1\. Normal(self: Kratos.Geometry, arg0: Kratos.Array3) -> Kratos.Array3  
+  
+2\. Normal(self: Kratos.Geometry) -> Kratos.Array3`
 
 **PointsNumber**(...)
     `PointsNumber(self: Kratos.Geometry) -> int`
 
 **UnitNormal**(...)
-    `UnitNormal(self: Kratos.Geometry, arg0: Kratos.Array3) -> Kratos.Array3`
+    `UnitNormal(*args, **kwargs)  
+Overloaded function.  
+  
+1\. UnitNormal(self: Kratos.Geometry, arg0: Kratos.Array3) -> Kratos.Array3  
+  
+2\. UnitNormal(self: Kratos.Geometry) -> Kratos.Array3`
 
 **Volume**(...)
     `Volume(self: Kratos.Geometry) -> float`
+
+**WorkingSpaceDimension**(...)
+    `WorkingSpaceDimension(self: Kratos.Geometry) -> int`
 
 **__init__**(...)
     `__init__(*args, **kwargs)  
@@ -53,9 +66,12 @@ std::vector<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >,
 std::allocator<std::shared_ptr<Kratos::Node<3ul, Kratos::Dof<double> > > > >
 >) -> None`
 
+**__str__**(...)
+    `__str__(self: Kratos.Geometry) -> str`
+
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

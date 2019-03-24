@@ -1,2 +1,2 @@
-**KratosMultiphysics.PK2_STRESS_TENSOR** = PK2_STRESS_TENSOR variable #2697904384 
+**KratosMultiphysics.PK2_STRESS_TENSOR** = <Kratos.MatrixVariable object> 
 

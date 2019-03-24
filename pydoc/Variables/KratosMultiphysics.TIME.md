@@ -1,2 +1,2 @@
-**KratosMultiphysics.TIME** = TIME variable #3204129792 
+**KratosMultiphysics.TIME** = <Kratos.DoubleVariable object> 
 

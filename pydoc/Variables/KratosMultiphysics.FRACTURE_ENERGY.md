@@ -1,2 +1,2 @@
-**KratosMultiphysics.FRACTURE_ENERGY** = FRACTURE_ENERGY variable #3867566080 
+**KratosMultiphysics.FRACTURE_ENERGY** = <Kratos.DoubleVariable object> 
 

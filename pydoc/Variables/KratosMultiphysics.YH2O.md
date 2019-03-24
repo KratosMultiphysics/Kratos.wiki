@@ -1,2 +1,2 @@
-**KratosMultiphysics.YH2O** = YH2O variable #2405033728 
+**KratosMultiphysics.YH2O** = <Kratos.DoubleVariable object> 
 

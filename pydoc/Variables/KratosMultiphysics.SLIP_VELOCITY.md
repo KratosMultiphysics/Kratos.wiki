@@ -1,2 +1,2 @@
-**KratosMultiphysics.SLIP_VELOCITY** = SLIP_VELOCITY variable #3795400448 
+**KratosMultiphysics.SLIP_VELOCITY** = <Kratos.Array1DVariable3 object> 
 

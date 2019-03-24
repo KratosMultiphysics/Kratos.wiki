@@ -1,2 +1,2 @@
-**KratosMultiphysics.RELAXED_ACCELERATION** = RELAXED_ACCELERATION variable #3866108160 
+**KratosMultiphysics.RELAXED_ACCELERATION** = <Kratos.Array1DVariable3 object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.YCH4** = YCH4 variable #1447446784 
+**KratosMultiphysics.YCH4** = <Kratos.DoubleVariable object> 
 

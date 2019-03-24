@@ -1,2 +1,2 @@
-**KratosMultiphysics.PREVIOUS_DELTA_TIME** = PREVIOUS_DELTA_TIME variable #260778752 
+**KratosMultiphysics.PREVIOUS_DELTA_TIME** = <Kratos.DoubleVariable object> 
 

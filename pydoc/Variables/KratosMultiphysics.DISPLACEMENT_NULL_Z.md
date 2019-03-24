@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISPLACEMENT_NULL_Z** = DISPLACEMENT_NULL_Z component of DISPLACEMENT_NULL variable 
+**KratosMultiphysics.DISPLACEMENT_NULL_Z** = <Kratos.Array1DComponentVariable object> 
 

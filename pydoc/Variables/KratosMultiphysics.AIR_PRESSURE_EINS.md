@@ -1,2 +1,2 @@
-**KratosMultiphysics.AIR_PRESSURE_EINS** = AIR_PRESSURE_EINS variable #4106529024 
+**KratosMultiphysics.AIR_PRESSURE_EINS** = <Kratos.DoubleVariable object> 
 

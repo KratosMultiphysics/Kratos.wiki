@@ -1,2 +1,2 @@
-**KratosMultiphysics.MOMENTUM_Y** = MOMENTUM_Y component of MOMENTUM variable 
+**KratosMultiphysics.MOMENTUM_Y** = <Kratos.Array1DComponentVariable object> 
 

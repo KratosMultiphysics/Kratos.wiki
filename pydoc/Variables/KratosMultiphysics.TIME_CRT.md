@@ -1,2 +1,2 @@
-**KratosMultiphysics.TIME_CRT** = TIME_CRT variable #3440474112 
+**KratosMultiphysics.TIME_CRT** = <Kratos.DoubleVariable object> 
 

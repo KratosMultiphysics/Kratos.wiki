@@ -1,2 +1,2 @@
-**KratosMultiphysics.GB_WIDTH** = GB_WIDTH variable #1661977344 
+**KratosMultiphysics.GB_WIDTH** = <Kratos.DoubleVariable object> 
 

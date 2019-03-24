@@ -1,2 +1,2 @@
-**KratosMultiphysics.FORCE_RESIDUAL_Z** = FORCE_RESIDUAL_Z component of FORCE_RESIDUAL variable 
+**KratosMultiphysics.FORCE_RESIDUAL_Z** = <Kratos.Array1DComponentVariable object> 
 

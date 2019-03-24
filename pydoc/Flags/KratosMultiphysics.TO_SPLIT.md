@@ -1,2 +1,2 @@
-**KratosMultiphysics.TO_SPLIT** = Flags 
+**KratosMultiphysics.TO_SPLIT** = <Kratos.Flags object> 
 

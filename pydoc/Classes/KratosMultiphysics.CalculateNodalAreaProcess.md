@@ -15,11 +15,21 @@ Method resolution order:
 Methods defined here:  
 
 **__init__**(...)
-    `__init__(self: Kratos.CalculateNodalAreaProcess, arg0: Kratos.ModelPart, arg1: int) -> None`
+    `__init__(*args, **kwargs)  
+Overloaded function.  
+  
+1\. __init__(self: Kratos.CalculateNodalAreaProcess, arg0: Kratos.ModelPart)
+-> None  
+  
+2\. __init__(self: Kratos.CalculateNodalAreaProcess, arg0: Kratos.ModelPart,
+arg1: int) -> None`
 
 * * *
 
 Methods inherited from [Process](KratosMultiphysics.Process):  
+
+**Check**(...)
+    `Check(self: Kratos.Process) -> int`
 
 **Execute**(...)
     `Execute(self: Kratos.Process) -> None`
@@ -45,12 +55,12 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 **ExecuteInitializeSolutionStep**(...)
     `ExecuteInitializeSolutionStep(self: Kratos.Process) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.Process) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.Process) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

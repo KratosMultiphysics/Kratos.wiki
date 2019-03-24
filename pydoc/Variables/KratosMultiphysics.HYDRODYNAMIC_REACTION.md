@@ -1,2 +1,2 @@
-**KratosMultiphysics.HYDRODYNAMIC_REACTION** = HYDRODYNAMIC_REACTION variable #1712250880 
+**KratosMultiphysics.HYDRODYNAMIC_REACTION** = <Kratos.Array1DVariable3 object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.FSI_INTERFACE_MESH_RESIDUAL_NORM** = FSI_INTERFACE_MESH_RESIDUAL_NORM variable #3430049280 
+**KratosMultiphysics.FSI_INTERFACE_MESH_RESIDUAL_NORM** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRESSURE_GRAD_PROJECTED_Z** = PRESSURE_GRAD_PROJECTED_Z component of PRESSURE_GRAD_PROJECTED variable 
+**KratosMultiphysics.PRESSURE_GRAD_PROJECTED_Z** = <Kratos.Array1DComponentVariable object> 
 

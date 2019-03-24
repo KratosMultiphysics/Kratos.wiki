@@ -1,2 +1,2 @@
-**KratosMultiphysics.ALMANSI_STRAIN_VECTOR** = ALMANSI_STRAIN_VECTOR variable #458778112 
+**KratosMultiphysics.ALMANSI_STRAIN_VECTOR** = <Kratos.VectorVariable object> 
 

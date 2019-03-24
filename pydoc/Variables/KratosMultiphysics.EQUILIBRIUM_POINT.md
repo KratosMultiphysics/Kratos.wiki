@@ -1,2 +1,2 @@
-**KratosMultiphysics.EQUILIBRIUM_POINT** = EQUILIBRIUM_POINT variable #2933001728 
+**KratosMultiphysics.EQUILIBRIUM_POINT** = <Kratos.DoubleVariable object> 
 

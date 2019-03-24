@@ -1,2 +1,2 @@
-**KratosMultiphysics.DP_K** = DP_K variable #1221122816 
+**KratosMultiphysics.DP_K** = <Kratos.DoubleVariable object> 
 

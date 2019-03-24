@@ -1,2 +1,2 @@
-**KratosMultiphysics.MANUALLY_IMPOSED_DRAG_LAW_OPTION** = MANUALLY_IMPOSED_DRAG_LAW_OPTION variable #4256006656 
+**KratosMultiphysics.MANUALLY_IMPOSED_DRAG_LAW_OPTION** = <Kratos.IntegerVariable object> 
 

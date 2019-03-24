@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAGRANGE_DISPLACEMENT** = LAGRANGE_DISPLACEMENT variable #1312607744 
+**KratosMultiphysics.LAGRANGE_DISPLACEMENT** = <Kratos.Array1DVariable3 object> 
 

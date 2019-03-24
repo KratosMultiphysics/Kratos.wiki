@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_VORTICITY_PROJECTED_Z** = FLUID_VORTICITY_PROJECTED_Z component of FLUID_VORTICITY_PROJECTED variable 
+**KratosMultiphysics.FLUID_VORTICITY_PROJECTED_Z** = <Kratos.Array1DComponentVariable object> 
 

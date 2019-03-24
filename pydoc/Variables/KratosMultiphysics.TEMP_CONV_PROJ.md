@@ -1,2 +1,2 @@
-**KratosMultiphysics.TEMP_CONV_PROJ** = TEMP_CONV_PROJ variable #2276265984 
+**KratosMultiphysics.TEMP_CONV_PROJ** = <Kratos.DoubleVariable object> 
 

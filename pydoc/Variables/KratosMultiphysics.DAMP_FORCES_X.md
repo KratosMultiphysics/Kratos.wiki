@@ -1,2 +1,2 @@
-**KratosMultiphysics.DAMP_FORCES_X** = DAMP_FORCES_X component of DAMP_FORCES variable 
+**KratosMultiphysics.DAMP_FORCES_X** = <Kratos.Array1DComponentVariable object> 
 

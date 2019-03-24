@@ -1,2 +1,2 @@
-**KratosMultiphysics.PLASTIC_DISSIPATION** = PLASTIC_DISSIPATION variable #1046041856 
+**KratosMultiphysics.PLASTIC_DISSIPATION** = <Kratos.DoubleVariable object> 
 

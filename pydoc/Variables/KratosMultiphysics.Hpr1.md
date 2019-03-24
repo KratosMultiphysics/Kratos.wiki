@@ -1,2 +1,2 @@
-**KratosMultiphysics.Hpr1** = Hpr1 variable #340978688 
+**KratosMultiphysics.Hpr1** = <Kratos.DoubleVariable object> 
 

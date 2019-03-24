@@ -1,2 +1,2 @@
-**KratosMultiphysics.FRONT_MEETING** = FRONT_MEETING variable #2481830400 
+**KratosMultiphysics.FRONT_MEETING** = <Kratos.DoubleVariable object> 
 

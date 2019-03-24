@@ -1,2 +1,2 @@
-**KratosMultiphysics.IMPOSED_VELOCITY_X_VALUE** = IMPOSED_VELOCITY_X_VALUE variable #2735921408 
+**KratosMultiphysics.IMPOSED_VELOCITY_X_VALUE** = <Kratos.DoubleVariable object> 
 

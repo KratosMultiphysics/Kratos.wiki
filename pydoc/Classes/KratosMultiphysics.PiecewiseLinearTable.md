@@ -33,12 +33,12 @@ Overloaded function.
   
 2\. __init__(self: Kratos.PiecewiseLinearTable, arg0: Kratos.Matrix) -> None`
 
-**__repr__**(...)
-    `__repr__(self: Kratos.PiecewiseLinearTable) -> str`
+**__str__**(...)
+    `__str__(self: Kratos.PiecewiseLinearTable) -> str`
 
 * * *
 
-Methods inherited from pybind11_builtins.pybind11_object:  
+Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
     `Create and return a new object. See help(type) for accurate signature.`

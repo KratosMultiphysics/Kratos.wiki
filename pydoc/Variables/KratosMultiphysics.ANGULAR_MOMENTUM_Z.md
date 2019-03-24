@@ -1,2 +1,2 @@
-**KratosMultiphysics.ANGULAR_MOMENTUM_Z** = ANGULAR_MOMENTUM_Z component of ANGULAR_MOMENTUM variable 
+**KratosMultiphysics.ANGULAR_MOMENTUM_Z** = <Kratos.Array1DComponentVariable object> 
 

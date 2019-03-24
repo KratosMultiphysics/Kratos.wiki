@@ -1,2 +1,2 @@
-**KratosMultiphysics.LARGE_VISCOSITY_COEFFICIENT** = LARGE_VISCOSITY_COEFFICIENT variable #1930031616 
+**KratosMultiphysics.LARGE_VISCOSITY_COEFFICIENT** = <Kratos.DoubleVariable object> 
 

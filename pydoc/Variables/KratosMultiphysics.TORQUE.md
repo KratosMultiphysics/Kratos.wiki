@@ -1,2 +1,2 @@
-**KratosMultiphysics.TORQUE** = TORQUE variable #3929268992 
+**KratosMultiphysics.TORQUE** = <Kratos.Array1DVariable3 object> 
 

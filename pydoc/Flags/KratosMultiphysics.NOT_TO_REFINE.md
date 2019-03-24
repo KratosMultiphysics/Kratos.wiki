@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_TO_REFINE** = Flags 
+**KratosMultiphysics.NOT_TO_REFINE** = <Kratos.Flags object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.HYDRODYNAMIC_REACTION_Y** = HYDRODYNAMIC_REACTION_Y component of HYDRODYNAMIC_REACTION variable 
+**KratosMultiphysics.HYDRODYNAMIC_REACTION_Y** = <Kratos.Array1DComponentVariable object> 
 

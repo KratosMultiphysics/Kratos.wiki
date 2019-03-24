@@ -1,2 +1,2 @@
-**KratosMultiphysics.HARDNESS_CONDUCTIVITY** = HARDNESS_CONDUCTIVITY variable #2686697728 
+**KratosMultiphysics.HARDNESS_CONDUCTIVITY** = <Kratos.DoubleVariable object> 
 

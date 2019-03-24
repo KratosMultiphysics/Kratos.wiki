@@ -1,2 +1,2 @@
-**KratosMultiphysics.RELAXATION_TIME** = RELAXATION_TIME variable #3939568128 
+**KratosMultiphysics.RELAXATION_TIME** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.LIQUID_TIME** = LIQUID_TIME variable #815251200 
+**KratosMultiphysics.LIQUID_TIME** = <Kratos.DoubleVariable object> 
 

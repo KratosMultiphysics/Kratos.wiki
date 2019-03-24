@@ -1,2 +1,2 @@
-**KratosMultiphysics.HEAT_FLUX** = HEAT_FLUX variable #2268400384 
+**KratosMultiphysics.HEAT_FLUX** = <Kratos.DoubleVariable object> 
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.LOCAL_AXIS_2_Z** = LOCAL_AXIS_2_Z component of LOCAL_AXIS_2 variable 
+**KratosMultiphysics.LOCAL_AXIS_2_Z** = <Kratos.Array1DComponentVariable object> 
 

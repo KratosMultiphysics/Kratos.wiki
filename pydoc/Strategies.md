@@ -1,6 +1,9 @@
 # List of strategies accesible via python
 
 ## Schemes: 
+* [**ResidualBasedAdjointBossakScheme**](KratosMultiphysics.ResidualBasedAdjointBossakScheme)
+* [**ResidualBasedAdjointStaticScheme**](KratosMultiphysics.ResidualBasedAdjointStaticScheme)
+* [**ResidualBasedAdjointSteadyScheme**](KratosMultiphysics.ResidualBasedAdjointSteadyScheme)
 * [**ResidualBasedBDFCustomScheme**](KratosMultiphysics.ResidualBasedBDFCustomScheme)
 * [**ResidualBasedBDFDisplacementScheme**](KratosMultiphysics.ResidualBasedBDFDisplacementScheme)
 * [**ResidualBasedBossakDisplacementScheme**](KratosMultiphysics.ResidualBasedBossakDisplacementScheme)
@@ -20,7 +23,9 @@
 ## Building and solvers: 
 * [**BuilderAndSolver**](KratosMultiphysics.BuilderAndSolver)
 * [**ResidualBasedBlockBuilderAndSolver**](KratosMultiphysics.ResidualBasedBlockBuilderAndSolver)
+* [**ResidualBasedBlockBuilderAndSolverWithConstraintsElementWise**](KratosMultiphysics.ResidualBasedBlockBuilderAndSolverWithConstraintsElementWise)
 * [**ResidualBasedEliminationBuilderAndSolver**](KratosMultiphysics.ResidualBasedEliminationBuilderAndSolver)
+* [**ResidualBasedEliminationBuilderAndSolverWithConstraints**](KratosMultiphysics.ResidualBasedEliminationBuilderAndSolverWithConstraints)
 
 ## Solving strategies: 
 * [**AdaptiveResidualBasedNewtonRaphsonStrategy**](KratosMultiphysics.AdaptiveResidualBasedNewtonRaphsonStrategy)

@@ -1,2 +1,2 @@
-**KratosMultiphysics.LOCAL_AXES_MATRIX** = LOCAL_AXES_MATRIX variable #2548907008 
+**KratosMultiphysics.LOCAL_AXES_MATRIX** = <Kratos.MatrixVariable object> 
 
