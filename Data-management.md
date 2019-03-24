@@ -6,7 +6,7 @@ First we will introduce how to manipulate from scratch in order to understand th
 
 ## Some python manipulations from scratch
 
-- [Generating New Modelparts]()
+- [Generating New Modelparts](https://github.com/KratosMultiphysics/Kratos/wiki/ModelPart-and-SubModelPart)
 - [ModelPart entities]()
 - [Nodes and Nodal Data]()
 - [Generating New Modelparts]()
