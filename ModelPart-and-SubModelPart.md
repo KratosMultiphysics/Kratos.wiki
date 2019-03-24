@@ -39,10 +39,30 @@ print(this_model.GetModelPartNames()) # It will return ['Main']
 main_model_part_again = this_model.GetModelPart("Main") # Getting again
 ~~~
 
+Let's output what is there:
+
+~~~python
+    print(main_model_part)
+~~~
 
 # Create sub ModelPart
 
 We can create a submodelpart with the following:
+
+~~~sh
+-Main- model part
+    Buffer Size : 2
+    Number of tables : 0
+    Number of sub model parts : 0
+    Current solution step index : 0
+
+    Mesh 0 :
+        Number of Nodes       : 0
+        Number of Properties  : 0
+        Number of Elements    : 0
+        Number of Conditions  : 0
+        Number of Constraints : 0
+~~~
 
 ~~~python
 bc_model_part = main_model_part.CreateSubModelPart("BC")
