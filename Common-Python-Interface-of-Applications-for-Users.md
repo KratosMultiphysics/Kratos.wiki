@@ -26,7 +26,7 @@ The baseclass of the `AnalysisStage` is located in the KratosCore ([here](https:
 
 In coupled simulations everything that is not related to the physics of a problem is done in the `AnalysisStage`. This can be e.g. special user scripting or combined output.
 
-These derived classes replace what was formerly done in `MainKratos.py`. This means that also the user scripting should be in these classes: The idea is that instead of having a custom `MainKratos.py` the user derives a class from the `AnalysisStage` of the application to be used. Only the functions require modifications are being overridden, the remaining implementation is used from the baseclass. This way updates to the baseclass are automatically being used in the users custom `AnalysisStage`.
+These derived classes replace what was formerly done in `MainKratos.py`. This means that also the **user scripting should be in these classes: The idea is that instead of having a custom `MainKratos.py` the user derives a class from the `AnalysisStage` of the application to be used**. Only the functions require modifications are being overridden, the remaining implementation is used from the baseclass. This way updates to the baseclass are automatically being used in the users custom `AnalysisStage`.
 
 ## AnalysisStage: Responsibilities and provided Functionalities
 The `AnalysisStage` handles everything not related to the physics of the problem. This includes e.g.
