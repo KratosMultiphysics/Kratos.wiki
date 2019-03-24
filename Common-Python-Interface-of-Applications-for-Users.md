@@ -52,7 +52,7 @@ In order to use the `AnalysisStage` it has to be constructed with specific objec
 - `KratosMultiphysics.Parameters`: The settings for the simulation. They are expecting that the following settings are present:
     * `problem_data` : general settings for the simulation
     * `solver_settings` : settings for the `PythonSolver`
-    * `processes` : regular processes, e.g. for the boundary conditions
+    * `processes` : regular processes, e.g. for the boundary conditions. _Note_: also [user-defined processes can be included here](https://github.com/KratosMultiphysics/Kratos/wiki/User-defined-python-processes)
     * `output_processes` : processes that write the output
 ~~~
 {
