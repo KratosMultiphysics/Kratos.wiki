@@ -15,7 +15,7 @@
 
 # What is MMG? 
 
-Mmg is an open source software for simplicial remeshing. [MMG main page](http://www.mmgtools.org/ ), and you can download the code in [GitHub](https://github.com/MmgTools/mmg).
+*MMG* is an open source software for simplicial remeshing. [*MMG* main page](http://www.mmgtools.org/ ), and you can download the code in [GitHub](https://github.com/MmgTools/mmg).
 
 * It provides 3 applications and 4 libraries:
 	*  The `mmg2d` application and the `libmmg2d` library: adaptation and optimization of a two-dimensional triangulation and generation of a triangulation from a set of points or from given boundary edges
