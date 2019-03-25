@@ -70,7 +70,7 @@ As illustrated, a no slip condition is applied on the top and bottom walls of th
         }]
 ```
 
-Please run the example by using the method described in the previous tutorials. That is by using the `runkratos` executable. Once the simulation is finished (should take about 4 minutes) we load the result (.bin) file into GiD to view the following result 
+Please run the example by using the method described in the previous tutorials. That is by using the `runkratos` executable. Once the simulation is finished we load the result (.bin) file into GiD to view the following result 
 ![Initial_solution](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/solution_manipulation/initial_solution.gif)
 
 
