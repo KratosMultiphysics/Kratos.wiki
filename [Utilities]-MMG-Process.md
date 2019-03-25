@@ -23,12 +23,12 @@
 	*  The `mmg3d` application and the `libmmg3d` library: adaptation and optimization of a tetrahedral mesh and implicit domain meshing
 	*  The `libmmg` library gathering the `libmmg2d`, `libmmgs` and `libmmg3d` libraries
 
-* It uses a [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license and it has been integrated in *Kratos* via the mmg_utility.h in the MeshingApplication. 
+* It uses a [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license and it has been integrated in *Kratos* via the `mmg_process.h` in the `MeshingApplication`. 
 <span style="color:red">Important: For use it you need to download first (look in the installation section)</span>
-* It is used like a process, using the `mmg_process.py` in the MeshingApplication.
+* It is used like a process, using the `mmg_process.py` in the `MeshingApplication+ .
 * There are basically two different types of re-meshing strategies (both of them compatibles with an anisotropic re-meshing):
 	* `Level-Set`: This re-meshing technique is based in the gradient of the `DISTANCE` function, and can be used to re-mesh when you are getting closer to the reference geometry. 
-	*  `Hessian`: This re-meshing technique is based in the computation of the Hessian of any variable, in the case of more than one variable or a variable by components is considered them the intersection of the corresponding tensors is computed.
+	* `Hessian`: This re-meshing technique is based in the computation of the Hessian of any variable, in the case of more than one variable or a variable by components is considered them the intersection of the corresponding tensors is computed.
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Examples/master/mmg_remeshing_examples/validation/bunny/data/Bunny.png) 
 
