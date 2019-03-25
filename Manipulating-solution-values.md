@@ -140,3 +140,20 @@ def Initialize(self):
 Since the inlet boundary condition is changing every time step, the magnitude is to be reset at the beginning of every time step. This requires the `InitializeSolutionStep` function of the fluid dynamics analysis is to be overridden and we set the inlet velocity in this function. 
 
 
+```{ #numCode python numberLines}
+    def InitializeSolutionStep(self):
+        super(CustomFluidDynamicsAnalysis, self).InitializeSolutionStep()
+        for node in self.inlet_sub_modelpart.Nodes:
+            #x = node.X
+            y = node.Y
+            #z = node.Z
+            # Obtaining the current velocity magnitude (since here only VELOCTY is [1,0,0])
+            current_x_vel = node.GetSolutionStepValue(KratosMultiphysics.VELOCITY_X)
+            # Calculate the new velocity magnitude
+            modified_x_vel = current_x_vel * ((y*y) / (600*600))
+            #modified_x_vel = current_x_vel
+            # Setting new solution on the node 
+            node.SetSolutionStepValue(KratosMultiphysics.VELOCITY_X,0,modified_x_vel)
+
+
+```
