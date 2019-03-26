@@ -140,7 +140,7 @@ def Initialize(self):
 Since the inlet boundary condition is changing every time step, the magnitude is to be reset at the beginning of every time step. This requires the `InitializeSolutionStep` function of the fluid dynamics analysis is to be overridden and we set the inlet velocity in this function. 
 
 
-```{ #numCode python numberLines}
+```python
     def InitializeSolutionStep(self):
         super(CustomFluidDynamicsAnalysis, self).InitializeSolutionStep()
         for node in self.inlet_sub_modelpart.Nodes:
