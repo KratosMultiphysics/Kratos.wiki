@@ -34,13 +34,17 @@ The settings are now all contained in one file, the `ProjectParameters.json`:
 
 As it can be observed that there are more settings blocks, as additional components are needed to enable the proper functioning.
 
-* the solver type: when referring to multiphysics simulations, one generally tries to deal with a complex problem, which can be solved in various manners: either _monolithic_ (which leads to one large system to be solved) or _partitioned_ (which implies splitting up the problem into dedicated fields, dealing with these separately and ensuring proper data transfer and convergence
+* the **solver type**: when referring to multiphysics simulations, one generally tries to deal with a complex problem, which can be solved in various manners: either _monolithic_ (which leads to one large system to be solved) or _partitioned_ (which implies splitting up the problem into dedicated fields, dealing with these separately and ensuring proper data transfer and convergence
 
-![FSI1 partitioning](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi2.jpg)
+![FSI2 partitioning](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi2.jpg)
 
 adapted from: W.G. Dettmer: On  Partitioned Solution Strategies for Computational Fluid-­Structure Interaction
 
-* the mesh solver and its settings: this builds upon the existing parts of the CFD (see the provided `"model_part_name"`) and is responsible for deforming the CFD mesh in order to consistently match the deformations on the interface of the fluid to the structure, which is done using a pseudo-structural formulation (hinted by the naming of the `"solver_type"`) , as the mesh deformations are solved as if this was a structural mechanics problem with prescribed deformations on the respective boundary
+* the **coupling scheme**: here a _Dirichlet-Neumann_-type coupling is used, which specifies which values are affected by the mapping, more precisely for this case: the CFD simulation results in fluid forces on the respective structure interface, these forces being transferred (mapped) onto the structure and serving as the right hand side (RHS - or force vector), so as a Neumann boundary condition for the CSM; the CSM solve results in the deformation of the structural model, the deformations from the boundary to the fluid are transferred (mapped) onto the CFD domain, these deformations serving affecting the left hand side (LHS - or the vector of primary variables) for the pseudo-structural problem (refer to the next point of the _mesh solver_), constituting a Dirichlet boundary condition
+
+![FSI3 dir_neu](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi3.jpg)
+
+* the **mesh solver** and its settings: this builds upon the existing parts of the CFD (see the provided `"model_part_name"`) and is responsible for deforming the CFD mesh in order to consistently match the deformations on the interface of the fluid to the structure, which is done using a pseudo-structural formulation (hinted by the naming of the `"solver_type"`) , as the mesh deformations are solved as if this was a structural mechanics problem with prescribed deformations on the respective boundary
 ```json
 "mesh_solver_settings"      : {
             "echo_level"      : 0,
@@ -50,7 +54,7 @@ adapted from: W.G. Dettmer: On  Partitioned Solution Strategies for Computationa
         },
 ```
 
-* the coupling and its settings: coupling the above solver is done in an partitioned manner using iterations to lead to convergence; it is important to note the `"mapper_settings"`, which is responsible for providing the necessary information to setup and carry out the mapping (transfer) of necessary data fields; `"coupling_strategy_settings"` defines the way the inner iterations are done to achieve convergence at the interface; additionally the correct sub model parts need to provided - `"structure_interfaces_list"` and `"fluid_interfaces_list"`
+* the **coupling** and its settings: coupling the above solver is done in an partitioned manner using iterations to lead to convergence; it is important to note the `"mapper_settings"`, which is responsible for providing the necessary information to setup and carry out the mapping (transfer) of necessary data fields; `"coupling_strategy_settings"` defines the way the inner iterations are done to achieve convergence at the interface; additionally the correct sub model parts need to provided - `"structure_interfaces_list"` and `"fluid_interfaces_list"`
 ```json
       "coupling_settings"         : {
             "nl_tol"                       : 1e-6,
