@@ -68,41 +68,41 @@ for node in model_part_nodes:
 The Python interface provides full access to the nodal database. The access to the historical variables is given by `GetSolutionStepValue` and `SetSolutionStepValue` passing the variable you want:
 
 ~~~python
-node_displacement = node.GetSolutionStepValue(DISPLACEMENT) # node's displacement at the current time step
+node_displacement = node.GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT) # node's displacement at the current time step
 ~~~
 
 We can write the displacements of all the nodes:
 
 ~~~python
 for node in model_part_nodes:
-    node_displacement = node.GetSolutionStepValue(DISPLACEMENT) # node's displacement at the current time step
+    node_displacement = node.GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT) # node's displacement at the current time step
     print(node_displacement)
 ~~~
 you can also get a value for n time step ago, where n is the buffer size:
 
 ~~~python
-node_previous_displacement = node.GetSolutionStepValue(DISPLACEMENT, 1) # node's displacement at 1 time step ago 
-node_earlier_displacement = node.GetSolutionStepValue(DISPLACEMENT, 2) # node's displacement at 2 time step ago
+node_previous_displacement = node.GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT, 1) # node's displacement at 1 time step ago 
+node_earlier_displacement = node.GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT, 2) # node's displacement at 2 time step ago
 ~~~
  
 For getting the previous time step displacements of all the nodes: 
 
 ~~~python
 for node in model_part_nodes:
-   print(node.GetSolutionStepValue(DISPLACEMENT, 1)) # node's displacement at 1 time step ago
+   print(node.GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT, 1)) # node's displacement at 1 time step ago
 ~~~
 
 To set the historical value for a variable in a node we can use the `SetSolutionStepValue`. To make an example  let's assume that we want to set the variable `DISPLACEMENT_X` to the value of 1.0e-6 on the nodes in our `ModelPart`. This is obtained immediately by typing
 
 ~~~python
 for node in model_part_nodes:
-    node.SetSolutionStepValue(DISPLACEMENT_X,0,1.0e-6)
+    node.SetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X,0,1.0e-6)
 ~~~
 
 To set the non-historical value for a variable in a node we can use the `SetValue`. Later this can be accessed with `GetValue`. For example:
 
 ~~~python
 for node in model_part_nodes:
-    node.SetValue(TEMPERATURE,100.0)
-    print(node.GetValue(TEMPERATURE))
+    node.SetValue(KratosMultiphysics.TEMPERATURE,100.0)
+    print(node.GetValue(KratosMultiphysics.TEMPERATURE))
 ~~~
