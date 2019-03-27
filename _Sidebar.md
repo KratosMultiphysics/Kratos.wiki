@@ -24,12 +24,6 @@
 * [Manipulating solution values](https://github.com/KratosMultiphysics/Kratos/wiki/Manipulating-solution-values)
 * [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Multiphysics-example)
 
-## How To
-* [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
-* [Python Tutorials](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Tutorials)
-* [Kratos For Dummies (I)][kratosdummies]
-* [List of classes and variables accessible via python](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-classes-accesible-via-python)
-
 ## Developers
 * [Style Guide](Style-Guide)
 * [Authorship of Kratos files][authorship]
@@ -61,6 +55,10 @@
 * [Using ThreadSanitizer to detect OMP data race bugs][data_race]
 
 **HOW TOs**
+* [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
+* [Python Tutorials](https://github.com/KratosMultiphysics/Kratos/wiki/Python-Tutorials)
+* [Kratos For Dummies (I)][kratosdummies]
+* [List of classes and variables accessible via python](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-classes-accesible-via-python)
 * [How to use Logger][logger]
 * [How to Create a New Application using cmake][newapp]
 * [How to write a JSON configuration file][json]
