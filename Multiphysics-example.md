@@ -168,7 +168,6 @@ The necessary customized python implementation are:
 class StructureSDoF(object):
     # Direct time integration of linear SDOF (Generalized-alpha method).
     # This class takes the undamped eigenfrequency (f, [Hz]) as input
-    def __init__(self, structure_settings):
     def GetDisplacement(self):
     def SetDisplacement(self, displacement):
     def Predict(self):
@@ -218,7 +217,6 @@ The initial part takes care of reading in the project parameters and initializin
 Here we only present the main structure of the computation loop
 '''
 
-# ----- Solving the problem (time integration) -----
 while(time <= end_time):
     new_time_fluid = fluid_solver._GetSolver().AdvanceInTime(time)
     new_time_structure = structural_solver.AdvanceInTime(time)
@@ -294,7 +292,6 @@ while(time <= end_time):
     disp = structural_solver.GetDisplacement()
     file_writer.WriteToFile([time, disp, num_inner_iter])
 
-# TIME LOOP END
 fluid_solver.Finalize()
 structural_solver.Finalize()
 
