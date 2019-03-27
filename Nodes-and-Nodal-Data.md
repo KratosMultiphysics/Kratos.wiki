@@ -71,7 +71,7 @@ The Python interface provides full access to the nodal database. The access to t
 node_displacement = node.GetSolutionStepValue(DISPLACEMENT) # node's displacement at the current time step
 ~~~
 
-We can write the velocities of all the nodes:
+We can write the displacements of all the nodes:
 
 ~~~python
 for node in model_part_nodes:
@@ -85,7 +85,7 @@ node_previous_displacement = node.GetSolutionStepValue(DISPLACEMENT, 1) # node's
 node_earlier_displacement = node.GetSolutionStepValue(DISPLACEMENT, 2) # node's displacement at 2 time step ago
 ~~~
  
-For getting the previous time step velocities of all the nodes: 
+For getting the previous time step displacements of all the nodes: 
 
 ~~~python
 for node in model_part_nodes:
