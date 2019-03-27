@@ -85,6 +85,17 @@ One can observe that the deformation of the two domains is consistent. This sugg
 ## 2. FSI Black-box generic
 This example is chosen to show how one could additionally use own - custom python scripts to achieve coupling. The underlying CFD case is that of a rectangular cylinder in constant flow. Harmonic forces arise perpendicular to the flow due to vortex shedding. A single-degree-of-freedom (SDoF) structural model is chosen as the custom CSM solver. 
 
+The CFD case results - cortex shedding:
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi6.jpg" width=750px class="center" >
+
+The chosen models for the FSI:
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi7.jpg" width=750px class="center" >
+
+The results for the CFD domain with mesh moving - displacement y of the upper left corner of the square:
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi8.jpg" width=750px class="center" >
+
+The results for the CSM solver plotted with python from the ascii file:
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi9.jpg" width=750px class="center" >
 
 Sources:
 The image related to monolithic-partioned manner is adapted from: W.G. Dettmer: On  Partitioned Solution Strategies for Computational Fluid-­Structure Interaction.
