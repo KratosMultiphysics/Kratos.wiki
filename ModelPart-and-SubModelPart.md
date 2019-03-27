@@ -65,14 +65,14 @@ print(main_model_part)
 Some other operations we can do are:
 
 ~~~python
-print(this_model.NumberOfNodes()) # It will return 0
-print(this_model.NumberOfElements()) # It will return 0
-print(this_model.NumberOfConditions()) # It will return 0
-print(this_model.NumberOfMasterSlaveConstraints()) # It will return 0
-print(this_model.NumberOfProperties()) # It will return 0
-print(this_model.NumberOfMeshes()) # It will return 1
-print(this_model.GetBufferSize()) # It will return 2
-this_model.SetBufferSize(3) # Set the buffer size to 3 instead of 2
+print(main_model_part.NumberOfNodes()) # It will return 0
+print(main_model_part.NumberOfElements()) # It will return 0
+print(main_model_part.NumberOfConditions()) # It will return 0
+print(main_model_part.NumberOfMasterSlaveConstraints()) # It will return 0
+print(main_model_part.NumberOfProperties()) # It will return 0
+print(main_model_part.NumberOfMeshes()) # It will return 1
+print(main_model_part.GetBufferSize()) # It will return 2
+main_model_part.SetBufferSize(3) # Set the buffer size to 3 instead of 2
 ~~~
 
 ## Create sub ModelPart
