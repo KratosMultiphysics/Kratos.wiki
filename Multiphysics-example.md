@@ -72,6 +72,17 @@ As it can be observed that there are more settings blocks, as additional compone
             "fluid_interfaces_list"        : ["FluidNoSlipInterface2D_InterfaceFluid"]
         }
 ```
+Once the simulation is done, the (mesh) displacement results should be viewed.
+
+For the CFD partition it looks like this:
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi4.jpg" width=600px class="center" >
+
+For the CSM partition:
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi5.jpg" width=600px class="center" >
+
+One can observe that the deformation of the two domains is consistent. This suggest the proper choice of settings for convergence.
+
+## 2. FSI Black-box generic
 
 # Sources:
 The image related to monolithic-partioned manner is adapted from: W.G. Dettmer: On  Partitioned Solution Strategies for Computational Fluid-­Structure Interaction.
