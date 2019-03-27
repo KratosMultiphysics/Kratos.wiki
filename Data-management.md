@@ -15,6 +15,6 @@ First we will introduce how to manipulate from scratch in order to understand th
 
 Files for the application case can be found in [link](https://github.com/KratosMultiphysics/Documentation/tree/master/Workshops_files/Kratos_Workshop_2019/Sources/3_data_management)
 
-- [ModelPart entities]()
+- [ModelPart entities](https://github.com/KratosMultiphysics/Kratos/wiki/ModelPart-entities)
 - [Nodes and Nodal Data]()
 - [Generating New Modelparts]()
