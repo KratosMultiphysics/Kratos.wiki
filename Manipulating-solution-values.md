@@ -157,3 +157,7 @@ Since the inlet boundary condition is changing every time step, the magnitude is
 
 
 ```
+
+Once the simulation is done with this modification, we see the following profile on the inlet of the domain 
+
+![parabolic_inlet](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/solution_manipulation/vector_parabolic.png)
