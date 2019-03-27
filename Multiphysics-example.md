@@ -32,7 +32,7 @@ The settings are now all contained in one file, the `ProjectParameters.json`:
         "coupling_settings"         : {...}
 ```
 
-As it can be observed, there are more settings blocks, as additional components are needed to enable the proper functioning.
+As it can be observed that there are more settings blocks, as additional components are needed to enable the proper functioning.
 
 * the mesh solver and its settings: this builds upon the existing parts of the CFD (see the provided `"model_part_name"`) and is responsible for deforming the CFD mesh in order to consistently match the deformations on the interface of the fluid to the structure, which is done using a pseudo-structural formulation (hinted by the naming of the `"solver_type"`) , as the mesh deformations are solved as if this was a structural mechanics problem with prescribed deformations on the respective boundary
 ```json
