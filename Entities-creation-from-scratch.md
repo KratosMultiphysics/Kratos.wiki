@@ -45,7 +45,7 @@ Or eventually remove nodes one by one by doing:
 main_model_part.RemoveNode(2000)
 ~~~
 
-Let's now see what happens if we add a node to a submodelpart. Here the node will be both in root `ModelPart` and in Inlets, but for example not in *"BC"*.
+Let's now see what happens if we add a node to a submodelpart. Here the node will be both in root `ModelPart` and "BC", but for example not in derived submodelparts from "BC" or root `ModelPart`.
 
 ~~~python
 bc_model_part = main_model_part.GetSubModelPart("BC")
