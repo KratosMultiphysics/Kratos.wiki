@@ -9,3 +9,20 @@ The first example will be used in a black-box manner to discuss the most importa
 The discussion relies on the examples discussed in [Running an example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD). Here it was shown how a CFD (section 3) and a CSM (section 4) can be set up and run. Additionally, in section 5 an FSI example was provided which builds upon the CFD and CSM setups.
 
 ![FSI1 problem](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi1.jpg)
+
+For this you should download and refer to the input files for [the respective case](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/6_multiphysics/6_multiphysics.zip).
+
+The main components of this certain multiphysics case - an FSI simulation - are:
+* the CFD "simulation": model part (`KratosWorkshop2019_high_rise_building_FSI_Fluid.mdpa`) and respective settings
+* the CSM "simulation" : model part (`KratosWorkshop2019_high_rise_building_FSI_Structural.mdpa`) and respective settings
+The settings are now all contained in one file, the `ProjectParameters.json`:
+```json   
+    "solver_settings"  : {
+        "solver_type"               : "Partitioned",
+        "coupling_scheme"           : "DirichletNeumann",
+        "echo_level"                : 1,
+        "structure_solver_settings" : {...},
+        "fluid_solver_settings"     : {...},
+        "mesh_solver_settings"      : {...},
+        "coupling_settings"         : {...}
+```
