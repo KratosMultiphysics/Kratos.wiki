@@ -100,11 +100,68 @@ One can observe that the deformation of the two domains is consistent. This sugg
 ## 2. FSI Black-box generic
 This example is chosen to show how one could additionally use own - custom python scripts to achieve coupling. The underlying CFD case is that of a rectangular cylinder in constant flow. Harmonic forces arise perpendicular to the flow due to vortex shedding. A single-degree-of-freedom (SDoF) structural model is chosen as the custom CSM solver. 
 
-The CFD case results - cortex shedding:
+The CFD case results - vortex shedding results can be seen:
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi6.jpg" width=750px class="center" >
 
-The chosen models for the FSI:
+For this problem, the SDoF solver is chosen to model the rigid body displacement of the square perpendicular to the flow direction, which leads to the following setup for the FSI:
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi7.jpg" width=450px class="center" >
+
+The necessary parameters files are:
+* ProjectParametersCFD.json : contains all necessary information to setup and run the CFD simulation, as well as the additional mesh moving prerequisites
+
+* ProjectParametersCSM.json : contains all necessary information to setup and run the CSM simulation (here an SDoF oscillator)
+```json
+{
+    "problem_data": {
+        "problem_name": "CSM",
+        "time_step": 0.05,
+        "start_time": 0.0,
+        "end_time": 50
+    },
+    "model_data": {
+        "absolute_position": 0.0,
+        "mass": 1e7,
+        "eigen_freq": 0.1,
+        "zeta": 0.05,
+        "rho_inf": 0.16,
+        "initial": {
+            "displacement": 0.0,
+            "velocity": 0.0,
+            "acceleration": 0.0
+        },
+        "dof_type": "DISPLACEMENT_Y"
+    }
+}
+```
+
+* ProjectParametersFSI.json : contains all necessary information so setup the mapping and coupling
+```json
+{
+	"problem_data"             : {
+		"problem_name"    : "FSI",
+		"time_step"       : 0.05,
+		"start_time"      : 0.0,
+		"end_time"        : 50,
+		"echo_level"      : 1
+},
+    "coupling_settings":{
+			"mapper_settings":{
+            "mapper_type": "sdof",
+            "interface_submodel_part_destination": "NoSlip2D_structure",
+            "interface_submodel_part_origin": "SDoF_origin"
+		 },
+		 "convergence_accelerator_settings": {	
+			"type": "aitken",	
+			"max_iterations": 5,
+			"residual_relative_tolerance": 1e-5,
+			"residual_absolute_tolerance": 1e-9,
+			"relaxation_coefficient_initial_value": 0.25
+		}
+    }
+}
+```
+
+The necessary customized python implementation are:
 
 The results for the CFD domain with mesh moving - _(mesh)ndisplacement y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi8.jpg" width=750px class="center" >
