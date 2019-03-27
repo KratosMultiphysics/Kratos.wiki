@@ -134,7 +134,7 @@ The necessary parameters files are:
 }
 ```
 
-* `ProjectParametersFSI.json` : contains all necessary information so setup the mapping and coupling
+* `ProjectParametersFSI.json` : contains all necessary information to setup the mapping and coupling
 ```json
 {
 	"problem_data"             : {
@@ -162,7 +162,7 @@ The necessary parameters files are:
 ```
 
 The necessary customized python implementation are:
-* the **CSM solver**: python code in `structure_sdof_solver.py`; this has a similar code structure are the application in KratosMultiphysics;
+* the **CSM solver**: python code in `structure_sdof_solver.py`; this has a similar code structure as the application in KratosMultiphysics;
 
 ```python
 class StructureSDoF(object):
@@ -200,8 +200,6 @@ def CreateMapper(destination_model_part, mapper_settings):
 class CustomMapper(object):
 
 # functionalities related to the convergence accelerator
-   
-
 def CreateConvergenceAccelerator(convergence_accelerator_settings):
 
 class ConvergenceAcceleratorBase(object):
@@ -211,10 +209,97 @@ class ConvergenceAcceleratorBase(object):
 
 class AitkenConvergenceAccelerator(ConvergenceAcceleratorBase):
     def ComputeRelaxationCoefficient(self, old_coefficient, residual, old_residual, iteration,
-
 ```
 
-* the **main script**: python code in `MainKratosFSI.py`
+* the **main script**: python code in `MainKratosFSI.py`; is written in a way that it follows the KratosMultiphysics code structure and accommodates the custom python scripts
+```python
+'''
+The initial part takes care of reading in the project parameters and initializing the models
+Here we only present the main structure of the computation loop
+'''
+
+# ----- Solving the problem (time integration) -----
+while(time <= end_time):
+    new_time_fluid = fluid_solver._GetSolver().AdvanceInTime(time)
+    new_time_structure = structural_solver.AdvanceInTime(time)
+
+    fluid_solver._GetSolver().Predict()
+    structural_solver.Predict()
+
+    fluid_solver.InitializeSolutionStep()
+    structural_solver.InitializeSolutionStep()
+
+    time = time + delta_time
+
+    residual = 1
+    # from the nodes in the structure (origin) on the interface
+    old_displacements = fsi_utilities.GetDisplacements(structural_solver)
+
+    num_inner_iter = 1
+    ### Inner FSI Loop (executed once in case of explicit coupling)
+    for k in range(convergence_accelerator.max_iter):
+
+        fsi_utilities.DisplacementToMesh(mapper, old_displacements, structural_solver)
+
+        # Mesh and Fluid are currently solved independently, since the ALE solver does not copy the mesh velocity
+        # Solve Mesh
+        fluid_solver._GetSolver().SolveSolutionStep()
+
+        fsi_utilities.NeumannToStructure(mapper, structural_solver, True)
+
+        # Solver Structure
+        structural_solver.SolveSolutionStep()
+
+        # Convergence Checking (only for implicit coupling)
+        if convergence_accelerator.max_iter > 1:
+            displacements = fsi_utilities.GetDisplacements(structural_solver)
+
+            # Compute Residual
+            old_residual = residual
+            residual = convergence_accelerator.CalculateResidual([displacements], [old_displacements])
+
+            if (fsi_utilities.Norm(residual) <= convergence_accelerator.res_rel_tol):
+                fsi_utilities.SetDisplacements(displacements, structural_solver)
+
+                print("******************************************************")
+                print("************ CONVERGENCE AT INTERFACE ACHIEVED *******")
+                print("******************************************************")
+                break 
+            else:
+                relaxation_coefficient = convergence_accelerator.ComputeRelaxationCoefficient(relaxation_coefficient, residual, old_residual, k)
+                relaxed_displacements = convergence_accelerator.CalculateRelaxedSolution(relaxation_coefficient, [old_displacements], residual)[0]
+                old_displacements = relaxed_displacements
+                fsi_utilities.SetDisplacements(relaxed_displacements, structural_solver)
+
+                num_inner_iter += 1
+
+            if (k+1 >= convergence_accelerator.max_iter):
+                print("######################################################")
+                print("##### CONVERGENCE AT INTERFACE WAS NOT ACHIEVED ######")
+                print("######################################################")
+
+            print("==========================================================")
+            print("COUPLING RESIDUAL = ", fsi_utilities.Norm(residual))
+            print("COUPLING ITERATION = ", k+1, "/", convergence_accelerator.max_iter)
+            print("RELAXATION COEFFICIENT = ", relaxation_coefficient)
+            print("==========================================================")
+
+
+    fluid_solver.FinalizeSolutionStep()
+    structural_solver.FinalizeSolutionStep()
+
+    fluid_solver.OutputSolutionStep()
+    structural_solver.OutputSolutionStep()
+
+    disp = structural_solver.GetDisplacement()
+    file_writer.WriteToFile([time, disp, num_inner_iter])
+
+# TIME LOOP END
+fluid_solver.Finalize()
+structural_solver.Finalize()
+
+file_writer.CloseFile()
+```
 
 The results for the CFD domain with mesh moving - _(mesh) displacement y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi8.jpg" width=750px class="center" >
