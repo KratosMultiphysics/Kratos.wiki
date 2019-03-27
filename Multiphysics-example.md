@@ -162,11 +162,11 @@ The necessary parameters files are:
 ```
 
 The necessary customized python implementation are:
-* the **CSM solver**: python code in `structure_sdof_solver.py`
+* the **CSM solver**: python code in `structure_sdof_solver.py`; this has a similar code structure are the application in KratosMultiphysics;
 
 ```python
 class StructureSDoF(object):
-    # """ Direct time integration of linear SDOF (Generalized-alpha method). """
+    # Direct time integration of linear SDOF (Generalized-alpha method).
     # This class takes the undamped eigenfrequency (f, [Hz]) as input
     def __init__(self, structure_settings):
     def GetDisplacement(self):
@@ -188,6 +188,31 @@ class StructureSDoF(object):
 ```
 
 * the **FSI utilities** (like mapper and convergence accelerator): python code in `fsi_utilities.py`
+```python
+# functionalities related to mapping
+def GetDisplacements(structure_solver):
+def SetDisplacements(displacements, structure_solver):
+def NeumannToStructure(mapper, structure_solver, flag):
+def DisplacementToMesh(mapper, displacement, structure_solver):     
+
+def CreateMapper(destination_model_part, mapper_settings):
+
+class CustomMapper(object):
+
+# functionalities related to the convergence accelerator
+   
+
+def CreateConvergenceAccelerator(convergence_accelerator_settings):
+
+class ConvergenceAcceleratorBase(object):
+    def CalculateResidual(self, solution, old_solution):
+    def CalculateRelaxedSolution(self, relaxation_coefficient, old_solution, residual):
+    def ComputeRelaxationCoefficient(self):
+
+class AitkenConvergenceAccelerator(ConvergenceAcceleratorBase):
+    def ComputeRelaxationCoefficient(self, old_coefficient, residual, old_residual, iteration,
+
+```
 
 * the **main script**: python code in `MainKratosFSI.py`
 
