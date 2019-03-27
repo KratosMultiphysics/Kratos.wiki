@@ -12,7 +12,6 @@ The first example will be used in a black-box manner to discuss the most importa
 ## 1. FSI Black-box generic
 The discussion relies on the examples discussed in [Running an example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD). Here it was shown how a CFD (section 3) and a CSM (section 4) can be set up and run. Additionally, in section 5 an FSI example was provided which builds upon the CFD and CSM setups.
 
-![FSI1 problem]
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi1.jpg" width=500px >
 
 For this you should download and refer to the input files for [the respective case](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/6_multiphysics/6_multiphysics.zip).
@@ -37,7 +36,7 @@ As it can be observed that there are more settings blocks, as additional compone
 
 * the **solver type**: when referring to multiphysics simulations, one generally tries to deal with a complex problem, which can be solved in various manners: either _monolithic_ (which leads to one large system to be solved) or _partitioned_ (which implies splitting up the problem into dedicated fields, dealing with these separately and ensuring proper data transfer and convergence
 
-![FSI2 partitioning](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi2.jpg)
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi2.jpg" width=500px >
 
 adapted from: W.G. Dettmer: On  Partitioned Solution Strategies for Computational Fluid-­Structure Interaction
 
