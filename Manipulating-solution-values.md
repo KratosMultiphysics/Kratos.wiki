@@ -114,9 +114,9 @@ if __name__ == "__main__":
     simulation.Run()
 
 ``` 
-As we see here, a custom fluid dynamics analysis is derived from the actual `FluidDynamicsAnalysis` to make a `CustomFluidDynamicsAnalysis` class and uses it for the simulation. 
+As we see here, a custom fluid dynamics analysis is derived from the actual `FluidDynamicsAnalysis` to make a `FluidDynamicsAnalysisWithFlush` class and uses it for the simulation. 
 
-This `CustomFluidDynamicsAnalysis` can be used to modify the properties of the simulation, even those specified in the JSON file.
+This `FluidDynamicsAnalysisWithFlush` can be used to modify the properties of the simulation, even those specified in the JSON file.
 
 ## 4. Accessing the sub-modelpart of the inlet boundary
 
@@ -126,7 +126,7 @@ The sub-modelparts can be accessed from the model, which is stored in the base f
 self.inlet_sub_modelpart = self.model['FluidModelPart.AutomaticInlet2D_Inlet']
 ```
 
-will fetch the sub-modelpart and gives access to the entities (nodes, conditions) on the inlet. In this problem, since the inlet is a line, we will have nodes and line conditions. Knowing this, now the question is where do we access and set the parabolic inlet boundary condition. For this we first save the inlet_sub_modelpart in the `CustomFluidDynamicsAnalysis` this is done by overriding the `Initialize` function of the base fluid dynamics analysis as follows 
+will fetch the sub-modelpart and gives access to the entities (nodes, conditions) on the inlet. In this problem, since the inlet is a line, we will have nodes and line conditions. Knowing this, now the question is where do we access and set the parabolic inlet boundary condition. For this we first save the inlet_sub_modelpart in the `FluidDynamicsAnalysisWithFlush` this is done by overriding the `Initialize` function of the base fluid dynamics analysis as follows 
 
 ```python
 def Initialize(self):
