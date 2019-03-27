@@ -107,9 +107,9 @@ For this problem, the SDoF solver is chosen to model the rigid body displacement
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi7.jpg" width=450px class="center" >
 
 The necessary parameters files are:
-* ProjectParametersCFD.json : contains all necessary information to setup and run the CFD simulation, as well as the additional mesh moving prerequisites
+* `ProjectParametersCFD.json` : contains all necessary information to setup and run the CFD simulation, as well as the additional mesh moving prerequisites
 
-* ProjectParametersCSM.json : contains all necessary information to setup and run the CSM simulation (here an SDoF oscillator)
+* `ProjectParametersCSM.json` : contains all necessary information to setup and run the CSM simulation (here an SDoF oscillator)
 ```json
 {
     "problem_data": {
@@ -134,7 +134,7 @@ The necessary parameters files are:
 }
 ```
 
-* ProjectParametersFSI.json : contains all necessary information so setup the mapping and coupling
+* `ProjectParametersFSI.json` : contains all necessary information so setup the mapping and coupling
 ```json
 {
 	"problem_data"             : {
@@ -162,6 +162,34 @@ The necessary parameters files are:
 ```
 
 The necessary customized python implementation are:
+* the **CSM solver**: python code in `structure_sdof_solver.py`
+
+```python
+class StructureSDoF(object):
+    # """ Direct time integration of linear SDOF (Generalized-alpha method). """
+    # This class takes the undamped eigenfrequency (f, [Hz]) as input
+    def __init__(self, structure_settings):
+    def GetDisplacement(self):
+    def SetDisplacement(self, displacement):
+    def Predict(self):
+    def PrintSupportOutput(self):
+    def SetExternalForce(self, ext_force):
+    def _AssembleLHS(self):
+    def _AssembleRHS(self):
+    def FinalizeSolutionStep(self):
+    def SolveSolutionStep(self):
+    def _IncrementTimeStep(self):
+    def Initialize(self):
+    def Finalize(self):
+    def InitializeSolutionStep(self):
+    def AdvanceInTime(self, time):
+    def OutputSolutionStep(self):
+    def GetPosition(self):
+```
+
+* the **FSI utilities** (like mapper and convergence accelerator): python code in `fsi_utilities.py`
+
+* the **main script**: python code in `MainKratosFSI.py`
 
 The results for the CFD domain with mesh moving - _(mesh) displacement y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi8.jpg" width=750px class="center" >
