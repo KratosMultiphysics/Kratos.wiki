@@ -42,7 +42,7 @@ As it can be observed that there are more settings blocks, as additional compone
 
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi3.jpg" width=600px class="center" >
 
-* the **mesh solver** and its settings: this builds upon the existing parts of the CFD (see the provided `"model_part_name"`) and is responsible for deforming the CFD mesh in order to consistently match the deformations on the interface of the fluid to the structure, which is done using a pseudo-structural formulation (hinted by the naming of the `"solver_type"`) , as the mesh deformations are solved as if this was a structural mechanics problem with prescribed deformations on the respective boundary
+* the **mesh solver** and its settings: this builds upon the existing parts of the CFD (see the provided `"model_part_name"`) and is responsible for deforming the CFD mesh in order to consistently match the deformations on the interface of the fluid to the structure, which is done using a pseudo-structural formulation (hinted by the naming of the `"solver_type"`), as the mesh deformations are solved as if this was a structural mechanics problem with prescribed deformations on the respective boundary
 ```json
 "mesh_solver_settings"      : {
             "echo_level"      : 0,
@@ -51,6 +51,21 @@ As it can be observed that there are more settings blocks, as additional compone
             "solver_type"     : "structural_similarity"
         },
 ```
+Note: the mesh solver will require additional boundary conditions. For this particular case, the nodes on the inlet, top, bottom and outlet will need to have a prescribed value for (mesh) displacement of zero. These can be seen in the respective blocks of the project parameters (in the `"fluid_boundary_conditions_process_list"`), such as:
+```json
+{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "FluidModelPart.ALEMeshDisplacementBC2D_FluidALEMeshBC",
+                "variable_name"   : "MESH_DISPLACEMENT",
+                "constrained"     : [true,true,true],
+                "value"           : [0.0,0.0,0.0],
+                "interval"        : [0.0,"End"]
+            }
+        }
+```
+where _ALE_ stands for the _Arbitrary-Lagrangian-Eulerian_ formulation.
 
 * the **coupling** and its settings: coupling the above solver is done in an partitioned manner using iterations to lead to convergence; it is important to note the `"mapper_settings"`, which is responsible for providing the necessary information to setup and carry out the mapping (transfer) of necessary data fields; `"coupling_strategy_settings"` defines the way the inner iterations are done to achieve convergence at the interface; additionally the correct sub model parts need to provided - `"structure_interfaces_list"` and `"fluid_interfaces_list"`
 ```json
@@ -89,9 +104,9 @@ The CFD case results - cortex shedding:
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi6.jpg" width=750px class="center" >
 
 The chosen models for the FSI:
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi7.jpg" width=500px class="center" >
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi7.jpg" width=450px class="center" >
 
-The results for the CFD domain with mesh moving - _(mesh)_ _displacement_ _y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
+The results for the CFD domain with mesh moving - _(mesh)ndisplacement y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi8.jpg" width=750px class="center" >
 
 The results for the CSM solver plotted with python (using the provided `plot_displacement_results.py`) from the resulting ascii file `sdof_csm_displacement_y.dat`:
