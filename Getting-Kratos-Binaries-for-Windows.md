@@ -25,3 +25,10 @@ This finalizes the installation process.
 ```cmd
 kratos MainKratos.py
 ```
+
+### Example Script
+
+```Python
+import KratosMultiphysics as KM
+import KratosMultiphysics.ExternalSolversApplication as ESA
+```
