@@ -5,7 +5,7 @@ The main goal is to become familiar with key aspects of multiphysics simulations
 
 The first example will be used in a black-box manner to discuss the most important details related to setting up such cases and the corresponding parameters. The second example depicts how one could create own - so customized - mapping and solvers to further enhance existing capabilities. 
 
-**Suggestion:** as soon as you are here, you are suggested to download the [source files](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/6_multiphysics/6_multiphysics.zip) and start running the respective simulations from the command line as shown in [Kratos input files and IO](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-input-files-and-IO) (section 2.2: _Run Kratos from the command line_) . As there are 2 examples intended to be shown, it would be sufficient if every other person would run one and the remaining participants the other, preferably in groups of two.
+**Suggestion:** as soon as you are here, you should download the [source files](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/6_multiphysics/6_multiphysics.zip) and start running the respective simulations from the command line as shown in [Kratos input files and IO](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-input-files-and-IO) (section 2.2: _Run Kratos from the command line_) . As there are 2 examples intended to be shown, it would be sufficient if every other person would run one and the remaining participants the other, preferably in groups of two.
 * Simulation 1: in '6_multiphysics\FSIBlackboxGeneric\MainKratos.py' 
 * Simulation 2: in '6_multiphysics\FSICustomizedSDoFVortexShedding\MainKratosFSI.py'
 
@@ -17,8 +17,9 @@ The discussion relies on the examples discussed in [Running an example from GiD]
 For this you should download and refer to the input files for [the respective case](https://github.com/KratosMultiphysics/Documentation/blob/master/Workshops_files/Kratos_Workshop_2019/Sources/6_multiphysics/6_multiphysics.zip).
 
 The main components of this certain multiphysics case - an FSI simulation - are:
-* the CFD "simulation": model part (`KratosWorkshop2019_high_rise_building_FSI_Fluid.mdpa`) and respective settings
-* the CSM "simulation" : model part (`KratosWorkshop2019_high_rise_building_FSI_Structural.mdpa`) and respective settings
+* the CFD "simulation": model part `KratosWorkshop2019_high_rise_building_FSI_Fluid.mdpa` and respective settings` "structure_solver_settings"`
+* the CSM "simulation" : model part `KratosWorkshop2019_high_rise_building_FSI_Structural.mdpa` and respective settings `"fluid_solver_settings"`
+
 The settings are now all contained in one file, the `ProjectParameters.json`:
 ```json   
     "solver_settings"  : {
@@ -29,4 +30,37 @@ The settings are now all contained in one file, the `ProjectParameters.json`:
         "fluid_solver_settings"     : {...},
         "mesh_solver_settings"      : {...},
         "coupling_settings"         : {...}
+```
+
+As it can be observed, there are more settings blocks, as additional components are needed to enable the proper functioning.
+
+* the mesh solver and its settings: this builds upon the existing parts of the CFD (see the provided `"model_part_name"`) and is responsible for deforming the CFD mesh in order to consistently match the deformations on the interface of the fluid to the structure, which is done using a pseudo-structural formulation (hinted by the naming of the `"solver_type"`) , as the mesh deformations are solved as if this was a structural mechanics problem with prescribed deformations on the respective boundary
+```json
+"mesh_solver_settings"      : {
+            "echo_level"      : 0,
+            "domain_size"     : 2,
+            "model_part_name" : "FluidModelPart",
+            "solver_type"     : "structural_similarity"
+        },
+```
+
+* the coupling and its settings: coupling the above solver is done in an partitioned manned using iterations to lead to convergence; it is important to note the `"mapper_settings"`, which is responsible for providing the necessary information to setup and carry out the mapping (transfer of date) of necessary data fields; `"coupling_strategy_settings"` defines the way the inner iterations are done to achieve convergence at the interface; additionally the correct sub model parts need to provided - `"structure_interfaces_list"` and `"fluid_interfaces_list"`
+```json
+      "coupling_settings"         : {
+            "nl_tol"                       : 1e-6,
+            "nl_max_it"                    : 15,
+            "solve_mesh_at_each_iteration" : true,
+            "mapper_settings"              : [{
+                "mapper_face"                           : "unique",
+                "fluid_interface_submodelpart_name"     : "FluidNoSlipInterface2D_InterfaceFluid",
+                "structure_interface_submodelpart_name" : "StructureInterface2D_InterfaceStructure"
+            }],
+            "coupling_strategy_settings"   : {
+                "solver_type"       : "Relaxation",
+                "acceleration_type" : "Aitken",
+                "w_0"               : 0.825
+            },
+            "structure_interfaces_list"    : ["StructureInterface2D_InterfaceStructure"],
+            "fluid_interfaces_list"        : ["FluidNoSlipInterface2D_InterfaceFluid"]
+        }
 ```
