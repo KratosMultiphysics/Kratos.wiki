@@ -75,15 +75,17 @@ As it can be observed that there are more settings blocks, as additional compone
 Once the simulation is done, the (mesh) displacement results should be viewed.
 
 For the CFD partition it looks like this:
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi4.jpg" width=600px class="center" >
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi4.jpg" width=750px class="center" >
 
 For the CSM partition:
-<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi5.jpg" width=600px class="center" >
+<img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi5.jpg" width=750px class="center" >
 
-One can observe that the deformation of the two domains is consistent. This suggest the proper choice of settings for convergence.
+One can observe that the deformation of the two domains is consistent. This suggests the proper choice of settings for convergence. This example uses the capabilities of KratosMultiphysics as a black-box. The problem definition setup can be done, for e.g. in GiD. After the creation of the model parts and the initial settings, the user might want or need to change settings in the parameters file to re-run.
 
 ## 2. FSI Black-box generic
+This example is chosen to show how one could additionally use own - custom python scripts to achieve coupling. The underlying CFD case is that of a rectangular cylinder in constant flow. Harmonic forces arise perpendicular to the flow due to vortex shedding. A single-degree-of-freedom (SDoF) structural model is chosen as the custom CSM solver. 
 
-# Sources:
+
+Sources:
 The image related to monolithic-partioned manner is adapted from: W.G. Dettmer: On  Partitioned Solution Strategies for Computational Fluid-­Structure Interaction.
 Other images and material is taken from and based upon the lecture content of Structural Wind Engineering WS18-19, Chair of Structural Analysis @ TUM - R. Wüchner, M. Péntek.
