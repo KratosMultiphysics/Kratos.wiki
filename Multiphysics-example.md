@@ -91,10 +91,10 @@ The CFD case results - cortex shedding:
 The chosen models for the FSI:
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi7.jpg" width=500px class="center" >
 
-The results for the CFD domain with mesh moving - displacement y of the upper left corner of the square:
+The results for the CFD domain with mesh moving - _(mesh)_ _displacement_ _y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi8.jpg" width=750px class="center" >
 
-The results for the CSM solver plotted with python from the ascii file:
+The results for the CSM solver plotted with python (using the provided `plot_displacement_results.py`) from the resulting ascii file `sdof_csm_displacement_y.dat`:
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi9.jpg" width=750px class="center" >
 
 Sources:
