@@ -163,7 +163,7 @@ The necessary parameters files are:
 
 The necessary customized python implementation are:
 
-The results for the CFD domain with mesh moving - _(mesh)ndisplacement y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
+The results for the CFD domain with mesh moving - _(mesh) displacement y_ of the upper left corner of the square (opening `MainModelPart.post.bin` in GiD):
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/workshop_2019_tutorials/fsi8.jpg" width=750px class="center" >
 
 The results for the CSM solver plotted with python (using the provided `plot_displacement_results.py`) from the resulting ascii file `sdof_csm_displacement_y.dat`:
