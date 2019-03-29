@@ -250,58 +250,52 @@ This does not have any impact on the final code, but if you want a cleaner outpu
 ```
 
 # Compiling with MPI
-If you want to compile the MPI-version of Kratos, you need to 
-* Have a MPI installation (e.g. [OpenMPI](http://www.open-mpi.de/) or [Intel MPI](https://software.intel.com/en-us/intel-mpi-library))
-* Install [ParMETIS](http://glaros.dtc.umn.edu/gkhome/metis/parmetis/overview)
-* Install [Trilinos](https://trilinos.org/)
-### OpenMPI
-The latest version tested is 2.1.1
+If you want to compile the MPI-version of Kratos, you need to at least to
+* Have a MPI installation (e.g. [OpenMPI](http://www.open-mpi.de/) or [Intel MPI](https://software.intel.com/en-us/intel-mpi-library)). There are no known restrictions on which version to use.
+* Set the flag `MPI_NEEDED` to `ON` in the configure-script
 
+This will compile the core of Kratos with MPI (i.e. compile the MPI-Core) and provide basic features of MPI. Check [here](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/mpi/tests/test_mpi_data_communicator_python.py) to see which functionalities are exposed to Python.
 
-### ParMETIS
-The latest version working with Kratos is 3.2.0. Edit the makefile `Makefile.in` to look like this:
+If you want to run Kratos in MPI together with e.g. the `FluidDynamicsApplication` or the `StructuralMechanicsApplication`, then you also need [Trilinos](https://trilinos.org/) for solving the distributed system of equations and [Metis](http://glaros.dtc.umn.edu/gkhome/metis/metis/overview) for partitioning of the problem.
+In order to use them it is required to compile the `TrilinosApplication` and the `MetisApplication` respectively. These applications require to install the corresponding libraries first.
+
+### MetisApplication
+#### Installing METIS using the package-manager
+On Ubuntu 18.04, the following command installs the necessary files:
+```Shell
+sudo apt-get install libmetis-dev
 ```
-# Which compiler to use
-CC = mpicc
+#### Compiling METIS yourself
+Compiling is straight-forward using the build-instructions that come with the download.
 
-
-# What optimization level to use
-#OPTFLAGS = -g
-OPTFLAGS = -O3 
-
-# Include directories for the compiler
-INCDIR = 
-
-# What options to be used by the compiler
-#COPTIONS = -g 
-COPTIONS = -fPIC
-
-# Which loader to use
-LD = mpicc
-
-# In which directories to look for any additional libraries
-LIBDIR = 
-
-# What additional libraries to link the programs with (eg., -lmpi)
-#XTRALIBS = -lefence
-#XTRALIBS = -ldmalloc
-
-# What archiving to use
-AR = ar rv
-
-# What to use for indexing the archive
-#RANLIB = ranlib
-RANLIB = ar -ts
-
-VERNUM = 3.2.0
+#### Compiling the `MetisApplication`
+Afterwards add the following lines to your configure-script:
+```Shell
+-DMETIS_APPLICATION=ON \
+-DUSE_METIS_5=ON \
 ```
 
-Build ParMETIS with:
+### TrilinosApplication
 
-`make lib`
+#### Installing Trilinos using the package-manager
+On Ubuntu 18.04, the following command installs the necessary files:
+```Shell
+sudo apt-get install trilinos-all-dev
+```
+Add the following to your configure-script:
+```Shell
+-DTRILINOS_INCLUDE_DIR="/usr/include/trilinos" \
+-DTRILINOS_LIBRARY_DIR="/usr/lib/x86_64-linux-gnu" \
+-DTRILINOS_LIBRARY_PREFIX="trilinos_" \
+```
+#### Compiling Trilinos yourself
+Some information on how to compile Trilinos (version 12.10.1) is provided in the following, but this might not be applicable for all systems. Please consult the build-instructions of Trilinos itself if needed or open an issue.
 
-### Trilinos
-The latest version tested with Kratos is 12.10.1. 
+Add the following to your configure-script if you compile Trilinos yourself:
+```Shell
+-DTRILINOS_ROOT="path/to/trilinos" \
+```
+***
 
 It is recommended to create a build directory in the root folder of Trilinos. Inside this folder, create a `do-configure.sh` to compile Trilinos.
 
@@ -386,16 +380,11 @@ make
 make install
 ```
 
-### Kratos
-Add the following lines to your `configure.sh`:
+#### Compiling the `TrilinosApplication`
+Afterwards add the following lines to your configure-script:
+```Shell
+-DTRILINOS_APPLICATION=ON \
 ```
--DPARMETIS_ROOT_DIR="/path/to/parmetis/ParMetis-3.2.0"       \
--DMETIS_APPLICATION=ON                                       \
--DTRILINOS_ROOT="/path/to/trilinos/trilinos-12.10.1-Source"  \
--DTRILINOS_APPLICATION=ON                                    \
-```
-
-Now Kratos will be compiled with MPI-support.
 
 ### Testing MPI compilation
 To to tests the compilation, you can execute a simple python script containing these lines:
@@ -410,6 +399,6 @@ from KratosMultiphysics.TrilinosApplication import *
 ### Running Kratos in MPI
 To execute Kratos in parallel, you can for example use the `mpiexec` command (running with 4 processes):
 
-`mpiexec -np 4 python3 MainKratos.py`
+`mpiexec -np 4 python3 MainKratos.py --using-mpi`
 
 Additional information regarding the compilation can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/cmake_build/README.txt)
