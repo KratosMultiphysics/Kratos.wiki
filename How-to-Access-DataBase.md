@@ -18,7 +18,7 @@ Accessing to the database is one of the most frequent operations in a Finite Ele
 
 In a Finite Element context we often need to store information on the `Nodes` and on the `Elements`. This data may take different forms (scalars, vectors, matrices ... ) and needs to be widely accessible inside a finite element program. In the _Kratos_, this data is stored directly in the object from which it will be accessed, meaning that the nodes will contain the nodal data, and the elements the elemental data.
 
-The _Kratos_ provides both a nodal and elemental `Variable Database`, which allows to store in a flexible way `VARIABLES` of different type. A detailed description of the design concepts together with a study of the performance issues can be found in [Pooyan's Thesis](https://scholar.google.es/citations?view_op=view_citation&hl=es&user=Z3lsvS8AAAAJ&citation_for_view=Z3lsvS8AAAAJ:hqOjcs7Dif8C) . The aim of current "How To" is just to provide a brief introduction on the usage of the `C++` interface. 
+The _Kratos_ provides both a nodal and elemental `Variable Database`, which allows to store in a flexible way `VARIABLES` of different type. A detailed description of the design concepts together with a study of the performance issues can be found in [Pooyan's Thesis](https://futur.upc.edu/3239147) . The aim of current "How To" is just to provide a brief introduction on the usage of the `C++` interface. 
 
 # Nodal database
 
