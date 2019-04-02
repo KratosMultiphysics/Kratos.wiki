@@ -164,7 +164,7 @@ debugApp.AddConditions([
 ])
 ~~~
 
-The python script will create a new application with the basic components. In order to compile the application we nedd to add it in the `configure.sh`file:
+The python script will create a new application with the basic components. In order to compile the application we need to add it in the `configure.sh`file:
 
 ~~~sh
 -DMY_LAPLACIAN_APPLICATION=ON   \
