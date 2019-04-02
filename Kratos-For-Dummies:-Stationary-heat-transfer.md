@@ -1,8 +1,8 @@
 # Overview
 
-As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wiki), the _Kratos_ framework is oriented towards finite element modelling. This is a major advantage when creating standard finite element formulations. In these cases, _Kratos_ will provide most of the tedious code necessary, such as assembling the matrices, solving the system, printing the results in a file, and other task that would probably be more time consuming than transcribing the formulation itself into programming code. The aim of this tutorial is to describe step by step the implementation of a really simple element using as much as possible all these tools provided by _Kratos_. This way, we'll only have to create the element, boundary conditions and then tell _Kratos_ that our problemtype is a standard **FEM**. At first the code might seem a little scary but we'll try to explain the lines as much as possible. Let's begin!
+As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wiki), the _Kratos_ framework is oriented towards finite element modelling. This is a major advantage when creating standard finite element formulations. In these cases, _Kratos_ will provide most of the tedious code necessary, such as assembling the matrices, solving the system, printing the results in a file, and other task that would probably be more time consuming than transcribing the formulation itself into programming code. The aim of this tutorial is to describe step by step the implementation of a really simple element using as much as possible all these tools provided by _Kratos_. This way, we'll only have to create the element, boundary conditions and then tell _Kratos_ that our problem type is a standard **FEM**. At first the code might seem a little scary but we'll try to explain the lines as much as possible. Let's begin!
 
-(it must be noted that the framework is completely flexible and we could create a problemtype without even creating an element that does something, for example in edge based formulations) 
+(it must be noted that the framework is completely flexible and we could create a problem type without even creating an element that does something, for example in edge based formulations) 
 
 # Contents
 1. [Basic description of the problem and main tools of Kratos used][dummies1_1]
@@ -34,7 +34,7 @@ As explained in the [home page](https://github.com/KratosMultiphysics/Kratos/wik
 [dummies1_3cb]: #using-the-gid-problemtype
 ## Basic description of the problem and main tools of _Kratos_ used:
 
-We'll create the simplest possible finite element formulation. For that purpose we'll create an application that solves a stationary heat conduction problem for 2D. This is a diffusion only problem with only one degree of freedom (DoF) per node. 
+We'll create the simplest possible finite element formulation. For that purpose we'll create an application that solves a stationary heat conduction problem in 2D. This is a diffusion only problem with only one degree of freedom (DoF) per node. 
 
 ![](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/Kratos-For-Dummies/equation.png)
 
@@ -42,13 +42,13 @@ We'll create the simplest possible finite element formulation. For that purpose 
 
 In this problem we're going to use a **residualbased** formulation. _Kratos_ already has a solver so we won't have to program it.
 
-As seen in the previous section, our problem consists of a simple rigidity matrix **K** , that depends only on the geometry and the scalar permittivity (a closer look reveals that is simply the Laplacian matrix multiplied by this scalar). The other components of our problem are **boundary conditions**, which we'll assume fixed or free, and **thermal loads**. 
+As seen in the previous section, our problem consists of a simple rigidity matrix **K** , that depends only on the geometry and the scalar permittivity (a closer look reveals that is simply the Laplacian matrix multiplied by this scalar). The other components of our problem are **boundary conditions**, which we will assume fixed or free, and **thermal loads**. 
 
 ### Components
 
-The **rigidity matrix** will be calculated element by element, adding the rigidity of each element K to the global matrix. This reveals the first tool needed in our problemtype: an element.
+The **rigidity matrix** will be calculated element by element, adding the rigidity of each element **K** to the global matrix. This reveals the first tool needed in our problemtype: an element.
 
-For the **_Dirichlet_ conditions**, since we're using a residual-based calculation we'll have to multiply our boundary conditions by the K matrix. This can be done both element-wise once we have K or at the end of the problem. We chose to do it element-wise.
+For the **_Dirichlet_ conditions**, since we're using a residual-based calculation we'll have to multiply our boundary conditions by the K matrix. This can be done both element-wise once we have **K** or at the end of the problem. We chose to do it element-wise.
 
 Finally, for the **nodal thermal loads** we have to add them node by node and add it to the right hand side vector of the system of equations (**RHS**). To do so we'll use a tool in _Kratos_ called Condition.
 
@@ -57,13 +57,13 @@ As you can see, we now have our main application components:
 * **An element** (loop in elements, including K and _Dirichlet_ conditions)
 * **A condition** (loop in nodes)
 
-### Residualbased builder and solver
+### Residual-based builder and solver
 
 What is missing is a tool to assemble all these components. We could do it "by hand", but it is much simpler if we just use a builder and solver. _Kratos_ include a residual-based builder and solver. This way we only have to declare in our problem-type that we'll be using this tool and which are the elements and conditions. And that's it. We won't even need to tell the builder to loop the nodes or elements, just declaring them and then initializing the solver is enough and the process will be done.
 
 Of course, to do so we'll have to respect the structure for both the element and conditions, but this is achieved by simply copying an existing one and modifying it to suit our needs, as will be seen below. 
 
-## Structure of the problemtype and other components 
+## Structure of the problem type and other components 
 
 ### Basic Structure of Conditions and Elements 
 
@@ -79,9 +79,9 @@ class mycondition
 
 ### Python Scripts 
 
-At his point we have explained the code needed inside Kratos to solve a Poisson problem. However no information regarding loading the model or telling Kratos that we want to execute our problemtype was given. All these tasks are not compiled in the Kratos, they're simply executed by python scripts. Some of them will belong to our problemtype itself and other will be contained inside the folder of the specific problem to be solved.
+At this point we have explained the code needed inside Kratos to solve a Poisson problem. However, no information regarding loading the model or telling Kratos that we want to execute our problem type was given. All these tasks are not compiled in the Kratos, they're simply executed by python scripts. Some of them will belong to our problem type itself and other will be contained inside the folder of the specific problem to be solved.
 
-The big advantage of using these scripts over compiled code is that changes can be done really quicky, for example changing the tolerance of a solver or even changing boundary conditions. Of course, since it's interpreted languange it will be slower; so it's better to limit its use to simple, non iterative tasks as much as possible.
+The big advantage of using these scripts over compiled code is that changes can be done really quickly, for example changing the tolerance of a solver or even changing boundary conditions. Of course, since it's interpreted language it will be slower; so it's better to limit its use to simple, non iterative tasks as much as possible.
 
 In this sense, the python scripts do the following tasks: 
 
@@ -93,7 +93,7 @@ In this sense, the python scripts do the following tasks:
 
 ### Files needed in our application
 
-Our application will be located inside the `applications` folder. Each of these subdirectories will contain the specific C++ or python code needed for our application. Note that if you want to use a new strategy or solver, then you have to create other typical customisation directories or files such as `/custom_strategies`, etc... 
+Our application will be located inside the `applications` folder. Each of these subdirectories will contain the specific C++ or python code needed for our application. Note that if you want to use a new strategy or solver, then you have to create other typical customization directories or files such as `/custom_strategies`, etc... 
 
 ~~~
 /Kratos
@@ -113,7 +113,7 @@ Our application will be located inside the `applications` folder. Each of these 
             CMakeLists.txt
 ~~~
 
-The application wil be executed to solve an specific problem defined in few files oustide Kratos:
+The application will be executed to solve an specific problem defined in few files outside Kratos:
 
 ~~~
 /SpecificProblem
@@ -122,19 +122,19 @@ The application wil be executed to solve an specific problem defined in few file
     ProjectParameters.json
 ~~~
 
-Now you should have an idea of the components we'll need in our code. So hands at work with C++ and Python.
+Now you should have an idea of the components we will need in our code. So hands at work with C++ and Python.
 
 ## Sections of this tutorial 
 
 ### Creating our application: MyLaplacianApplication
 
-First of all, we recommend to create a temporary branch. In this way we could easily revert the changes we make. Just open the terminal and type:
+First of all, we recommend to create a temporary branch. In this way, we could easily revert the changes we make. Just open the terminal and type:
 
 ~~~sh
 $ git checkout -b test-kratos-for-dummies
 ~~~
 
-To begin with we must create a new application. The [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application) tutorial provide some python scripts to generate a base application. Therefore we'll navigate to the `kratos/python_scripts/application_generator` folder and customize the `laplacian_application_example.py` script. We need to specify the application name, elements and conditions. Note that we have to create a new variable POINT_HEAT_SOURCE that is not inside the _Kratos_'s kernel.
+To begin with we must create a new application. The [How to Create Applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application) tutorial provide some python scripts to generate a base application. Therefore we'll navigate to the `kratos/python_scripts/application_generator` folder and customize the `laplacian_application_example.py` script. We need to specify the application name, elements and conditions. Note that we have to create a new variable POINT_HEAT_SOURCE, which is not inside the _Kratos_'s kernel.
 
 ~~~py
 # Set the application name and generate Camel, Caps and Low
@@ -164,13 +164,13 @@ debugApp.AddConditions([
 ])
 ~~~
 
-The python script will create a new application with the basic components. In order to compile the application we need to add it in the `configure.sh`file:
+The python script will create a new application with the basic components. In order to compile the application, we need to add it in the `configure.sh`file:
 
 ~~~sh
 -DMY_LAPLACIAN_APPLICATION=ON   \
 ~~~
 
-Once you've followed all the steps and compilled the application you should be able to import your newly created application, although it is not able to do anything for the moment. 
+Once you've followed all the steps and compiled the application, you should be able to import your newly created application, although it is not able to do anything for the moment. 
 
 ### Editing the main files of the application and creating elements and conditions 
 
@@ -182,13 +182,13 @@ Once you've followed all the steps and compilled the application you should be a
 
 ### Creating a first problem to be solved 
 
-Despite the [*GiD*](http://www.gidhome.com/)  interface can both create and launch the files needed to solve a problem, we'll start by writing 'by hand' a very simple example so that we understand the instruction we're giving KRATOS through the python interface we have just created in the previous step. Actually when you launch an example from the *GiD* interface of _Kratos_, this is what is going on behind: First *GiD* creates a geometry file that _Kratos_ can understand, the .mdpa , and then it executes a python scripts that contains all the instruction for kratos. Like read the geometry, add degrees of freedom, solve the system, print the results... 
+Despite the [*GiD*](http://www.gidhome.com/)  interface can both create and launch the files needed to solve a problem, we'll start by writing 'by hand' a very simple example so that we understand the instruction we're giving KRATOS through the python interface we have just created in the previous step. Actually when you launch an example from the *GiD* interface of _Kratos_, this is what is going on behind: First *GiD* creates a geometry file that _Kratos_ can understand, the .mdpa , and then it executes a python scripts that contains all the instruction for Kratos. Like read the geometry, add degrees of freedom, solve the system, print the results... 
 
 So hands at work! We need these two files to launch an example:
 
 * A .mdpa (meaning modelpart) file defining the geometry, material, loads, etc.
 * A .json file defining the required project parameters.
-* A .py file to tell KRATOS what to do with that file. 
+* A .py file to tell Kratos what to do with that file. 
 
 For our first problem we'll create a simple, two element problem: 
 
