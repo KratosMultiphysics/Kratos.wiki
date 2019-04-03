@@ -295,6 +295,8 @@ Add the following to your configure-script if you compile Trilinos yourself:
 ```Shell
 -DTRILINOS_ROOT="path/to/trilinos" \
 ```
+
+Depending on the configuration it might also be necessary to specify `TRILINOS_SOURCE` for CMake to find the correct trilinos-libraries.
 ***
 
 It is recommended to create a build directory in the root folder of Trilinos. Inside this folder, create a `do-configure.sh` to compile Trilinos.
