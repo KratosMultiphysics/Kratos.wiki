@@ -62,7 +62,7 @@ class DummyPythonProcess(KM.Process):
     settings -- Kratos parameters containing process settings.
     """
 
-    def __init__(self, model, settings ):
+    def __init__(self, model, settings):
         """ The default constructor of the class
 
         Keyword arguments:
