@@ -102,7 +102,7 @@ Additionally, you will need some extra dependencies for these libs. The easiest 
 
 [MinGW]( http://sourceforge.net/projects/mingw-w64/)
 
-**Warning:** After launching the installer, several options must be selected. Choose version 6.4.0. Please take special care to select the correct architecture during this installation (32 bits is called `i868`, 64 bits is called `x86_64`).
+**Warning:** After launching the installer, several options must be selected. Choose **version 6.4.0**. Please take special care to select the correct architecture during this installation (32 bits is called `i868`, 64 bits is called `x86_64`).
 
 ## Boost 
 
