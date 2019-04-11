@@ -251,6 +251,8 @@ Once the compilation process has finished, you will need to add a couple of dire
 - The folder with the blas and lapack libraries (For example: C:\external_libraries)
 - The bin folder of the MinGW installation (For example C:\Program Files\ming-gw\x86_64-6.4.0\mingw64\bin)
 
+You may also need to copy the python3X.dll library from your python directory
+
 # Test and Usage
 
 - Objectives:
