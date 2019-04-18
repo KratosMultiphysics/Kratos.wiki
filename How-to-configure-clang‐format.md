@@ -44,7 +44,7 @@ Now, with your file open, you can go to Tools->External tools and run the config
     AlwaysBreakTemplateDeclarations: true  
     BinPackParameters: false  
     BreakBeforeBinaryOperators: false  
-    BreakBeforeBraces: Allman  
+    BreakBeforeBraces: Stroustrup  
     BreakBeforeTernaryOperators: true  
     BreakConstructorInitializersBeforeComma: false  
     ColumnLimit: 80  
