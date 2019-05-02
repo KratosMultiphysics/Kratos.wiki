@@ -71,7 +71,7 @@ cd "${compss_path}"
 ./submodules_get.sh
 ./submodules_patch.sh
 cd -
-# install COMPSs
+# install COMPSs without monitor (-M) and autoparallel (-P)
 cd "${compss_path}"/builders
 sudo -E ./buildlocal -M -P
 cd -
