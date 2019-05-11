@@ -21,6 +21,7 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 		2. [Constitutive Law Integrator](#constitutive-law-integrator)
 	3. [Finite Strain Plasticity](#finite-strain-plasticity)
 		1. [General description](#general-description)
+4. [Kinematic Plasticity (3D)]
 4. [Isotropic Damage (3D)](#isotropic-damage)
 5. [ViscoElasticity (3D)](#)
 6. [ViscoPlasticity (3D)](#)
