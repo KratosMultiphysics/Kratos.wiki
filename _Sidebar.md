@@ -74,11 +74,11 @@
 * [Porting to AMatrix][amatrixporting]
 * [How to use Cotire][cotire]
 * [Applications: Python-modules][python-modules]
-* [How to run multiple cases using PyCOMPSs][multiple-cases-pycompss]
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
 * [Model part colors utility][colorsutility]
+* [Run multiple cases using PyCOMPSs][multiple-cases-pycompss]
 
 **Kratos API**
 * [MultiPoint Constraint (MPC) interface][mpc]
