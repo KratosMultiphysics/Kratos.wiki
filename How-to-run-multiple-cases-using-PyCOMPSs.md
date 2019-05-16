@@ -92,6 +92,12 @@ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ~~~
 These final steps are needed because COMPSs needs passwordless ssh connection between all the nodes used in a computation.
 
+A small observation now: in case you are compiling again, so it isnot the first time you compile, and you get the error
+~~~sh
+cp: cannot stat '"${compss_path}"/builders/tmp/compss/runtime/adaptors/agent/master/*.jar': No such file or directory
+~~~
+then you need to checkout the whole software on a different folder and run again the compilation.
+
 # How can I use this library?
 The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
 Since the goal of this section is to describe how to implement COMPSs inside Kratos, we choose to solve a very simple [problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs): a two-dimensional Poisson equation.
