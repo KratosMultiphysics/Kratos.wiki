@@ -38,7 +38,6 @@ This is the most simple CL but also one of the most used. Isotropic materials re
 being **ε** the strain tensor assuming small strains and **D** the Elastic Isotropic Constitutive Matrix expressed as:
 
 ![Constitutive Matrix .](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/CM.PNG)
-
 The procedure is analogous with the 2D and axisymmetric case.
 
 # HyperElasticity
