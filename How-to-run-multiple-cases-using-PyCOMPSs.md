@@ -135,15 +135,21 @@ We import:
 * `compss_wait_on`: the command that brings the return of a task back to our local machine (explained deeper later),
 * `parameter`: all the parameter attributes, required for example to read the [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json) file inside a task.
 
+Observe that these three lines in the code are commented, since we import them with the single command
+~~~sh
+from exaqute.ExaquteTaskPyCOMPSs import *
+~~~
+
+
 ### Task definition
 Each function that we want to run in distributed environment should be defined as a task. In our example we have two tasks:
 ~~~sh
-@task(parameter_file_name=FILE_IN,returns=2)
+@ExaquteTask(parameter_file_name=FILE_IN,returns=2)
 def SerializeModelParameters_Task(parameter_file_name):
 ~~~
 and
 ~~~sh
-@task(returns=1)
+@ExaquteTask(returns=1)
 def ExecuteInstance_Task(pickled_model,pickled_parameters,heat_flux_list,instance):
 ~~~
 
