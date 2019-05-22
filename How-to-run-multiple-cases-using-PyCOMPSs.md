@@ -50,6 +50,7 @@ sudo apt-get -y --no-install-recommends install libtool automake build-essential
 sudo bash -c "export DEBIAN_FRONTEND=noninteractive && apt-get install -y --no-install-recommends openssh-server openssh-client"
 sudo apt-get -y --no-install-recommends install libxml2 libxml2-dev gfortran libpapi-dev papi-tools
 sudo apt-get -y --no-install-recommends install openmpi-bin openmpi-doc libopenmpi-dev uuid-runtime curl bc git
+sudo apt-get install libboost-dev
 ~~~
 Download and install COMPSs.
 ~~~sh
