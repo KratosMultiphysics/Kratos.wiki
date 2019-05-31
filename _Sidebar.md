@@ -68,6 +68,7 @@
 * [How to use Clang-Tidy to automatically correct code][tidyclang]
 * [How to use the Constitutive Law class][constitutive_law]
 * [How to use Serialization][serialization]
+* [How to use the Geometry][Geometry]
 * [How to use processes for BCs](How-to-use-Processes-In-the-application-of-BCs)
 * [How to use Parallel Utilities in futureproofing the code](Parallel-Utilities)
 * [Porting to Pybind11 (LEGACY CODE)][pybind11porting]
