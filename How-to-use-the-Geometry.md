@@ -36,7 +36,7 @@ The choice of the '''integration rule''' is controlled here by the parameter"Geo
 which typically implies 2 gauss points per direction if kroneker product can be used, or to a similar precision for the case of triangles and tetrahedra.
 GI_GAUSS_1,2,3,4 are available, providing an increasing precision at the price of using more integration points
 
-'''DN_DX[IntPointNumber](I,k)''' contains the derivative of the shape function for node I, with respect to the "k" component, evaluated at the gauss point "IntPointNumber"
+`DN_DX[IntPointNumber](I,k)` contains the derivative of the shape function for node I, with respect to the "k" component, evaluated at the gauss point "IntPointNumber"
    
 One may obtain the Shape functions at the gauss points by using
 
