@@ -22,8 +22,6 @@ Change the location where the `DummyApplication.py` is being installed to:
 
 ## 2. The second step **depends** if a large Application (which needs backwards-compatibility) **or** a small Application (where backwards-compatibility is not a problem e.g. because only few people use it)/Applications that have no python-files
 
-**Small Applications or Applications with no python-files (all Applications as a long-term goal)**
-
 The `DummyApplication.py` should look like this:
 ~~~py
 # makes KratosMultiphysics backward compatible with python 2.6 and 2.7
@@ -37,25 +35,6 @@ application_name = "KratosDummyApplication"
 application_folder = "DummyApplication"
 
 KM._ImportApplicationAsModule(application, application_name, application_folder, __path__)
-~~~
-
-**Large Applications (intermediate for transition-period)**
-
-The `DummyApplication.py` should look like this:
-~~~py
-# makes KratosMultiphysics backward compatible with python 2.6 and 2.7
-from __future__ import print_function, absolute_import, division
-
-from KratosDummyApplication import *
-application = KratosDummyApplication()
-application_name = "KratosDummyApplication"
-application_folder = "DummyApplication"
-
-# The following lines are common for all applications
-from .. import application_importer
-import inspect
-caller = inspect.stack()[1] # Information about the file that imported this, to check for unexpected imports
-application_importer.ImportApplication(application,application_name,application_folder,caller, __path__)
 ~~~
 
 ## 3. Update all python-files to use the new/pythonic import-mechanism
