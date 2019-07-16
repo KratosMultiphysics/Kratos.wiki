@@ -20,7 +20,7 @@ Change the location where the `DummyApplication.py` is being installed to:
 - from: `install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/DummyApplication.py" DESTINATION KratosMultiphysics )` 
 - to `install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/DummyApplication.py" DESTINATION "KratosMultiphysics/DummyApplication" RENAME "__init__.py")`
 
-## 2. The second step **depends** if a large Application (which needs backwards-compatibility) **or** a small Application (where backwards-compatibility is not a problem e.g. because only few people use it)/Applications that have no python-files
+## 2. Update `DummyApplication.py` to use the new import mechanism
 
 The `DummyApplication.py` should look like this:
 ~~~py
