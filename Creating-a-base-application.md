@@ -2,7 +2,7 @@
 
 For more advanced use cases in Kratos you will probably want to create a custom application that better adapts to your necessities. In this section we will review the process of creating a simple empty application and how to integrate it with Kratos so you can start your development. In following tutorials, you will find how to add content to this application and a more detailed view of its parts.
 
-The process of creating such a basic application is very simple and it is done through the create application script. Simply navigate to `kratos/python_scritps/application_generator`.
+The process of creating such a basic application is very simple and it is done through the create application script. Simply navigate to `kratos/python_scripts/application_generator`.
 
 You will find a couple of python files there. If you are the **TL;DR** kind of person you can execute right away the file `createApplication.py` with your application name and it will generate your application or you can jump to "In detail" to learn how to customize your app. It is important that your application name is in camel case format (first letter of every word in caps). For example:
 
