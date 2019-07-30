@@ -1,2 +1,2 @@
-**KratosMultiphysics.VISCOSITY_WATER** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.VISCOSITY_WATER** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.SUCTION** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SUCTION** =  <Kratos.DoubleVariable object>
 

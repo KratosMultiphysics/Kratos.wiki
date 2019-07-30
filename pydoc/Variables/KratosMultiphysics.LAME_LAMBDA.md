@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAME_LAMBDA** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.LAME_LAMBDA** =  <Kratos.DoubleVariable object>
 

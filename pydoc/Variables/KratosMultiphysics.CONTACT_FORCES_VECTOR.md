@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONTACT_FORCES_VECTOR** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.CONTACT_FORCES_VECTOR** =  <Kratos.VectorVariable object>
 

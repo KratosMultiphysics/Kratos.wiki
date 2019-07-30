@@ -1,2 +1,2 @@
-**KratosMultiphysics.DP_EPSILON** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.DP_EPSILON** =  <Kratos.DoubleVariable object>
 

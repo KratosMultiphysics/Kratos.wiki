@@ -1,2 +1,2 @@
-**KratosMultiphysics.NET_INPUT_MATERIAL** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.NET_INPUT_MATERIAL** =  <Kratos.DoubleVariable object>
 

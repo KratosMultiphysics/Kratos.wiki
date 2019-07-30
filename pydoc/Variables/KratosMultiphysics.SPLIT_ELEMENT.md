@@ -1,2 +1,2 @@
-**KratosMultiphysics.SPLIT_ELEMENT** = <Kratos.BoolVariable object> 
+**KratosMultiphysics.SPLIT_ELEMENT** =  <Kratos.BoolVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.TOTAL_ENERGY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.TOTAL_ENERGY** =  <Kratos.DoubleVariable object>
 

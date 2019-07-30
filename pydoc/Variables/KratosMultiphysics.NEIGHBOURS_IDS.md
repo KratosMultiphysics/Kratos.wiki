@@ -1,2 +1,2 @@
-**KratosMultiphysics.NEIGHBOURS_IDS** = <Kratos.IntegerVectorVariable object> 
+**KratosMultiphysics.NEIGHBOURS_IDS** =  <Kratos.IntegerVectorVariable object>
 

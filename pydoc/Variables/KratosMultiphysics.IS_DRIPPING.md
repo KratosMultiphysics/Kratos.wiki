@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_DRIPPING** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.IS_DRIPPING** =  <Kratos.DoubleVariable object>
 

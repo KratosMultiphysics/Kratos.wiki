@@ -1,2 +1,2 @@
-**KratosMultiphysics.COUPLING_TYPE** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.COUPLING_TYPE** =  <Kratos.IntegerVariable object>
 

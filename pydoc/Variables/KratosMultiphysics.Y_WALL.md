@@ -1,2 +1,2 @@
-**KratosMultiphysics.Y_WALL** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.Y_WALL** =  <Kratos.DoubleVariable object>
 

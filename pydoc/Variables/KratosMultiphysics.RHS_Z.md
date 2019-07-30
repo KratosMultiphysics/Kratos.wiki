@@ -1,2 +1,2 @@
-**KratosMultiphysics.RHS_Z** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.RHS_Z** =  <Kratos.Array1DComponentVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.BDF_COEFFICIENTS** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.BDF_COEFFICIENTS** =  <Kratos.VectorVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.FIXED_MESH_OPTION** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.FIXED_MESH_OPTION** =  <Kratos.IntegerVariable object>
 

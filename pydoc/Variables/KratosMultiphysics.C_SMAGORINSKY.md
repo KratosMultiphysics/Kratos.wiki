@@ -1,2 +1,2 @@
-**KratosMultiphysics.C_SMAGORINSKY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.C_SMAGORINSKY** =  <Kratos.DoubleVariable object>
 

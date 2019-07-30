@@ -1,2 +1,2 @@
-**KratosMultiphysics.RESIDUAL_NORM** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.RESIDUAL_NORM** =  <Kratos.DoubleVariable object>
 

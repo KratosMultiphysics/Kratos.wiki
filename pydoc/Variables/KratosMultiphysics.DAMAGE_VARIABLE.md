@@ -1,2 +1,2 @@
-**KratosMultiphysics.DAMAGE_VARIABLE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.DAMAGE_VARIABLE** =  <Kratos.DoubleVariable object>
 

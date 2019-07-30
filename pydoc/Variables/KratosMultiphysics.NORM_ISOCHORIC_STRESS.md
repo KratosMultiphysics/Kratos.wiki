@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORM_ISOCHORIC_STRESS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.NORM_ISOCHORIC_STRESS** =  <Kratos.DoubleVariable object>
 

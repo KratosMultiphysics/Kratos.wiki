@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORMAL_STRESS** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.NORMAL_STRESS** =  <Kratos.VectorVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.GAPS** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.GAPS** =  <Kratos.VectorVariable object>
 

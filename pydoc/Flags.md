@@ -1,5 +1,7 @@
 # List of flags accesible via python
 * [**ACTIVE**](KratosMultiphysics.ACTIVE)
+* [**ALL_DEFINED**](KratosMultiphysics.ALL_DEFINED)
+* [**ALL_TRUE**](KratosMultiphysics.ALL_TRUE)
 * [**BLOCKED**](KratosMultiphysics.BLOCKED)
 * [**BOUNDARY**](KratosMultiphysics.BOUNDARY)
 * [**CONTACT**](KratosMultiphysics.CONTACT)

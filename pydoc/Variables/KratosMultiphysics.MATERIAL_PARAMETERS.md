@@ -1,2 +1,2 @@
-**KratosMultiphysics.MATERIAL_PARAMETERS** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.MATERIAL_PARAMETERS** =  <Kratos.VectorVariable object>
 

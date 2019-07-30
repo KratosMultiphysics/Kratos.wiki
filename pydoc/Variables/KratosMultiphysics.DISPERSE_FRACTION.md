@@ -1,2 +1,2 @@
-**KratosMultiphysics.DISPERSE_FRACTION** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.DISPERSE_FRACTION** =  <Kratos.DoubleVariable object>
 

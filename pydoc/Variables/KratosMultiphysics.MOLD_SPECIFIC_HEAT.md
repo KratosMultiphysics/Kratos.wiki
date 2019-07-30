@@ -1,2 +1,2 @@
-**KratosMultiphysics.MOLD_SPECIFIC_HEAT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MOLD_SPECIFIC_HEAT** =  <Kratos.DoubleVariable object>
 

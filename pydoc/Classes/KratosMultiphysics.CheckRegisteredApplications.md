@@ -1,2 +1,3 @@
-**KratosMultiphysics.CheckRegisteredApplications** = CheckRegisteredApplications(*applications)
+**KratosMultiphysics.CheckRegisteredApplications** =
+CheckRegisteredApplications(*applications)
 

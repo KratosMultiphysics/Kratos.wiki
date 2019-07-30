@@ -1,2 +1,2 @@
-**KratosMultiphysics.INTERVAL_END_TIME** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.INTERVAL_END_TIME** =  <Kratos.DoubleVariable object>
 

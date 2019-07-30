@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRESSURE_COEFFICIENT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.PRESSURE_COEFFICIENT** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.INTERNAL_VARIABLES** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.INTERNAL_VARIABLES** =  <Kratos.VectorVariable object>
 

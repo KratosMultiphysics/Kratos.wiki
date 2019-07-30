@@ -1,2 +1,2 @@
-**KratosMultiphysics.NAGATIVE_DISTANCE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.NAGATIVE_DISTANCE** =  <Kratos.DoubleVariable object>
 

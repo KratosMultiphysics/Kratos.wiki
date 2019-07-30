@@ -1,2 +1,2 @@
-**KratosMultiphysics.ALPHA_SHEAR** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.ALPHA_SHEAR** =  <Kratos.DoubleVariable object>
 

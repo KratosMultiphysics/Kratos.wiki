@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORMAL_X** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.NORMAL_X** =  <Kratos.Array1DComponentVariable object>
 

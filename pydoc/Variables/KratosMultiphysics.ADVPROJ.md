@@ -1,2 +1,2 @@
-**KratosMultiphysics.ADVPROJ** = <Kratos.Array1DVariable3 object> 
+**KratosMultiphysics.ADVPROJ** =  <Kratos.Array1DVariable3 object>
 

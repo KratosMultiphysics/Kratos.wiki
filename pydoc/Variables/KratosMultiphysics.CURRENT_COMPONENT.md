@@ -1,2 +1,2 @@
-**KratosMultiphysics.CURRENT_COMPONENT** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.CURRENT_COMPONENT** =  <Kratos.IntegerVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_CONTACT** = <Kratos.Flags object> 
+**KratosMultiphysics.NOT_CONTACT** =  <Kratos.Flags object>
 

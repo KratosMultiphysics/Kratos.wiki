@@ -1,2 +1,3 @@
-**KratosMultiphysics.STEFAN_BOLTZMANN_CONSTANT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.STEFAN_BOLTZMANN_CONSTANT** =  <Kratos.DoubleVariable
+object>
 

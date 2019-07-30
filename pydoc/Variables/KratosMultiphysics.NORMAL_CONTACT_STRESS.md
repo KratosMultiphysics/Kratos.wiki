@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORMAL_CONTACT_STRESS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.NORMAL_CONTACT_STRESS** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,3 @@
-**KratosMultiphysics.SCALAR_LAGRANGE_MULTIPLIER** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SCALAR_LAGRANGE_MULTIPLIER** =  <Kratos.DoubleVariable
+object>
 

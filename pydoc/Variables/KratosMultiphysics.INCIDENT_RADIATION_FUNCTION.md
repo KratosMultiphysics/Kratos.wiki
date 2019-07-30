@@ -1,2 +1,3 @@
-**KratosMultiphysics.INCIDENT_RADIATION_FUNCTION** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.INCIDENT_RADIATION_FUNCTION** =  <Kratos.DoubleVariable
+object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.VEL_ART_VISC** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.VEL_ART_VISC** =  <Kratos.DoubleVariable object>
 

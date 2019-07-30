@@ -1,2 +1,2 @@
-**KratosMultiphysics.EQUILIBRIUM_POINT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.EQUILIBRIUM_POINT** =  <Kratos.DoubleVariable object>
 

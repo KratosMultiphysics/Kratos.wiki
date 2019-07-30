@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONTACT_LINK_M** = <Kratos.MatrixVariable object> 
+**KratosMultiphysics.CONTACT_LINK_M** =  <Kratos.MatrixVariable object>
 

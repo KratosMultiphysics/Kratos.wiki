@@ -1,2 +1,2 @@
-**KratosMultiphysics.DYNAMIC_TAU** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.DYNAMIC_TAU** =  <Kratos.DoubleVariable object>
 

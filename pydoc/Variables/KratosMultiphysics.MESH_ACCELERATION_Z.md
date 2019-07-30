@@ -1,2 +1,3 @@
-**KratosMultiphysics.MESH_ACCELERATION_Z** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.MESH_ACCELERATION_Z** =  <Kratos.Array1DComponentVariable
+object>
 

@@ -1,2 +1,3 @@
-**KratosMultiphysics.MATERIAL_ORIENTATION_DX** = <Kratos.Array1DVariable3 object> 
+**KratosMultiphysics.MATERIAL_ORIENTATION_DX** =  <Kratos.Array1DVariable3
+object>
 

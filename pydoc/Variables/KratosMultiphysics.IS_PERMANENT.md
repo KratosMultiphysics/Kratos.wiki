@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_PERMANENT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.IS_PERMANENT** =  <Kratos.DoubleVariable object>
 

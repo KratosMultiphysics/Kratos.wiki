@@ -1,2 +1,3 @@
-**KratosMultiphysics.ACCELERATION_NULL_Y** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.ACCELERATION_NULL_Y** =  <Kratos.Array1DComponentVariable
+object>
 

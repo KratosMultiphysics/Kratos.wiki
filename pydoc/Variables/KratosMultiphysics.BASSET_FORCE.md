@@ -1,2 +1,2 @@
-**KratosMultiphysics.BASSET_FORCE** = <Kratos.Array1DVariable3 object> 
+**KratosMultiphysics.BASSET_FORCE** =  <Kratos.Array1DVariable3 object>
 

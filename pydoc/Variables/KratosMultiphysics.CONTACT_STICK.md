@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONTACT_STICK** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.CONTACT_STICK** =  <Kratos.DoubleVariable object>
 

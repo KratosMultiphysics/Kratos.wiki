@@ -1,2 +1,2 @@
-**KratosMultiphysics.NODAL_PAUX** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.NODAL_PAUX** =  <Kratos.DoubleVariable object>
 

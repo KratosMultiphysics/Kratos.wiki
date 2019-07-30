@@ -1,2 +1,2 @@
-**KratosMultiphysics.MARKER** = <Kratos.Flags object> 
+**KratosMultiphysics.MARKER** =  <Kratos.Flags object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.STICK** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.STICK** =  <Kratos.VectorVariable object>
 

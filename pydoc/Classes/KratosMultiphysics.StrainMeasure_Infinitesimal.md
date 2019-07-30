@@ -1,2 +1,3 @@
-**KratosMultiphysics.StrainMeasure_Infinitesimal** = StrainMeasure.StrainMeasure_Infinitesimal 
+**KratosMultiphysics.StrainMeasure_Infinitesimal** =
+StrainMeasure.StrainMeasure_Infinitesimal
 

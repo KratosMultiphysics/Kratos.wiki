@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_BOUNDARY** = <Kratos.Flags object> 
+**KratosMultiphysics.NOT_BOUNDARY** =  <Kratos.Flags object>
 

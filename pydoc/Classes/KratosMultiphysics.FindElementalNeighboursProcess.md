@@ -1,7 +1,8 @@
   
-**KratosMultiphysics.FindElementalNeighboursProcess** = class FindElementalNeighboursProcess([Process](KratosMultiphysics.Process))
-
-` `
+**KratosMultiphysics.FindElementalNeighboursProcess** = class
+FindElementalNeighboursProcess([Process](KratosMultiphysics.Process))  
+---  
+`    `|   |
 
 Method resolution order:
 
@@ -15,9 +16,11 @@ Method resolution order:
 Methods defined here:  
 
 **ClearNeighbours**(...)
+
     `ClearNeighbours(self: Kratos.FindElementalNeighboursProcess) -> None`
 
 **__init__**(...)
+
     `__init__(self: Kratos.FindElementalNeighboursProcess, arg0: Kratos.ModelPart, arg1: int, arg2: int) -> None`
 
 * * *
@@ -25,33 +28,43 @@ Methods defined here:
 Methods inherited from [Process](KratosMultiphysics.Process):  
 
 **Check**(...)
+
     `Check(self: Kratos.Process) -> int`
 
 **Execute**(...)
+
     `Execute(self: Kratos.Process) -> None`
 
 **ExecuteAfterOutputStep**(...)
+
     `ExecuteAfterOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeOutputStep**(...)
+
     `ExecuteBeforeOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeSolutionLoop**(...)
+
     `ExecuteBeforeSolutionLoop(self: Kratos.Process) -> None`
 
 **ExecuteFinalize**(...)
+
     `ExecuteFinalize(self: Kratos.Process) -> None`
 
 **ExecuteFinalizeSolutionStep**(...)
+
     `ExecuteFinalizeSolutionStep(self: Kratos.Process) -> None`
 
 **ExecuteInitialize**(...)
+
     `ExecuteInitialize(self: Kratos.Process) -> None`
 
 **ExecuteInitializeSolutionStep**(...)
+
     `ExecuteInitializeSolutionStep(self: Kratos.Process) -> None`
 
 **__str__**(...)
+
     `__str__(self: Kratos.Process) -> str`
 
 * * *
@@ -59,5 +72,6 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    `Create and return a new object. See help(type) for accurate signature.`
+
+    ` Create and return a new object.  See help(type) for accurate signature.`
 

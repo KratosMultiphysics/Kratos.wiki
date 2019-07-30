@@ -1,2 +1,2 @@
-**KratosMultiphysics.PERMEABILITY_28_DAYS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.PERMEABILITY_28_DAYS** =  <Kratos.DoubleVariable object>
 

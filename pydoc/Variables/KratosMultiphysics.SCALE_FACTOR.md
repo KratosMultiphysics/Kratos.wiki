@@ -1,2 +1,2 @@
-**KratosMultiphysics.SCALE_FACTOR** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SCALE_FACTOR** =  <Kratos.DoubleVariable object>
 

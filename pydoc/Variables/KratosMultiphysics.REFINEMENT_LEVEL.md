@@ -1,2 +1,2 @@
-**KratosMultiphysics.REFINEMENT_LEVEL** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.REFINEMENT_LEVEL** =  <Kratos.IntegerVariable object>
 

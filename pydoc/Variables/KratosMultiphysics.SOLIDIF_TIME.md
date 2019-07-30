@@ -1,2 +1,2 @@
-**KratosMultiphysics.SOLIDIF_TIME** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SOLIDIF_TIME** =  <Kratos.DoubleVariable object>
 

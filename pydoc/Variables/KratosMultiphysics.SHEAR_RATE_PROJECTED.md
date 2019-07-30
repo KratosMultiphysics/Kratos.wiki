@@ -1,2 +1,2 @@
-**KratosMultiphysics.SHEAR_RATE_PROJECTED** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SHEAR_RATE_PROJECTED** =  <Kratos.DoubleVariable object>
 

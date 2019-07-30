@@ -1,2 +1,2 @@
-**KratosMultiphysics.REFERENCE_TEMPERATURE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.REFERENCE_TEMPERATURE** =  <Kratos.DoubleVariable object>
 

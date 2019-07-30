@@ -1,2 +1,2 @@
-**KratosMultiphysics.PHASE_FRACTION_RATE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.PHASE_FRACTION_RATE** =  <Kratos.DoubleVariable object>
 

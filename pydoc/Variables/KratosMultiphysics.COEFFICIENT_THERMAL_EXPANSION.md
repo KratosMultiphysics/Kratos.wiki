@@ -1,2 +1,3 @@
-**KratosMultiphysics.COEFFICIENT_THERMAL_EXPANSION** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.COEFFICIENT_THERMAL_EXPANSION** =  <Kratos.DoubleVariable
+object>
 

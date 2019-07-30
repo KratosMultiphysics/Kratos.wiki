@@ -1,2 +1,3 @@
-**KratosMultiphysics.NUMBER_OF_INIT_BASSET_STEPS** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.NUMBER_OF_INIT_BASSET_STEPS** =  <Kratos.IntegerVariable
+object>
 

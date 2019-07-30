@@ -1,2 +1,3 @@
-**KratosMultiphysics.StressMeasure_Cauchy** = StressMeasure.StressMeasure_Cauchy 
+**KratosMultiphysics.StressMeasure_Cauchy** =
+StressMeasure.StressMeasure_Cauchy
 

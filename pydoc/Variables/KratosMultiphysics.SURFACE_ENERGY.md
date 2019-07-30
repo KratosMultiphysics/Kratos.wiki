@@ -1,2 +1,2 @@
-**KratosMultiphysics.SURFACE_ENERGY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SURFACE_ENERGY** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_SOLIDIFIED** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.IS_SOLIDIFIED** =  <Kratos.IntegerVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.PARTICLE_SPHERICITY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.PARTICLE_SPHERICITY** =  <Kratos.DoubleVariable object>
 

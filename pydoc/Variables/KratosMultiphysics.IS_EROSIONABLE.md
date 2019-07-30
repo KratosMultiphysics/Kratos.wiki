@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_EROSIONABLE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.IS_EROSIONABLE** =  <Kratos.DoubleVariable object>
 

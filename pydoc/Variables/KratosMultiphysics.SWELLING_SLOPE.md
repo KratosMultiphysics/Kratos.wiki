@@ -1,2 +1,2 @@
-**KratosMultiphysics.SWELLING_SLOPE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SWELLING_SLOPE** =  <Kratos.DoubleVariable object>
 

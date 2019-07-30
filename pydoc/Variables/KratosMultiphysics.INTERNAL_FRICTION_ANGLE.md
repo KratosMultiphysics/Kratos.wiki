@@ -1,2 +1,3 @@
-**KratosMultiphysics.INTERNAL_FRICTION_ANGLE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.INTERNAL_FRICTION_ANGLE** =  <Kratos.DoubleVariable
+object>
 

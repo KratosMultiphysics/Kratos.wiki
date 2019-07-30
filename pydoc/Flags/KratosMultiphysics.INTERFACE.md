@@ -1,2 +1,2 @@
-**KratosMultiphysics.INTERFACE** = <Kratos.Flags object> 
+**KratosMultiphysics.INTERFACE** =  <Kratos.Flags object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.TANGENTIAL_STRESS** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.TANGENTIAL_STRESS** =  <Kratos.VectorVariable object>
 

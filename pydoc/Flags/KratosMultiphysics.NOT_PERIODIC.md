@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_PERIODIC** = <Kratos.Flags object> 
+**KratosMultiphysics.NOT_PERIODIC** =  <Kratos.Flags object>
 

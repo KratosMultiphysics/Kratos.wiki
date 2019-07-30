@@ -1,2 +1,3 @@
-**KratosMultiphysics.ABSORPTION_COEFFICIENT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.ABSORPTION_COEFFICIENT** =  <Kratos.DoubleVariable
+object>
 

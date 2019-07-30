@@ -1,2 +1,3 @@
-**KratosMultiphysics.MOLD_INNER_TEMPERATURE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MOLD_INNER_TEMPERATURE** =  <Kratos.DoubleVariable
+object>
 

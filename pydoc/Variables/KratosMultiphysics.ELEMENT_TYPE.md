@@ -1,2 +1,2 @@
-**KratosMultiphysics.ELEMENT_TYPE** = <Kratos.StringVariable object> 
+**KratosMultiphysics.ELEMENT_TYPE** =  <Kratos.StringVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.PRINTED_RESTART_STEP** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.PRINTED_RESTART_STEP** =  <Kratos.IntegerVariable object>
 

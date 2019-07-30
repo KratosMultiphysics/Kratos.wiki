@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_DIVIDED** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.IS_DIVIDED** =  <Kratos.DoubleVariable object>
 

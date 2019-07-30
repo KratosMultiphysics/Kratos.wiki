@@ -1,2 +1,3 @@
-**KratosMultiphysics.REFERENCE_HARDENING_MODULUS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.REFERENCE_HARDENING_MODULUS** =  <Kratos.DoubleVariable
+object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.QUADRATURE_ORDER** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.QUADRATURE_ORDER** =  <Kratos.IntegerVariable object>
 

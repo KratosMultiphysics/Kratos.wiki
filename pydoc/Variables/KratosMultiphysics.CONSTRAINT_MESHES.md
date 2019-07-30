@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONSTRAINT_MESHES** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.CONSTRAINT_MESHES** =  <Kratos.VectorVariable object>
 

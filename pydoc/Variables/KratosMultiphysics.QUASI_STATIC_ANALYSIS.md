@@ -1,2 +1,3 @@
-**KratosMultiphysics.QUASI_STATIC_ANALYSIS** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.QUASI_STATIC_ANALYSIS** =  <Kratos.IntegerVariable
+object>
 

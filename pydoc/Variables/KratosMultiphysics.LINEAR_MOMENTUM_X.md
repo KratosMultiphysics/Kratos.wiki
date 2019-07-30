@@ -1,2 +1,3 @@
-**KratosMultiphysics.LINEAR_MOMENTUM_X** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.LINEAR_MOMENTUM_X** =  <Kratos.Array1DComponentVariable
+object>
 

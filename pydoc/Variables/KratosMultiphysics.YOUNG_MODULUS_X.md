@@ -1,2 +1,2 @@
-**KratosMultiphysics.YOUNG_MODULUS_X** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.YOUNG_MODULUS_X** =  <Kratos.DoubleVariable object>
 

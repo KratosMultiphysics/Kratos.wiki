@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONSTRAINT_LABELS** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.CONSTRAINT_LABELS** =  <Kratos.VectorVariable object>
 

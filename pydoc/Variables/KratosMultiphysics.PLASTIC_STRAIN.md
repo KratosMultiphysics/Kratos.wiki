@@ -1,2 +1,2 @@
-**KratosMultiphysics.PLASTIC_STRAIN** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.PLASTIC_STRAIN** =  <Kratos.DoubleVariable object>
 

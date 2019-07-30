@@ -1,2 +1,2 @@
-**KratosMultiphysics.DETERMINANT_F** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.DETERMINANT_F** =  <Kratos.DoubleVariable object>
 

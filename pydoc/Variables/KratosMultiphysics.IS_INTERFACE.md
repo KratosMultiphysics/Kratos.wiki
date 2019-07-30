@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_INTERFACE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.IS_INTERFACE** =  <Kratos.DoubleVariable object>
 

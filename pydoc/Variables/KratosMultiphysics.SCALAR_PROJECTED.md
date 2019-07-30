@@ -1,2 +1,2 @@
-**KratosMultiphysics.SCALAR_PROJECTED** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SCALAR_PROJECTED** =  <Kratos.DoubleVariable object>
 

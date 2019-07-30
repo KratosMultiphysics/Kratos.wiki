@@ -1,2 +1,2 @@
-**KratosMultiphysics.STATIONARY** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.STATIONARY** =  <Kratos.IntegerVariable object>
 

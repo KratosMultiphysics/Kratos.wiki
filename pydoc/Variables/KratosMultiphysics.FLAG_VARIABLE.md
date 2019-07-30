@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLAG_VARIABLE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.FLAG_VARIABLE** =  <Kratos.DoubleVariable object>
 

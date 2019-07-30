@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLOW_LENGTH** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.FLOW_LENGTH** =  <Kratos.DoubleVariable object>
 

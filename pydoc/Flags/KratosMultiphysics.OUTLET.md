@@ -1,2 +1,2 @@
-**KratosMultiphysics.OUTLET** = <Kratos.Flags object> 
+**KratosMultiphysics.OUTLET** =  <Kratos.Flags object>
 

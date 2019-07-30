@@ -1,2 +1,2 @@
-**KratosMultiphysics.MOLD_HTC_ENVIRONMENT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MOLD_HTC_ENVIRONMENT** =  <Kratos.DoubleVariable object>
 

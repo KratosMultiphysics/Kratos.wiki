@@ -1,2 +1,3 @@
-**KratosMultiphysics.NODAL_VAUX_X** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.NODAL_VAUX_X** =  <Kratos.Array1DComponentVariable
+object>
 

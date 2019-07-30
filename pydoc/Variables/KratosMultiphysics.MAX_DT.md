@@ -1,2 +1,2 @@
-**KratosMultiphysics.MAX_DT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MAX_DT** =  <Kratos.DoubleVariable object>
 

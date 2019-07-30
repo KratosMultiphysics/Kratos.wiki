@@ -1,2 +1,2 @@
-**KratosMultiphysics.THERMAL** = <Kratos.Flags object> 
+**KratosMultiphysics.THERMAL** =  <Kratos.Flags object>
 

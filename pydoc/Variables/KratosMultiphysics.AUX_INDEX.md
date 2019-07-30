@@ -1,2 +1,2 @@
-**KratosMultiphysics.AUX_INDEX** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.AUX_INDEX** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,3 @@
-**KratosMultiphysics.StrainMeasure_GreenLagrange** = StrainMeasure.StrainMeasure_GreenLagrange 
+**KratosMultiphysics.StrainMeasure_GreenLagrange** =
+StrainMeasure.StrainMeasure_GreenLagrange
 

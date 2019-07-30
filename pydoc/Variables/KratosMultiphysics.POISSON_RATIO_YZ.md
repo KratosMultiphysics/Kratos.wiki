@@ -1,2 +1,2 @@
-**KratosMultiphysics.POISSON_RATIO_YZ** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.POISSON_RATIO_YZ** =  <Kratos.DoubleVariable object>
 

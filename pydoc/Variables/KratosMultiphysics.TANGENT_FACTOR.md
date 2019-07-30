@@ -1,2 +1,2 @@
-**KratosMultiphysics.TANGENT_FACTOR** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.TANGENT_FACTOR** =  <Kratos.DoubleVariable object>
 

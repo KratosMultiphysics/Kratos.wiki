@@ -1,2 +1,2 @@
-**KratosMultiphysics.AUXILIARY_MATRIX_1** = <Kratos.MatrixVariable object> 
+**KratosMultiphysics.AUXILIARY_MATRIX_1** =  <Kratos.MatrixVariable object>
 

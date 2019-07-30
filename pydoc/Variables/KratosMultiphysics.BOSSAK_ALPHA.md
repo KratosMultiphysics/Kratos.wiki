@@ -1,2 +1,2 @@
-**KratosMultiphysics.BOSSAK_ALPHA** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.BOSSAK_ALPHA** =  <Kratos.DoubleVariable object>
 

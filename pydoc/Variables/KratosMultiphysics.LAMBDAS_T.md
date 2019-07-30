@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAMBDAS_T** = <Kratos.MatrixVariable object> 
+**KratosMultiphysics.LAMBDAS_T** =  <Kratos.MatrixVariable object>
 

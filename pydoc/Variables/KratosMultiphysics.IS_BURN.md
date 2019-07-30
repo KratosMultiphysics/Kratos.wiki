@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_BURN** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.IS_BURN** =  <Kratos.DoubleVariable object>
 

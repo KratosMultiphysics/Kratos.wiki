@@ -1,2 +1,2 @@
-**KratosMultiphysics.CONTACT_RAMP** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.CONTACT_RAMP** =  <Kratos.IntegerVariable object>
 

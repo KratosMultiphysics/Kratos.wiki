@@ -1,2 +1,2 @@
-**KratosMultiphysics.MIN_DT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MIN_DT** =  <Kratos.DoubleVariable object>
 

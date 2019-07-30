@@ -1,7 +1,8 @@
   
-**KratosMultiphysics.AdjointResponseFunction** = class AdjointResponseFunction(pybind11_builtins.pybind11_object)
-
-` `
+**KratosMultiphysics.AdjointResponseFunction** = class
+AdjointResponseFunction(pybind11_builtins.pybind11_object)  
+---  
+`    `|   |
 
 Method resolution order:
 
@@ -14,18 +15,23 @@ Method resolution order:
 Methods defined here:  
 
 **CalculateValue**(...)
+
     `CalculateValue(self: Kratos.AdjointResponseFunction, arg0: Kratos.ModelPart) -> float`
 
 **FinalizeSolutionStep**(...)
+
     `FinalizeSolutionStep(self: Kratos.AdjointResponseFunction) -> None`
 
 **Initialize**(...)
+
     `Initialize(self: Kratos.AdjointResponseFunction) -> None`
 
 **InitializeSolutionStep**(...)
+
     `InitializeSolutionStep(self: Kratos.AdjointResponseFunction) -> None`
 
 **__init__**(...)
+
     `__init__(self: Kratos.AdjointResponseFunction) -> None`
 
 * * *
@@ -33,5 +39,6 @@ Methods defined here:
 Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    `Create and return a new object. See help(type) for accurate signature.`
+
+    ` Create and return a new object.  See help(type) for accurate signature.`
 

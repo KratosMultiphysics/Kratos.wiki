@@ -1,2 +1,2 @@
-**KratosMultiphysics.INITIAL_PENALTY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.INITIAL_PENALTY** =  <Kratos.DoubleVariable object>
 

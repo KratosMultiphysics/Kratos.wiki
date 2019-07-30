@@ -1,2 +1,2 @@
-**KratosMultiphysics.LAPLACIAN_DIRECTION** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.LAPLACIAN_DIRECTION** =  <Kratos.IntegerVariable object>
 

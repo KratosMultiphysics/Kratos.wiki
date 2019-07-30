@@ -1,2 +1,2 @@
-**KratosMultiphysics.STRAIN_ENERGY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.STRAIN_ENERGY** =  <Kratos.DoubleVariable object>
 

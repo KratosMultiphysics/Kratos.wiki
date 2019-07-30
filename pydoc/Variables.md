@@ -603,6 +603,7 @@
 * [**NODAL_VAUX**](KratosMultiphysics.NODAL_VAUX)
 * [**NORMAL**](KratosMultiphysics.NORMAL)
 * [**NORMAL_TO_WALL**](KratosMultiphysics.NORMAL_TO_WALL)
+* [**OLD_RELAXED_DISPLACEMENT**](KratosMultiphysics.OLD_RELAXED_DISPLACEMENT)
 * [**PARTICLE_VEL_FILTERED**](KratosMultiphysics.PARTICLE_VEL_FILTERED)
 * [**PHASE_FRACTION_GRADIENT**](KratosMultiphysics.PHASE_FRACTION_GRADIENT)
 * [**POSITIVE_MAPPED_VECTOR_VARIABLE**](KratosMultiphysics.POSITIVE_MAPPED_VECTOR_VARIABLE)
@@ -612,7 +613,7 @@
 * [**REACTION**](KratosMultiphysics.REACTION)
 * [**REACTION_MOMENT**](KratosMultiphysics.REACTION_MOMENT)
 * [**RELAXED_ACCELERATION**](KratosMultiphysics.RELAXED_ACCELERATION)
-* [**RELAXED_DISP**](KratosMultiphysics.RELAXED_DISP)
+* [**RELAXED_DISPLACEMENT**](KratosMultiphysics.RELAXED_DISPLACEMENT)
 * [**RHS**](KratosMultiphysics.RHS)
 * [**ROTATION**](KratosMultiphysics.ROTATION)
 * [**ROTATION_CENTER**](KratosMultiphysics.ROTATION_CENTER)
@@ -645,6 +646,7 @@
 * [**xi_c**](KratosMultiphysics.xi_c)
 
 ## Array(6) variables: 
+* [**NODAL_INERTIA_TENSOR**](KratosMultiphysics.NODAL_INERTIA_TENSOR)
 
 ## Vector (component) variables: 
 
@@ -925,6 +927,9 @@
 * [**NORMAL_X**](KratosMultiphysics.NORMAL_X)
 * [**NORMAL_Y**](KratosMultiphysics.NORMAL_Y)
 * [**NORMAL_Z**](KratosMultiphysics.NORMAL_Z)
+* [**OLD_RELAXED_DISPLACEMENT_X**](KratosMultiphysics.OLD_RELAXED_DISPLACEMENT_X)
+* [**OLD_RELAXED_DISPLACEMENT_Y**](KratosMultiphysics.OLD_RELAXED_DISPLACEMENT_Y)
+* [**OLD_RELAXED_DISPLACEMENT_Z**](KratosMultiphysics.OLD_RELAXED_DISPLACEMENT_Z)
 * [**PARTICLE_VEL_FILTERED_X**](KratosMultiphysics.PARTICLE_VEL_FILTERED_X)
 * [**PARTICLE_VEL_FILTERED_Y**](KratosMultiphysics.PARTICLE_VEL_FILTERED_Y)
 * [**PARTICLE_VEL_FILTERED_Z**](KratosMultiphysics.PARTICLE_VEL_FILTERED_Z)
@@ -952,9 +957,9 @@
 * [**RELAXED_ACCELERATION_X**](KratosMultiphysics.RELAXED_ACCELERATION_X)
 * [**RELAXED_ACCELERATION_Y**](KratosMultiphysics.RELAXED_ACCELERATION_Y)
 * [**RELAXED_ACCELERATION_Z**](KratosMultiphysics.RELAXED_ACCELERATION_Z)
-* [**RELAXED_DISP_X**](KratosMultiphysics.RELAXED_DISP_X)
-* [**RELAXED_DISP_Y**](KratosMultiphysics.RELAXED_DISP_Y)
-* [**RELAXED_DISP_Z**](KratosMultiphysics.RELAXED_DISP_Z)
+* [**RELAXED_DISPLACEMENT_X**](KratosMultiphysics.RELAXED_DISPLACEMENT_X)
+* [**RELAXED_DISPLACEMENT_Y**](KratosMultiphysics.RELAXED_DISPLACEMENT_Y)
+* [**RELAXED_DISPLACEMENT_Z**](KratosMultiphysics.RELAXED_DISPLACEMENT_Z)
 * [**RHS_X**](KratosMultiphysics.RHS_X)
 * [**RHS_Y**](KratosMultiphysics.RHS_Y)
 * [**RHS_Z**](KratosMultiphysics.RHS_Z)

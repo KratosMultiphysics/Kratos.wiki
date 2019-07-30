@@ -1,2 +1,2 @@
-**KratosMultiphysics.IS_AIR_EXIT** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.IS_AIR_EXIT** =  <Kratos.DoubleVariable object>
 

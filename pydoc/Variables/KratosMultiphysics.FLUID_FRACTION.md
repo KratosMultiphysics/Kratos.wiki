@@ -1,2 +1,2 @@
-**KratosMultiphysics.FLUID_FRACTION** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.FLUID_FRACTION** =  <Kratos.DoubleVariable object>
 

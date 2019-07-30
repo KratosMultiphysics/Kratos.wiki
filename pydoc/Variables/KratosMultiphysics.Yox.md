@@ -1,2 +1,2 @@
-**KratosMultiphysics.Yox** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.Yox** =  <Kratos.DoubleVariable object>
 

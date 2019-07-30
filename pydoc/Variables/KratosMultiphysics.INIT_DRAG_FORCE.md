@@ -1,2 +1,2 @@
-**KratosMultiphysics.INIT_DRAG_FORCE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.INIT_DRAG_FORCE** =  <Kratos.DoubleVariable object>
 

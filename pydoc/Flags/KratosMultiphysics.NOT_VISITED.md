@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_VISITED** = <Kratos.Flags object> 
+**KratosMultiphysics.NOT_VISITED** =  <Kratos.Flags object>
 

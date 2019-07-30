@@ -1,2 +1,2 @@
-**KratosMultiphysics.NORMAL_SENSITIVITY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.NORMAL_SENSITIVITY** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.DELTA_LAMBDAS** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.DELTA_LAMBDAS** =  <Kratos.VectorVariable object>
 

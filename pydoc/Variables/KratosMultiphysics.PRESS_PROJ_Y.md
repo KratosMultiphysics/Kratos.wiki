@@ -1,2 +1,3 @@
-**KratosMultiphysics.PRESS_PROJ_Y** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.PRESS_PROJ_Y** =  <Kratos.Array1DComponentVariable
+object>
 

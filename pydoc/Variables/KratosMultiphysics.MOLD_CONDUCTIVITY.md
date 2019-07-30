@@ -1,2 +1,2 @@
-**KratosMultiphysics.MOLD_CONDUCTIVITY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MOLD_CONDUCTIVITY** =  <Kratos.DoubleVariable object>
 

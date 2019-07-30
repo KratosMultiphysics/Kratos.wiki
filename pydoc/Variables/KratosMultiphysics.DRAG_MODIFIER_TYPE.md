@@ -1,2 +1,2 @@
-**KratosMultiphysics.DRAG_MODIFIER_TYPE** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.DRAG_MODIFIER_TYPE** =  <Kratos.IntegerVariable object>
 

@@ -1,7 +1,8 @@
   
-**KratosMultiphysics.SkinDetectionProcess2D** = class SkinDetectionProcess2D([Process](KratosMultiphysics.Process))
-
-` `
+**KratosMultiphysics.SkinDetectionProcess2D** = class
+SkinDetectionProcess2D([Process](KratosMultiphysics.Process))  
+---  
+`    `|   |
 
 Method resolution order:
 
@@ -15,47 +16,56 @@ Method resolution order:
 Methods defined here:  
 
 **__init__**(...)
+
     `__init__(*args, **kwargs)  
-Overloaded function.  
+Overloaded  function.  
   
-1\. __init__(self: Kratos.SkinDetectionProcess2D, arg0: Kratos.ModelPart) ->
-None  
+1. __init__(self: Kratos.SkinDetectionProcess2D, arg0: Kratos.ModelPart) -> None  
   
-2\. __init__(self: Kratos.SkinDetectionProcess2D, arg0: Kratos.ModelPart,
-arg1: Kratos::Parameters) -> None`
+2. __init__(self: Kratos.SkinDetectionProcess2D, arg0: Kratos.ModelPart, arg1: Kratos::Parameters) -> None`
 
 * * *
 
 Methods inherited from [Process](KratosMultiphysics.Process):  
 
 **Check**(...)
+
     `Check(self: Kratos.Process) -> int`
 
 **Execute**(...)
+
     `Execute(self: Kratos.Process) -> None`
 
 **ExecuteAfterOutputStep**(...)
+
     `ExecuteAfterOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeOutputStep**(...)
+
     `ExecuteBeforeOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeSolutionLoop**(...)
+
     `ExecuteBeforeSolutionLoop(self: Kratos.Process) -> None`
 
 **ExecuteFinalize**(...)
+
     `ExecuteFinalize(self: Kratos.Process) -> None`
 
 **ExecuteFinalizeSolutionStep**(...)
+
     `ExecuteFinalizeSolutionStep(self: Kratos.Process) -> None`
 
 **ExecuteInitialize**(...)
+
     `ExecuteInitialize(self: Kratos.Process) -> None`
 
 **ExecuteInitializeSolutionStep**(...)
+
     `ExecuteInitializeSolutionStep(self: Kratos.Process) -> None`
 
 **__str__**(...)
+
     `__str__(self: Kratos.Process) -> str`
 
 * * *
@@ -63,5 +73,6 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    `Create and return a new object. See help(type) for accurate signature.`
+
+    ` Create and return a new object.  See help(type) for accurate signature.`
 

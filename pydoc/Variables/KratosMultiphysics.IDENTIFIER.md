@@ -1,2 +1,2 @@
-**KratosMultiphysics.IDENTIFIER** = <Kratos.StringVariable object> 
+**KratosMultiphysics.IDENTIFIER** =  <Kratos.StringVariable object>
 

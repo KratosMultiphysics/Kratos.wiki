@@ -1,2 +1,2 @@
-**KratosMultiphysics.DRAG_REACTION** = <Kratos.Array1DVariable3 object> 
+**KratosMultiphysics.DRAG_REACTION** =  <Kratos.Array1DVariable3 object>
 

@@ -1,2 +1,3 @@
-**KratosMultiphysics.DRAG_FORCE_X** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.DRAG_FORCE_X** =  <Kratos.Array1DComponentVariable
+object>
 

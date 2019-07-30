@@ -1,2 +1,2 @@
-**KratosMultiphysics.NOT_RIGID** = <Kratos.Flags object> 
+**KratosMultiphysics.NOT_RIGID** =  <Kratos.Flags object>
 

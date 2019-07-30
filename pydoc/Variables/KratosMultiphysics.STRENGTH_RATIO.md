@@ -1,2 +1,2 @@
-**KratosMultiphysics.STRENGTH_RATIO** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.STRENGTH_RATIO** =  <Kratos.DoubleVariable object>
 

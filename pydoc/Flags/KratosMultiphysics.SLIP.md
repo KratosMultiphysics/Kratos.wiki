@@ -1,2 +1,2 @@
-**KratosMultiphysics.SLIP** = <Kratos.Flags object> 
+**KratosMultiphysics.SLIP** =  <Kratos.Flags object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.NIYAMA** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.NIYAMA** =  <Kratos.DoubleVariable object>
 

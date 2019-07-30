@@ -1,2 +1,2 @@
-**KratosMultiphysics.AVERAGE_TEMPERATURE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.AVERAGE_TEMPERATURE** =  <Kratos.DoubleVariable object>
 

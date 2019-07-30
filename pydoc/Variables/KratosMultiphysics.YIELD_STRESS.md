@@ -1,2 +1,2 @@
-**KratosMultiphysics.YIELD_STRESS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.YIELD_STRESS** =  <Kratos.DoubleVariable object>
 

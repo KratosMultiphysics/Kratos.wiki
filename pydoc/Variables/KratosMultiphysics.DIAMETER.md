@@ -1,2 +1,2 @@
-**KratosMultiphysics.DIAMETER** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.DIAMETER** =  <Kratos.DoubleVariable object>
 

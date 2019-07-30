@@ -1,2 +1,2 @@
-**KratosMultiphysics.UPDATE_SENSITIVITIES** = <Kratos.BoolVariable object> 
+**KratosMultiphysics.UPDATE_SENSITIVITIES** =  <Kratos.BoolVariable object>
 

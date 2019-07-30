@@ -1,2 +1,2 @@
-**KratosMultiphysics.CRACK_OPENING** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.CRACK_OPENING** =  <Kratos.DoubleVariable object>
 

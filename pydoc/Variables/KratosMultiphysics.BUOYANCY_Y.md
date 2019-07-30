@@ -1,2 +1,2 @@
-**KratosMultiphysics.BUOYANCY_Y** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.BUOYANCY_Y** =  <Kratos.Array1DComponentVariable object>
 

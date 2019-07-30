@@ -1,2 +1,2 @@
-**KratosMultiphysics.CUTTED_AREA** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.CUTTED_AREA** =  <Kratos.DoubleVariable object>
 

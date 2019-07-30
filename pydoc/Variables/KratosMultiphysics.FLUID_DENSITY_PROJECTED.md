@@ -1,2 +1,3 @@
-**KratosMultiphysics.FLUID_DENSITY_PROJECTED** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.FLUID_DENSITY_PROJECTED** =  <Kratos.DoubleVariable
+object>
 

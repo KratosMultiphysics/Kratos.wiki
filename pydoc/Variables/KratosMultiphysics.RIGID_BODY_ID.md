@@ -1,2 +1,2 @@
-**KratosMultiphysics.RIGID_BODY_ID** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.RIGID_BODY_ID** =  <Kratos.IntegerVariable object>
 

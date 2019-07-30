@@ -1,2 +1,2 @@
-**KratosMultiphysics.FRACTIONAL_STEP** = <Kratos.IntegerVariable object> 
+**KratosMultiphysics.FRACTIONAL_STEP** =  <Kratos.IntegerVariable object>
 

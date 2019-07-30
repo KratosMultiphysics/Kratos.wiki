@@ -1,15 +1,16 @@
   
-**KratosMultiphysics.KratosPaths** = class KratosPaths([builtins.object](builtins.html#object))
-
-` `
-
-Data descriptors defined here:  
+**KratosMultiphysics.KratosPaths** = class
+KratosPaths([builtins.object](builtins.html#object))  
+---  
+`    `|   | Data descriptors defined here:  
 
 **__dict__**
-    `dictionary for instance variables (if defined)`
+
+    ` dictionary for instance variables (if defined)`
 
 **__weakref__**
-    `list of weak references to the object (if defined)`
+
+    ` list of weak references to the object (if defined)`
 
 * * *
 

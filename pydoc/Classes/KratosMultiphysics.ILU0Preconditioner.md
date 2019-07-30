@@ -1,7 +1,8 @@
   
-**KratosMultiphysics.ILU0Preconditioner** = class ILU0Preconditioner([Preconditioner](KratosMultiphysics.Preconditioner))
-
-` `
+**KratosMultiphysics.ILU0Preconditioner** = class
+ILU0Preconditioner([Preconditioner](KratosMultiphysics.Preconditioner))  
+---  
+`    `|   |
 
 Method resolution order:
 
@@ -15,9 +16,11 @@ Method resolution order:
 Methods defined here:  
 
 **__init__**(...)
+
     `__init__(self: Kratos.ILU0Preconditioner) -> None`
 
 **__str__**(...)
+
     `__str__(self: Kratos.ILU0Preconditioner) -> str`
 
 * * *
@@ -25,5 +28,6 @@ Methods defined here:
 Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    `Create and return a new object. See help(type) for accurate signature.`
+
+    ` Create and return a new object.  See help(type) for accurate signature.`
 

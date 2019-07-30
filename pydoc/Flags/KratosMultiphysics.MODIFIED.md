@@ -1,2 +1,2 @@
-**KratosMultiphysics.MODIFIED** = <Kratos.Flags object> 
+**KratosMultiphysics.MODIFIED** =  <Kratos.Flags object>
 

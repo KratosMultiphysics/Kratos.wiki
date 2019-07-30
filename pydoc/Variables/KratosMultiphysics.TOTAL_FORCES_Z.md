@@ -1,2 +1,3 @@
-**KratosMultiphysics.TOTAL_FORCES_Z** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.TOTAL_FORCES_Z** =  <Kratos.Array1DComponentVariable
+object>
 

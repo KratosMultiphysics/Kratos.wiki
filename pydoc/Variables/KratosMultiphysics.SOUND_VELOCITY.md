@@ -1,2 +1,2 @@
-**KratosMultiphysics.SOUND_VELOCITY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SOUND_VELOCITY** =  <Kratos.DoubleVariable object>
 

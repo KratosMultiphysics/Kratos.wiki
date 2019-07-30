@@ -1,2 +1,2 @@
-**KratosMultiphysics.MOLD_DENSITY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MOLD_DENSITY** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.ERROR_RATIO** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.ERROR_RATIO** =  <Kratos.DoubleVariable object>
 

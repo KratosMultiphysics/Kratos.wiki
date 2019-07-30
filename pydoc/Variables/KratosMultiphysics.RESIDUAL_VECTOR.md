@@ -1,2 +1,2 @@
-**KratosMultiphysics.RESIDUAL_VECTOR** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.RESIDUAL_VECTOR** =  <Kratos.VectorVariable object>
 

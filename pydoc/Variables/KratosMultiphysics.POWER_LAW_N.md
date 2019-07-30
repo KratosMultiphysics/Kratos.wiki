@@ -1,2 +1,2 @@
-**KratosMultiphysics.POWER_LAW_N** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.POWER_LAW_N** =  <Kratos.DoubleVariable object>
 

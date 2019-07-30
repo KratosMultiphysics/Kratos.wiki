@@ -1,2 +1,2 @@
-**KratosMultiphysics.ARRHENIUS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.ARRHENIUS** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,2 @@
-**KratosMultiphysics.INERTIA** = <Kratos.MatrixVariable object> 
+**KratosMultiphysics.INERTIA** =  <Kratos.MatrixVariable object>
 

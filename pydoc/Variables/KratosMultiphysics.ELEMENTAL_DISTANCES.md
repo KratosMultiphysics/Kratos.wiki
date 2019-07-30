@@ -1,2 +1,2 @@
-**KratosMultiphysics.ELEMENTAL_DISTANCES** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.ELEMENTAL_DISTANCES** =  <Kratos.VectorVariable object>
 

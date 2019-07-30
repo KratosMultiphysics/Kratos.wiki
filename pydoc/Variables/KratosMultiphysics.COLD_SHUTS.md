@@ -1,2 +1,2 @@
-**KratosMultiphysics.COLD_SHUTS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.COLD_SHUTS** =  <Kratos.DoubleVariable object>
 

@@ -1,2 +1,3 @@
-**KratosMultiphysics.KIRCHHOFF_STRESS_VECTOR** = <Kratos.VectorVariable object> 
+**KratosMultiphysics.KIRCHHOFF_STRESS_VECTOR** =  <Kratos.VectorVariable
+object>
 

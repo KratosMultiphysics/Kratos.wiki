@@ -1,2 +1,2 @@
-**KratosMultiphysics.POROSITY** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.POROSITY** =  <Kratos.DoubleVariable object>
 

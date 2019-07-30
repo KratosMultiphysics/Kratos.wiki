@@ -1,2 +1,3 @@
-**KratosMultiphysics.StrainMeasure_Left_CauchyGreen** = StrainMeasure.StrainMeasure_Left_CauchyGreen 
+**KratosMultiphysics.StrainMeasure_Left_CauchyGreen** =
+StrainMeasure.StrainMeasure_Left_CauchyGreen
 

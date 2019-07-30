@@ -1,2 +1,3 @@
-**KratosMultiphysics.TANGENTIAL_CONTACT_STRESS** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.TANGENTIAL_CONTACT_STRESS** =  <Kratos.DoubleVariable
+object>
 

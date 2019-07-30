@@ -1,2 +1,2 @@
-**KratosMultiphysics.RESIDUAL_STRENGTH** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.RESIDUAL_STRENGTH** =  <Kratos.DoubleVariable object>
 

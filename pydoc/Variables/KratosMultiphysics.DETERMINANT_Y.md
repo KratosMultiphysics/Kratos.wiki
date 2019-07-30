@@ -1,2 +1,3 @@
-**KratosMultiphysics.DETERMINANT_Y** = <Kratos.Array1DComponentVariable object> 
+**KratosMultiphysics.DETERMINANT_Y** =  <Kratos.Array1DComponentVariable
+object>
 

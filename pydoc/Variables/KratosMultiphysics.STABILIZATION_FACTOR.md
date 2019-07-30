@@ -1,2 +1,2 @@
-**KratosMultiphysics.STABILIZATION_FACTOR** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.STABILIZATION_FACTOR** =  <Kratos.DoubleVariable object>
 

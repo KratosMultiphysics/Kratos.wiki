@@ -1,2 +1,3 @@
-**KratosMultiphysics.PARTICLE_VEL_FILTERED** = <Kratos.Array1DVariable3 object> 
+**KratosMultiphysics.PARTICLE_VEL_FILTERED** =  <Kratos.Array1DVariable3
+object>
 

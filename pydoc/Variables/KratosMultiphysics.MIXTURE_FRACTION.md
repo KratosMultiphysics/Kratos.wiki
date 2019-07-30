@@ -1,2 +1,2 @@
-**KratosMultiphysics.MIXTURE_FRACTION** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.MIXTURE_FRACTION** =  <Kratos.DoubleVariable object>
 

@@ -1,7 +1,8 @@
   
-**KratosMultiphysics.ParallelDistanceCalculator2D** = class ParallelDistanceCalculator2D(pybind11_builtins.pybind11_object)
-
-` `
+**KratosMultiphysics.ParallelDistanceCalculator2D** = class
+ParallelDistanceCalculator2D(pybind11_builtins.pybind11_object)  
+---  
+`    `|   |
 
 Method resolution order:
 
@@ -14,27 +15,28 @@ Method resolution order:
 Methods defined here:  
 
 **CalculateDistances**(...)
+
     `CalculateDistances(*args, **kwargs)  
-Overloaded function.  
+Overloaded  function.  
   
-1\. CalculateDistances(self: Kratos.ParallelDistanceCalculator2D, arg0:
-Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable,
-arg3: int, arg4: float) -> None  
+1. CalculateDistances(self: Kratos.ParallelDistanceCalculator2D, arg0: Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable, arg3: int, arg4: float) -> None  
   
-2\. CalculateDistances(self: Kratos.ParallelDistanceCalculator2D, arg0:
-Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable,
-arg3: int, arg4: float, arg5: Kratos.Flags) -> None`
+2. CalculateDistances(self: Kratos.ParallelDistanceCalculator2D, arg0: Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable, arg3: int, arg4: float, arg5: Kratos.Flags) -> None`
 
 **CalculateDistancesLagrangianSurface**(...)
+
     `CalculateDistancesLagrangianSurface(self: Kratos.ParallelDistanceCalculator2D, arg0: Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable, arg3: int, arg4: float) -> None`
 
 **CalculateInterfacePreservingDistances**(...)
+
     `CalculateInterfacePreservingDistances(self: Kratos.ParallelDistanceCalculator2D, arg0: Kratos.ModelPart, arg1: Kratos.DoubleVariable, arg2: Kratos.DoubleVariable, arg3: int, arg4: float) -> None`
 
 **FindMaximumEdgeSize**(...)
+
     `FindMaximumEdgeSize(self: Kratos.ParallelDistanceCalculator2D, arg0: Kratos.ModelPart) -> float`
 
 **__init__**(...)
+
     `__init__(self: Kratos.ParallelDistanceCalculator2D) -> None`
 
 * * *
@@ -50,5 +52,6 @@ Data descriptors defined here:
 Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    `Create and return a new object. See help(type) for accurate signature.`
+
+    ` Create and return a new object.  See help(type) for accurate signature.`
 

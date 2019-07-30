@@ -1,2 +1,2 @@
-**KratosMultiphysics.PARTITION_INDEX** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.PARTITION_INDEX** =  <Kratos.DoubleVariable object>
 

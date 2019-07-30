@@ -1,7 +1,8 @@
   
-**KratosMultiphysics.LevelSetConvectionProcess3D** = class LevelSetConvectionProcess3D([Process](KratosMultiphysics.Process))
-
-` `
+**KratosMultiphysics.LevelSetConvectionProcess3D** = class
+LevelSetConvectionProcess3D([Process](KratosMultiphysics.Process))  
+---  
+`    `|   |
 
 Method resolution order:
 
@@ -15,153 +16,60 @@ Method resolution order:
 Methods defined here:  
 
 **__init__**(...)
+
     `__init__(*args, **kwargs)  
-Overloaded function.  
+Overloaded  function.  
   
-1\. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2:
-Kratos::LinearSolver<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::Reorderer<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > >
->) -> None  
+1. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0: Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: Kratos::LinearSolver<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::Reorderer<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > > >) -> None  
   
-2\. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2:
-Kratos::LinearSolver<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::Reorderer<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > >
->, arg3: float) -> None  
+2. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0: Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: Kratos::LinearSolver<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::Reorderer<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > > >, arg3: float) -> None  
   
-3\. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2:
-Kratos::LinearSolver<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::Reorderer<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > >
->, arg3: float, arg4: float) -> None  
+3. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0: Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: Kratos::LinearSolver<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::Reorderer<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > > >, arg3: float, arg4: float) -> None  
   
-4\. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0:
-Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2:
-Kratos::LinearSolver<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::Reorderer<Kratos::UblasSpace<double,
-boost::numeric::ublas::compressed_matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul,
-boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned
-long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double>
-> >, boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >,
-Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double,
-boost::numeric::ublas::basic_row_major<unsigned long, long>,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >,
-boost::numeric::ublas::vector<double,
-boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > >
->, arg3: float, arg4: float, arg5: int) -> None`
+4. __init__(self: Kratos.LevelSetConvectionProcess3D, arg0: Kratos.DoubleVariable, arg1: Kratos.ModelPart, arg2: Kratos::LinearSolver<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::Reorderer<Kratos::UblasSpace<double, boost::numeric::ublas::compressed_matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, 0ul, boost::numeric::ublas::unbounded_array<unsigned long, std::allocator<unsigned long> >, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > >, Kratos::UblasSpace<double, boost::numeric::ublas::matrix<double, boost::numeric::ublas::basic_row_major<unsigned long, long>, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > >, boost::numeric::ublas::vector<double, boost::numeric::ublas::unbounded_array<double, std::allocator<double> > > > > >, arg3: float, arg4: float, arg5: int) -> None`
 
 * * *
 
 Methods inherited from [Process](KratosMultiphysics.Process):  
 
 **Check**(...)
+
     `Check(self: Kratos.Process) -> int`
 
 **Execute**(...)
+
     `Execute(self: Kratos.Process) -> None`
 
 **ExecuteAfterOutputStep**(...)
+
     `ExecuteAfterOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeOutputStep**(...)
+
     `ExecuteBeforeOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeSolutionLoop**(...)
+
     `ExecuteBeforeSolutionLoop(self: Kratos.Process) -> None`
 
 **ExecuteFinalize**(...)
+
     `ExecuteFinalize(self: Kratos.Process) -> None`
 
 **ExecuteFinalizeSolutionStep**(...)
+
     `ExecuteFinalizeSolutionStep(self: Kratos.Process) -> None`
 
 **ExecuteInitialize**(...)
+
     `ExecuteInitialize(self: Kratos.Process) -> None`
 
 **ExecuteInitializeSolutionStep**(...)
+
     `ExecuteInitializeSolutionStep(self: Kratos.Process) -> None`
 
 **__str__**(...)
+
     `__str__(self: Kratos.Process) -> str`
 
 * * *
@@ -169,5 +77,6 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    `Create and return a new object. See help(type) for accurate signature.`
+
+    ` Create and return a new object.  See help(type) for accurate signature.`
 

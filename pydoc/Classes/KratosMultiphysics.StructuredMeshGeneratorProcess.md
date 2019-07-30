@@ -1,7 +1,8 @@
   
-**KratosMultiphysics.StructuredMeshGeneratorProcess** = class StructuredMeshGeneratorProcess([Process](KratosMultiphysics.Process))
-
-` `
+**KratosMultiphysics.StructuredMeshGeneratorProcess** = class
+StructuredMeshGeneratorProcess([Process](KratosMultiphysics.Process))  
+---  
+`    `|   |
 
 Method resolution order:
 
@@ -15,6 +16,7 @@ Method resolution order:
 Methods defined here:  
 
 **__init__**(...)
+
     `__init__(self: Kratos.StructuredMeshGeneratorProcess, arg0: Kratos::Geometry<Kratos::Node<3ul, Kratos::Dof<double> > >, arg1: Kratos.ModelPart, arg2: Kratos::Parameters) -> None`
 
 * * *
@@ -22,33 +24,43 @@ Methods defined here:
 Methods inherited from [Process](KratosMultiphysics.Process):  
 
 **Check**(...)
+
     `Check(self: Kratos.Process) -> int`
 
 **Execute**(...)
+
     `Execute(self: Kratos.Process) -> None`
 
 **ExecuteAfterOutputStep**(...)
+
     `ExecuteAfterOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeOutputStep**(...)
+
     `ExecuteBeforeOutputStep(self: Kratos.Process) -> None`
 
 **ExecuteBeforeSolutionLoop**(...)
+
     `ExecuteBeforeSolutionLoop(self: Kratos.Process) -> None`
 
 **ExecuteFinalize**(...)
+
     `ExecuteFinalize(self: Kratos.Process) -> None`
 
 **ExecuteFinalizeSolutionStep**(...)
+
     `ExecuteFinalizeSolutionStep(self: Kratos.Process) -> None`
 
 **ExecuteInitialize**(...)
+
     `ExecuteInitialize(self: Kratos.Process) -> None`
 
 **ExecuteInitializeSolutionStep**(...)
+
     `ExecuteInitializeSolutionStep(self: Kratos.Process) -> None`
 
 **__str__**(...)
+
     `__str__(self: Kratos.Process) -> str`
 
 * * *
@@ -56,5 +68,6 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 Static methods inherited from pybind11_builtins.pybind11_object:  
 
 **__new__**(*args, **kwargs) from pybind11_builtins.pybind11_type
-    `Create and return a new object. See help(type) for accurate signature.`
+
+    ` Create and return a new object.  See help(type) for accurate signature.`
 

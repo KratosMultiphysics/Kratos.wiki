@@ -1,2 +1,3 @@
-**KratosMultiphysics.StressMeasure_Kirchhoff** = StressMeasure.StressMeasure_Kirchhoff 
+**KratosMultiphysics.StressMeasure_Kirchhoff** =
+StressMeasure.StressMeasure_Kirchhoff
 

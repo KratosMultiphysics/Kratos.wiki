@@ -1,2 +1,2 @@
-**KratosMultiphysics.ISOLATED** = <Kratos.Flags object> 
+**KratosMultiphysics.ISOLATED** =  <Kratos.Flags object>
 

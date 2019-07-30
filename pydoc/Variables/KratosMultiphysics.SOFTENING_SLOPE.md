@@ -1,2 +1,2 @@
-**KratosMultiphysics.SOFTENING_SLOPE** = <Kratos.DoubleVariable object> 
+**KratosMultiphysics.SOFTENING_SLOPE** =  <Kratos.DoubleVariable object>
 
