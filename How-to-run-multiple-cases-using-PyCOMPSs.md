@@ -72,9 +72,9 @@ cd "${compss_path}"
 ./submodules_get.sh
 ./submodules_patch.sh
 cd -
-# install COMPSs without monitor (-M) and autoparallel (-P)
+# install COMPSs without monitor (-M) and autoparallel (-A)
 cd "${compss_path}"/builders
-sudo -E ./buildlocal -M -P
+sudo -E ./buildlocal -M -A
 cd -
 ~~~
 
