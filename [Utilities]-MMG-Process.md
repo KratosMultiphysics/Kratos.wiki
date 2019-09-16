@@ -2,17 +2,17 @@
 * [What is MMG?][what]
 * [How can I install this library?][lib]
 * [Once it is compiled][comp]
-* [How can I used this library?][use]
+* [How can I use this library?][use]
 	* [Manually][man]
 	* [Using the process][pro]
     * [Examples](https://github.com/KratosMultiphysics/Examples/tree/master/mmg_remeshing_examples)
 
-[what]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#what-is-mmg
-[lib]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#how-can-i-install-this-library
-[comp]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#once-it-is-compiled
-[use]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#how-can-i-used-this-library
-[man]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#manually
-[pro]: https://github.com/KratosMultiphysics/Kratos/wiki/MMG-Process#using-the-process
+[what]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BUtilities%5D-MMG-Process#what-is-mmg
+[lib]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BUtilities%5D-MMG-Process#how-can-i-install-this-library
+[comp]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BUtilities%5D-MMG-Process#once-it-is-compiled
+[use]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BUtilities%5D-MMG-Process#how-can-i-use-this-library
+[man]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BUtilities%5D-MMG-Process#manually
+[pro]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BUtilities%5D-MMG-Process#using-the-process
 
 # What is MMG? 
 
