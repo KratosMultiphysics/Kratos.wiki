@@ -5,6 +5,7 @@
 	2. [The Master-Slave method](#the-master-slave-method)
 3. [Kratos interface (how to use it)]( #kratos-interface-how-to-use-it)
 4. [References](#references)
+5. [How to create en example](#how-to-create-an-example)
 
 # Overview
 MultiFreedom Constraints (**MFC**) are functional equations that connect two or more degrees of freedom components:
@@ -175,6 +176,43 @@ assert mp.Nodes[2].GetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X) == mp
 ~~~
 
 **IMPORTANT: The slaves nodes must have the flag SLAVE set to true**
+
+# How to create en example
+In this section a brief tutorial of "How To" create an example is explained.
+## Set up of the interface
+In order to generate the required input data files we use the geometry pre and post processor GiD (https://www.gidhome.com/download/official-versions). Additionally we need to download the KratosMultiphysics GiD interface (https://github.com/KratosMultiphysics/GiDInterface - > download .zip).
+Once we open the GiD software we must load the Kratos problem type by:
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto1.png)
+
+And then select the StructuralMechanicsApplication as:
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto2.png)
+
+And then we select 3D for this particular case:
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto3.png)
+
+Then a new menu will appear on the left with all the options available.
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto4.png)
+
+## Creating a problem
+Now we have generated an arbitrary geometry like the one below.
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto5.png)
+
+
+
+
+
+
+
+
+
+
+
+
 
 # References
 [1] "MultiFreedom Constraint I " by C. Felippa. [Link](https://github.com/KratosMultiphysics/Documentation/blob/master/Resources_files/Colorado%20IFEM%20course/IFEM.Ch08.pdf)
