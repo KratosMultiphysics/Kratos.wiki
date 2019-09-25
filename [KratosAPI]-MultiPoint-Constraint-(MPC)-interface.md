@@ -294,7 +294,10 @@ by
         }
 ~~~
 
+## Final result
+In our case we applied a body force over the whole volume, obtaining the following deformed shape:
 
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/post.png)
 
 # References
 [1] "MultiFreedom Constraint I " by C. Felippa. [Link](https://github.com/KratosMultiphysics/Documentation/blob/master/Resources_files/Colorado%20IFEM%20course/IFEM.Ch08.pdf)
