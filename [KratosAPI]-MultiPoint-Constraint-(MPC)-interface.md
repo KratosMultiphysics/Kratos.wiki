@@ -223,10 +223,13 @@ In our case, we have assigned as master the contact surfaces o the grey body and
 
 Afterwards we could apply several loading conditions with the _Loads_ folder. Once we have finished assigning loads, we generate the mesh (**we strongly recommend to generate Structured meshes**) and create the input data files for kratos by `Kratos->Write Calculation Files`. Several files will be generated in your problem folder:
 
-* ProjectParameters.json (to be slightly modified)
+* ProjectParameters.json (**to be slightly modified for the MPC**)
 * problem_name.mdpa
 * StructuralMaterials.json
 * MainKratos.py
+
+## Modifications to the ProjectParameters.json
+
 
 
 
