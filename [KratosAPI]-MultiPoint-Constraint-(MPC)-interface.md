@@ -193,7 +193,7 @@ And then we select 3D for this particular case:
 
 ![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto3.png)
 
-Then a new menu will appear on the left with all the options available.
+Then a new menu will appear on the left with all the available options.
 
 ![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto4.png)
 
@@ -202,9 +202,9 @@ Now we have generated an arbitrary geometry like the one below.
 
 ![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto5.png)
 
+It is **Very important** to check the initial orientation of the normal of the surfaces (lines in 2D). This can be done by Utilities->Swap Normals->Surfaces->Select. One has to ensure that **all the normals point outwards** the bodies like in the folowing picture.
 
-
-
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto6.PNG)
 
 
 
