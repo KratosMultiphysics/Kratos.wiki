@@ -230,6 +230,69 @@ Afterwards we could apply several loading conditions with the _Loads_ folder. On
 
 ## Modifications to the ProjectParameters.json
 
+You should change:
+
+`        "convergence_criterion"           : "contact_residual_criterion",`
+
+by 
+
+`        "convergence_criterion"           : "residual_criterion",`
+
+You should change:
+
+~~~py
+        "contact_settings"                : {
+            "mortar_type" : "ALMContactFrictionlessComponents"
+        },
+~~~
+
+by 
+
+~~~py
+        "mpc_contact_settings"                : {
+            "contact_type"                   : "MeshTying"
+        }
+~~~
+
+and replace 
+
+~~~py
+{
+            "python_module" : "alm_contact_process",
+            "kratos_module" : "KratosMultiphysics.ContactStructuralMechanicsApplication",
+            "process_name"  : "ALMContactProcess",
+            "Parameters"    : {
+                "model_part_name"     : "Structure",
+                "contact_model_part"  : {
+                    "0" : ["CONTACT_Contact_slave_Auto1","CONTACT_Contact_master_Auto1"]
+                },
+                "assume_master_slave" : {
+                    "0" : ["CONTACT_Contact_slave_Auto1"]
+                },
+                "contact_type"        : "FrictionlessComponents"
+            }
+        }
+~~~
+
+by 
+~~~py
+        "contact_process_list"     : [{
+            "python_module" : "mpc_contact_process",
+            "kratos_module" : "ContactStructuralMechanicsApplication",
+            "process_name"  : "MPCContactProcess",
+            "Parameters"    : {
+                "model_part_name"     : "Structure",
+                "contact_model_part"  : {
+                    "0" : ["CONTACT_Contact_slave_Auto1","CONTACT_Contact_master_Auto1"]
+                },
+                "assume_master_slave" : {
+                    "0" : ["CONTACT_Contact_slave_Auto1"]
+                },
+                "contact_type"        : "MeshTying",
+                "reaction_check_stiffness_factor" : 2.0e-3
+            }
+        }
+~~~
 
 
 
