@@ -206,9 +206,20 @@ It is **Very important** to check the initial orientation of the normal of the s
 
 ![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto6.PNG)
 
+Next we assign the material properties to each of the bodies (we recommend to assign separately the mat props to each body in order to see them separately in the post-process) as:
 
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto7.PNG)
 
+Then we must apply the Boundary conditions (in thiscase we fix the tips of the beam) as:
 
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto8.PNG)
+
+And the **MASTER-SLAVE CONDITIONS**. The assignation of this Master-Slave conditions is mandatory to detect the contact between the potential contact surfaces of the bodies. We should assign one surface of the body 1 as MASTER and the corresponding contacting body (or body 2) the slave flag.
+In our case, we have assigned as master the contact surfaces o the grey body and as slave the ones of the blue body.
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto9.PNG)
+
+![](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/MPC_wiki/tuto10.PNG)
 
 
 
