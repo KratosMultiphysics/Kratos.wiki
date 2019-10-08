@@ -45,7 +45,7 @@ class PureDiffusionSolver(object):
         self.domain_size = self.model_part.ProcessInfo[KratosMultiphysics.DOMAIN_SIZE]
 
         ## Construct the linear solver
-        import python_linear_solver_factory
+        import KratosMultiphysics.python_linear_solver_factory as python_linear_solver_factory
         self.linear_solver = python_linear_solver_factory.ConstructSolver(self.settings["linear_solver_settings"])
 
     def AddVariables(self):
@@ -95,7 +95,6 @@ class PureDiffusionSolver(object):
 
 
         (self.solver).SetEchoLevel(self.settings["echo_level"].GetInt())
-        (self.solver).Check()
 
         (self.solver).Initialize()
 
