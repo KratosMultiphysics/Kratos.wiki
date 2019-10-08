@@ -7,7 +7,7 @@ _Please notice that this guide is introductory and many of the steps and softwar
 First we download MSYS2 in the following [link](https://www.msys2.org/). This will install MinGW, which allows to easiy install packages *a la* Arch-Linux (Pacman package manager). We install it, and with it the first thing we do is to update as follows:
 
 ```Shell
-	pacman -Syu
+pacman -Syu
 ```
 
 ## Git
@@ -19,7 +19,7 @@ First we download MSYS2 in the following [link](https://www.msys2.org/). This wi
 The first thing you will need is the *Kratos* Multiphysics source code. To download the code you will have to use a git. You can install the default git by using this command:
 
 ```Shell
-	pacman -S git
+pacman -S git
 ```
 
 Once git is installed you can fetch the code by using these commands:
@@ -38,7 +38,7 @@ git clone https://github.com/KratosMultiphysics/Kratos Kratos
 You will need a series of packages with some *Kratos* dependencies. The command below will install all the packages needed. It will allow you to compile with python2 or python3 so you will be able to chose later ( we recommend python3 )
 
 ```Shell
-	pacman -S mingw64/mingw-w64-x86_64-lapack mingw64/mingw-w64-x86_64-openblas cmake mingw64/mingw-w64-x86_64-clang mingw64/mingw-w64-x86_64-gcc mingw64/mingw-w64-x86_64-gcc-fortran mingw-w64-x86_64-make
+pacman -S mingw64/mingw-w64-x86_64-lapack mingw64/mingw-w64-x86_64-openblas cmake mingw64/mingw-w64-x86_64-clang mingw64/mingw-w64-x86_64-gcc mingw64/mingw-w64-x86_64-gcc-fortran mingw-w64-x86_64-make
 ```
 
 ## Python 
@@ -61,7 +61,7 @@ Unfortunately we cannot use right now MSYS2 directly, as the development files a
 The next step will consist in downloading Boost. For that we will use pacman again:
 
 ```Shell
-	pacman -S mingw64/mingw-w64-x86_64-boost
+pacman -S mingw64/mingw-w64-x86_64-boost
 ```
 
 ## Configure
@@ -69,13 +69,14 @@ The next step will consist in downloading Boost. For that we will use pacman aga
 * Objectives:
  * Configure *Kratos* for the first time compilation
 
-In order to compile *Kratos* for the first time you will need to configure the project.  First, navigate to your *Kratos*/cmake_build folder and make a copy of the template file:
+In order to compile *Kratos* for the first time you will need to configure the project.  First, navigate to your *Kratos*/cmake_build folder and make a copy of the template files:
 
 ```Shell
-	cp example_configure.sh.do_not_touch configure.sh
+copy example_configure_mingw.sh.do_not_touch configure.sh
+copy example_configure_mingw.bat.do_not_touch configure.bat
 ```
 
-Then, open configure.sh with any text editor and modify the lines that tell cmake where some components are located.
+We only execute the configure.bat, but we need to edit both. The configure.bat you just need to specify the location of your msys2 folder so it can find the sh.exe (unfortunately sh.exe cannot be in the PATH, so the two files are required). Then, open configure.sh with any text editor and modify the lines that tell cmake where some components are located.
 You will need to provide at least '''BOOST_ROOT'' and '''PYTHON_EXECUTABLE'''.
 
 *Kratos* has moved to C++11 recently, Please mind to add the "-std=c++11" to your compiler of choice. If you follow the example below, it is already present ( notice the flag in CMAKE_CXX_FLAGS, highlighted in bold)
