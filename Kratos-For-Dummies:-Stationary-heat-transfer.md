@@ -280,7 +280,7 @@ domain_size = 2  # 2D problem
 model = Model()
 model_part = model.CreateModelPart("Main");  #we create a model part  
 
-import pure_diffusion_solver           #we import the python file that includes the commands that we need 
+import KratosMultiphysics.MyLaplacianApplication.pure_diffusion_solver as pure_diffusion_solver           #we import the python file that includes the commands that we need 
 parameter_file = open("ProjectParameters.json",'r')  # we read the ProjectParameters.json file
 custom_settings = Parameters(parameter_file.read())
 
