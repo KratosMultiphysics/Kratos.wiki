@@ -28,7 +28,7 @@ Exploiting this structure, the developer can program following the sequential pr
 PyCOMPSs is the python library required in order to use COMPSs in a python environment.
 
 # How to install PyCOMPSs?
-The following part guides the user toward the installation of the PyCOMPSs library.
+The following section guides the user toward the installation of the PyCOMPSs library.
 Check the presence of `apt-get` and all the usual Ubuntu installers. In general these commands should not be needed.
 ~~~sh
 # clean APT
