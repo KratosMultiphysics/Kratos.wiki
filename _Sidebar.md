@@ -9,6 +9,7 @@
 * Building Kratos
     * [Linux Build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build)
     * [Windows Build][windowsinstall]
+    * [Windows Build (MinGW)](https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install-(MinGW))
     * [MacOS Build][macosinstall]
 * Getting Kratos
     * [Kratos for Linux](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Linux)
