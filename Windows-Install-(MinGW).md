@@ -76,7 +76,9 @@ copy example_configure_mingw.sh.do_not_touch configure.sh
 copy example_configure_mingw.bat.do_not_touch configure.bat
 ```
 
-We only execute the configure.bat, but we need to edit both. The configure.bat you just need to specify the location of your msys2 folder so it can find the sh.exe (unfortunately sh.exe cannot be in the PATH, so the two files are required). Then, open configure.sh with any text editor and modify the lines that tell cmake where some components are located.
+We only execute the configure.bat, but we need to edit both. The configure.bat you just need to specify the location of your msys2 folder so it can find the sh.exe (unfortunately sh.exe cannot be in the PATH, so the two files are required). 
+
+Then, open configure.sh with any text editor and modify the lines that tell cmake where some components are located.
 You will need to provide at least '''BOOST_ROOT'' and '''PYTHON_EXECUTABLE'''.
 
 *Kratos* has moved to C++11 recently, Please mind to add the "-std=c++11" to your compiler of choice. If you follow the example below, it is already present ( notice the flag in CMAKE_CXX_FLAGS, highlighted in bold)
