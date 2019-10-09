@@ -4,11 +4,12 @@ _Please notice that this guide is introductory and many of the steps and softwar
 
 ## MSYS2
 
-First we download MSYS2 in the following [link](https://www.msys2.org/). This will install MinGW, which allows to easiy install packages *a la* Arch-Linux (Pacman package manager). We install it, and with it the first thing we do is to update as follows:
+First we download MSYS2 in the following [link](https://www.msys2.org/). This will install MinGW, which allows to easiy install packages *a la* Arch-Linux (Pacman package manager). We install it, and with it the first thing we do is to update as follows (in the MSYS2 bash):
 
 ```Shell
 pacman -Syu
 ```
+It is very relevant to add to the Windows PATH your `msys64\mingw64\bin` folder in order that the system locates the binaries.
 
 ## Git
 
