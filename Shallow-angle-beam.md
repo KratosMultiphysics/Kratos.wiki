@@ -18,7 +18,7 @@ The results of the vertical deformation of the middle node are given in the foll
 <img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Application_cases/Shallow_angle_beam/ShallowAngledBeamResult.PNG" width="500">
 
 
-_Roll-up beam struture: Z-Moment_
+_Roll-up beam structure: Z-Moment_
 
 ## References
 1. Steen Krenk. Non-linear modeling and analysis of solids and structures. Cambridge
