@@ -55,7 +55,7 @@ sudo apt-get install libboost-dev
 Download and install COMPSs.
 ~~~sh
 # setup COMPSs version and path
-compss_version="2.4"
+compss_version="2.5"
 compss_path="$HOME"/"${compss_version}"
 # setup bash environment
 grep -v "JAVA_HOME" "$HOME"/.bashrc > "$HOME"/newbashrc
@@ -76,6 +76,11 @@ cd -
 cd "${compss_path}"/builders
 sudo -E ./buildlocal -M -A
 cd -
+~~~
+
+In case of problem during the installation, try to add the flag `-K` to the `buildlocal`, in other words use:
+~~~sh
+sudo -E ./buildlocal -M -A -K
 ~~~
 
 In addition to the previous steps, we need to be able to `ssh` to localhost without password in the local machine we run compss. We already have this in a cluster but in local it is not always the case. The steps to follow are the followings.
