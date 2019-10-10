@@ -1,6 +1,6 @@
 == Introduction ==
 
-This section is devoted to explain the necessary steps for the installation of Kratos in macOS. The tutorial has been tested in all operating systems from OS X El Capitan to macOS Mojave.
+This section is devoted to explain the necessary steps for the installation of Kratos in macOS. The tutorial has been tested in all operating systems from OS X El Capitan to macOS Catalina.
 
 We assume that the user has a basic knowledge of macOS and Unix (navigate between directories in Terminal, copy files, execute commands...).
 
