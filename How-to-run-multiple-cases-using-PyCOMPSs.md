@@ -55,8 +55,8 @@ sudo apt-get install libboost-dev
 Download and install COMPSs.
 ~~~sh
 # setup COMPSs version and path
-compss_version="2.5"
-compss_path="$HOME"/"${compss_version}"
+compss_folder_name="2.5"
+compss_path="$HOME"/"${compss_folder_name}"
 # setup bash environment
 grep -v "JAVA_HOME" "$HOME"/.bashrc > "$HOME"/newbashrc
 echo "export JAVA_HOME=\"/usr/lib/jvm/java-8-openjdk-amd64/\"" >> "$HOME"/newbashrc
@@ -67,7 +67,7 @@ export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
 # download COMPSs
 sudo rm -rf "${compss_path}"
 cd "$HOME"
-git clone https://github.com/bsc-wdc/compss.git -b exaQUte "${compss_version}"
+git clone https://github.com/bsc-wdc/compss.git -b exaQUte "${compss_folder_name}"
 cd "${compss_path}"
 ./submodules_get.sh
 ./submodules_patch.sh
@@ -78,7 +78,7 @@ sudo -E ./buildlocal -M -A
 cd -
 ~~~
 
-In case of problem during the installation, try to add the flag `-K` to the `buildlocal`, in other words use:
+In case of problem during the installation, try to add the flag `-K` to the `buildlocal`. In other words, use:
 ~~~sh
 sudo -E ./buildlocal -M -A -K
 ~~~
