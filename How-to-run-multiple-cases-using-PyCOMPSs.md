@@ -55,7 +55,7 @@ sudo apt-get install libboost-dev
 Download and install COMPSs.
 ~~~sh
 # setup COMPSs version and path
-compss_folder_name="2.5"
+compss_folder_name="compss"
 compss_path="$HOME"/"${compss_folder_name}"
 # setup bash environment
 grep -v "JAVA_HOME" "$HOME"/.bashrc > "$HOME"/newbashrc
