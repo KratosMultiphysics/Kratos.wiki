@@ -210,7 +210,8 @@ runcompss \
 
 The graph of our simulation is
 ![graph]
-and shows the parallelism of the execution. The blue circles are the `ExecuteInstance_Task` tasks, while the red hexagon is the synchronization point. The graph and the trace can be found in `~/.COMPSs/execution_id/monitor` and `~/.COMPSs/execution_id/trace`, respectively. In order to visualize the graph connections, we should execute `gengraph complete_graph.dot`, which generates the pdf of the graph. To see the trace, let's open the `*.prv` file using the `wxparaver` software.
+and shows the parallelism of the execution. The blue circles are the `ExecuteInstance_Task` tasks, while the red hexagon is the synchronization point. The graph and the trace can be found in `~/.COMPSs/execution_id/monitor` and `~/.COMPSs/execution_id/trace`, respectively. In order to visualize the graph connections, we should execute `compss_gengraph complete_graph.dot`, which generates the pdf of the graph. In old PyCOMPSs versions the command was `gengraph complete_graph.dot`
+To see the trace, let's open the `*.prv` file using the `wxparaver` software, which can be downloaded from the [BSC page](https://tools.bsc.es/downloads).
 
 # Important observations
 To launch simulation using PyCOMPSs we must always use the ABSOLUTE path referring to any file, that in our case are [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133) and [model_part.mdpa](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411f7e238763fb498cdd55a791551ed3fa/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18) files.
