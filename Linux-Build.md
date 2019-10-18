@@ -96,7 +96,7 @@ Note that the ```\``` must be the last character in the line. Even an space afte
 Notice that you can also turn ON/OFF parts of the code according to your necessities:
 
 ```CMake
--DSTRUCTURAL_APPLICATION=ON/OFF                           
+-DSTRUCTURAL_MECHANICS_APPLICATION=ON/OFF                           
 ```
 
 :warning: Cmake requires all definitions in a single line! The line concatenation character ```\``` therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below
