@@ -78,7 +78,7 @@ sudo -E ./buildlocal -M -A
 cd -
 ~~~
 
-In case of problem during the installation, try to add the flag `-K` to the `buildlocal`. In other words, use:
+In case of problem during the installation, try to add the flag `-K (stream backend)` to the `buildlocal`. In other words, use:
 ~~~sh
 sudo -E ./buildlocal -M -A -K
 ~~~
