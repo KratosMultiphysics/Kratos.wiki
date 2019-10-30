@@ -199,7 +199,7 @@ This Constitutive law has some checks in order to verify that all the parameters
         "Material"        : {
             "constitutive_law" : {
                 "name" : "SmallStrainIsotropicPlasticityFactory3D",
-                "yield_surface" :  "VonMises"
+                "yield_surface" :  "VonMises",
                 "plastic_potential" : "VonMises"
             },
             "Variables"        : {
