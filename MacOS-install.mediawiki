@@ -145,10 +145,12 @@ Taking that into account, the CMAKE_CXX_FLAGS and CMAKE_C_FLAGS could be finally
 
 == Set up your shell environment ==
 
-After compiling Kratos, you need to tell macOS where to find the libraries by adding some paths to your shell environment. First execute the following commands to create or open (if it already exists) the ".bash_profile":
+After compiling Kratos, you need to tell macOS where to find the libraries by adding some paths to your shell environment. With macOS Catalina, execute the following commands to create or open (if it already exists) the ".zprofile":
 
  cd
- nano .bash_profile
+ nano .zprofile
+
+'''Note''': For previous macOS versions the configuration file is called ".bash_profile" instead of ".zprofile".
 
 Now add the following two lines containing the path to your Kratos folder and the path to the compiled libraries. If you followed the steps in this tutorial they are:
 
