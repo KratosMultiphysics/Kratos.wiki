@@ -1,21 +1,86 @@
-**Python wheel generation process is not finished and is subject to changes in the near future.**
+# Package metadata
+It is possible go define package-specific metadata, like author, author email, description, README file. 
+To do that, edit wheel definitions in `scripts/wheels/<platform>/applications/<application_name>.json` in the Kratos repository.
+It's important to edit both linux and windows definitions, since they are treated as separate packages.
+
+### Kratos version
+Before each new release Kratos version must be changed. This is done by modifying KRATOS_VERSION variables at the top of `scripts/wheels/windows/build.ps1` and `scripts/wheels/linux/build.sh`. 
+Allowed version strings are defined by the [PEP440](https://www.python.org/dev/peps/pep-0440/).
+
+### Special wheels
+Build process for KratosCore and Kratos-all wheels is slighty different. Beacuse of that, their definition files are located outside of the `applications` directory.
+You can find them in `scripts/wheels/windows/KratosMultiphysics.json`, `scripts/wheels/linux/KratosMultiphysics.json` and `scrips/wheels/linux/KratosMultiphysics-all.json`
+Json structure is exactly the same, as for other applications.
+
+### Package definition example
+```
+{
+    "wheel_name": "KratosContactStructuralMechanicsApplication",
+    "included_modules": ["ContactStructuralMechanicsApplication"],
+    "included_binaries": ["KratosContactStructuralMechanicsApplication.cpython-${PYTHON}m-x86_64-linux-gnu.so"],
+    "excluded_binaries": ["libKratosStructuralMechanicsCore"],
+    "dependencies": ["KratosMultiphysics==${KRATOS_VERSION}", "KratosStructuralMechanicsApplication==${KRATOS_VERSION}"],
+    "author": "Vicente Mataix Ferrándiz",
+    "author_email": "vmataix@cimne.upc.edu",
+    "description": "KRATOS Multiphysics (\"Kratos\") is a framework for building parallel, multi-disciplinary simulation software, aiming at modularity, extensibility, and high performance. Kratos is written in C++, and counts with an extensive Python interface.",
+    "readme": "scripts/wheels/README.md"
+}
+```
+
+`wheel_name` - this is the wheel name. Will be passed to `pip install` command when instaling this package.
+
+`included_modules` - included python modules. Those are copied from `KratosMultiphysics/<module_name>`
+
+`included_binaries` - binary files copied from `libs` directory. On windows you must include all required binaries and their dependencies. On linux binary dependencies are managed automatically and in most cases it's enough to specify the binary python module. Supports keywords.
+
+`excluded_binaries` - On linux only, optional. Used to specify all binary dependencies, that are **guaranteed** to be already provided, for example by another Kratos application, which is included in `dependencies`. **Skip file extension.** You don't have to specify here binaries provided by Kratos Core wheel - those are filtered automatically. Supports keywords.
+
+`dependecies` - names and versions of required python packages, as they are available on the PyPi. Supports keywords. For more information visit [PEP440 - version specifiers](https://www.python.org/dev/peps/pep-0440/#version-specifiers).
+
+`author` - application/package author name
+
+`author_email` - application/package author contact email. Will be public
+
+`description` - short package description
+
+`readme` - path to the readme file in the Kratos repository
+
+### Keywords
+In some places in the json file you may use keywords, which will be replaced with correct information during build. Available keywords:
+* `${PYTHON}` - two digits representing currently used python version. For example `35` or `37`.
+* `${KRATOS_VERSION}` - String representing currently built Kratos version. Wheels will be tagged using that version. Useful when definig dependencies on other Kratos wheels.
+
+# Adding new application
+1. Make sure, that every application, that will be included in the new wheel package is being build. 
+This can be checked and eventually modified in `scripts/wheels/windows/configure.bat` and `scripts/wheels/linux/configure.sh` files.
+2. Define json files. Place them in `scripts/wheels/<platform>/applications` directory for each platform, that you want to support. For more information on json structure visit "Package metadata" section.
+3. Push your changes to any branch in the Kratos repository.
+4. That's it! Now you can build your wheels as described in the "Wheel generation section". 
+Remember, that due to binary dependecies between wheels, all of them must be built without any code changes in the Kratos Core or any other dependencies.
+
+### Depending on another Kratos application
+On windows this process is quite easy. All you have to do is add dependent wheel name in the `dependencies` array in the json file. Remember to set dependency version using `${KRATOS_VERSION}` keyword.
+
+On linux you have to also blacklist all binaries provided by the dependency app in `excluded_binaries` array, so they don't get packaged twice. You may use `${PYTHON}` and `${KRATOS_VERSION}` keywords.
+
+
+For a working example check `ContactStructuralMechanicsApplication.json`
+
+# Wheel generation
 
 ## Linux
-1. Update and commit wheel metadata (optional).
-2. Install docker.
-3. Run command `sudo docker run --rm -v <local-output-dir>:/workspace/out hubertus248/kratoswheelbuilder-linux [branch] [number-of-cores]`
+1. Install docker.
+2. Run command `sudo docker run --rm -v <local-output-dir>:/workspace/out hubertus248/kratoswheelbuilder-linux [branch] [number-of-cores]`
 
 `[branch]` - branch to compile. For exmaple `master`.
 
 `[number-of-cores]` - number of cores assigned to the build. For example `4`.
 
-4. Wait. Wheel files will appear in `<local-output-dir>`.
-
+3. Wait. Wheel files will appear in `<local-output-dir>`.
 
 ## Windows
-1. Update and commit wheel metadata (optional).
-2. Install docker and enable windows containers.
-3. Run command `docker run --rm --memory=<memory> --cpus=<number-of-cores> -v <local-output-dir>:c:\out hubertus248/kratoswheelbuilder-win <branch>`
+1. Install docker and enable windows containers.
+2. Run command `docker run --rm --memory=<memory> --cpus=<number-of-cores> -v <local-output-dir>:c:\out hubertus248/kratoswheelbuilder-win <branch>`
 
 `<memory>` - maximum amount of RAM assigned to build container. Recomended value is `8g`.
 
@@ -23,4 +88,13 @@
 
 `<branch>` - branch to compile. For exmaple `master`.
 
-4. Wait. Wheel files will appear in `<local-output-dir>`.
+3. Wait. Wheel files will appear in `<local-output-dir>`.
+
+
+# Build environment
+
+Dokcer images used in wheel generation process are available on the docker hub under following names:
+* `hubertus248/kratoswheelbuilder-linux`
+* `hubertus248/kratoswheelbuilder-win`
+
+Their Dockerfiles are available in the https://github.com/Hubertus248/KratosWheelBuilder repository.
