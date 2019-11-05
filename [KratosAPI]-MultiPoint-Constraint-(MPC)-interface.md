@@ -151,7 +151,7 @@ mp.Nodes[1].SetSolutionStepValue(KratosMultiphysics.DISPLACEMENT_X, 0.1)
 
 #define a minimal newton raphson solver
 linear_solver = KratosMultiphysics.SkylineLUFactorizationSolver()
-builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolverWithConstraints(linear_solver)
+builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolver(linear_solver)
 scheme = KratosMultiphysics.ResidualBasedIncrementalUpdateStaticScheme()
 convergence_criterion = KratosMultiphysics.ResidualCriteria(1e-10, 1e-12)
 convergence_criterion.SetEchoLevel(0)
