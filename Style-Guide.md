@@ -132,6 +132,21 @@ The following style convetion, which (mostly) follows PEP8, is recommended:
 * Generally: `lower_case_with_underscores`
 ### Local Variables
 * Generally: `lower_case_with_underscores`
+### Imports
+Kratos follows the [PEP8 Style Guide](https://www.python.org/dev/peps/pep-0008/#imports) for importing python modules (see also [the discussion in Kratos](https://github.com/KratosMultiphysics/Kratos/issues/5402)):
+
+**Absolute imports** are the recommended way to import python modules in Kratos. This means that the imports should be done by using the full path, e.g.:
+~~~py
+import KratosMultiphysics.FluidDynamicsApplication.vms_solver as vms_solver
+from KratosMultiphysics.FluidDynamicsApplication import vms_solver
+~~~
+The other - **not promoted** - way for imports are **explicit relative imports**, e.g.:
+~~~py
+# in vms_sovler.py:
+from KratosMultiphysics.FluidDynamicsApplication import fluid_solver # absolute import
+# OR:
+from . import fluid_solver # explicit relative import
+~~~
 
 ## JSON Configuration File
 The [JSON configuration file](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-write-a-JSON-configuration-file) must follow certain style conventions. These are based on the [Google coding style](https://google.github.io/styleguide/jsoncstyleguide.xml), adapted for Kratos. The following notation is used :
