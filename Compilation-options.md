@@ -143,9 +143,9 @@ Switch to include support for MKL
 
 `-DEIGEN_ROOT=="Path"`
 
-Root directory for [https://bitbucket.org/eigen/eigen/src/default/](Eigen) library
+Root directory for [Eigen](https://bitbucket.org/eigen/eigen/src/default/) library
 
 ### Iga Application
 `-DANURBS_ROOT="Path"`
 
-Root directory for [https://github.com/oberbichler/ANurbs](Anurbs) library
+Root directory for [Anurbs](https://github.com/oberbichler/ANurbs) library
