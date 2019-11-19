@@ -1,68 +1,58 @@
 # Contents
-* Regular compile options
-  * CMAKE_C_COMPILER
-  * CMAKE_CXX_COMPILER
-  * CMAKE_INSTALL_PREFIX
-  * CMAKE_C_FLAGS
-  * CMAKE_CXX_FLAGS
-  * BOOST_ROOT
-  * PYTHON_EXECUTABLE
-  * INSTALL_PYTHON_USING_LINKS
-  * INSTALL_RUNKRATOS
+* General
 * Compilation Performance
-  * USE_COTIRE
 * Parallelism
-  * USE_MPI
 * External libraries
-  * USE_METIS_5
-  * TRILINOS_ROOT
-  * DTRILINOS_PREFIX
+  * Feast
+  * Metis
+  * Trilinos
 * Application specifics
   * Meshing Application
   * Eigen Application
   * Iga Application
 
 ## Regular compile options
-#### CMAKE_C_COMPILER
 
-Sets the C compiler. Overrides `CC` environment variable
+`-DCMAKE_C_COMPILER=String`
 
-#### CMAKE_CXX_COMPILER
+Path to the C compiler. Overrides `CC` environment variable
 
-Sets the C++ compiler. Overrides `CXX` environment variable
+`-DCMAKE_CXX_COMPILER=String`
 
-#### CMAKE_INSTALL_PREFIX
+Path to the C++ compiler. Overrides `CXX` environment variable
 
-Specifies the install directory for Kratos. If not set the installation will be done in `bin/[os]/[build_type]`
+`-DCMAKE_INSTALL_PREFIX=String`
 
-#### CMAKE_C_FLAGS
+Install path for Kratos. If not set the installation will be done in `bin/[os]/[build_type]`
 
-Adds user defined flags for the C compiler.
+`-DCMAKE_C_FLAGS=String`
 
-#### CMAKE_CXX_FLAGS
+User defined flags for the C compiler.
 
-Adds user defined flags for the C++ compiler.
+`-DCMAKE_CXX_FLAGS=String`
 
-#### BOOST_ROOT     
+User defined flags for the C++ compiler. 
 
-Manually specifies the root directory for boost.
-               
-#### PYTHON_EXECUTABLE
+`-DBOOST_ROOT=String`
 
-Manually specifies the python executable to be used. It is recommended to set this option if more than one version of python is present in the system (For example while using ubuntu)
+Root directory for boost.
 
-#### INSTALL_PYTHON_USING_LINKS
+`-DPYTHON_EXECUTABLE=String`
 
-Creates links to the source python files instead of copying them during the installation. Useful while developing code. Does not work on windows.
+Python executable to be used. It is recommended to set this option if more than one version of python is present in the system (For example while using ubuntu)
 
-#### INSTALL_RUNKRATOS
+`-DINSTALL_PYTHON_USING_LINKS=ON/OFF`
 
-Enables or disables the compilation of the embedded python interpreter.
+Enables or Disables(default) the creation of links to the source python files instead of copying them during the installation. Useful while developing code. Does not work on windows.
+
+`-DINSTALL_RUNKRATOS=ON/OFF`
+
+Enables(Default) or Disables the compilation of the embedded python interpreter (aka Runkratos).
 
 ## Compilation Performance
-#### USE_COTIRE
+`-DUSE_COTIRE=ON/OFF`
 
-Enables the use of [cotire](https://github.com/sakra/cotire) to speedup compilation by using unitary builds.
+Enables or Disables(default) the use of [cotire](https://github.com/sakra/cotire) to speedup compilation by using unitary builds.
 Please notice that enabling this options can greatly increase the amount of memory needed to compile some targets, specially if combined with -jx.
 
 In order to install and compile with this switch please use:
@@ -74,21 +64,34 @@ cmake --build "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}" --target install/fast -- -j
 Instead of the regular install target.
 
 ## Parallelism
-#### USE_MPI
+`-DUSE_MPI=ON/OFF`
 
-Enables or disables (default) the modules and code for mpi. This option is needed if you want to compile Trilinos, Metis, etc...
+Enables or Disables(default) the modules and code for mpi. This option is needed if you want to compile Trilinos, Metis, etc...
 
 ## External libraries
-#### INCLUDE_FEAST
+### Feast
+`-DINCLUDE_FEAST`
 
-#### DUSE_METIS_5
+Enables or Disables(default) the use of FEAST
 
-#### TRILINOS_ROOT
+### Metis
 
-Indicates the path where trilinos root is located. The path must contain the at least the `lib` and include `folders`.
+`DUSE_METIS_5=ON/OFF`
 
-#### DTRILINOS_PREFIX
+Specifies if the metis version is 5 or greater (OFF by default).
 
+`-DMETIS_ROOT_DIR=String`
+
+Root directory for Metis library
+
+### Trilinos
+
+`-DTRILINOS_ROOT=String`
+Root directory for Trilinos library.
+
+#### TRILINOS_PREFIX
+
+`-DTRILINOS_PREFIX=String`
 Indicates the prefix of the trilinos libraries in case they have:
 ```
 libepetra.so          -> No prefix
@@ -97,43 +100,52 @@ libtrilinos_epetra.so -> -DTRILINOS_PREFIX="trilinos_"
 
 ## Application specifics
 ### Meshing Application
-#### INCLUDE_MMG
+`-DINCLUDE_MMG=ON/OFF`
 
-Switch to include support for [MMG](https://github.com/MmgTools/mmg)
+Enables or Disables(default) support for [MMG](https://github.com/MmgTools/mmg)
 
-#### MMG_INCLUDE_DIR
+`-DMMG_INCLUDE_DIR=String`
 
 Path to the MMG library include dir
 
-#### MMG2D_INCLUDE_DIR
+`-DMMG2D_INCLUDE_DIR=String`
 
 Path to the MMG2D sublibrary include dir (usually `MMG_INCLUDE_DIR/include/mmg/mmg2d`)
 
-#### MMG3D_INCLUDE_DIR
+`-DMMG3D_INCLUDE_DIR=String`
 
 Path to the MMG3D sublibrary include dir (usually `MMG_INCLUDE_DIR/include/mmg/mmg3d`)
 
-#### MMGS_INCLUDE_DIR
+`-DMMGS_INCLUDE_DIR=String`
 
 Path to the MMGS sublibrary include dir (usually `MMG_INCLUDE_DIR/include/mmg/mmgs`)
 
-#### MMG_LIBRARY
+`-DMMG_LIBRARY=String`
 
 Path to the MMG library `libmmg`
 
-#### MMG2D_LIBRARY
+`-DMMG2D_LIBRARY=String`
 
-Path to the MMG library `libmmg`
+Path to the MMG3D library `libmmg2d`
 
-#### MMG3D_LIBRARY
+`-DMMG3D_LIBRARY=String`
 
-Path to the MMG library `libmmg`
+Path to the MMG3D library `libmmg3d`
 
-#### MMGS_LIBRARY
+`-DMMGS_LIBRARY=String`
 
-Path to the MMG library `libmmg`
+Path to the MMGS library `libmmgs`
+
 ### Eigen application
-#### USE_EIGEN_MKL
-#### EIGEN_ROOT
-### IGA_APPLICATION
-#### ANURBS_ROOT
+`-DUSE_EIGEN_MKL=ON/OFF`
+
+Switch to include support for MKL
+
+`-DEIGEN_ROOT=="Path"`
+
+Root directory for [https://bitbucket.org/eigen/eigen/src/default/](Eigen) library
+
+### Iga Application
+`-DANURBS_ROOT="Path"`
+
+Root directory for [https://github.com/oberbichler/ANurbs](Anurbs) library
