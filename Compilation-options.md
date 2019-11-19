@@ -6,12 +6,12 @@
   * [Feast](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#feast)
   * [Metis](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#metis)
   * [Trilinos](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#trilinos)
-* [https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#application-specifics](Application Specifics)
+* [Application Specifics](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#application-specifics)
   * [Meshing Application](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#meshing-application)
   * [Eigen Application](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#eigen-application)
   * [Iga Application](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#iga-application)
 
-## Regular compile options
+## General
 
 `-DCMAKE_C_COMPILER=String`
 
