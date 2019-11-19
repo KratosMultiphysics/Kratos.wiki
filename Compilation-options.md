@@ -87,6 +87,7 @@ Root directory for Metis library
 ### Trilinos
 
 `-DTRILINOS_ROOT=String`
+
 Root directory for Trilinos library.
 
 `-DTRILINOS_INCLUDE_DIR=String`
