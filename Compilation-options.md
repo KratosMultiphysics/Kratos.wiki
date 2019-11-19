@@ -1,15 +1,15 @@
 # Contents
-* General
-* Compilation Performance
-* Parallelism
-* External libraries
-  * Feast
-  * Metis
-  * Trilinos
-* Application specifics
-  * Meshing Application
-  * Eigen Application
-  * Iga Application
+* [General](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#general)
+* [Compilation Performance](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#compilation-performance)
+* [Parallelism](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#parallelism)
+* [External Libraries](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#external-libraries)
+  * [Feast](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#feast)
+  * [Metis](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#metis)
+  * [Trilinos](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#trilinos)
+* [https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#application-specifics](Application Specifics)
+  * [Meshing Application](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#meshing-application)
+  * [Eigen Application](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#eigen-application)
+  * [Iga Application](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options#iga-application)
 
 ## Regular compile options
 
