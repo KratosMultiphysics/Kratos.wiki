@@ -92,13 +92,11 @@ Root directory for Trilinos library.
 
 `-DTRILINOS_INCLUDE_DIR=String`
 
-Alternative to `TRILINOS_ROOT`. Path to trilinos include dir.
+Not required if `TRILINOS_ROOT` is set. Path to trilinos include dir.
 
 `-DTRILINOS_LIBRARY_DIR=String`
 
-Alternative to `TRILINOS_ROOT`. Path to trilinos library dir.
-
-#### TRILINOS_PREFIX
+Not required if `TRILINOS_ROOT` is set. Path to trilinos library dir.
 
 `-DTRILINOS_PREFIX=String`
 Indicates the prefix of the trilinos libraries in case they have:
