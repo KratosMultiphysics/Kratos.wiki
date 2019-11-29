@@ -70,11 +70,11 @@ pacman -S mingw64/mingw-w64-x86_64-boost
 * Objectives:
  * Configure *Kratos* for the first time compilation
 
-In order to compile *Kratos* for the first time you will need to configure the project.  First, navigate to your *Kratos*/cmake_build folder and make a copy of the template files:
+In order to compile *Kratos* for the first time you will need to configure the project.  First, navigate to your `Kratos/scripts` folder and make a copy of the template files:
 
 ```Shell
-copy example_configure_mingw.sh.do_not_touch configure.sh
-copy example_configure_mingw.bat.do_not_touch configure.bat
+copy standard_configure_MINGW.sh ../build/configure.sh
+copy standard_configure_MINGW.bat ../build/configure.bat
 ```
 
 We only execute the configure.bat, but we need to edit both. The configure.bat you just need to specify the location of your msys2 folder so it can find the sh.exe (unfortunately sh.exe cannot be in the PATH, so the two files are required). 
@@ -84,26 +84,74 @@ You will need to provide at least '''BOOST_ROOT'' and '''PYTHON_EXECUTABLE'''.
 
 *Kratos* has moved to C++11 recently, Please mind to add the "-std=c++11" to your compiler of choice. If you follow the example below, it is already present ( notice the flag in CMAKE_CXX_FLAGS, highlighted in bold)
 
-For example, in ubuntu it will look something like:
+For example, it will look something like:
 
+For the `bat`:
 ```
+:: this is an example file...please DO NOT MODIFY if you don't want to do it for everyone
+:: to use it, copy it to another file and run it
+
+cls
+
+rem Set variables
+set KRATOS_SOURCE=~0,-1%/..
+set KRATOS_BUILD=%KRATOS_SOURCE%/build
+
+rem Set basic configuration
+if not defined KRATOS_BUILD_TYPE set KRATOS_BUILD_TYPE=Release
+
+:: you may want to decomment this the first time you compile
+rem Clean
+del /F /Q "%KRATOS_BUILD%\%KRATOS_BUILD_TYPE%\cmake_install.cmake"
+del /F /Q "%KRATOS_BUILD%\%KRATOS_BUILD_TYPE%\CMakeCache.txt"
+del /F /Q "%KRATOS_BUILD%\%KRATOS_BUILD_TYPE%\CMakeFiles"
+
+location_msys64\msys64\usr\bin\sh.exe configure.sh
+```
+
+For the `sh`:
+```
+# Function to add apps
+add_app () {
+    export KRATOS_APPLICATIONS="${KRATOS_APPLICATIONS}$1;"
+}
+
+# Set compiler
+export CC=gcc
+export CXX=g++
+
+# Set variables
+export KRATOS_SOURCE="kratos_folder/Kratos"
+export KRATOS_BUILD="${KRATOS_SOURCE}/build"
+export KRATOS_APP_DIR="${KRATOS_SOURCE}/applications"
+# export KRATOS_INSTALL_PYTHON_USING_LINKS=ON
+
+# Set basic configuration
+export KRATOS_BUILD_TYPE=${KRATOS_BUILD_TYPE:-"Release"}
+export PYTHON_EXECUTABLE=${PYTHON_EXECUTABLE:-"python_folder/python.exe"}
+
+# Set applications to compile
+export KRATOS_APPLICATIONS=
+add_app ${KRATOS_APP_DIR}/ExternalSolversApplication
+add_app ${KRATOS_APP_DIR}/StructuralMechanicsApplication
+add_app ${KRATOS_APP_DIR}/FluidDynamicsApplication
+add_app ${KRATOS_APP_DIR}/MeshingApplication
+add_app ${KRATOS_APP_DIR}/ConvectionDiffusionApplication
+
+# Configure
 cmake ..                                                                                            \
 -G "MinGW Makefiles"                                                                                \
--DCMAKE_BUILD_TYPE=Release                                                                          \
 -DWIN32=TRUE                                                                                        \
 -DCMAKE_EXE_LINKER_FLAGS="-s"                                                                       \
 -DCMAKE_SHARED_LINKER_FLAGS="-s"                                                                    \
--DCMAKE_INSTALL_RPATH="../libs"                                                                     \
--DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                                            \
--DCMAKE_C_COMPILER="gcc"                                                                            \
--DCMAKE_CXX_COMPILER="g++"                                                                          \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3"                                                           \
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11"                                            \
--DPYTHON_EXECUTABLE="your_python_folder/Python/Python37/python.exe"                                 \
--DLAPACK_LIBRARIES="your_msys_folder/msys64/mingw64/lib/liblapack.dll.a"                            \
--DBLAS_LIBRARIES="your_msys_folder/msys64/mingw64/lib/libblas.dll.a"                                \
--DMESHING_APPLICATION=ON                                                                            \
--DEXTERNAL_SOLVERS_APPLICATION=ON                                                                   \
+-DLAPACK_LIBRARIES="msys_folder/msys64/mingw64/lib/liblapack.dll.a"                                 \
+-DBLAS_LIBRARIES="msys_folder/msys64/mingw64/lib/libblas.dll.a"                                     \
+-H"${KRATOS_SOURCE}"                                                                                \
+-B"${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}"                                                            \
+-DUSE_MPI=OFF                                                                                       \
+
+# Buid
+cmake --build "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}" --target install -- -j4
     
 // More options ( do not include this line )
 ```
