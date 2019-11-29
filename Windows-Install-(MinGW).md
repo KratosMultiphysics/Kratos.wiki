@@ -73,8 +73,8 @@ pacman -S mingw64/mingw-w64-x86_64-boost
 In order to compile *Kratos* for the first time you will need to configure the project.  First, navigate to your `Kratos/scripts` folder and make a copy of the template files:
 
 ```Shell
-copy standard_configure_MINGW.sh ../build/configure.sh
-copy standard_configure_MINGW.bat ../build/configure.bat
+copy standard_configure_MINGW.sh ..\build/configure.sh
+copy standard_configure_MINGW.bat ..\build\configure.bat
 ```
 
 We only execute the configure.bat, but we need to edit both. The configure.bat you just need to specify the location of your msys2 folder so it can find the sh.exe (unfortunately sh.exe cannot be in the PATH, so the two files are required). 
@@ -158,11 +158,7 @@ cmake --build "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}" --target install -- -j4
 
 Note that the ```\``` must be the last character in the line. Even an space after it will cause an error! (and the returned message is completely misleading, so be careful with this!!)
 
-Notice that you can also turn ON/OFF parts of the code according to your necessities:
-
-```CMake
-	-DSTRUCTURAL_MECHANICS_APPLICATION=ON/OFF                           
-```
+Notice that you can also turn on/off parts of the code according to your necessities: [Compilation options](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options)
 
 :warning: Cmake requires all definitions in a single line! The line concatenation character ```\``` therefore MUST NOT be followed by any whitespace in the same line as this would prevent the cmake from running the lines below
 
@@ -211,5 +207,5 @@ If everething was ok you will see this message:
      ' /   __| _` | __|  _ \   __|
      . \  |   (   | |   (   |\__ \ 
     _|\_\_|  \__,_|\__|\___/ ____/
-               Multi-Physics 3.3.11016
+               Multi-Physics 7.0.11016
 ```
