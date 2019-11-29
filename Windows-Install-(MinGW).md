@@ -70,10 +70,10 @@ pacman -S mingw64/mingw-w64-x86_64-boost
 * Objectives:
  * Configure *Kratos* for the first time compilation
 
-In order to compile *Kratos* for the first time you will need to configure the project.  First, navigate to your `Kratos/scripts` folder and make a copy of the template files:
+In order to compile *Kratos* for the first time you will need to configure the project.  First, navigate to your `Kratos\scripts` folder and make a copy of the template files:
 
 ```Shell
-copy standard_configure_MINGW.sh ..\build/configure.sh
+copy standard_configure_MINGW.sh ..\build\configure.sh
 copy standard_configure_MINGW.bat ..\build\configure.bat
 ```
 
