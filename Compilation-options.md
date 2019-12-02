@@ -13,7 +13,7 @@
 
 ## Basic Configuration
 
-You can find the new kratos configuration file in Kratos root folder (`configure.sh` for linux and `configure.bat` for win).
+You can find the new kratos configuration file in Kratos scripts folder (`standard_configure.sh` for linux and `standard_configure.bat` for win).
 Out of the box Kratos will try to find all necessary libraries in your system automatically, but we recommend to take a look at the following configuration options:
 
 `KRATOS_BUILD_TYPE`
