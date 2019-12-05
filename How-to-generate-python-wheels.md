@@ -47,7 +47,7 @@ Json structure is exactly the same, as for other applications.
 
 ### Keywords
 In some places in the json file you may use keywords, which will be replaced with correct information during build. Available keywords:
-* `${PYTHON}` - two digits representing currently used python version. For example `35` or `37`.
+* `${PYTHON}` - two digits and optional 'm' representing currently used python version. For example `35m` or `38`.
 * `${KRATOS_VERSION}` - String representing currently built Kratos version. Wheels will be tagged using that version. Useful when definig dependencies on other Kratos wheels.
 
 # Adding new application
