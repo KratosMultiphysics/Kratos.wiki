@@ -13,27 +13,27 @@
 
 ## Basic Configuration
 
-You can find the new kratos configuration file in Kratos scripts folder (`standard_configure.sh` for linux and `standard_configure.bat` for win).
+You can find the new kratos configuration file in Kratos scripts folder (`standard_configure.sh` for Linux and `standard_configure.bat` for Windows).
 Out of the box Kratos will try to find all necessary libraries in your system automatically, but we recommend to take a look at the following configuration options:
 
 `KRATOS_BUILD_TYPE`
 
-Compilation Type. Options are `Release`,`RelWithDebInfo`,`Debug`,`FullDebug`,`Custom`
+Compilation type. Options are `Release`, `RelWithDebInfo`, `Debug`, `FullDebug`, `Custom`.
 
-**Release**: Full Release with maximum optimization options and no debug Info.
+**Release**: Full release with maximum optimization options and no debug info.
 
-**RelWithDebInfo**: Full Release with optimization and debug info. Adecuate to debug simple problems without losing performance.
+**RelWithDebInfo**: Full release with optimization and debug info. Adequate to debug simple problems without losing performance.
 
 **Debug**: Debug build with no optimization flags.
 
-**FullDebug**: Debug build with no optimization falgs, extended debug info and extremly low performance.
+**FullDebug**: Debug build with no optimization flags, extended debug info and extremely low performance.
 
 **Custom**: No flags are automatically added.
 
 `PYTHON_EXECUTABLE`
 
-Path to the python executable that Kratos will use. We recommend that you manually set this in case you have multiple versions of python in the system.
-Ubuntu users need to be extra carefull with this as default versions tends to be Python2, while Kratos is preferably compiled with Python3
+Path to the python executable that Kratos will use. We recommend that you manually set this in case you have multiple versions of Python in the system.
+Ubuntu users need to be extra careful with this as default versions tends to be Python2, while Kratos is preferably compiled with Python3
 
 `BOOST_ROOT`
 
@@ -43,7 +43,7 @@ Path to boost root directory.
 
 In order to add an application you can use the provided macro (`add_app [PATH]` for Linux, `CALL :add_app [PATH]` for Win) along with the route folder of the application that you want to compile. Several examples are provided in the configuration files.
 
-Its now also possible to compile applications outside kratos source dir:
+Its now also possible to compile applications outside Kratos source directory:
 
 Linux:
 ```shell
@@ -61,7 +61,7 @@ CALL :add_app C:/users/username/development/ExternalApplication  # Example of ex
 
 ## Advanced Configuration
 
-It is also possible to use more advanced configuration options. To use any of these options please add them directly to the cmake configuration line just as any other flag
+It is also possible to use more advanced configuration options. To use any of these options please add them directly to the Cmake configuration line just as any other flag
 
 ### Common Flags
 
@@ -87,11 +87,11 @@ User defined flags for the C++ compiler.
 
 `-DBOOST_ROOT=String`
 
-Root directory for boost. Overrided by BOOST_ROOT environmental variable if defined.
+Root directory for boost. Overridden by BOOST_ROOT environmental variable if defined.
 
 `-DPYTHON_EXECUTABLE=String`
 
-Python executable to be used. It is recommended to set this option if more than one version of python is present in the system (For example while using ubuntu). Overrided by PYTHON_EXECUTABLE environmental variable if defined.
+Python executable to be used. It is recommended to set this option if more than one version of python is present in the system (For example while using Ubuntu). Overridden by PYTHON_EXECUTABLE environmental variable if defined.
 
 `-DINSTALL_PYTHON_USING_LINKS=ON/OFF`
 
@@ -109,7 +109,7 @@ Enables(Default) or Disables the compilation of the C++ unitary tests for Kratos
 `-DUSE_COTIRE=ON/OFF`
 
 Enables or Disables(default) the use of [cotire](https://github.com/sakra/cotire) to speedup compilation by using unitary builds.
-Please notice that enabling this options can greatly increase the amount of memory needed to compile some targets, specially if combined with -jx.
+Please notice that enabling this options can greatly increase the amount of memory needed to compile some targets, specially if combined with `-j x` option.
 
 In order to install and compile with this switch please use:
 ```shell
@@ -122,7 +122,7 @@ Instead of the regular install target.
 ### Parallelism
 `-DUSE_MPI=ON/OFF`
 
-Enables or Disables (default) the modules and code for mpi. This option is needed if you want to compile Trilinos, Metis, etc.
+Enables or Disables (default) the modules and code for MPI. This option is needed if you want to compile Trilinos, Metis, etc.
 
 `-DKRATOS_EXCLUDE_OPENMP=ON/OFF`
 
