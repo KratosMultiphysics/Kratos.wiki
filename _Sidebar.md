@@ -6,12 +6,12 @@
 * [Management Structure](https://github.com/KratosMultiphysics/Kratos/wiki/Management-Structure)
 
 ## Getting Started
-* Building Kratos
+<!-- * Building Kratos
     * [Linux Build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build)
     * [Windows Build][windowsinstall]
     * [Windows Build (MinGW)](https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install-(MinGW))
     * [MacOS Build][macosinstall]
-    * [Compilation options](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options)
+    * [Compilation options](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options) -->
 * Getting Kratos
     * [Kratos for Linux](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Linux)
     * [Kratos for Windows](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Windows)
