@@ -122,7 +122,11 @@ Instead of the regular install target.
 ### Parallelism
 `-DUSE_MPI=ON/OFF`
 
-Enables or Disables(default) the modules and code for mpi. This option is needed if you want to compile Trilinos, Metis, etc...
+Enables or Disables (default) the modules and code for mpi. This option is needed if you want to compile Trilinos, Metis, etc.
+
+`-DKRATOS_EXCLUDE_OPENMP=ON/OFF`
+
+Disables or Enables (default) shared memory multiprocessing.
 
 ### External libraries
 #### Feast
