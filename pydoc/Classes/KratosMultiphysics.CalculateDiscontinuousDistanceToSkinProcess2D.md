@@ -24,6 +24,10 @@ Overloaded  function.
   
 2. CalculateEmbeddedVariableFromSkin(self: Kratos.CalculateDiscontinuousDistanceToSkinProcess2D, arg0: Kratos.DoubleVariable, arg1: Kratos.DoubleVariable) -> None`
 
+**Clear**(...)
+
+    `Clear(self: Kratos.CalculateDiscontinuousDistanceToSkinProcess2D) -> None`
+
 **__init__**(...)
 
     `__init__(self: Kratos.CalculateDiscontinuousDistanceToSkinProcess2D, arg0: Kratos.ModelPart, arg1: Kratos.ModelPart) -> None`
@@ -35,6 +39,10 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 **Check**(...)
 
     `Check(self: Kratos.Process) -> int`
+
+**Create**(...)
+
+    `Create(self: Kratos.Process, arg0: Kratos::Model, arg1: Kratos::Parameters) -> Kratos.Process`
 
 **Execute**(...)
 

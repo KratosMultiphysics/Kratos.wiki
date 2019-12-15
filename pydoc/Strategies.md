@@ -23,7 +23,6 @@
 ## Building and solvers: 
 * [**BuilderAndSolver**](KratosMultiphysics.BuilderAndSolver)
 * [**ResidualBasedBlockBuilderAndSolver**](KratosMultiphysics.ResidualBasedBlockBuilderAndSolver)
-* [**ResidualBasedBlockBuilderAndSolverWithConstraintsElementWise**](KratosMultiphysics.ResidualBasedBlockBuilderAndSolverWithConstraintsElementWise)
 * [**ResidualBasedEliminationBuilderAndSolver**](KratosMultiphysics.ResidualBasedEliminationBuilderAndSolver)
 * [**ResidualBasedEliminationBuilderAndSolverWithConstraints**](KratosMultiphysics.ResidualBasedEliminationBuilderAndSolverWithConstraints)
 

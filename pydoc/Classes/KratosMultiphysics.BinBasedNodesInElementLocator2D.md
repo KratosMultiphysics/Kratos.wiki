@@ -16,7 +16,7 @@ Methods defined here:
 
 **FindNodesInElement**(...)
 
-    `FindNodesInElement(self: Kratos.BinBasedNodesInElementLocator2D, arg0: Kratos.Element, arg1: boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >, arg2: Kratos.Matrix, arg3: int, arg4: __gnu_cxx::__normal_iterator<Kratos::intrusive_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >*, std::vector<Kratos::intrusive_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >, std::allocator<Kratos::intrusive_ptr<Kratos::Node<3ul, Kratos::Dof<double> > > > > >, arg5: __gnu_cxx::__normal_iterator<double*, std::vector<double, std::allocator<double> > >, arg6: Kratos.Node) -> int`
+    `FindNodesInElement(self: Kratos.BinBasedNodesInElementLocator2D, arg0: Kratos.Element, arg1: Kratos.DenseVectorInt, arg2: Kratos.Matrix, arg3: int, arg4: __gnu_cxx::__normal_iterator<Kratos::intrusive_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >*, std::vector<Kratos::intrusive_ptr<Kratos::Node<3ul, Kratos::Dof<double> > >, std::allocator<Kratos::intrusive_ptr<Kratos::Node<3ul, Kratos::Dof<double> > > > > >, arg5: __gnu_cxx::__normal_iterator<double*, std::vector<double, std::allocator<double> > >, arg6: Kratos.Node) -> int`
 
 **UpdateSearchDatabase**(...)
 

@@ -1,6 +1,6 @@
   
 **KratosMultiphysics.Node** = class Node([Point](KratosMultiphysics.Point),
-[IndexedObject](KratosMultiphysics.IndexedObject), [Flags](KratosMultiphysics.Flags))  
+[Flags](KratosMultiphysics.Flags))  
 ---  
 `    `|   |
 
@@ -9,7 +9,6 @@ Method resolution order:
     [Node](KratosMultiphysics.Node)
     [Point](KratosMultiphysics.Point)
     [Array3](KratosMultiphysics.Array3)
-    [IndexedObject](KratosMultiphysics.IndexedObject)
     [Flags](KratosMultiphysics.Flags)
     pybind11_builtins.pybind11_object
     [builtins.object](builtins.html#object)
@@ -490,6 +489,10 @@ Overloaded  function.
 
 Data descriptors defined here:  
 
+**Id**
+
+    ``
+
 **X0**
 
     ``
@@ -603,14 +606,6 @@ Overloaded  function.
 **norm_2**(...)
 
     `norm_2(self: Kratos.Array3) -> float`
-
-* * *
-
-Data descriptors inherited from [IndexedObject](KratosMultiphysics.IndexedObject):  
-
-**Id**
-
-    ``
 
 * * *
 

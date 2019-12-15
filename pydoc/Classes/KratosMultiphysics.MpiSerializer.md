@@ -16,6 +16,10 @@ Method resolution order:
 
 Methods defined here:  
 
+**__getstate__**(...)
+
+    `__getstate__(self: Kratos.MpiSerializer) -> tuple`
+
 **__init__**(...)
 
     `__init__(*args, **kwargs)  
@@ -29,17 +33,9 @@ Overloaded  function.
   
 4. __init__(self: Kratos.MpiSerializer, arg0: str, arg1: Kratos::Serializer::TraceType) -> None`
 
-* * *
-
-Methods inherited from [StreamSerializer](KratosMultiphysics.StreamSerializer):  
-
-**__getstate__**(...)
-
-    `__getstate__(self: Kratos.StreamSerializer) -> tuple`
-
 **__setstate__**(...)
 
-    `__setstate__(self: Kratos.StreamSerializer, arg0: tuple) -> None`
+    `__setstate__(self: Kratos.MpiSerializer, arg0: tuple) -> None`
 
 * * *
 

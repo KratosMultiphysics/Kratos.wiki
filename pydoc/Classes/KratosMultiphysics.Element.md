@@ -129,7 +129,7 @@ Overloaded  function.
   
 5. GetValue(self: Kratos.Element, arg0: Kratos.VectorVariable) -> Kratos.Vector  
   
-6. GetValue(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable) -> boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >  
+6. GetValue(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable) -> Kratos.DenseVectorInt  
   
 7. GetValue(self: Kratos.Element, arg0: Kratos.MatrixVariable) -> Kratos.Matrix  
   
@@ -211,7 +211,7 @@ Overloaded  function.
   
 5. SetValue(self: Kratos.Element, arg0: Kratos.VectorVariable, arg1: Kratos.Vector) -> None  
   
-6. SetValue(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable, arg1: boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >) -> None  
+6. SetValue(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable, arg1: Kratos.DenseVectorInt) -> None  
   
 7. SetValue(self: Kratos.Element, arg0: Kratos.MatrixVariable, arg1: Kratos.Matrix) -> None  
   
@@ -251,7 +251,7 @@ Overloaded  function.
   
 5. __getitem__(self: Kratos.Element, arg0: Kratos.VectorVariable) -> Kratos.Vector  
   
-6. __getitem__(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable) -> boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >  
+6. __getitem__(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable) -> Kratos.DenseVectorInt  
   
 7. __getitem__(self: Kratos.Element, arg0: Kratos.MatrixVariable) -> Kratos.Matrix  
   
@@ -282,7 +282,7 @@ Overloaded  function.
   
 5. __setitem__(self: Kratos.Element, arg0: Kratos.VectorVariable, arg1: Kratos.Vector) -> None  
   
-6. __setitem__(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable, arg1: boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >) -> None  
+6. __setitem__(self: Kratos.Element, arg0: Kratos.IntegerVectorVariable, arg1: Kratos.DenseVectorInt) -> None  
   
 7. __setitem__(self: Kratos.Element, arg0: Kratos.MatrixVariable, arg1: Kratos.Matrix) -> None  
   

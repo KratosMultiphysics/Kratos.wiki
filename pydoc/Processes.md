@@ -67,6 +67,8 @@
 * [**SkinDetectionProcess2D**](KratosMultiphysics.SkinDetectionProcess2D)
 * [**SkinDetectionProcess3D**](KratosMultiphysics.SkinDetectionProcess3D)
 * [**StructuredMeshGeneratorProcess**](KratosMultiphysics.StructuredMeshGeneratorProcess)
+* [**SubModelPartSkinDetectionProcess2D**](KratosMultiphysics.SubModelPartSkinDetectionProcess2D)
+* [**SubModelPartSkinDetectionProcess3D**](KratosMultiphysics.SubModelPartSkinDetectionProcess3D)
 * [**TetrahedralMeshOrientationCheck**](KratosMultiphysics.TetrahedralMeshOrientationCheck)
 * [**TranslationOperation**](KratosMultiphysics.TranslationOperation)
 * [**VariationalDistanceCalculationProcess2D**](KratosMultiphysics.VariationalDistanceCalculationProcess2D)

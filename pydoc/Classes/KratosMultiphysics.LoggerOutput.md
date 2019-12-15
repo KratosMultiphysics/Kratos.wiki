@@ -22,6 +22,10 @@ Methods defined here:
 
     `GetMaxLevel(self: Kratos.LoggerOutput) -> int`
 
+**GetOption**(...)
+
+    `GetOption(self: Kratos.LoggerOutput, arg0: Kratos.Flags) -> bool`
+
 **GetSeverity**(...)
 
     `GetSeverity(self: Kratos.LoggerOutput) -> Kratos::LoggerMessage::Severity`
@@ -34,6 +38,10 @@ Methods defined here:
 
     `SetMaxLevel(self: Kratos.LoggerOutput, arg0: int) -> None`
 
+**SetOption**(...)
+
+    `SetOption(self: Kratos.LoggerOutput, arg0: Kratos.Flags, arg1: bool) -> None`
+
 **SetSeverity**(...)
 
     `SetSeverity(self: Kratos.LoggerOutput, arg0: Kratos::LoggerMessage::Severity) -> None`
@@ -41,6 +49,20 @@ Methods defined here:
 **__init__**(self, /, *args, **kwargs)
 
     ` Initialize self.  See help(type(self)) for accurate signature.`
+
+* * *
+
+Data and other attributes defined here:  
+
+**DEBUG_PREFIX** =  <Kratos.Flags object>
+
+**DETAIL_PREFIX** =  <Kratos.Flags object>
+
+**INFO_PREFIX** =  <Kratos.Flags object>
+
+**TRACE_PREFIX** =  <Kratos.Flags object>
+
+**WARNING_PREFIX** =  <Kratos.Flags object>
 
 * * *
 

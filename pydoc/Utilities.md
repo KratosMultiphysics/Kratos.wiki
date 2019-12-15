@@ -8,7 +8,6 @@
 * [**ConditionNumberUtility**](KratosMultiphysics.ConditionNumberUtility)
 * [**CuttingUtility**](KratosMultiphysics.CuttingUtility)
 * [**DeflationUtils**](KratosMultiphysics.DeflationUtils)
-* [**DivideElemUtils**](KratosMultiphysics.DivideElemUtils)
 * [**EmbeddedSkinUtility2D**](KratosMultiphysics.EmbeddedSkinUtility2D)
 * [**EmbeddedSkinUtility3D**](KratosMultiphysics.EmbeddedSkinUtility3D)
 * [**ExactMortarIntegrationUtility2D2N**](KratosMultiphysics.ExactMortarIntegrationUtility2D2N)

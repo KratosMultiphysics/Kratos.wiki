@@ -107,7 +107,7 @@ Overloaded  function.
 
 **NeighbourIndices**(...)
 
-    `NeighbourIndices(self: Kratos.Communicator) -> boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >`
+    `NeighbourIndices(self: Kratos.Communicator) -> Kratos.DenseVectorInt`
 
 **ScanSum**(...)
 

@@ -17,7 +17,7 @@ Methods defined here:
 
 **__init__**(...)
 
-    `__init__(self: Kratos.RotationOperation, arg0: Kratos.ModelPart, arg1: boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >, arg2: boost::numeric::ublas::vector<int, boost::numeric::ublas::unbounded_array<int, std::allocator<int> > >, arg3: int) -> None`
+    `__init__(self: Kratos.RotationOperation, arg0: Kratos.ModelPart, arg1: Kratos.DenseVectorInt, arg2: Kratos.DenseVectorInt, arg3: int) -> None`
 
 * * *
 
@@ -26,6 +26,10 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 **Check**(...)
 
     `Check(self: Kratos.Process) -> int`
+
+**Create**(...)
+
+    `Create(self: Kratos.Process, arg0: Kratos::Model, arg1: Kratos::Parameters) -> Kratos.Process`
 
 **Execute**(...)
 

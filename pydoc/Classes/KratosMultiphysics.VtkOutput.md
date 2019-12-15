@@ -20,7 +20,12 @@ Methods defined here:
 
 **__init__**(...)
 
-    `__init__(self: Kratos.VtkOutput, arg0: Kratos.ModelPart, arg1: Kratos::Parameters) -> None`
+    `__init__(*args, **kwargs)  
+Overloaded  function.  
+  
+1. __init__(self: Kratos.VtkOutput, arg0: Kratos.ModelPart) -> None  
+  
+2. __init__(self: Kratos.VtkOutput, arg0: Kratos.ModelPart, arg1: Kratos::Parameters) -> None`
 
 * * *
 

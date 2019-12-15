@@ -32,6 +32,10 @@ Methods inherited from [Process](KratosMultiphysics.Process):
 
     `Check(self: Kratos.Process) -> int`
 
+**Create**(...)
+
+    `Create(self: Kratos.Process, arg0: Kratos::Model, arg1: Kratos::Parameters) -> Kratos.Process`
+
 **Execute**(...)
 
     `Execute(self: Kratos.Process) -> None`

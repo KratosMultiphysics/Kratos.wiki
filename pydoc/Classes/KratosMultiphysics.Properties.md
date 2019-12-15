@@ -15,6 +15,21 @@ Method resolution order:
 
 Methods defined here:  
 
+**AddSubProperties**(...)
+
+    `AddSubProperties(self: Kratos.Properties, arg0: Kratos.Properties) -> None`
+
+**GetSubProperties**(...)
+
+    `GetSubProperties(*args, **kwargs)  
+Overloaded  function.  
+  
+1. GetSubProperties(self: Kratos.Properties, arg0: int) -> Kratos.Properties  
+  
+2. GetSubProperties(self: Kratos.Properties) -> Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>, std::shared_ptr<Kratos::Properties>, std::vector<std::shared_ptr<Kratos::Properties>, std::allocator<std::shared_ptr<Kratos::Properties> > > >  
+  
+3. GetSubProperties(self: Kratos.Properties) -> Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>, std::shared_ptr<Kratos::Properties>, std::vector<std::shared_ptr<Kratos::Properties>, std::allocator<std::shared_ptr<Kratos::Properties> > > >`
+
 **GetTable**(...)
 
     `GetTable(*args, **kwargs)  
@@ -74,6 +89,10 @@ Overloaded  function.
   
 9. Has(self: Kratos.Properties, arg0: Kratos.ConstitutuveLawVariable) -> bool`
 
+**HasSubProperties**(...)
+
+    `HasSubProperties(self: Kratos.Properties, arg0: int) -> bool`
+
 **HasTables**(...)
 
     `HasTables(self: Kratos.Properties) -> bool`
@@ -85,6 +104,14 @@ Overloaded  function.
 **IsEmpty**(...)
 
     `IsEmpty(self: Kratos.Properties) -> bool`
+
+**NumberOfSubproperties**(...)
+
+    `NumberOfSubproperties(self: Kratos.Properties) -> int`
+
+**SetSubProperties**(...)
+
+    `SetSubProperties(self: Kratos.Properties, arg0: Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>, std::shared_ptr<Kratos::Properties>, std::vector<std::shared_ptr<Kratos::Properties>, std::allocator<std::shared_ptr<Kratos::Properties> > > >) -> None`
 
 **SetTable**(...)
 
@@ -147,7 +174,12 @@ Overloaded  function.
 
 **__init__**(...)
 
-    `__init__(self: Kratos.Properties, arg0: int) -> None`
+    `__init__(*args, **kwargs)  
+Overloaded  function.  
+  
+1. __init__(self: Kratos.Properties, arg0: int) -> None  
+  
+2. __init__(self: Kratos.Properties, arg0: Kratos.Properties) -> None`
 
 **__setitem__**(...)
 

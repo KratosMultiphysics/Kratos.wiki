@@ -157,6 +157,10 @@ Overloaded  function.
 
     `ElementsArray(self: Kratos.ModelPart, arg0: int) -> List[Kratos::Element]`
 
+**FullName**(...)
+
+    `FullName(self: Kratos.ModelPart) -> str`
+
 **GetBufferSize**(...)
 
     `GetBufferSize(self: Kratos.ModelPart) -> int`
@@ -259,9 +263,11 @@ Overloaded  function.
   
 1. GetProperties(self: Kratos.ModelPart, arg0: int, arg1: int) -> Kratos::Properties  
   
-2. GetProperties(self: Kratos.ModelPart) -> Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>, std::shared_ptr<Kratos::Properties>, std::vector<std::shared_ptr<Kratos::Properties>, std::allocator<std::shared_ptr<Kratos::Properties> > > >  
+2. GetProperties(self: Kratos.ModelPart, arg0: str, arg1: int) -> Kratos::Properties  
   
-3. GetProperties(self: Kratos.ModelPart, arg0: int) -> Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>, std::shared_ptr<Kratos::Properties>, std::vector<std::shared_ptr<Kratos::Properties>, std::allocator<std::shared_ptr<Kratos::Properties> > > >`
+3. GetProperties(self: Kratos.ModelPart) -> Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>, std::shared_ptr<Kratos::Properties>, std::vector<std::shared_ptr<Kratos::Properties>, std::allocator<std::shared_ptr<Kratos::Properties> > > >  
+  
+4. GetProperties(self: Kratos.ModelPart, arg0: int) -> Kratos::PointerVectorSet<Kratos::Properties, Kratos::IndexedObject, std::less<unsigned long>, std::equal_to<unsigned long>, std::shared_ptr<Kratos::Properties>, std::vector<std::shared_ptr<Kratos::Properties>, std::allocator<std::shared_ptr<Kratos::Properties> > > >`
 
 **GetRootModelPart**(...)
 
@@ -301,7 +307,11 @@ Overloaded  function.
   
 1. HasProperties(self: Kratos.ModelPart, arg0: int, arg1: int) -> bool  
   
-2. HasProperties(self: Kratos.ModelPart, arg0: int) -> bool`
+2. HasProperties(self: Kratos.ModelPart, arg0: int) -> bool  
+  
+3. HasProperties(self: Kratos.ModelPart, arg0: str, arg1: int) -> bool  
+  
+4. HasProperties(self: Kratos.ModelPart, arg0: str) -> bool`
 
 **HasSubModelPart**(...)
 

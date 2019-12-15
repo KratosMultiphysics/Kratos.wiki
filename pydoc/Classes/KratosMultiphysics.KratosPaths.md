@@ -16,13 +16,14 @@ KratosPaths([builtins.object](builtins.html#object))
 
 Data and other attributes defined here:  
 
-**kratos_applications** = '/home/vicente/src/Kratos/applications'
+**kratos_applications** = '/home/vicente/src/Kratos/bin/Release/applications'
 
-**kratos_install_path** = '/home/vicente/src/Kratos'
+**kratos_install_path** = '/home/vicente/src/Kratos/bin/Release'
 
-**kratos_libs** = '/home/vicente/src/Kratos/libs'
+**kratos_libs** = '/home/vicente/src/Kratos/bin/Release/libs'
 
-**kratos_scripts** = '/home/vicente/src/Kratos/kratos/python_scripts'
+**kratos_scripts** =
+'/home/vicente/src/Kratos/bin/Release/kratos/python_scripts'
 
-**kratos_tests** = '/home/vicente/src/Kratos/kratos/tests'
+**kratos_tests** = '/home/vicente/src/Kratos/bin/Release/kratos/tests'
 

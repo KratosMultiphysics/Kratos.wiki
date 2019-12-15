@@ -30,6 +30,18 @@ Static methods defined here:
 
     `GetDefaultDataCommunicator() -> Kratos.DataCommunicator`
 
+**GetDefaultDataCommunicatorName**(...) from builtins.PyCapsule
+
+    `GetDefaultDataCommunicatorName() -> str`
+
+**GetDefaultRank**(...) from builtins.PyCapsule
+
+    `GetDefaultRank() -> int`
+
+**GetDefaultSize**(...) from builtins.PyCapsule
+
+    `GetDefaultSize() -> int`
+
 **HasDataCommunicator**(...) from builtins.PyCapsule
 
     `HasDataCommunicator(arg0: str) -> bool`

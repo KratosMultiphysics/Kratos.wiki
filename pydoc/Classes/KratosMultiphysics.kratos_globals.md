@@ -1,7 +1,7 @@
   
   
  **[KratosMultiphysics](KratosMultiphysics.html).kratos_globals**| [index](.)  
-[/home/vicente/src/Kratos/KratosMultiphysics/kratos_globals.py](file:/home/vicente/src/Kratos/KratosMultiphysics/kratos_globals.py)  
+[/home/vicente/src/Kratos/bin/Release/KratosMultiphysics/kratos_globals.py](file:/home/vicente/src/Kratos/bin/Release/KratosMultiphysics/kratos_globals.py)  
 ---|---  
   
   

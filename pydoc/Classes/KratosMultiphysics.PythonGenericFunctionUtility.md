@@ -16,7 +16,7 @@ Methods defined here:
 
 **CallFunction**(...)
 
-    `CallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float) -> float`
+    `CallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float, arg4: float, arg5: float, arg6: float) -> float`
 
 **DependsOnSpace**(...)
 
@@ -24,7 +24,7 @@ Methods defined here:
 
 **RotateAndCallFunction**(...)
 
-    `RotateAndCallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float) -> float`
+    `RotateAndCallFunction(self: Kratos.PythonGenericFunctionUtility, arg0: float, arg1: float, arg2: float, arg3: float, arg4: float, arg5: float, arg6: float) -> float`
 
 **UseLocalSystem**(...)
 

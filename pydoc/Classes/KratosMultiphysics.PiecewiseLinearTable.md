@@ -18,6 +18,10 @@ Methods defined here:
 
     `AddRow(self: Kratos.PiecewiseLinearTable, arg0: float, arg1: float) -> None`
 
+**Clear**(...)
+
+    `Clear(self: Kratos.PiecewiseLinearTable) -> None`
+
 **GetDerivative**(...)
 
     `GetDerivative(self: Kratos.PiecewiseLinearTable, arg0: float) -> float`
