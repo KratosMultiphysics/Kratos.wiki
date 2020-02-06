@@ -151,6 +151,17 @@ Message Label Warning: But you will see this
 Message Label Custom: And this
 ```
 
+# Writing Log Files
+Log Files can easily be created by adding a file logger to the Logging system. An arbitrary number of file loggers can be created and added. Each file logger can be configured individually. The following code shows how a file logger for warnings can be added in python: 
+
+```python
+import KratosMultiphysics as KM
+
+file_logger = KM.FileLoggerOutput("KratosWarning.log")
+file_logger.SetSeverity(KM.Logger.Severity.WARNING)
+KM.Logger.AddOutput(file_logger)
+```
+
 # Writing a Logger Output
 Creating a custom output is relatively easy by deriving a new output class from `LoggerOutput `class. The following code shows a sample implementation for an output which reports only the warnings in a csv format:
 
