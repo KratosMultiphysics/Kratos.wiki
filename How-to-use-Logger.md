@@ -185,5 +185,5 @@ WarningCSVOutput warning_csv_output(output_file);
 Logger::AddOutput(warning_csv_output);
 ```
 
-
+For another example see also the `FileLoggerOutput` class. 
 
