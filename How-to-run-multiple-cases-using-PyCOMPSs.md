@@ -67,7 +67,7 @@ export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
 # download COMPSs
 sudo rm -rf "${compss_path}"
 cd "$HOME"
-git clone https://github.com/bsc-wdc/compss.git -b exaQUte "${compss_folder_name}"
+git clone https://github.com/bsc-wdc/compss.git -b 2.6 "${compss_folder_name}"
 cd "${compss_path}"
 ./submodules_get.sh
 ./submodules_patch.sh
