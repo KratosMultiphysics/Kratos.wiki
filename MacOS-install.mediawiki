@@ -60,57 +60,62 @@ After a while, you should have the latest revision of Kratos in the folder "/Use
 
 == Configure Kratos ==
 
-When compiling Kratos for the first time, one needs to properly customise the configuration file. Open a Terminal, navigate to your "Kratos/cmake_build" folder and make a copy of the template file:
+When compiling Kratos for the first time, one needs to properly customise the configuration file. Open a Terminal, navigate to your "Kratos/scripts" folder and make a copy of the template file:
 
  cd
  cd Kratos/cmake_build/
- cp example_configure.sh.do_not_touch configure.sh
+ cp standard_configure_mac.sh configure.sh
 
-Open "configure.sh" file with any text editor and modify it like follows.  First, indicate the full path of CMake:
-
- /Applications/CMake.app/Contents/bin/cmake ..                                                \
-
-Next, specify the path of the Clang compiler installed with Homebrew:
-
- -DCMAKE_C_COMPILER=/usr/local/opt/llvm/bin/clang	   	  		             \
-
- -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++                                         \
-
-In order to detect OpenMP_FLAG during the compilation, it is necessary to specify the path to the libraries for the Clang compiler in the CMAKE_CXX_FLAGS and CMAKE_C_FLAGS:
-
- -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib"           \
-
- -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib"                          \
-
-Now, provide the path of Boost and Python, and the location of Lapack and Blas libraries. If you followed the steps in this tutorial, just add the following lines '''setting the path to Boost properly''':
-
- -DBOOST_ROOT="/full/path/to/boost_1_67_0"                        \
- -DPYTHON_EXECUTABLE="/Library/Frameworks/Python.framework/Versions/3.6/bin/python3"          \
- -DLAPACK_LIBRARIES="/usr/lib/liblapack.dylib"                                                \
- -DBLAS_LIBRARIES="/usr/lib/libblas.dylib"                                                    \
-
-Note that you can also specify which applications are going to be compiled by setting them to ON or OFF.
+Open "configure.sh" file with any text editor and modify it as required. 
 
 In the end, the configuration file could look like this:
 
- /Applications/CMake.app/Contents/bin/cmake ..                                                \
- -DCMAKE_C_COMPILER=/usr/local/opt/llvm/bin/clang	   	  		              \
- -DCMAKE_INSTALL_RPATH="/Users/youruser/Kratos/libs"                                          \
- -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE                                                     \
- -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++                                         \
- -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib"           \
- -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib"                          \
- -DCMAKE_BUILD_TYPE=Release  							              \
- -DBOOST_ROOT="/full/path/to/boost_1_67_0"                                                    \
- -DPYTHON_EXECUTABLE="/Library/Frameworks/Python.framework/Versions/3.6/bin/python3"          \
- -DLAPACK_LIBRARIES="/usr/lib/liblapack.dylib"                                                \
- -DBLAS_LIBRARIES="/usr/lib/libblas.dylib"                                                    \
- -DINCOMPRESSIBLE_FLUID_APPLICATION=OFF  						      \
- -DMESHING_APPLICATION=OFF 							              \
- -DEXTERNAL_SOLVERS_APPLICATION=ON						              \
- -DPFEM_APPLICATION=OFF 							              \
- -DCONVECTION_DIFFUSION_APPLICATION=ON 						              \
- -DINSTALL_EMBEDDED_PYTHON=ON                                                                 \
+ #!/bin/bash
+ # Please do not modify this script
+ # You can use your interpreter of choice (bash, sh, zsh, ...)
+ # For any question please contact with us in:
+ #   - https://github.com/KratosMultiphysics/Kratos
+ # Optional parameters:
+ # You can find a list will all the compiation options in INSTALL.md or here:
+ #   - https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options
+ # Function to add apps
+ add_app () {
+     export KRATOS_APPLICATIONS="${KRATOS_APPLICATIONS}$1;"
+ }
+ # Set compiler
+ export CC=/usr/local/opt/llvm/bin/clang
+ export CXX=/usr/local/opt/llvm/bin/clang++
+ # Set variables
+ export KRATOS_SOURCE="${KRATOS_SOURCE:-"$( cd "$(dirname "$0")" ; pwd -P )"/..}"
+ export KRATOS_BUILD="${KRATOS_SOURCE}/build"
+ export KRATOS_APP_DIR="${KRATOS_SOURCE}/applications"
+ export KRATOS_INSTALL_PYTHON_USING_LINKS=ON
+ # Set basic configuration
+ export KRATOS_BUILD_TYPE=${KRATOS_BUILD_TYPE:-"Release"}
+ export PYTHON_EXECUTABLE=${PYTHON_EXECUTABLE:-"/Library/Frameworks/Python.framework/Versions/3.7/bin/python3"}
+ export BOOST_ROOT=${BOOST_ROOT:-"/full/path/to/boost_1_71_0"}
+ # Set applications to compile
+ export KRATOS_APPLICATIONS=
+ add_app ${KRATOS_APP_DIR}/ExternalSolversApplication
+ add_app ${KRATOS_APP_DIR}/StructuralMechanicsApplication
+ add_app ${KRATOS_APP_DIR}/FluidDynamicsApplication
+ add_app ${KRATOS_APP_DIR}/DEMApplication
+ # Clean
+ clear
+ rm -rf "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}/cmake_install.cmake"
+ rm -rf "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}/CMakeCache.txt"
+ rm -rf "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}/CMakeFiles"
+ # Configure
+ /Applications/CMake.app/Contents/bin/cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}" \
+  -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib" \
+  -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib" \
+  -DLAPACK_LIBRARIES="/usr/lib/liblapack.dylib" \
+  -DBLAS_LIBRARIES="/usr/lib/libblas.dylib" \
+  -DUSE_MPI=OFF \
+  -DINSTALL_EMBEDDED_PYTHON=ON \
+  -DKRATOS_BUILD_TESTING=OFF \
+ # Buid
+ /Applications/CMake.app/Contents/bin/cmake --build "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}" --target install -- -j3
 
 '''Warning''': Cmake requires all definitions in a single line! Therefore, the line concatenation character '\' MUST NOT be followed by any whitespace in the same line as this would prevent cmake from running the lines below.
 
@@ -130,7 +135,7 @@ We are aware of three warnings appearing after each linking of libraries:
  ld: warning: path '/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib' following -L not a directory
  ld: warning: path '/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib' following -L not a directory
 
-Furthermore, the introduction of the path to the libraries of Clang in the CMAKE_CXX_FLAGS and CMAKE_C_FLAGS causes the following warning to appear:
+Furthermore, the introduction of the path to the libraries of Clang in the CMAKE_CXX_FLAGS causes the following warning to appear:
 
  clang-3.9: warning: argument unused during compilation: '-L/usr/local/opt/llvm/lib'
 
@@ -138,10 +143,9 @@ One may suppress such warning by adding the flag '''"-Wno-unused-command-line-ar
 
 Moreover since the flag "-Wundefined-var-template" is set by default in Clang, one may see many other warnings appearing during the compilation of Kratos. To disable them, one just needs to add the flag '''"-Wno-undefined-var-template"''' to the configuration file.
 
-Taking that into account, the CMAKE_CXX_FLAGS and CMAKE_C_FLAGS could be finally defined as follows:
+Taking that into account, the CMAKE_CXX_FLAGS could be finally defined as follows:
 
- -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib -Wno-unused-command-line-argument -Wno-undefined-var-template" \
- -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -msse3 -L/usr/local/opt/llvm/lib -Wno-unused-command-line-argument -Wno-undefined-var-template"                \
+  -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -msse3 -std=c++11 -L/usr/local/opt/llvm/lib -Wno-unused-command-line-argument -Wno-undefined-var-template" \
 
 == Set up your shell environment ==
 
