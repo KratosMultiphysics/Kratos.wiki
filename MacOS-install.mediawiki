@@ -32,7 +32,7 @@ Agree if you are asked to download necessary additional packages and, after a wh
 
 == Install Python  ==
 
-Download the latest version of Python 3 compatible with your mac from https://www.python.org/downloads/mac-osx/ . In this tutorial we used Python 3.6.6. Right-click on the downloaded file, e.g. "python-3.6.6-macosx10.9.pkg", and open it to initialise the installation wizard of Python. Once Python 3 is installed, you can erase the downloaded package to save space. Moreover, to check that Python 3 is properly configured, open a Terminal and run the following command to see the version 
+Download the latest version of Python 3 compatible with your mac from https://www.python.org/downloads/mac-osx/ . In this tutorial we used Python 3.7.4. Right-click on the downloaded file, e.g. "python-3.7.4-macosx10.9.pkg", and open it to initialise the installation wizard of Python. Once Python 3 is installed, you can erase the downloaded package to save space. Moreover, to check that Python 3 is properly configured, open a Terminal and run the following command to see the version 
 
  python3 --version
 
@@ -131,7 +131,7 @@ Please, bear in mind that depending on which applications are being compiled, th
 
 We are aware of three warnings appearing after each linking of libraries:
 
- ld: warning: path '/Library/Frameworks/Python.framework/Versions/3.6/Python' following -L not a directory
+ ld: warning: path '/Library/Frameworks/Python.framework/Versions/3.7/Python' following -L not a directory
  ld: warning: path '/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib' following -L not a directory
  ld: warning: path '/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib' following -L not a directory
 
@@ -158,8 +158,8 @@ After compiling Kratos, you need to tell macOS where to find the libraries by ad
 
 Now add the following two lines containing the path to your Kratos folder and the path to the compiled libraries. If you followed the steps in this tutorial they are:
 
- export PYTHONPATH="/Users/youruser/Kratos:$PYTHONPATH"
- export DYLD_LIBRARY_PATH="/Users/youruser/Kratos/libs:$DYLD_LIBRARY_PATH"
+ export PYTHONPATH="/Users/youruser/Kratos/bin/Release:$PYTHONPATH"
+ export DYLD_LIBRARY_PATH="/Users/youruser/Kratos/bin/Release/libs:$DYLD_LIBRARY_PATH"
 
 Save the file by pressing ''ctrl+o'' and then hitting ''enter'', exit nano with ''ctrl+x'', and quit the Terminal with ''cmd+q''. After this, every time you open a new Terminal window, the paths will be set automatically.
 
