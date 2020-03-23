@@ -98,7 +98,7 @@ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ~~~
 These final steps are needed because COMPSs needs passwordless ssh connection between all the nodes used in a computation.
 
-A small observation now: in case you are compiling again, so it isnot the first time you compile, and you get the error
+A small observation now: in case you are compiling again, so it is not the first time you compile, and you get the error
 ~~~sh
 cp: cannot stat '"${compss_path}"/builders/tmp/compss/runtime/adaptors/agent/master/*.jar': No such file or directory
 ~~~
