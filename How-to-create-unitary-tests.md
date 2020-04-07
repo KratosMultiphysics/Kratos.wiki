@@ -759,7 +759,7 @@ Tester.RunTestSuite("Suite_name_here") #Test a whole suite
 Tester.RunTestCases("Test_name_here") #Test a specific case
 ~~~
 
-But can consult the functioning of the C++ cases looking at the [code](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python/add_testing_to_python.cpp). In general the main arguements are:
+But can consult the functioning of the C++ cases looking at the [code](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/python/add_testing_to_python.cpp). In general the main arguments are:
 
 *  `SetVerbosity()` : To set the verbosity level. You can choose between:
     * `QUITE`: No message will be shown
@@ -773,6 +773,16 @@ But can consult the functioning of the C++ cases looking at the [code](https://g
 * `NumberOfFailedTestCases()`: it returns the number of testcases failed.
 * `ResetAllTestCasesResults()`: 
 * `ListOfAllTestCases()`: It lists all the avalaible test cases
+
+### MPI
+
+Please notice that when executing the tests with MPI, all following severity levels: `QUITE`, `PROGRESS`, `TESTS_LIST`, `FAILED_TESTS_OUTPUTS`, will omit the output from all processes except the master, and only `TESTS_OUTPUTS` will provide you with the output of all processes.
+
+In order to ease the lecture of the outputs which will be mixed up in the terminal, we recommend running the tests with:
+
+`mpirun -np [N] -output-filename [filename_folder]` 
+
+So a separate `stdout` and `stderr` are created for every rank of the execution in the `filename_folder` specified.
 
 ## General structure
 
