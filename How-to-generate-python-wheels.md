@@ -94,7 +94,7 @@ For a working example check `ContactStructuralMechanicsApplication.json`
 # Build environment
 
 Dokcer images used in wheel generation process are available on the docker hub under following names:
-* `hubertus248/kratoswheelbuilder-linux`
-* `hubertus248/kratoswheelbuilder-win`
+* `https://hub.docker.com/repository/docker/kratosmultiphysics/kratos-wheelbuilder-linux`
+* `https://hub.docker.com/repository/docker/kratosmultiphysics/kratos-wheelbuilder-windows`
 
-Their Dockerfiles are available in the https://github.com/Hubertus248/KratosWheelBuilder repository.
+Their Dockerfiles are available in the https://hub.docker.com/repository/docker/kratosmultiphysics repository.
