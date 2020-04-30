@@ -6,10 +6,6 @@ Depending on factors like hardware, compiler, the number of files in the target 
 of the C/C++ code, the build process of targets that use a cotire generated precompiled header
 will be sped up from 10 to 40 percent.
 
-Depending on factors like hardware, compiler, the number of files in the target and the complexity
-of the C/C++ code, the build process of targets that use a cotire generated precompiled header
-will be sped up from 10 to 40 percent.
-
 A unity build may be up to 90 percent faster than the one file at a time build of the original
 target. Single compilation unit builds however are very unlikely to work without source code
 modifications, because they [break][http://altdevblog.com/2011/08/14/the-evils-of-unity-builds/] the use of some C and C++ language features.
