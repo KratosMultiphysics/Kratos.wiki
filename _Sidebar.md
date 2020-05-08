@@ -6,17 +6,15 @@
 * [Management Structure](https://github.com/KratosMultiphysics/Kratos/wiki/Management-Structure)
 
 ## Getting Started
-<!-- * Building Kratos
-    * [Linux Build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build)
-    * [Windows Build][windowsinstall]
-    * [Windows Build (MinGW)](https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install-(MinGW))
-    * [MacOS Build][macosinstall]
-    * [Compilation options](https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options) -->
-* Getting Kratos
+* Getting Kratos (Last compiled Release)
     * [Kratos for Linux](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Linux)
     * [Kratos for Windows](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-Binaries-for-Windows)
     <!-- * [Kratos for Mac](https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-install) -->
     * [Kratos for GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Getting-Kratos-binaries-(via-GiD))
+* Compiling Kratos
+    * [See INSTALL.md](https://github.com/KratosMultiphysics/Kratos/blob/master/INSTALL.md)
+
+
 
 ## Workshop 2019 tutorials
 * [Running an example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD)
