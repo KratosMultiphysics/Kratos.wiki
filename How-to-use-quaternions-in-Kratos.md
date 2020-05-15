@@ -34,10 +34,10 @@ Quaternion<double> q = Quaternion<double>::FromAxisAngle(x,y,z, angle);
 You can access the four coefficients of the quaternion like this:
 ```c++
 Quaternion<double> q;
-double w = q.w();
-double x = q.x();
-double y = q.y();
-double z = q.z();
+double w = q.W();
+double x = q.X();
+double y = q.Y();
+double z = q.Z();
 ```
 # Conversion from/to other representations:
 Quaternion from/to rotation vector (for example the 3 rotation DOFs of a node of beams or shell elements):
