@@ -4,7 +4,7 @@ To do that, edit wheel definitions in `scripts/wheels/<platform>/applications/<a
 It's important to edit both linux and windows definitions, since they are treated as separate packages.
 
 ### Kratos version
-Before each new release Kratos version must be changed. This is done by modifying KRATOS_VERSION variables at the top of `scripts/wheels/windows/build.ps1` and `scripts/wheels/linux/build.sh`. 
+Before each new release Kratos version must be changed. This is done by modifying KRATOS_VERSION variables at the top of [`scripts/wheels/windows/build.ps1`](https://github.com/KratosMultiphysics/Kratos/blob/master/scripts/wheels/windows/build.ps1) and [`scripts/wheels/linux/build.sh`](https://github.com/KratosMultiphysics/Kratos/blob/master/scripts/wheels/linux/build.sh). 
 Allowed version strings are defined by the [PEP440](https://www.python.org/dev/peps/pep-0440/).
 
 ### Special wheels
