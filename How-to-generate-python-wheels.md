@@ -70,11 +70,11 @@ For a working example check `ContactStructuralMechanicsApplication.json`
 
 ## Linux
 1. Install docker.
-2. Run command `sudo docker run --rm -v <local-output-dir>:/workspace/out kratosmultiphysics/kratos-wheelbuilder-linux [branch] [number-of-cores]`
+2. Run command `sudo docker run --rm -v <local-output-dir>:/workspace/out kratosmultiphysics/kratos-wheelbuilder-linux <branch> <number-of-cores>`
 
-`[branch]` - branch to compile. For exmaple `master`.
+`<branch>` - branch to compile. For exmaple `master`.
 
-`[number-of-cores]` - number of cores assigned to the build. For example `4`.
+`<number-of-cores>` - number of cores assigned to the build. For example `4`.
 
 3. Wait. Wheel files will appear in `<local-output-dir>`.
 
