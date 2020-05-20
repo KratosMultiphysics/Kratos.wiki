@@ -51,7 +51,7 @@ In some places in the json file you may use keywords, which will be replaced wit
 * `${KRATOS_VERSION}` - String representing currently built Kratos version. Wheels will be tagged using that version. Useful when definig dependencies on other Kratos wheels.
 
 # Adding new application
-1. Make sure, that every application, that will be included in the new wheel package is being build. 
+1. Make sure, that every application, that will be included in the new wheel package is being built by the wheel generation scripts. 
 This can be checked and eventually modified in `scripts/wheels/windows/configure.bat` and `scripts/wheels/linux/configure.sh` files.
 2. Define json files. Place them in `scripts/wheels/<platform>/applications` directory for each platform, that you want to support. For more information on json structure visit "Package metadata" section.
 3. Push your changes to any branch in the Kratos repository.
@@ -70,7 +70,7 @@ For a working example check `ContactStructuralMechanicsApplication.json`
 
 ## Linux
 1. Install docker.
-2. Run command `sudo docker run --rm -v <local-output-dir>:/workspace/out hubertus248/kratoswheelbuilder-linux [branch] [number-of-cores]`
+2. Run command `sudo docker run --rm -v <local-output-dir>:/workspace/out kratosmultiphysics/kratos-wheelbuilder-linux [branch] [number-of-cores]`
 
 `[branch]` - branch to compile. For exmaple `master`.
 
@@ -80,9 +80,9 @@ For a working example check `ContactStructuralMechanicsApplication.json`
 
 ## Windows
 1. Install docker and enable windows containers.
-2. Run command `docker run --rm --memory=<memory> --cpus=<number-of-cores> -v <local-output-dir>:c:\out hubertus248/kratoswheelbuilder-win <branch>`
+2. Run command `docker run --rm --memory=<memory> --cpus=<number-of-cores> -v <local-output-dir>:c:\out kratosmultiphysics/kratos-wheelbuilder-windows <branch>`
 
-`<memory>` - maximum amount of RAM assigned to build container. Recomended value is `8g`.
+`<memory>` - maximum amount of RAM assigned to the container. Recomended value is `8g`.
 
 `<number-of-cores>` - number of cores assigned to the container. For example `4`.
 
@@ -94,8 +94,8 @@ For a working example check `ContactStructuralMechanicsApplication.json`
 # Build environment
 
 Docker images used in wheel generation process are available on the docker hub of Kratos:
-* [Linux](https://hub.docker.com/repository/docker/kratosmultiphysics/kratos-wheelbuilder-linux)
-* [Windows](https://hub.docker.com/repository/docker/kratosmultiphysics/kratos-wheelbuilder-windows)
+* [Linux](https://hub.docker.com/r/kratosmultiphysics/kratos-wheelbuilder-linux)
+* [Windows](https://hub.docker.com/r/kratosmultiphysics/kratos-wheelbuilder-windows)
 
 The corresponding Dockerfiles are available here: 
 * [Linux](https://github.com/KratosMultiphysics/Kratos/tree/master/scripts/docker_files/docker_file_wheelbuilder_linux)
