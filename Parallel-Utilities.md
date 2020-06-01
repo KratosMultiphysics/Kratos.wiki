@@ -44,20 +44,67 @@ The idea is that:
 * reduction type is specified by the template parameter
 * reduction type is specified by the return paramter of the lambda function
 
-let's imagine that we want to find the maximum value of a given input "data_vector". We woul
+let's imagine that we want to find the maximum value of a given input "data_vector". This is achieved by
 ~~~
     double max_value = block_for_reduce<MaxReduction<double>>(data_vector, [](double& item){
             return item; //NOTE THAT THE RETURN THE VALUE TO BE REDUCED!
         });
 ~~~ 
 
-the same interface also allows multiple reductions to be combined at the same time,
+the same interface also allows multiple reductions to be combined at the same time. For example we could compute the max_value and sum_value at once by 
 
 ~~~
-    std::tie(max_value,max_abs) = block_for_reduce<CustomReducer>(data_vector,[&](double& item){
-            return item; //note that here the lambda returns the values to be reduced
+    //here we define how to combine more than one reductions at once
+    typedef CombinedReduction< SumReduction<double>,
+                               MaxReduction<double>
+            > MultipleReduction; 
+
+    double sum_value,max_value;
+    std::tie(sum_value,max_value) =  block_for_reduce<MultipleReduction>(data_vector,  [&](unsigned int i){
+                    double to_sum = data_vector[i];
+                    double to_max = data_vector[i];
+                    return std::make_tuple( to_sum, to_max ); //note that these may have different types
+                });
         });
 ~~~ 
+
+## defining "custom" reductions
+The approach described also allows users to eventually define their own custom reductions. This is as simple as defining a "Reducer" class which essnetially provides 3 functions:
+
+* GetValue - returning the reduced value
+* LocalReduce - reduction local to a thread, is the "serial" implementation of the reduce, without any need of threadsafety
+* ThreadSafeReduce - threadsafe version of the reduction (will be called as few times as possible) to sync the reduced value between the threads
+
+An example of implementation for computing at once the reduction of the max_value and of the max_absolute_value is shown in the following code snippet
+
+~~~
+    class CustomReducer{
+        public:
+            typedef std::tuple<double,double> value_type;
+            double max_value = -std::numeric_limits<double>::max();
+            double max_abs = 0.0;
+
+            value_type GetValue()
+            {
+                value_type values;
+                std::get<0>(values) = max_value;
+                std::get<1>(values) = max_abs;
+                return values;
+            }
+
+            void LocalReduce(double function_return_value){
+                this->max_value = std::max(this->max_value,function_return_value);
+                this->max_abs   = std::max(this->max_abs,std::abs(function_return_value));
+            }
+            void ThreadSafeReduce(CustomReducer& rOther){
+                #pragma omp critical
+                {
+                this->max_value = std::max(this->max_value,rOther.max_value);
+                this->max_abs   = std::max(this->max_abs,std::abs(rOther.max_abs));
+                }
+            }
+    };
+~~~
 
 ## Index Based loops
 the signature of such more flexible function is
