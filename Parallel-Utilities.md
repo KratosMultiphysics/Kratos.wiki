@@ -1,7 +1,10 @@
 # Parallel Utilities
 The landscape of parallelization within C++ is currently undergoing a change, as since C++11 the language is acquiring a set of standard extensions which aim to rival with OpenMP.
-We propose a number of utilities which should simplify the parallelization of loops by using C++11 lambda syntax, while also allowing the direct use of iterators in loops.
-The new features also allow defining custom reductions, a feature that we were currently prevented from using due to limitations of OpenMP support in MSVC.
+We propose a number of utilities which should simplify the parallelization of loops by using C++11 lambda syntax.
+A number of advantages of the proposed functions are the following:
+* direct iteration over containers with random access.
+* allow defining custom reductions, a feature that we were currently prevented from using due to limitations of OpenMP support in MSVC.
+* will (in a future) allow switching to pure-c++ implementation (no openmp), which will **allow handling exceptions in parallel!!**
 
 ## Basic, statically scheduled, for loop 
 the implementation is divded, under the hood, in a partitioner class and a "for" function, both contained in the header "parallel_utilities.h"
