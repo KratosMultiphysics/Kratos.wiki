@@ -1,63 +1,68 @@
-WORK IN PROGRESS!! NOT READY!!
-
-![](https://media.giphy.com/media/3o7btQ0NH6Kl8CxCfK/giphy.gif)
-
 # Parallel Utilities
 The landscape of parallelization within C++ is currently undergoing a change, as since C++11 the language is acquiring a set of standard extensions which aim to rival with OpenMP.
-Even though OpenMP is working correctly, it is wise to start future-proofing the codebase so that in a future we can easily switch between different implementation.
-
-In order to make this possible the "parallel_utilities" class provides basic looping features, which we believe cover a great majority of the common OpenMP use cases.
-
-Such features are the following:
+We propose a number of utilities which should simplify the parallelization of loops by using C++11 lambda syntax, while also allowing the direct use of iterators in loops.
+The new features also allow defining custom reductions, a feature that we were currently prevented from using due to limitations of OpenMP support in MSVC.
 
 ## Basic, statically scheduled, for loop 
-This is implemented in the function:
-
-~~~
-     template<class InputIt, class UnaryFunction>
-     inline void parallel_for(InputIt first, const int n, UnaryFunction f)
-~~~
+the implementation is divded, under the hood, in a partitioner class and a "for" function, both contained in the header "parallel_utilities.h"
 
 to make an example, making a parallel for loop to set the value of a variable to a prescribed value would look in the user code as:
 
 ~~~
-     Kratos::Parallel::parallel_for(rNodes, [&](ModelPart::NodesContainerType::iterator it)
-        {
-            noalias(it->FastGetSolutionStepValue(rVariable)) = value;
-        }
-     );
+     block_parallel_for(model_part.Nodes(), [&](Node<3>& rNode){
+            noalias(rNode.FastGetSolutionStepValue(rVariable)) = value;
+        });
 ~~~
 
 It is worth focusing on the use of the C++ lambda function. In the current code everything is captured by reference (the [&]) thus emulating OpenMP's default shared.
 The user should refer to the C++11 documentation or to some tutorial to understand the syntax of lambdas. For example (https://www.cprogramming.com/c++11/c++11-lambda-closures.html).
 
-A limitation of using C++11 is unfortunately that the type of iterator must be specified explicitly in the lambda function. Using C++14, we would have been able to write:
+A limitation of using C++11 is that the type of iterator must be specified explicitly in the lambda function. Once we eventually switch to C++14, the former will simplify to:
 
 ~~~
-     Kratos::Parallel::parallel_for(rNodes, [&](auto it)
-        {
-            noalias(it->FastGetSolutionStepValue(rVariable)) = value;
-        }
-     );
+     block_parallel_for(model_part.Nodes(), [&](auto  rNode){
+            noalias(rNode.FastGetSolutionStepValue(rVariable)) = value;
+        });
 ~~~
 
 This type of loops is good for implementing simple cases, in which no `firstprivate` or `private` functions are needed. The point here is that passing a private value to the lambda can be trivially achieved 
 by simply capturing the relevant call by argument. For example we could have made a local copy of value by doing (which would imply capturing by value the variable with the same name)
 ~~~
-     Kratos::Parallel::parallel_for(rNodes, [value](auto it)
+     block_parallel_for(model_part.Nodes(), [value](auto it)
         {
             noalias(it->FastGetSolutionStepValue(rVariable)) = value;
         }
      );
 ~~~
-Unfortunately this usage has performance implications, since lambda capturing happens `_once` per execution of the `lambda_` and not once per thread as was the case for OpenMP.
+Note that **this usage has performance implications, since lambda capturing happens `_once` per execution of the `lambda_` and not once per thread as was the case for OpenMP**.
+We plan in the future to give a more general version of this function to allow "per chunk" thread local storage
 
-In order to emulate the behaviour of OpenMP (few threads with a lot of work on each) a more general function is needed
+## Simple Reductions
+The proposed functions also provide the essential tools to allow reductions:
 
-## Chunked for loop
+The idea is that:
+* reduction type is specified by the template parameter
+* reduction type is specified by the return paramter of the lambda function
+
+let's imagine that we want to find the maximum value of a given input "data_vector". We woul
+~~~
+    double max_value = block_for_reduce<MaxReduction<double>>(data_vector, [](double& item){
+            return item; //NOTE THAT THE RETURN THE VALUE TO BE REDUCED!
+        });
+~~~ 
+
+the same interface also allows multiple reductions to be combined at the same time,
+
+~~~
+    std::tie(max_value,max_abs) = block_for_reduce<CustomReducer>(data_vector,[&](double& item){
+            return item; //note that here the lambda returns the values to be reduced
+        });
+~~~ 
+
+## Index Based loops
 the signature of such more flexible function is
 
-~~~c
+~~~
     template<class InputIt, class BinaryFunction>
     inline void block_parallel_for(InputIt first, const int n, const int NChunks, BinaryFunction f)
 ~~~
