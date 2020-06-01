@@ -49,7 +49,7 @@ The idea is that:
 
 let's imagine that we want to find the maximum value of a given input "data_vector". This is achieved by
 ~~~
-    double max_value = block_for_reduce<MaxReduction<double>>(data_vector, [](double& item){
+    double max_value = block_for_each<MaxReduction<double>>(data_vector, [](double& item){
             return item; //NOTE THAT THE RETURN THE VALUE TO BE REDUCED!
         });
 ~~~ 
@@ -63,7 +63,7 @@ the same interface also allows multiple reductions to be combined at the same ti
             > MultipleReduction; 
 
     double sum_value,max_value;
-    std::tie(sum_value,max_value) =  block_for_reduce<MultipleReduction>(data_vector,  [&](unsigned int i){
+    std::tie(sum_value,max_value) =  block_for_each<MultipleReduction>(data_vector,  [&](unsigned int i){
                     double to_sum = data_vector[i];
                     double to_max = data_vector[i];
                     return std::make_tuple( to_sum, to_max ); //note that these may have different types
