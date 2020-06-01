@@ -107,47 +107,22 @@ An example of implementation for computing at once the reduction of the max_valu
 ~~~
 
 ## Index Based loops
-the signature of such more flexible function is
+The last relevant feature is the possibility of providing parallelization "by integer index". 
+A very simple example, in which we elevate to the power 0.01 every entry in a given vector is 
 
 ~~~
-    template<class InputIt, class BinaryFunction>
-    inline void block_parallel_for(InputIt first, const int n, const int NChunks, BinaryFunction f)
-~~~
-    
-which is also used in writing reductions. for example to sum a value we get from all the nodes.
-
-~~~
-    array_1d<double, 3> sum_value = ZeroVector(3);
-    
-    //here a reduction is to be made. This is achieved by using the block parallel for and defining the Loops
-    //note also that in order to be "didactic" all the values are being captured explicitly by reference, except for rVar which is captured by value
-    Kratos::Parallel::block_parallel_for(rModelPart.NodesBegin(), 
-                                            [&sum_value, rVar, &rModelPart](auto it_begin, auto it_end){
-            array_1d<double, 3> tmp = ZeroVector(3);
-            for(auto it = it_begin; it != it_end; ++it){
-                noalias(tmp) += it->GetValue(rVar);
-            }
-            
-            Kratos::Parallel::AtomicAddVector(tmp, sum_value); //here we do sum_value += tmp
-        }
-    );
+    std::vector<double> data_vector(100000)
+    IndexPartition<unsigned int>(data_vector.size()) //here we partition the index span of data vector, and then use [i] access
+        .for_each([&](unsigned int i){
+                    output[i] = std::pow(data_vector[i],0.01);
+                });
 ~~~
 
-the important point here is that the array of nodes is subdivided in `nchunks` portions, each of which is processed independently. Each chunk must then process the data on the entire chunk, so that the lambda capturing (and the sync of the reduction variable) only happens `nchunks` times
+This feature is important since it also opens the way to the definition of "parallel" sections (one could take the number of partitions to be equal to the number of threads to be used in total)
 
-The example also shows the use of `AtomicAdd` function. A number of atomic functions exist performing
-
-- `AtomicAdd`/`AtomicSub`/`AtomicAssign` for integers and doubles
-- `AtomicAddVector`/`AtomicSubVector`/`AtomicAssignVector` for vectors
-
-## Crucial difference to OpenMP parallelism
-The type of parallelism introduced in C++11 and following standards, makes a fundamentally different assumption wrt OpenMP regarding the total number of processes being run. This is a design decision oriented to allowing in the future the support for GPU-type parallelization within the `std` lib. 
-
-From the user perspective, the visual effect of this is that **_by design_** the new c++ standards avoid defining a function equivalent to `omp_get_thread_num`, which in OpenMP returns the integer Id, of the thread executing the code.
-The closest equivalent is 
-~~~
-      std::thread::id this_id = std::this_thread::get_id(); 
-~~~
-
-which as described in (http://en.cppreference.com/w/cpp/thread/get_id) returns _a hash value corresponding to the thread `Id_`.
-The practical implication of this is that the allocation of local arrays of `size(nthread)` is not viable. 
+## TODO: 
+some features that will (well, let's say "may", also depending on requests) be added in a future are
+* Add a proxy for "atomic" operations
+* Add version of for loops with explicit TLS storage
+* add possibility to merge multiple loops (emulating OpenMP's nowait)
+* possibility to switch between OpenMP-based and c++11-based implementation depending on compilation macro---
