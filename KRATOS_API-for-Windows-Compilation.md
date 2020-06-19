@@ -6,7 +6,7 @@ If a class is having seperated header file and cpp, add **KRATOS_API(<APPLICATIO
 class KRATOS_API(FLUID_DYNAMICS_APPLICATION) TestClass
 {
 // rest of the code is unchanged
-}
+};
 ```
 
 # Methods
