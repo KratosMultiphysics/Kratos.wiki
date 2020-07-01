@@ -63,7 +63,7 @@ After a while, you should have the latest revision of Kratos in the folder "/Use
 When compiling Kratos for the first time, one needs to properly customise the configuration file. Open a Terminal, navigate to your "Kratos/scripts" folder and make a copy of the template file:
 
  cd
- cd Kratos/cmake_build/
+ cd Kratos/scripts/
  cp standard_configure_mac.sh configure.sh
 
 Open "configure.sh" file with any text editor and modify it as required. 
@@ -121,7 +121,7 @@ In the end, the configuration file could look like this:
 
 == Compile Kratos ==
 
-In order to compile Kratos, you just need to run the following command from the same "Kratos/cmake_build/" folder:
+In order to compile Kratos, you just need to run the following command from the same "Kratos/scripts/" folder:
 
  sh configure.sh
 
