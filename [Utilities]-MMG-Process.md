@@ -47,35 +47,62 @@ git clone https://github.com/MmgTools/mmg.git
 
 * Then copy the `build` folder from the old `mmg` folder to the new `mmg` folder. Go to the build folder and execute:
 
+Linux
 ~~~sh
 sh configure.sh
+~~~
+Windows
+(Command prompt)
+~~~cmd
+configure.bat
+~~~
+Windows
+(Powershell)
+~~~cmd
+./configure.bat
 ~~~
 
 * Once the compilation is done go to the main *Kratos* folder and go to your `cmake_build` folder. Here you modify the `configure.sh` adding the following lines (modify the `kratos_dir` for your current *Kratos* installation directory): 
 
 ~~~sh
--DINCLUDE_MMG=ON                                                                    \
--DMMG_INCLUDE_DIR="~/src/mmg/build/include"                                         \
--DMMG2D_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmg2d/"                            \
--DMMG3D_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmg3d/"                            \
--DMMGS_INCLUDE_DIR="~/src/mmg/build/include/mmg/mmgs/"                              \
--DMMG_LIBRARY="~/src/mmg/build/lib/libmmg.so"                                       \
--DMMG2D_LIBRARY="~/src/mmg/build/lib/libmmg2d.so"                                   \
--DMMG3D_LIBRARY="~/src/mmg/build/lib/libmmg3d.so"                                   \
--DMMGS_LIBRARY="~/src/mmg/build/lib/libmmgs.so"                                     \
+-DINCLUDE_MMG=ON                                                     \
+-DMMG_ROOT="~/src/mmg/build"                                         \
 ~~~
 
-* After that recompile Kratos using again:
+   **In Windows, it is possible that the build  folder was written in your C://Program Files/ folder**
 
+   Further information and possible errors are covered in [this README.](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/MeshingApplication/custom_external_libraries/mmg/README.md)
+* After that recompile Kratos using again:
+Linux
 ~~~sh
-sh configure.sh
+sh Kratos/scripts/configure.sh
+~~~
+Windows
+~~~bat
+Kratos/scripts/configure.sh
 ~~~
 
 Once Kratos is compiled, you will have to tell the OS where to find the libraries. You can do that by executing this command.
 
+Linux
 ```Shell
 echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/my/src/folder/mmg/build/lib" >> $HOME/.bashrc
 ```
+
+Windows:
+
+If the MMG folder was written to "C://Program Files/" you won't need to add it to the environment variables.
+
+Otherwise:
+
+In a Command Prompt:
+
+set PATH=%PATH%;C:/path/to/mmg/libs
+
+In Windows Powershell:
+
+$Env:PATH+=";C:/path/to/mmg/libs"
+
 
 # Once it is compiled
 
