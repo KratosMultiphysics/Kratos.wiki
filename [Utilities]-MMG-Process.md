@@ -96,14 +96,13 @@ If the MMG folder was written to "C://Program Files/" you won't need to add it t
 Otherwise:
 
 In a Command Prompt:
-
+```cmd
 set PATH=%PATH%;C:/path/to/mmg/libs
-
+```
 In Windows Powershell:
-
+```cmd
 $Env:PATH+=";C:/path/to/mmg/libs"
-
-
+```
 # Once it is compiled
 
 Go to the folder tests in the `MeshingApplication` and run:
