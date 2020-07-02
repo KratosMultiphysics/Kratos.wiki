@@ -35,6 +35,7 @@
 
 # How can I install this library?
 
+
 The installation of the library is fortunately quite straightforward thanks to the marvels of the configure scripts. The easiest way is the following one, because requires the minimal effort; of course if you have expertise you can find an alternative way to install the library:
 
 * Go to `MeshingApplication/custom_external_libraries/`
@@ -103,6 +104,9 @@ In Windows Powershell:
 ```cmd
 $Env:PATH+=";C:/path/to/mmg/libs"
 ```
+
+Or set them permanently using the **Edit the system environment variables option** in the Control panel
+
 # Once it is compiled
 
 Go to the folder tests in the `MeshingApplication` and run:
