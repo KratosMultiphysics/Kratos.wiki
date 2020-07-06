@@ -63,7 +63,7 @@ Windows
 ./configure.bat
 ~~~
 
-* Once the compilation is done go to the main *Kratos* folder and go to your `cmake_build` folder. Here you modify the `configure.sh` adding the following lines (modify the `kratos_dir` for your current *Kratos* installation directory): 
+* Once the compilation is done go to the main *Kratos* folder and go to your `scritps` folder. Here you modify the `configure.sh` or `configure.bat` adding the following lines (modify the `kratos_dir` for your current *Kratos* installation directory): 
 
 ~~~sh
 -DINCLUDE_MMG=ON                                                     \
