@@ -710,7 +710,7 @@ from KratosMultiphysics import FSIApplication
 
 This will allow the script to run even if the applications are not available. Note that code execution will still fail if we try to use anything from a missing application.
 
-Next, when we define a test that needs something from the external applications, we specify that it should be skipped if either the Structural Mechanics Application or the Fluid Dynamics Application imports failed. This can be done using the `skipIfApplicationsNotAvailable` decorator:
+Next, when we define a test that needs something from the external applications, we specify that it should be skipped if either the Structural Mechanics Application or the Fluid Dynamics Application are not available. This can be done using the `skipIfApplicationsNotAvailable` decorator:
 
 ~~~py
 @KratosUnittest.skipIfApplicationsNotAvailable("StructuralMechanicsApplication", "FluidDynamicsApplication")
