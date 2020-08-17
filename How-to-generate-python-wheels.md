@@ -70,25 +70,41 @@ For a working example check `ContactStructuralMechanicsApplication.json`
 
 ## Linux
 1. Install docker.
-2. Run command `sudo docker run --rm -v <local-output-dir>:/workspace/out kratosmultiphysics/kratos-wheelbuilder-linux <branch> <number-of-cores>`
+2. Run command `sudo docker run --rm -v local_output_dir:/workspace/out kratosmultiphysics/kratos-wheelbuilder-linux [OPTION]...`
 
-`<branch>` - branch to compile. For exmaple `master`.
+Available options:
 
-`<number-of-cores>` - number of cores assigned to the build. For example `4`.
+`--branch branch_name` - branch to compile. By default `master`.
 
-3. Wait. Wheel files will appear in `<local-output-dir>`.
+`--cpus number_of_cores` - number of cores assigned to the build. By default `4`.
+
+`--cotire ON/OFF` - enable/disable cotire build. By default `OFF`.
+
+`--pythons python_versions` - coma separated python versions to target. By default `"35,36,37,38"`.
+
+`--repository git_repository_url` - repository to use during build. By default `https://github.com/KratosMultiphysics/Kratos.git`.
+
+3. Wait. Wheel files will appear in `local_output_dir`.
 
 ## Windows
 1. Install docker and enable windows containers.
-2. Run command `docker run --rm --memory=<memory> --cpus=<number-of-cores> -v <local-output-dir>:c:\out kratosmultiphysics/kratos-wheelbuilder-windows <branch>`
+2. Run command `docker run --rm --memory=<memory> --cpus=<number_of_cores> -v local_output_dir:c:\out kratosmultiphysics/kratos-wheelbuilder-windows [OPTION]...`
 
 `<memory>` - maximum amount of RAM assigned to the container. Recomended value is `8g`.
 
-`<number-of-cores>` - number of cores assigned to the container. For example `4`.
+`<number_of_cores>` - number of cores assigned to the container. By default `1`.
 
-`<branch>` - branch to compile. For exmaple `master`.
+Available options:
 
-3. Wait. Wheel files will appear in `<local-output-dir>`.
+`-branch` - branch to compile. By default `master`.
+
+`-cotire ON/OFF` - enable/disable cotire build. By default `OFF`.
+
+`-pythons python_versions` - coma separated python versions to target. By default `"35,36,37,38"`.
+
+`-cpus number_of_cores` - number of cores assigned to the build. This is not the same as `--cpus` option provided by docker. By default the same as <number_of_cores>.
+
+3. Wait. Wheel files will appear in `local_output_dir`.
 
 
 # Build environment
