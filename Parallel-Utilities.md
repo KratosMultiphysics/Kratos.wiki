@@ -126,6 +126,6 @@ This feature is important since it also opens the way to the definition of "para
 ## TODO: 
 some features that will (well, let's say "may", also depending on requests) be added in a future are
 * Add a proxy for "atomic" operations
-* Add version of for loops with explicit TLS storage
+* Add version of for loops with explicit TLS storage => https://github.com/KratosMultiphysics/Kratos/pull/7261
 * add possibility to merge multiple loops (emulating OpenMP's nowait)
-* possibility to switch between OpenMP-based and c++11-based implementation depending on compilation macro---
+* possibility to switch between OpenMP-based and c++11-based implementation depending on compilation macro => https://github.com/KratosMultiphysics/Kratos/pull/7262
