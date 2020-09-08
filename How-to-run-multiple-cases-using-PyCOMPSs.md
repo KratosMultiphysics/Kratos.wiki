@@ -106,7 +106,7 @@ then you need to checkout the whole software on a different folder and run again
 
 # How can I use this library?
 The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
-Since the goal of this section is to describe how to implement COMPSs inside Kratos, we choose to solve a very simple [problem](https://github.com/KratosMultiphysics/Documentation/tree/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs): a two-dimensional Poisson equation.
+Since the goal of this section is to describe how to implement COMPSs inside Kratos, we choose to solve a very simple [problem](https://github.com/KratosMultiphysics/Documentation/tree/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs): a two-dimensional Poisson equation.
 
 Suppose we have to run many times the same simulation changing only few parameters between different scenarios. To avoid launching many times the same simulation, that can be highly time-consuming, we can launch all the simulations required together exploiting PyCOMPSs.
 
@@ -139,7 +139,7 @@ from pycompss.api.parameter import *
 We import:
 * `task`: the attribute we give to each function we want to launch in distributed environment,
 * `compss_wait_on`: the command that brings the return of a task back to our local machine (explained deeper later),
-* `parameter`: all the parameter attributes, required for example to read the [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json) file inside a task.
+* `parameter`: all the parameter attributes, required for example to read the [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/tree/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json) file inside a task.
 
 Observe that these three lines in the code are commented, since we import them with the single command
 ~~~sh
