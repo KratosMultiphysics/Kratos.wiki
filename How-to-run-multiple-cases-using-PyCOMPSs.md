@@ -214,7 +214,7 @@ and shows the parallelism of the execution. The blue circles are the `ExecuteIns
 To see the trace, let's open the `*.prv` file using the `wxparaver` software, which can be downloaded from the [BSC page](https://tools.bsc.es/downloads).
 
 # Important observations
-To launch simulation using PyCOMPSs we must always use the ABSOLUTE path referring to any file, that in our case are [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/blob/a20cde4d4a7361675cef60fc5c36806181170a28/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L133) and [model_part.mdpa](https://github.com/KratosMultiphysics/Documentation/blob/c991e4411f7e238763fb498cdd55a791551ed3fa/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18) files.
+To launch simulation using PyCOMPSs we must always use the ABSOLUTE path referring to any file, that in our case are [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/tree/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/launch-multiple-simulations-pycompss.py#L134) and [model_part.mdpa](hhttps://github.com/KratosMultiphysics/Documentation/tree/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json#L18) files.
 Thus we should have
 ~~~sh
 parameter_file_name = "/ABSOLUTE/PATH/TO/project_parameters.json"
