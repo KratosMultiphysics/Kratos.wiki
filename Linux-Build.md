@@ -1,3 +1,8 @@
+This page is outdated.
+
+You can find latest Kratos compilation instructions [here](https://github.com/KratosMultiphysics/Kratos/blob/master/INSTALL.md)
+
+<!-- ALL THIS IS OUTDATED AND SHOULD NOT BE USED. COMMENTED BECAUSE MAY BE OF SOME USAGE AS FUTURE REFERENCE
 In this section we are going to go through the process of compiling a basic version of Kratos Multiphysics under linux environments. Specifically, we explain how to compile in the current Ubuntu LTS (16.04 at this moment), with the latest checked libraries. A basic knowledge of Linux is assumed ( execute commands, create directories, etc...).
 
 _Please notice that this guide is introductory and many of the steps and software used here can be customized. The only hard restriction is to use a C++11 compatible compiler._
@@ -404,3 +409,4 @@ To execute Kratos in parallel, you can for example use the `mpiexec` command (ru
 `mpiexec -np 4 python3 MainKratos.py --using-mpi`
 
 Additional information regarding the compilation can be found [here](https://github.com/KratosMultiphysics/Kratos/blob/master/cmake_build/README.txt)
+-->
