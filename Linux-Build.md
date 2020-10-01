@@ -1,6 +1,6 @@
 This page is outdated.
 
-You can find latest Kratos compilation instructions [here](https://github.com/KratosMultiphysics/Kratos/blob/master/INSTALL.md)
+You can find latest Kratos compilation instructions in [Install.md](https://github.com/KratosMultiphysics/Kratos/blob/master/INSTALL.md)
 
 <!-- ALL THIS IS OUTDATED AND SHOULD NOT BE USED. COMMENTED BECAUSE MAY BE OF SOME USAGE AS FUTURE REFERENCE
 In this section we are going to go through the process of compiling a basic version of Kratos Multiphysics under linux environments. Specifically, we explain how to compile in the current Ubuntu LTS (16.04 at this moment), with the latest checked libraries. A basic knowledge of Linux is assumed ( execute commands, create directories, etc...).
