@@ -68,6 +68,7 @@
 * [How to use Clang-Tidy to automatically correct code][tidyclang]
 * [How to use the Constitutive Law class][constitutive_law]
 * [How to use Serialization][serialization]
+* [How to use GlobalPointerCommunicator][global_pointer_comm]
 * [How to use the Geometry](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-Geometry)
 * [How to use processes for BCs](How-to-use-Processes-In-the-application-of-BCs)
 * [How to use Parallel Utilities in futureproofing the code](Parallel-Utilities)
@@ -130,3 +131,4 @@
 [StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BKratosStructuralMechanicsAPI%5D-Constitutive-laws-in-Structural-Mechanics-Application
 [mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/[KratosAPI]-MultiPoint-Constraint-(MPC)-interface
 [multiple-cases-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs
+[global_pointer_comm]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-PointerCommunicator
