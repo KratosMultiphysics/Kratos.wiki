@@ -40,7 +40,7 @@ for(auto& node : model_part.Nodes)
         gp_list.push_back(gp);
 
 //now create the pointer communicator
-PointerCommunicator pointer_comm(DefaultDataCommunicator, gp_list); //here we prepare the communication
+GlobalPointerCommunicator pointer_comm(DefaultDataCommunicator, gp_list); //here we prepare the communication
 
 //define a function to access to the data
 result_proxy = pointer_comm.Apply<double>(
@@ -67,7 +67,7 @@ In the practice this means that we can further optimize the code to have no over
 
 ~~~cpp
 //now create the pointer communicator --> NOTHING IS ACTUALLY DONE IN THE SERIAL CASE!
-PointerCommunicator pointer_comm(DefaultDataCommunicator, 
+GlobalPointerCommunicator pointer_comm(DefaultDataCommunicator, 
     [&](){ //NOTE THAT THIS FUNCTOR WILL ONLY BE EXECUTED IN MPI MODE, it has no overhead in serial!!
         GlobalPointerVector< Node<3 > > gp_list;        
         for(auto& node : model_part.Nodes())
@@ -94,3 +94,4 @@ for(auto& node : model_part.Nodes)
 ~~~
 
 with such modification the code is almost as fast in serial as the original code, the only overhead being that a function call by function pointer is done on every global pointer
+
