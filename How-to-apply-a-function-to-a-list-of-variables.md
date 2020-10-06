@@ -17,11 +17,11 @@ class SetModelPartVariableToOne : public VariablesListVisitorBase
 As you can see, we take the modelpart we want to act over in the constructor. Now we should implemente the `Visit` methods:
 
  ```c++
-class SetModelPartVariableToOne : public VariablesListVisitorBase
+class SetModelPartVariableToOneVisitor : public VariablesListVisitorBase
 {
     ModelPart& mrModelPart;
   public:
-    SetModelPartVariableToOne(ModelPart& TheModelPart) : mrModelPart(TheModelPart){}
+    SetModelPartVariableToOneVisitor(ModelPart& TheModelPart) : mrModelPart(TheModelPart){}
 
     virtual void Visit(Variable<bool> const& TheVariable) override {
         SetScalarToOne(TheVariable);
@@ -62,7 +62,26 @@ class SetModelPartVariableToOne : public VariablesListVisitorBase
     }   
 };
 ```
-You may observe that the real implemenation is in the two template private methods which take a variable and set its nodal value in the modelpart to one. It is important to mention that one can skip any type of the variable just by creating an empty `Visit` method for that type. (like the one for matrix). This would avoid a runtime error from the base class if the variable list contain a `Variable<Matrix>` 
+You may observe that the real implementation is in the two template private methods which take a variable and set its nodal value in the model part to one. It is important to mention that one can skip any type of the variable just by creating an empty `Visit` method for that type. (like the one for matrix). This would avoid a runtime error from the base class if the variable list contains a `Variable<Matrix>` 
+
+Now to use this one may simply call the VariablesList::ApplyVisitor method of an existing VariablesList (like the one of the modelpart):
+
+```c++
+SetModelPartVariableToOneVisitor set_to_one_visitor(model_part);
+my_variables_list.ApplyVisitor(set_to_one_visitor);
+```
+
+or we may make a container of pointers to the VariableData on the fly:
+
+
+```c++
+VariablesList::VariablesContainerType my_variables_list{&TEMPERATURE, &VELOCITY, &DISPLACEMENT_X, &DISPLACEMENT_Z};
+SetModelPartVariableToOneVisitor set_to_one_visitor(model_part);
+my_variables_list.ApplyVisitor(set_to_one_visitor);
+```
+Now the visitor would be applied to the nodal temperature,velocity, and the displacement x and z components (but not the y component)
+
+Please note the `&` before the name of the variables.
 
 
  
