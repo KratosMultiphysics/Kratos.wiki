@@ -77,6 +77,7 @@
 * [How to use Cotire][cotire]
 * [Applications: Python-modules][python-modules]
 * [How to run multiple cases using PyCOMPSs][multiple-cases-pycompss]
+* [How to apply a function to a list of variables][How-to-apply-a-function-to-a-list-of-variables]
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
