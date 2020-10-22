@@ -158,7 +158,6 @@ Begin Conditions Condition2D
   1948 1        973        974
 End Conditions
 
-
 Begin NodalData DISPLACEMENT_X
   1 1 0.100000
   2 1 0.200000
@@ -186,6 +185,18 @@ Begin NodalData VISCOSITY
   973 0 0.010000
   974 0 0.010000
 End NodalData
+
+Begin ElementalData TEMPERATURE
+  1 3.6
+End ElementalData
+
+Begin ElementalData VELOCITY
+  1 [3] (1.0, 2.0, 3.0)
+End ElementalData
+
+Begin ElementalData CAUCHY_STRESS_TENSOR
+  1 [3, 3] ((1.0, 2.0, 3.0), (4.0, 5.0, 6.0), (7.0, 8.0, 9.0))
+End ElementalData
 
 Begin SubModelPart Inlets
   Begin SubModelPartTables
