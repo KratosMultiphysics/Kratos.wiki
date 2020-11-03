@@ -77,7 +77,7 @@ or we may make a container of pointers to the VariableData on the fly:
 ```c++
 VariablesList::VariablesContainerType my_variables_list{&TEMPERATURE, &VELOCITY, &DISPLACEMENT_X, &DISPLACEMENT_Z};
 SetModelPartVariableToOneVisitor set_to_one_visitor(model_part);
-set_to_one_visitor.VisitVariables(set_to_one_visitor);
+set_to_one_visitor.VisitVariables(my_variables_list);
 ```
 Now the visitor would be applied to the nodal temperature,velocity, and the displacement x and z components (but not the y component)
 
