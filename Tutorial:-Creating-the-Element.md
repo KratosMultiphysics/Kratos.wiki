@@ -45,6 +45,7 @@ The first lines inlcudes the license and the main authors. Do not forget to incl
 
 // Project includes
 #include "includes/checks.h"
+#include "includes/variables.h"
 #include "utilities/geometry_utilities.h"
 #include "custom_elements/my_laplacian_element.h"
 ~~~
