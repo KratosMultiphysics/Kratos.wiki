@@ -167,7 +167,7 @@ debugApp.AddConditions([
 The python script will create a new application with the basic components. In order to compile the application, we need to add it in the `configure.sh`file:
 
 ~~~sh
--DMY_LAPLACIAN_APPLICATION=ON   \
+add_app ${KRATOS_APP_DIR}/MyLaplacianApplication
 ~~~
 
 Once you've followed all the steps and compiled the application, you should be able to import your newly created application, although it is not able to do anything for the moment. 
