@@ -6,7 +6,6 @@ The purpose of this file is to act as an interface between your problem's script
 from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
 # importing the Kratos Library
 import KratosMultiphysics
-import KratosMultiphysics.ExternalSolversApplication 
 import KratosMultiphysics.MyLaplacianApplication as Poisson
 
 def CreateSolver(Model, custom_settings):
@@ -32,7 +31,7 @@ class PureDiffusionSolver(object):
             "calculate_norm_dx"            : true,
             "move_mesh_flag"               : false,
             "linear_solver_settings"       : {
-                    "solver_type"     : "SkylineLUFactorizationSolver"
+                    "solver_type"     : "skyline_lu_factorization"
             }
         }""")
 
