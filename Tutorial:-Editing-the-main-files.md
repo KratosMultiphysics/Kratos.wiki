@@ -125,9 +125,19 @@ We only need to create `POINT_HEAT_SOURCE` variable since the other variables ne
 
 ## CMakeLists.txt
 
-Finally, you'll have to add the new sources to the cmake file (only the .cpp are needed) 
+Finally, we will need to add the new sources to the cmake file (only the .cpp are needed).
+
+
+This is currently done automatically with the commands. Check that you have these lines in your CMakeLists.txt. 
 
 ~~~h
-${CMAKE_CURRENT_SOURCE_DIR}/custom_elements/my_laplacian_element.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/custom_conditions/point_source_condition.cpp
+## MyLaplacian Core sources
+file(GLOB_RECURSE KRATOS_MY_LAPLACIAN_APPLICATION_CORE
+    ${CMAKE_CURRENT_SOURCE_DIR}/my_laplacian_application.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/my_laplacian_application_variables.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/custom_conditions/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/custom_elements/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/custom_processes/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/custom_utilities/*.cpp
+)
 ~~~
