@@ -82,7 +82,7 @@ First of all, remember to customize the header and add the include files. The el
 
 // Project includes
 #include "geometries/triangle_2d_3.h"
-#include "geometries/line_2d.h"
+#include "geometries/line_2d_2.h"
 #include "geometries/point_2d.h"
 #include "my_laplacian_application.h"
 #include "my_laplacian_application_variables.h"
