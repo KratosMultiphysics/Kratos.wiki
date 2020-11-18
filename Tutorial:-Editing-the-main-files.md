@@ -130,7 +130,7 @@ Finally, we will need to add the new sources to the cmake file (only the .cpp ar
 
 This is currently done automatically with the commands. Check that you have these lines in your CMakeLists.txt. 
 
-~~~h
+~~~txt
 ## MyLaplacian Core sources
 file(GLOB_RECURSE KRATOS_MY_LAPLACIAN_APPLICATION_CORE
     ${CMAKE_CURRENT_SOURCE_DIR}/my_laplacian_application.cpp
