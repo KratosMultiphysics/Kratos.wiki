@@ -59,7 +59,7 @@ The first lines inlcudes the license and the main authors. Do not forget to incl
  * @param rResult: the elemental equation ID vector
  * @param rCurrentProcessInfo: the current process info instance
  */
-void MyLaplacianElement::EquationIdVector(EquationIdVectorType& rResult, ProcessInfo& CurrentProcessInfo) {
+void MyLaplacianElement::EquationIdVector(EquationIdVectorType& rResult, const ProcessInfo& CurrentProcessInfo) const {
   unsigned int number_of_nodes = GetGeometry().PointsNumber();
   if(rResult.size() != number_of_nodes)
     rResult.resize(number_of_nodes,false);	
@@ -78,10 +78,10 @@ void MyLaplacianElement::EquationIdVector(EquationIdVectorType& rResult, Process
  * @param ElementalDofList: the list of DOFs
  * @param rCurrentProcessInfo: the current process info instance
  */
-void MyLaplacianElement::GetDofList(DofsVectorType& rElementalDofList, ProcessInfo& CurrentProcessInfo) {
+void MyLaplacianElement::GetDofList(DofsVectorType& rElementalDofList, const ProcessInfo& CurrentProcessInfo) const {
   unsigned int number_of_nodes = GetGeometry().PointsNumber();
   if(rElementalDofList.size() != number_of_nodes)
-    rElementalDofList.resize(number_of_nodes);	
+    rElementalDofList.resize(number_of_nodes);
 
   for (unsigned int i=0;i<number_of_nodes;i++)
     rElementalDofList[i] = GetGeometry()[i].pGetDof(TEMPERATURE);
@@ -92,32 +92,40 @@ void MyLaplacianElement::GetDofList(DofsVectorType& rElementalDofList, ProcessIn
 ### CalculateLocalSystem
 
 ~~~c
+/**
+ * this is called during the assembling process in order
+ * to calculate all elemental contributions to the global system
+ * matrix and the right hand side
+ * @param rLeftHandSideMatrix: the elemental left hand side matrix
+ * @param rRightHandSideVector: the elemental right hand side
+ * @param rCurrentProcessInfo: the current process info instance
+ */
 void MyLaplacianElement::CalculateLocalSystem(
     MatrixType& rLeftHandSideMatrix,
     VectorType& rRightHandSideVector,
-    ProcessInfo& rCurrentProcessInfo
-    ) 
+    const ProcessInfo& rCurrentProcessInfo
+    )
 {
 
     KRATOS_TRY
 
-    BoundedMatrix<double,3,2> DN_DX;  // Gradients matrix 
-    BoundedMatrix<double,2,2> D;      // Conductivity matrix 
+    BoundedMatrix<double,3,2> DN_DX;  // Gradients matrix
+    BoundedMatrix<double,2,2> D;      // Conductivity matrix
     D = ZeroMatrix(2,2); //initializing the matrix as zero
-    array_1d<double,3> N; //dimension = number of nodes . Position of the gauss point 
-    array_1d<double,3> temp; //dimension = number of nodes . . since we are using a residualbased approach 
+    array_1d<double,3> N; //dimension = number of nodes . Position of the gauss point
+    array_1d<double,3> temp; //dimension = number of nodes . . since we are using a residualbased approach
 
     const unsigned int number_of_points = GetGeometry().size();
 
     if(rLeftHandSideMatrix.size1() != number_of_points)
-        rLeftHandSideMatrix.resize(number_of_points,number_of_points,false); //resizing the system in case it does not have the right size 
+        rLeftHandSideMatrix.resize(number_of_points,number_of_points,false); //resizing the system in case it does not have the right size
 
     if(rRightHandSideVector.size() != number_of_points)
         rRightHandSideVector.resize(number_of_points,false);
 
     // Getting data for the given geometry
     double area;
-    GeometryUtils::CalculateGeometryData(GetGeometry(), DN_DX, N, area); //asking for gradients and other info 
+    GeometryUtils::CalculateGeometryData(GetGeometry(), DN_DX, N, area); //asking for gradients and other info
 
     // Reading properties and conditions
     const double integrated_permittivity = area * GetProperties()[CONDUCTIVITY];
@@ -152,28 +160,28 @@ void MyLaplacianElement::CalculateLocalSystem(
  * @param rCurrentProcessInfo
  * this method is: MANDATORY
  */
-int MyLaplacianElement::Check(const ProcessInfo& rCurrentProcessInfo) {
+int MyLaplacianElement::Check(const ProcessInfo& rCurrentProcessInfo) const {
 
   KRATOS_TRY
-  
+
       // Base class checks for positive Jacobian and Id > 0
       int ierr = Element::Check(rCurrentProcessInfo);
       if(ierr != 0) return ierr;
-  
+
       // Check that all required variables have been registered
       KRATOS_CHECK_VARIABLE_KEY(TEMPERATURE)
-  
+
       unsigned const int number_of_points = GetGeometry().size();  //added cornejo
       // Check that the element's nodes contain all required SolutionStepData and Degrees of freedom
       for ( unsigned int i = 0; i < number_of_points; i++ )
       {
-          Node<3> &rnode = this->GetGeometry()[i];
+          auto &rnode = this->GetGeometry()[i];
           KRATOS_CHECK_VARIABLE_IN_NODAL_DATA(TEMPERATURE,rnode)
           KRATOS_CHECK_DOF_IN_NODE(TEMPERATURE,rnode)
       }
-  
+
       return ierr;
-  
+
       KRATOS_CATCH("");
 }
 ~~~
