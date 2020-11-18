@@ -70,7 +70,7 @@ Here are the first lines of `point_source_condition.cpp`:
  * @param rResult: the condition equation ID vector
  * @param rCurrentProcessInfo: the current process info instance
  */
-void PointSourceCondition::EquationIdVector(EquationIdVectorType& rResult, ProcessInfo& CurrentProcessInfo)
+void PointSourceCondition::EquationIdVector(EquationIdVectorType& rResult, const ProcessInfo& CurrentProcessInfo) const
 {
     unsigned int number_of_nodes = GetGeometry().PointsNumber();
     if (rResult.size() != number_of_nodes)
@@ -89,7 +89,7 @@ void PointSourceCondition::EquationIdVector(EquationIdVectorType& rResult, Proce
  * @param ConditionDofList: the list of DOFs
  * @param rCurrentProcessInfo: the current process info instance
  */
-void PointSourceCondition::GetDofList(DofsVectorType& rConditionDofList, ProcessInfo& CurrentProcessInfo)
+void PointSourceCondition::GetDofList(DofsVectorType& rConditionDofList, const ProcessInfo& CurrentProcessInfo) const
 {
     unsigned int number_of_nodes = GetGeometry().PointsNumber();
     if (rConditionDofList.size() != number_of_nodes)
@@ -114,7 +114,7 @@ void PointSourceCondition::GetDofList(DofsVectorType& rConditionDofList, Process
 void PointSourceCondition::CalculateLocalSystem(
     MatrixType& rLeftHandSideMatrix,
     VectorType& rRightHandSideVector,
-    ProcessInfo& rCurrentProcessInfo)
+    const ProcessInfo& rCurrentProcessInfo)
 {
     KRATOS_TRY
 
@@ -142,7 +142,7 @@ void PointSourceCondition::CalculateLocalSystem(
  * @param rCurrentProcessInfo
  * this method is: MANDATORY
  */
-int PointSourceCondition::Check(const ProcessInfo& rCurrentProcessInfo)
+int PointSourceCondition::Check(const ProcessInfo& rCurrentProcessInfo) const
 {
     KRATOS_TRY
 
@@ -158,7 +158,7 @@ int PointSourceCondition::Check(const ProcessInfo& rCurrentProcessInfo)
     const unsigned int number_of_points = GetGeometry().size();
     for ( unsigned int i = 0; i < number_of_points; i++ )
     {
-        Node<3> &rnode = this->GetGeometry()[i];
+        auto &rnode = this->GetGeometry()[i];
         KRATOS_CHECK_VARIABLE_IN_NODAL_DATA(TEMPERATURE,rnode)
         KRATOS_CHECK_DOF_IN_NODE(TEMPERATURE,rnode)
     }
