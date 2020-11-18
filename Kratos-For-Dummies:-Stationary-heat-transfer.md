@@ -252,7 +252,7 @@ our ProjectParameters.json file:
 	"calculate_norm_dx"            : true,
 	"move_mesh_flag"               : false,
 	"linear_solver_settings"       : {
-			"solver_type"     : "SkylineLUFactorizationSolver"
+			"solver_type"     : "skyline_lu_factorization"
 	}
 }
 ~~~
