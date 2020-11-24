@@ -31,7 +31,7 @@ export PYTHON_EXECUTABLE="/usr/bin/python3-dbg"
 Once the code is compiled, and the env paths set as in any other compilation you may start debugging your code with GDB by calling it directly with the python command and passing your script either as argument, or from GDB itself by doing
 
 ```
-gdb python3-dbg
+gdb python-dbg
 run MainKratos.py
 ```
 
