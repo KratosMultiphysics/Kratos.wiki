@@ -17,13 +17,15 @@ As python is used as the main for the Kratos executions, some times you will wan
 sudo apt-get install python3-dbg
 ```
 
-And then modify you `configure.sh` script so you target that python version:
+And then modify you `configure.sh` script so you target the debug Python version:
 
 ```sh
 # Set basic configuration
 export KRATOS_BUILD_TYPE="Debug"
 export PYTHON_EXECUTABLE="/usr/bin/python3-dbg"
 ```
+
+Then it is required to run the `configure.sh` script again in order to compile the Kratos Python export with the debug version of Python. We note that this might take a while.
 
 ## Debugging the code
 
