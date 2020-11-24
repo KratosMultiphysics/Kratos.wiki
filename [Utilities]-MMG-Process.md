@@ -67,8 +67,16 @@ Windows
 
 ~~~sh
 -DINCLUDE_MMG=ON                                                     \
--DMMG_ROOT="~/src/mmg/build"                                         \
+-DMMG_ROOT="/path/to/src/mmg/build"                                         \
 ~~~
+
+It will be assumed that the libraries folder is under `/path/to/srtc/mmg/build/lib`. In case your libraries are not detected automatically, you can specify the path by using:
+~~~sh
+-DINCLUDE_MMG=ON                                                    \
+-DMMG_BUILDDIR="/path/to/src/mmg/build"                             \
+-DMMG_LIBDIR="/path/to/custom/mmg/lib"                              \
+~~~
+
 
    **In Windows, it is possible that the build  folder was written in your C://Program Files/ folder**
 
