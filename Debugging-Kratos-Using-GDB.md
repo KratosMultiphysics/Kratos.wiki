@@ -61,7 +61,7 @@ This processes can be laborious if you want to debug even a small number of proc
 
 *mpirun_debug.sh*:
 ```sh
-#!/bin/zsh
+#!/bin/bash
 
 BREAKPOINTS=`echo "${GDB_BREAKPOINTS}" | sed -r -e "s/([^;]++);?/-ex 'break \1' /g"`
 echo "Using breakpoints: ${BREAKPOINTS}"
