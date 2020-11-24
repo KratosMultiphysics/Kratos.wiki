@@ -89,6 +89,6 @@ mpirund NUM_PROCS python-dbg MainKratos.py
 
 Be aware that in order to correctly debug the code, most of the times you will want to set the same breakpoints in all processes. You can do this by using `GDB_BREAKPOINTS` variable as you would within GDB and the breakpoints there will be automatically loaded to all processes open:
 
-```
+```sh
 export GDB_BREAKPOINTS="my_file1.cpp:20;my_file2.h:13140"
 ```
