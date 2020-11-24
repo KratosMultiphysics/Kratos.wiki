@@ -47,6 +47,7 @@
 
 **Debugging, profiling and testing**
 * [Compiling Kratos in debug mode][debug]
+* [Debugging Kratos with GDB][debuggdb]
 * [Cross-debugging Kratos under Windows][crossdebug]
 * [Debugging Kratos C++ under Windows][Debugging-c++]
 * [Checking memory usage with Valgind][valgrind]
@@ -133,3 +134,4 @@
 [mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/[KratosAPI]-MultiPoint-Constraint-(MPC)-interface
 [multiple-cases-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs
 [global_pointer_comm]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-PointerCommunicator
+[debuggdb]: https://github.com/KratosMultiphysics/Kratos/wiki/Debugging-Kratos-Using-GDB
