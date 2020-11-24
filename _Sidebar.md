@@ -47,7 +47,7 @@
 
 **Debugging, profiling and testing**
 * [Compiling Kratos in debug mode][debug]
-* [Debugging Kratos with GDB][debuggdb]
+* [Debugging Kratos using GDB][debuggdb]
 * [Cross-debugging Kratos under Windows][crossdebug]
 * [Debugging Kratos C++ under Windows][Debugging-c++]
 * [Checking memory usage with Valgind][valgrind]
