@@ -28,15 +28,20 @@ export PYTHON_EXECUTABLE="/usr/bin/python3-dbg"
 
 ## Debugging the code
 
-Once the code is compiled, and the env paths set as in any other compilation you may start debugging your code with GDB by calling it directly with the python command and passing your script either as argument, or from GDB itself:
+Once the code is compiled, and the env paths set as in any other compilation you may start debugging your code with GDB by calling it directly with the python command and passing your script either as argument, or from GDB itself by doing
+
+```
+gdb python3-dbg
+run MainKratos.py
+```
 
 Is not the scope of this guide to detail how to use GDB (you can find a complete manual here: https://www.gnu.org/software/gdb/documentation/) but some basic commands that will get you going are:
 
-* **b [file]**: Adds a breakpoint in the specified line of a file. Is it common that you receive the message "code not found, do you want to set the breakpoints when the code is loaded?", which may happen if you try to set a breakpoint before Kratos libs are loaded. and is perfectly normal.
+* **b [file]**: Adds a breakpoint in the specified line of a file. Is it common that you receive the message "code not found, do you want to set the breakpoints when the code is loaded?". This is expected when you try to set a breakpoint before Kratos libs are loaded.
 
 * **d [num]**: This deletes a given breakpoint
 
-* **s**: Once the code stops, lets yo step into the next instruction. This is specially usefull for breakpoints in functions as it lets you dive in the function that is being called.
+* **s**: Once the code stops, lets to step into the next instruction. This is specially useful for breakpoints in functions as it lets you dive in the function that is being called.
 
 * **n**: Similar to `s` but it will execute the next line in the current frame, executing full functions calls without stooping (unless there is another breakpoint inside)
 
@@ -56,8 +61,8 @@ Is not the scope of this guide to detail how to use GDB (you can find a complete
 
 _**Note**: This section is very introductory. We are aware that there are more sophisticated methods in order to perform some of the actions described here, but this should serve as start point to begin to work with._
 
-It is also possible to debug MPI code using GDB. Although there are different approaches here such as attaching the debugger to individual processes, etc, we usually obtain bests results by launching different GDB instances and executing each one of the processes in those instances of the debugger.
-This processes can be laborious if you want to debug even a small number of processes. We recommend to use a launcher in order to automatize the process:
+It is also possible to debug MPI code using GDB. Although there are different approaches here (e.g. attaching the debugger to individual processes), we usually obtain bests results by launching different GDB instances and executing each one of the processes in those instances of the debugger.
+This processes can be laborious if you want to debug even a small number of processes. Hence, we provide the next launcher in order to automatize such process:
 
 *mpirun_debug.sh*:
 ```sh
@@ -87,7 +92,7 @@ alias mpirund=~/.scripts/mpirun_debug.sh
 mpirund NUM_PROCS python-dbg MainKratos.py
 ```
 
-Be aware that in order to correctly debug the code, most of the times you will want to set the same breakpoints in all processes. You can do this by using `GDB_BREAKPOINTS` variable as you would within GDB and the breakpoints there will be automatically loaded to all processes open:
+Be aware that in order to correctly debug the code, most of the times you will want to set the same breakpoints in all processes. You can do this by using `GDB_BREAKPOINTS` environment variable as you would within GDB and the breakpoints there will be automatically loaded to all processes open:
 
 ```sh
 export GDB_BREAKPOINTS="my_file1.cpp:20;my_file2.h:13140"
