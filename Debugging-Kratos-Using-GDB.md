@@ -31,7 +31,7 @@ export PYTHON_EXECUTABLE="/usr/bin/python3-dbg"
 Once the code is compiled, and the env paths set as in any other compilation you may start debugging your code with GDB by calling it directly with the python command and passing your script either as argument, or from GDB itself by doing
 
 ```
-gdb python-dbg
+gdb python3-dbg
 run MainKratos.py
 ```
 
@@ -89,7 +89,7 @@ alias mpirund=~/.scripts/mpirun_debug.sh
 ```
 
 ```sh
-mpirund NUM_PROCS python-dbg MainKratos.py
+mpirund NUM_PROCS python3-dbg MainKratos.py
 ```
 
 Be aware that in order to correctly debug the code, most of the times you will want to set the same breakpoints in all processes. You can do this by using `GDB_BREAKPOINTS` environment variable as you would within GDB and the breakpoints there will be automatically loaded to all processes open:
