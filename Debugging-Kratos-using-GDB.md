@@ -83,7 +83,12 @@ fi
 eval "mpirun -np $1 ${MPI_RUNRUN_TERM} ${MPI_RUNRUN_DBG} ${@:2}"
 ```
 
-This script will automatically set up N instances of gdb, launch the command specified and run the code with a single instruction:
+This script requires execution permissions. This can be done in the command line by doing
+```
+chmod +x mpirun_debug.sh
+```
+
+Then, this script will automatically set up N instances of gdb, launch the command specified and run the code with a single instruction:
 
 ```sh
 alias mpirund=~/.scripts/mpirun_debug.sh
