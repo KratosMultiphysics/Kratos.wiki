@@ -54,6 +54,7 @@
 * [Profiling Kratos with MAQAO][maqao]
 * [Creating unitary tests][unittest]
 * [Using ThreadSanitizer to detect OMP data race bugs][data_race]
+* [Debugging Memory with ASAN][asan]
 
 **HOW TOs**
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
@@ -94,6 +95,7 @@
 [cotire]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Cotire
 [Parallel-Utilities]: https://github.com/KratosMultiphysics/Kratos/wiki/Parallel-Utilities
 [valgrind]: https://github.com/KratosMultiphysics/Kratos/wiki/Checking-memory-usage-with-Valgrind
+[asan]: https://github.com/KratosMultiphysics/Kratos/wiki/Debug-Memory-Using-ASAN
 [userinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Download-Kratos-for-user-purpose
 [linuxinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Install
 [windowsinstall]: https://github.com/KratosMultiphysics/Kratos/wiki/Windows-Install
