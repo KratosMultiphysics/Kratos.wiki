@@ -18,7 +18,7 @@ for (auto& r_element : model_part.Elements()) {
     }
 }
 ```
-This works in serial run, but in a distributed run, `GlobalPointer`s given by `NODAL_NEIGHBOURS` will belong to either local or a remote processes. Therefore, this may require setting a value in a remote process. These `GlobalPointer`s may also not belong to `GhostMesh` of the local process. So the `Assembly` methods in the `Communicator` will fail if used without modifying existing `GhostMesh` (In there you will need to add all the remote nodes present in each of the node's `NODAL_NEIGHBOURS` list to `GhostMesh` which will hinder the performance of normal operations in distributed run). 
+This works in serial run, but in a distributed run, `GlobalPointer`s given by `NODAL_NEIGHBOURS` will belong to either local or a remote processes. Therefore, this may require setting a value in a remote process. It will give `Segmentaion Fault` error if a given `GlobalPointer` does not belong to the local process. These `GlobalPointer`s may also not belong to `GhostMesh` of the local process. So if the user plans to use `Assembly` methods in the `Communicator` will also fail to achieve the expected outcome if used without modifying existing `GhostMesh` (In there you will need to add all the remote nodes present in each of the node's `NODAL_NEIGHBOURS` list to `GhostMesh` which will hinder the performance of normal operations in distributed run). 
 
 So in order retrofit problems in the above mentioned task, and to achieve same outcome in serial or distributed run; One can use the following block of code with `GlobalPointerMapCommunicator`
 ```c++
