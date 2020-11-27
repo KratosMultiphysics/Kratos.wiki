@@ -41,7 +41,11 @@ In the configure file we will write the following:
     make -j4
 
 
-Where we have set the path to the MMG installation. Please set it with the correct path in your machine. We can now compile:
+Where we have set the path to the MMG installation. Please set it with the correct path in your machine. ParMmg will be linked to a certain version of MMG. For instance, v1.3.0 of ParMmg needs version v5.5.2 of MMG. This can be checked in the file:
+
+    ParMmg/CMakeLists.txt
+
+Specified as `GIT_TAG` in the MMG section. We can now compile:
 
     sh configure.sh
 
