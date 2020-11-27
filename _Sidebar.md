@@ -83,7 +83,7 @@
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
-* [ParMMG remeshing process][what-is-mmg]
+* [ParMMG remeshing process][parmmgprocess]
 * [Model part colors utility][colorsutility]
 
 **Kratos API**
