@@ -59,8 +59,8 @@ Where we have set the path to ParMmg build folder with the flag `-DPMMG_ROOT`. N
     -DPMMG_INCLUDE_DIR=/path/to/custom/parmmg/build/include/   \
     -DPMMG_LIBRARY=/path/to/custom/parmmg/build/lib/           \
 
-Lastly, remember to add the /lib folder to  your LD_LIBRARY_PATH:
+Lastly, remember to add the `/lib` folder to  your LD_LIBRARY_PATH:
 
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/parmmg/build/lib
 
-You can add this command to your .bashrc to have it always on login. 
+You can add this command to your `.bashrc` to have it always on login. 
