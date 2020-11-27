@@ -55,6 +55,13 @@ for (auto& r_element : model_part.Elements()) {
            // this will directly call the apply_proxy methods lambda function
            // in the serial case or in distributed when gp is local, 
            // otherwise the value will be stored in a non-local-gp map. No communication is done in here.
+
+           // Temporary for Riccardo: If we are to go with the original proposal by having 
+           // only assignment for the remote gps, then we need to keep values of local-gps also
+           // in a map here so as to have the same expected behaviour in serial and distributed case.
+           // because, assign is designed to directly call proxy_method lambda in serial case, where it will do the addition operation.
+           // we need the same behaviour for non-local gps. So either we have to check whether the gp in this loop is local, and do
+           // the addition, otherwise we maintain another gp map outside of the GlobalMapCommunicator
            apply_proxy.Assign(gp, temperature);
        }
     }
