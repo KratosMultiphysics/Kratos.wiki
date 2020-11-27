@@ -12,7 +12,7 @@ You can find the Kratos binaries for Linux in the [Release Section](https://gith
 
 2 - Extract the contents of the tgz in a location of your choice
 
-3 - Recommended: Execute the `install.sh` script
+3 - kratos.sh is the script you will use to launch problems.
 
 This finalizes the installation process.
 
@@ -21,7 +21,7 @@ This finalizes the installation process.
 1 - Download any example of your interest from the [Examples Repo](https://github.com/KratosMultiphysics/Examples) and execute:
 
 ```
-kratos MainKratos.py
+kratos.sh MainKratos.py
 ```
 
 ## Advanced
@@ -34,7 +34,7 @@ If you prefer to skip the installation part, or have multiple versions of kratos
 KRATOS_ROOT=/path/to/kratos   # Please change this variable
 
 export PYTHONHOME=${KRATOS_ROOT}
-export PYTHONPATH=${KRATOS_ROOT}:${KRATOS_ROOT}/python34.zip
+export PYTHONPATH=${KRATOS_ROOT}
 export LD_LIBRARY_PATH=${KRATOS_ROOT}/libs:${KRATOS_ROOT}/OpenMPI/lib:/home/roigcarlo/KratosInstall/libs
 ${KRATOS_ROOT}/runkratos $*
 ```
