@@ -31,6 +31,8 @@ GlobalPointerMapCommunicator<Node<3>, double> pointer_map_comm(r_default_comm);
 
 // creates the proxy method for updating
 // this proxy is called upon only with gps in their owning processes. No communication is done in here.
+// this proxy needs to be always thread safe for parallel loops of the entitiy being passed.
+// In this case the entity is of type Node<3>
 const auto& apply_proxy = pointer_map_comm.GetApplyProxy([](Node<3>& rNode, const double& NewValue) {
     rNode.GetValue(TEMPERATURE) += NewValue;
 });
