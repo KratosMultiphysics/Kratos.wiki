@@ -26,8 +26,7 @@ So in order retrofit problems in the above mentioned task, and to achieve same o
 VariableUtils.SetNonHistoricalVariableToZero(TEMPERATURE, model_part.Nodes);
 
 // create the global pointer map communicator
-// will not do anything in serial case. This will create communication plan in the distributed case
-// based on the gp_vector.
+// will not do anything in serial case.
 GlobalPointerMapCommunicator<Node<3>, double> pointer_map_comm(r_default_comm);
 
 // creates the proxy method for updating
