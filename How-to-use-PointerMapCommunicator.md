@@ -55,7 +55,7 @@ for (auto& r_element : model_part.Elements()) {
 // do mpi communication
 apply_proxy.SendAndApplyRemotely();
 
-// need to synchronize to update ghose mesh. Does nothing in the serial run
+// need to synchronize to update ghost mesh. Does nothing in the serial run
 model_part.GetCommunicator().SynchronizeNonHistoricalVariable(TEMPERATURE);
 ```
 In the above code block, If the communicator returns `IsDistributed() -> false` then followings will be the behaviour:
