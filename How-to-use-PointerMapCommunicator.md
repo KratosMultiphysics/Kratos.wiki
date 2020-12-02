@@ -54,6 +54,9 @@ for (auto& r_element : model_part.Elements()) {
 
 // do mpi communication
 apply_proxy.SendAndApplyRemotely();
+
+// need to synchronize to update ghose mesh. Does nothing in the serial run
+model_part.GetCommunicator().SynchronizeNonHistoricalVariable(TEMPERATURE);
 ```
 In the above code block, If the communicator returns `IsDistributed() -> false` then followings will be the behaviour:
 1. When `pointer_map_comm` is constructed, it will do nothing (except for reference assignments)
