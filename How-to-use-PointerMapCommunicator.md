@@ -65,6 +65,6 @@ In the case where communicator returns `IsDistributed() -> true` then it will ha
 1. When `pointer_map_comm` is constructed, it will do nothing (except for reference assignments)
 2. When `GetApplyProxy` is called with a lambda function, it will reserve space (the size of them will be `number_of_threads`) to store `GlobalPointers` and `DataValues` which are non-local. (Cannot be called in OMP parallel regions)
 3. When `apply_proxy.Assign` is called it will directly call the lambda function given in the `apply_proxy` if the given `GlobalPointer` is local, if not it will store `GlobalPointer` and `DataValue` for future communication. This can be called even in OMP parallel regions
-4. `apply_proxy.SendAndApplyRemotely()` will do communication for non-local `GlobalPointer` data values, and apply the proxy in their owning ranks (This includes creating communication schedulaing, and the sending and receiving data to/from remote processes). This should not be called in OMP parallel regions.
+4. `apply_proxy.SendAndApplyRemotely()` will do communication for non-local `GlobalPointer` data values, and apply the proxy in their owning processes (This includes creating communication schedules, and the sending and receiving data to/from remote processes). This should not be called in OMP parallel regions.
 
 **In the MPI run, it is essential to do `Synchronization` for the variables which are modified through `apply_proxy` lambda to have consistent values in the `GhostMesh` because `SendAndApplyRemotely()` will not modify any of the entities in the `GhostMesh`.**
