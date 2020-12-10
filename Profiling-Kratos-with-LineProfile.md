@@ -1,4 +1,4 @@
-Profiling Kratos with LineProfile
+## Profiling Kratos with LineProfile
 
 This page details the steps to follow in order to profile Kratos with a python line profiler. Please be aware that this is an intrusive process, and you will have to modify some of your code.
 
@@ -10,15 +10,17 @@ If you prefer only to install it just:
 python -m pip install line_profiler
 ```
 
-Preparing your code.
+### Preparing your code.
 The python line profiler needs to know beforehand which functions are you interested in debugger. In that sense, it is helpful that you already have a slight idea on what sections of your code are interested on. 
 
 In order to mark such parts, you will have to use the `@profile` decorator. A example is presented below:
 
+```Python
 @profile
 def my_function():
     var = calculate()
     ...  etc  ...
+```
 
 Unfortunately, this process will make your code break if you try to run it without the profiler. We are working on integrating a mechanism that solved this inside Kratos, but in the meantime we recommend you to use a launcher script to run your code. This will allow to ignore the decorators without removing them from the code if you intend to run the code normally.
 
