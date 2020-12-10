@@ -7,7 +7,7 @@ You can find the python line profiler an all the relevant information here: http
 
 If you prefer only to install it just:
 ```bash
-pip install line_profiler
+python -m pip install line_profiler
 ```
 
 Preparing your code.
@@ -46,11 +46,11 @@ We do recommend to launch your case with this launcher as well if you intend to 
 
 Serial
 ```bash
-python3 profiler.py MainKratos.py
+python profiler.py MainKratos.py
 ```
 
 Distributed
 ```bash
-mpirun -np [N] --output-filename /home/croig/cases/moldshape-1M/mpirun-mold-16 python3 profiler.py MainKratos.py
+mpirun -np [N] --output-filename /home/croig/cases/moldshape-1M/mpirun-mold-16 python profiler.py MainKratos.py
 ```
 
