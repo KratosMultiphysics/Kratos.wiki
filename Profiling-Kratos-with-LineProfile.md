@@ -53,6 +53,6 @@ python profiler.py MainKratos.py
 
 Distributed
 ```bash
-mpirun -np [N] --output-filename /home/croig/cases/moldshape-1M/mpirun-mold-16 python profiler.py MainKratos.py
+mpirun -np [N] --output-filename profile python profiler.py MainKratos.py
 ```
 
