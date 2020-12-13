@@ -1,3 +1,5 @@
+WORK IN PROGRESS
+
 The Kratos prvides a basic implementation of sparse linear algebra. The implementation is designed to ease FEM operations and to provide a similar interface both in the SMP and MPI case.
 
 # Construction and assembly of CSR Matrices (system matrices)
