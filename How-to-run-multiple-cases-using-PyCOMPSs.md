@@ -111,15 +111,17 @@ Since the goal of this section is to describe how to implement COMPSs inside Kra
 Suppose we have to run many times the same simulation changing only few parameters between different scenarios. To avoid launching many times the same simulation, that can be highly time-consuming, we can launch all the simulations required together exploiting PyCOMPSs.
 
 ## Problem definition
-Let's consider the stationary heat equation with a varying heat flux, a square two-dimensional domain and Dirichlet boundary conditions. Thus the problem reads as:
+Let's consider the stationary heat equation with a varying heat flux, a square two-dimensional domain and Dirichlet boundary conditions. The problem is
 
-![diffusion-eq]
+<img src="https://render.githubusercontent.com/render/math?math=\nabla\cdot(K\nabla u)=\varepsilon f \ , u\in\Omega \\">
 
-![boundary-cond] ,
+with boundary condition
 
-where ![domain], ![forcing] and ![rand-variable-distribution], i.e. ![rand-variable-symbol] follows a beta distribution. The thermal diffusivity is ![thermal-diffusivity-value] for simplicity. The Quantity of Interest (QoI) we are interested about is the integral over the whole domain of the temperature, meaning:
+<img src="https://render.githubusercontent.com/render/math?math=u=0 \ , u\in\partial(\Omega) \,,">
 
-![qoi] .
+where <img src="https://render.githubusercontent.com/render/math?math=\Omega=[0,1]^{2}">, <img src="https://render.githubusercontent.com/render/math?math=f=-432(x^2+y^2-x-y)"> and <img src="https://render.githubusercontent.com/render/math?math=\varepsilon\sim~Beta(2,6)">, i.e. <img src="https://render.githubusercontent.com/render/math?math=\varepsilon"> follows a beta distribution. The thermal diffusivity is <img src="https://render.githubusercontent.com/render/math?math=K=1"> for simplicity. The Quantity of Interest (QoI) we are interested about is the integral over the whole domain of the temperature, meaning:
+
+<img src="https://render.githubusercontent.com/render/math?math=QoI=\int_{\Omega}u(x,y)dxdy\,.">
 
 In this problem we have a heat flux that varies following a beta distribution, but it is also possible to define a list of values for the heat flux and at each iteration to use one of them.
 
@@ -130,7 +132,7 @@ We want to highlight that in the `SimulationScenario` class we added the `Evalua
 ## Integration of PyCOMPSs
 We start now analyzing how PyCOMPSs is defined inside our code. First of all we observe the import statements:
 
-~~~sh
+~~~python
 from pycompss.api.task import task
 from pycompss.api.api import compss_wait_on
 from pycompss.api.parameter import *
@@ -142,30 +144,30 @@ We import:
 * `parameter`: all the parameter attributes, required for example to read the [project_parameters.json](https://github.com/KratosMultiphysics/Documentation/tree/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/problem_settings/project_parameters.json) file inside a task.
 
 Observe that these three lines in the code are commented, since we import them with the single command
-~~~sh
+~~~python
 from exaqute.ExaquteTaskPyCOMPSs import *
 ~~~
 
 
 ### Task definition
 Each function that we want to run in distributed environment should be defined as a task. In our example we have two tasks:
-~~~sh
+~~~python
 @ExaquteTask(parameter_file_name=FILE_IN,returns=2)
 def SerializeModelParameters_Task(parameter_file_name):
 ~~~
 and
-~~~sh
+~~~python
 @ExaquteTask(returns=1)
 def ExecuteInstance_Task(pickled_model,pickled_parameters,heat_flux_list,instance):
 ~~~
 
 Many different attributes can be given to customize each task, in this tutorial we only describe the ones we used here. In a task definition we always have to define the number of returns of the task, e.g.
-~~~sh
+~~~python
 returns=2
 ~~~
 denotes that the number of returns of the task will be two. And these two will be `pycompss.runtime.binding.Future` objects, always!
 On the other hand,
-~~~sh
+~~~python
 parameter_file_name=FILE_IN
 ~~~
 says that the string `parameter_file_name` is read-only.
@@ -176,13 +178,13 @@ The `compss_wait_on` command brings the `pycompss.runtime.binding.Future` back t
 To clarify what we have just said, we report the following example taken from our problem.
 From each `ExecuteInstance_Task` task we return a single float number, whose type is `pycompss.runtime.binding.Future`. We append each of these values in the `qoi` list, and we print type and value of the first member of `qoi` before and after the call of `compss_wait_on`.
 
-~~~sh
+~~~python
 print(type(qoi[0]),qoi[0])
 qoi = compss_wait_on(qoi)
 print(type(qoi[0]),qoi[0])
 ~~~
 gives
-~~~sh
+~~~python
 <class 'pycompss.runtime.binding.Future'> <pycompss.runtime.binding.Future object at 0x7f7f1ff766a0>
 <class 'float'> 1.14
 ~~~
@@ -226,14 +228,4 @@ and
 
 Another important observation is that not all Kratos objects can be used as PyCOMPSs inputs, e.g., `KratosMultiphysics.Model` and `KratosMultiphysics.Parameters` classes cannot. To overcome this issue, we exploit the `KratosMultiphysics.StreamSerializer` class, which can serialize all the Kratos classes, and this class can be used as input in a task. In our problem, the function taking care of the serialization is `SerializeModelParameters_Task`.
 
-
-[diffusion-eq]: https://latex.codecogs.com/svg.latex?\nabla\cdot(K\nabla~u)=\varepsilon~f\qquad~u\in\Omega
-[boundary-cond]: https://latex.codecogs.com/svg.latex?u=0\qquad~u\in\partial(\Omega)
-[domain]: https://latex.codecogs.com/svg.latex?\Omega=[0,1]^{2}
-[rand-variable-distribution]:  https://latex.codecogs.com/svg.latex?\varepsilon\sim~Beta(2,6)
-[qoi]:  https://latex.codecogs.com/svg.latex?QoI=\int_{\Omega}u(x,y)dx~dy
-[forcing]:  https://latex.codecogs.com/svg.latex?f=-432(x^2+y^2-x-y)
-[rand-variable-symbol]:  https://latex.codecogs.com/svg.latex?\varepsilon
-[thermal-diffusivity-value]:  https://latex.codecogs.com/svg.latex?K=1
-[temperature-symbol]: https://latex.codecogs.com/svg.latex?u
 [graph]: https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How-to-run-multiple-cases-using-PyCOMPSs/complete_graph.png
