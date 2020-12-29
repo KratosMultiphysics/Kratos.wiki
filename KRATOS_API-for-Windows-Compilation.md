@@ -19,7 +19,7 @@ If the method is templated, and you have explicit template instantiations or def
 
 In the header file:
 ```
-tempalte<class T>
+template<class T>
 void KRATOS_API(FLUID_DYNAMICS_APPLICATION) TestTemplatedMethod(const T& Value);
 ```
 
