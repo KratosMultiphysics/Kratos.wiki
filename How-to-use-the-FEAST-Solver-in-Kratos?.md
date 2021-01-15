@@ -1,62 +1,53 @@
-The [FEAST Solver](http://www.ecs.umass.edu/~polizzi/feast/) is used for solving an eigenvalue problem. It is based on a new algorithm which deviates fundamentally from the _Krylov_ subspace based techniques (_Arnoldi_ and _Lanczos _algorithms), Davidson- Jacobi techniques or other traditional subspace iteration techniques
+The [FEAST Solver](http://www.ecs.umass.edu/~polizzi/feast/) is used for solving an eigenvalue problem. It is based on a new algorithm which deviates fundamentally from the _Krylov_ subspace based techniques (_Arnoldi_ and _Lanczos_ algorithms), Davidson-Jacobi techniques or other traditional subspace iteration techniques
 
    > E. Polizzi, Density-Matrix-Based Algorithms for Solving Eigenvalue Problems, Phys. Rev. B. Vol. 79, 115112 (2009)
 
+A documentation about how FEAST 4.0 works internally is available [here](https://arxiv.org/abs/2002.04807).
+
 ### Compilation of the FEAST Library
 
-In order to compile the FEAST Library, following lines must be added in the configure.sh file;
+In order to compile the FEAST Library, the LinearSolversApplication with Intel MKL is required. The following lines must be added to the configure.sh file:
 
 ~~~c
--DEXTERNAL_SOLVERS_APPLICATION=ON                                 \
--DINCLUDE_FEAST=ON                                                \
+-DLINEAR_SOLVERS_APPLICATION=ON                                 \
+-DUSE_EIGEN_MKL=ON                                              \
+-DUSE_EIGEN_FEAST=ON                                            \
 ~~~
 
-Once these lines are included, it is just needed the execution of the `configure.sh` file. Regarding the warnings during the compilation, do not worry about it because it is normal, this is due to the lack of the 'OMPT Library', but it does not affect the proper working of the _FEAST Solver_.
+Once these lines are included, it is just needed the execution of the `configure.sh` file. However, only compilation on Linux is supported at the moment. For more information, please consult the [LinearSolversApplication readme](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/LinearSolversApplication/README.md).
 
-### How can be used the _FEAST Solver_?
-
-In the `StructuralMechanicsApplication` there is an example about how to use the _FEAST Solver_ as linear solver, as well as a specific scheme and strategy for solving this problem. In the following lines it is possible to see the declaration of them;
-
-~~~c
- def Initialize(self):
-        self.compute_model_part = self.GetComputeModelPart()
-
-        self.eigensolver_settings = self.settings["eigensolver_settings"] 
-        if self.eigensolver_settings["solver_type"].GetString() == "FEAST":
-            self.linear_solver = ExternalSolversApplication.FEASTSolver(self.eigensolver_settings)
-        else:
-            raise Exception("solver_type is not yet implemented.")
-
-        if self.settings["solution_type"].GetString() == "Dynamic":
-            self.scheme = StructuralMechanicsApplication.EigensolverDynamicScheme()
-        else:
-            raise Exception("solution_type is not yet implemented.")
-
-        self.builder_and_solver = KratosMultiphysics.ResidualBasedBlockBuilderAndSolver(self.linear_solver)
-
-        self.solver = StructuralMechanicsApplication.EigensolverStrategy(
-            self.compute_model_part,
-            self.scheme,
-            self.builder_and_solver)
-~~~
-
-### Solver Input Parameters
-
-The typical input parameters are the following ones;
+### How to use FEAST 4.0
+FEAST 4.0 can be used for solving an eigenvalue problem in a structural mechanics context by specifying `eigen_value` as `solver_type` in the problem parameters `json`. The default input parameters for solving a real-valued problem using FEAST are:
 
 ~~~c
 "eigensolver_settings":{
-	    "solver_type": "feast",
-	    "print_feast_output": true,
-	    "perform_stochastic_estimate": false,
-	    "solve_eigenvalue_problem": true,
-	    "lambda_min": 0.0,
-	    "lambda_max": 2.5e3,
-	    "search_dimension": 6
+	    "solver_type" : "feast",
+            "symmetric" : true,
+            "number_of_eigenvalues" : 0,
+            "e_min": 0.0,
+            "e_max": 0.2,
+            "search_lowest_eigenvalues" : false,
+            "search_highest_eigenvalues" : false,
+            "sort_eigenvalues" : false,
+            "sort_order" : "sr",
+            "subspace_size" : 0,
+            "max_iteration" : 20,
+            "tolerance" : 1e-12,
+            "echo_level" : 0
 	},
 ~~~
 
-`Lambda` states the range of frequencies in which the search is performed and search_dimension states the maximum number of required modal vibrations.  A bad combination of lambda ranges and required number of modal vibrations can lead to non convergence results.
+The settings controlled with these parameters are:
+- `solver_type`: If FEAST is used. Another possibility is `eigen_eigensystem`. The following settings are only applicable, if `feast` is chosen.
+- `symmetric`: True, if the input matrices are symmetric.
+- `number_of_eigenvalues`: Specifies the number of eigenvalues to be found.
+- `e_min` and `e_max`: Defines the search interval, where eigenvalues are found as `e_min` < &lambda; < `e_max`. Note, that for strucural mechanics, the relation between eigenvalue &lambda; and angular eigenfrequency &omega; is &omega;²=&lambda;
+- `search_lowest_eigenvalues` and `search_highest_eigenvalues`: Either search for the highest or lowest eigenvalues in the specified region. Only available for real, symmetric problems and in combination with a defined `number_of_eigenvalues`.
+- `sort_eigenvalues`: True, if the resulting eigenvalues should be sorted-
+- `sort_order`: Defines the sort order. Possible choices are `sr` (smallest real part), `sm` (smallest magnitude), `lr` (largest real part), `lm` (largest magnitude).
+- `subspace_size`: Manually defines the size of the subspace used to find eigenvalues. The FEAST documentation recommends a size of 1.5 * numer of eigenvalues to be found. This value is overwritten, if `numer_of_eigenvalues` is specified.
+- `max_iteration`: Maximum number of FEAST iterations.
+- `tolerance`: Defines the FEAST solver tolerance.
 
 ### Printing Results
 
@@ -89,7 +80,3 @@ Certain Parameters can be chosen (but don't have to, the settings above are the 
 - `animation_steps`   :  Number of steps used to animate the eigenvectors
 - `list_of_result_variables` : Variables that are used for the computation of the eigen-solution. These are used for the animation. In Structural Analysis this is the `DISPLACEMENT`
 - `label_type` : Output the results in either `angular_frequency` [rad/s] or `frequency` [Hz]
-
-A documentation about how _FEAST solver _works internally is available, this file can be found in the following directory or [link](https://arxiv.org/abs/1203.4031):
-
-_Kratos/applications/ExternalSolversApplication/custom_external_libraries/FEAST/3.0/doc_
