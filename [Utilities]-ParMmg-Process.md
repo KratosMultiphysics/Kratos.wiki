@@ -58,10 +58,10 @@ After compiling, we can now compile Kratos with the following extra variables. N
 
 Where we have set the path to ParMmg build folder with the flag `-DPMMG_ROOT`. Note that this will assume that libraries are located in `ParMmg/build/lib` and the include folder in `ParMmg/build/include`. If this is not the case, you can specify the custom library and include dir with the following flags (remove PMMG_ROOT if this is the case):
 
-    -DUSE_MPI=ON                                               \
-    -DINCLUDE_PMMG=ON                                          \
-    -DPMMG_INCLUDE_DIR=/path/to/custom/parmmg/build/include/   \
-    -DPMMG_LIBRARY=/path/to/custom/parmmg/build/lib/           \
+    -DUSE_MPI=ON                                                  \
+    -DINCLUDE_PMMG=ON                                             \
+    -DPMMG_INCLUDE_DIR=/path/to/custom/parmmg/build/include/      \
+    -DPMMG_LIBRARY=/path/to/custom/parmmg/build/lib/libparmmg.so  \
 
 Lastly, remember to add the `/lib` folder to  your LD_LIBRARY_PATH:
 
