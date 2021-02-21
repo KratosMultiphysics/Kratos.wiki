@@ -11,7 +11,7 @@ This tutorial introduces one alternative for effectively interacting with a Krat
 # Installation
 The following section guides the user toward the installation of vedo.
 This examples uses an earlier version of the vedo module. Therefore, please install using the commands provided below, and not the ones for the latest version of vedo in vedo's repository. 
-Check the presence of `apt-get` and all the usual Ubuntu installers. In general these commands should not be needed.
+
 ~~~sh
 # installing earlier version of vedo (previously known as vtkplotter)
 pip3 install vtkplotter==2020.0.1
