@@ -3,9 +3,17 @@ This tutorial introduces one alternative for effectively interacting with a Krat
 
 # Content
 * [What is vedo?][what]
+* [Installation?][how-to-install]
 
 [what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-interact-with-a-simulation-to-visualize-real-time-results#what-is-vedo
+[how-to-install]://github.com/KratosMultiphysics/Kratos/wiki/How-to-interact-with-a-simulation-to-visualize-real-time-results#installation
 
-# What is vedo?
-[(vedo)](https://github.com/marcomusy/vedo) is a lightweight and powerful python module for scientific analysis and visualization of 3D objects. It is based on numpy and VTK, with no other dependencies.
+# Installation
+The following section guides the user toward the installation of vedo.
+This examples uses an earlier version of the vedo module. Therefore, please install using the commands provided below, and not the ones for the latest version of vedo in vedo's repository. 
+Check the presence of `apt-get` and all the usual Ubuntu installers. In general these commands should not be needed.
+~~~sh
+# installing earlier version of vedo (previously known as vtkplotter)
+pip3 install vtkplotter==2020.0.1
+~~~
 
