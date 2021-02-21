@@ -4,7 +4,7 @@ This tutorial introduces one alternative for effectively interacting with a Krat
 # Content
 * [What is PyCOMPSs?][what]
 
-[what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#what-is-vedo
+[what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-interact-with-a-simulation-to-visualize-real-time-results#what-is-vedo
 
 # What is vedo?
 [(vedo)](https://github.com/marcomusy/vedo) is a lightweight and powerful python module for scientific analysis and visualization of 3D objects. It is based on numpy and VTK, with no other dependencies.
