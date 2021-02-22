@@ -185,7 +185,23 @@ Finally, the results to plot are taken from the vtk_output folder after each sol
 
 ### Changing boundary conditions in real time
 
+We can proceed to run the example with the usual command
 
-The PAUSE button will interrupt the continue loop over this static simulation, when no changes are being performed. After pressing PAUSE, the button will display CONTINUE, and by pressing it one can carry on the simulation loop.
+~~~sh 
+python3 MainKratos.py
+~~~
+
+Then, the terminal will show the output of the Kratos simulation while a vedo window should appear showing the real-time solution. Grab and hold the slider to modify the load applied on the face of the Stanford Bunny. You will observe the corresponding reformation immediately.
+ 
+
+Pressing the PAUSE button will interrupt the loop over this static simulation. After pressing PAUSE, the button will display CONTINUE. Press CONTINUE again to carry on with the simulation loop (You might need to also press the spacebar after pressing CONTINUE).
+
+
+Press the STOP button to call the Finalize method and finish the simulation. 
+
+
+
+
+
 
 
