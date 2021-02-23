@@ -7,7 +7,7 @@ This tutorial introduces one alternative for effectively interacting with a Krat
 * [How to use vedo for interacting with the simulation][how-to-use]
 	* [Problem definition][problem-def]
 	* [Integration of vedo][integration-vedo]
-		* [Changing boundary condition in real time][bc]
+	* [Changing boundary conditions in real time][bc]
 
 
 
@@ -184,7 +184,7 @@ Finally, the results to plot are retrived from the vtk_output folder after each 
 
 
 
-### Changing boundary conditions in real time
+## Changing boundary conditions in real time
 
 We can proceed to run the example with the usual command
 
