@@ -3,8 +3,8 @@ This tutorial introduces one alternative for effectively interacting with a Krat
 
 # Content
 * [What is vedo?][what]
-* [Installation?][how-to-install]
-* [How to use vedo for interacting with the simulation?][how-to-use]
+* [Installation][how-to-install]
+* [How to use vedo for interacting with the simulation][how-to-use]
 	* [Problem definition][problem-def]
 	* [Integration of vedo][integration-vedo]
 		* [Changing boundary condition in real time][bc]
@@ -17,6 +17,10 @@ This tutorial introduces one alternative for effectively interacting with a Krat
 [problem-def]://github.com/KratosMultiphysics/Kratos/wiki/How-to-interact-with-a-simulation-to-visualize-real-time-results#problem-definition
 [integration-vedo]://github.com/KratosMultiphysics/Kratos/wiki/How-to-interact-with-a-simulation-to-visualize-real-time-results#integration-of-vedo
 [bc]://github.com/KratosMultiphysics/Kratos/wiki/How-to-interact-with-a-simulation-to-visualize-real-time-results#changing-boundary-conditions-in-real-time
+
+
+# What is vedo?
+[(vedo)](https://github.com/marcomusy/vedo) is a lightweight and powerful python module for scientific analysis and visualization of 3D objects. It is based on numpy and VTK, with no other dependencies.
 
 
 
@@ -46,22 +50,21 @@ CALL :add_app %KRATOS_APP_DIR%/RomApplication
 ```
 
 
-# How to use vedo for interacting with the simulation?
+# How to use vedo for interacting with the simulation
 
-In this section, a simple example is used to illustrate the approach taken to interactively modify the parameters of a simulation in Kratos. Download the files for this example here (got to get permisions to include files in the documentation files)
+In this section, a simple example is used to illustrate the approach taken to interactively modify the parameters of a simulation in Kratos. Download the files for this example [here](https://github.com/KratosMultiphysics/Documentation/tree/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/RealTimeInteractionWithVedo) .
 
 ## Problem definition
 
-A static structural example has been chosen for demonstrating the integration of vedo into the simulation. The selected geometry is the Stanford bunny, see the figure XXX (got to get permisions to include files in the documentation files) . As can be seen, displacement constraints are being applied to the base of the geometry. Moreover, a varying pressure is applied to the face of the bunny. 
+A static structural example has been chosen for demonstrating the integration of vedo into the simulation. The selected geometry is the Stanford bunny. As can be seen, displacement constraints are being applied to the base and a varying pressure is applied to the face of the bunny. ![bunny]
 
 
-FIGURE HERE
 
 The original model from which this Reduced Order Model was obtained contained 30.000 elements, therefore it was too slow for solving it in real time. On the other hand, the ROM only requires the evaluation of 50 elements to obtain the results.
 
 ## Integration of vedo
 
-Thanks to the Python interface of Kratos, the vedo module can be used by simply calling it inside a derived class of the original MainKratos.py.
+Thanks to the Python interface of Kratos, the vedo module can be used by simply calling it inside a derived class in the original MainKratos.py.
 
 We start now analyzing how vedo is defined inside our code. First of all we observe the import statement (notice vedo's old version is called vtkplotter):
 
@@ -71,7 +74,7 @@ We start now analyzing how vedo is defined inside our code. First of all we obse
 import vtkplotter
 ~~~
 
-In order to change the magnitude of the load applied, we will use an on-screen slider; for which we define the slider class. Notice that we are going to apply this pressure in MPa, but Kratos is expecting a presusre in Pa, therefore we take into account the 1e6 factor here.
+In order to change the magnitude of the load applied, we will use an on-screen slider; for which we define the slider class. Notice that we are going to apply this pressure in MPa, but Kratos is expecting a pressure in Pa, therefore we take into account the 1e6 factor here.
 
 ~~~python
 #Slider class
@@ -85,7 +88,7 @@ class Slider():
 ~~~
 
 
-Inside class derived from StructuralMechanicsAnalysisROM and which we have called InteractiveSimulation in this example, we define the Plotter object as an attribute of InteractiveSimulation. Moreover we add to it the slider for modifying the pressure.
+Inside a class derived from StructuralMechanicsAnalysisROM and which we have called InteractiveSimulation in this example, we define the Plotter object as an attribute of InteractiveSimulation. Moreover we add to it the slider for modifying the pressure.
 
 ~~~python
     self.slider1 = Slider(0)
@@ -112,9 +115,7 @@ The method ApplyBoundaryConditions will capture the current position of the slid
         AssignScalarVariableToConditionsProcess(self.model, PressureSettings).ExecuteInitializeSolutionStep()
 ~~~
 
-Vedo allows the definition of generic buttons to perform some action on the visualization. For this example, we define 2 buttons: for pausing-continuing and for stoping the simulation.  
-
-
+Vedo allows the definition of generic buttons to perform some action on the visualization. For this example, we define 2 buttons: for pausing-continuing and for stoping the simulation.
 
 ~~~python
 
@@ -160,7 +161,7 @@ Vedo allows the definition of generic buttons to perform some action on the visu
 
 ~~~
 
-Finally, the results to plot are taken from the vtk_output folder after each solve step by calling the FinalizeSolutionStep method. To this method a mesh object of vedo has been added (stored in self.a), and to this vedo mesh object, the new displacements are added in order to visualize the deformed configuration.  
+Finally, the results to plot are retrived from the vtk_output folder after each solve step by calling the FinalizeSolutionStep method. In this method a mesh object of vedo has been defined (stored in self.a), and to this vedo mesh object, the new displacements are added in order to visualize the deformed configuration.  
 
 ~~~python
     def FinalizeSolutionStep(self):
@@ -191,17 +192,18 @@ We can proceed to run the example with the usual command
 python3 MainKratos.py
 ~~~
 
-Then, the terminal will show the output of the Kratos simulation while a vedo window should appear showing the real-time solution. Grab and hold the slider to modify the load applied on the face of the Stanford Bunny. You will observe the corresponding reformation immediately.
+Then, the terminal will show the usual output of a Kratos simulation while a vedo window will appear showing the real-time solution. Grab and hold the slider to modify the load applied on the face of the Stanford Bunny. You will observe the corresponding reformation immediately.
  
 
-Pressing the PAUSE button will interrupt the loop over this static simulation. After pressing PAUSE, the button will display CONTINUE. Press CONTINUE again to carry on with the simulation loop (You might need to also press the spacebar after pressing CONTINUE).
-
+Pressing the PAUSE button will interrupt the loop over this static simulation. After pressing PAUSE, the button will display CONTINUE. Press CONTINUE again to carry on with the simulation loop (You might need to press the spacebar after pressing CONTINUE).
 
 Press the STOP button to call the Finalize method and finish the simulation. 
 
+![demo]
 
 
+[bunny]:https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/BunnyWithBC.png
 
-
+[demo]:https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/Demo.gif
 
 
