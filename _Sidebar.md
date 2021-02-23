@@ -72,6 +72,7 @@
 * [How to use the Constitutive Law class][constitutive_law]
 * [How to use Serialization][serialization]
 * [How to use GlobalPointerCommunicator][global_pointer_comm]
+* [How to use PointerMapCommunicator][pointer_map_comm]
 * [How to use the Geometry](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-the-Geometry)
 * [How to use processes for BCs](How-to-use-Processes-In-the-application-of-BCs)
 * [How to use Parallel Utilities in futureproofing the code](Parallel-Utilities)
@@ -140,4 +141,5 @@
 [mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/[KratosAPI]-MultiPoint-Constraint-(MPC)-interface
 [multiple-cases-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs
 [global_pointer_comm]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-PointerCommunicator
+[pointer_map_comm]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-PointerMapCommunicator
 [debuggdb]: https://github.com/KratosMultiphysics/Kratos/wiki/Debugging-Kratos-Using-GDB
