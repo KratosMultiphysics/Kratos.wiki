@@ -40,3 +40,5 @@ In this page some common benchmark cases solved with Kratos Multiphysics are col
 ## Discrete Element Method
 [Basic DEM Benchmarking](https://github.com/KratosMultiphysics/Kratos/wiki/Basic-DEM-Benchmarking)
 
+## Monte Carlo methods
+[Elliptic stochastic benchmark](https://github.com/KratosMultiphysics/Examples/tree/master/multilevel_monte_carlo/validation/elliptic_benchmark)
