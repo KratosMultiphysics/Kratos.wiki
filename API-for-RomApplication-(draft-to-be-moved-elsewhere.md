@@ -68,5 +68,17 @@ The RomApplication expects this basis in the form of a JSON file with saved as R
 ~~~ 
 
 
+you can find examples of these files [here](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/RomApplication/tests)
+
+
+
+Exaplain also ElementsAndWeigths.json
+
+Draw a chart with the files for a ROM and an HROM simulation
+
+
+
+
+
 
 [basis]:https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/Basis.jpg
