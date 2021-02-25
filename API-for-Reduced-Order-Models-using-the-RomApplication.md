@@ -8,9 +8,9 @@ This page presents the format required to run Reduced Order Model ROM simulation
 * [Summary][summary]
 
 
-[rom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication-%28draft-to-be-moved-elsewhere#reduced-oder-model
-[hrom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication-%28draft-to-be-moved-elsewhere#hyper-reduced-oder-model
-[summary]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication-%28draft-to-be-moved-elsewhere#summary
+[rom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#reduced-oder-model
+[hrom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#hyper-reduced-oder-model
+[summary]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#summary
 
 
 ## Reduced Order Model ROM
