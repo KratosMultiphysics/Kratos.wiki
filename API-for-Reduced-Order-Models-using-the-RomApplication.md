@@ -90,7 +90,7 @@ This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Bla
       "DOF 5 NAME",
       "DOF 6 NAME"
     ],
-    "number_of_rom_dofs": number of columns of Phi
+    "number_of_rom_dofs": NcolPhi, // number of columns of Phi
   },
   "nodal_modes": {
     "1": [
