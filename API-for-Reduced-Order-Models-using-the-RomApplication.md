@@ -1,6 +1,6 @@
 # Overview
 
-This page presents the format required to run Reduced Order Model ROM simulations using the Reduced-Order-Models-using-the-RomApplication of Kratos. A working example demonstrating the workflow is given [here](https://github.com/KratosMultiphysics/Examples/tree/master/rom_application/use_cases/structural/stanford_bunny)
+This page presents the format required to run Reduced Order Model ROM simulations using the RomApplication of Kratos. A working example demonstrating the workflow is given [here](https://github.com/KratosMultiphysics/Examples/tree/master/rom_application/use_cases/structural/stanford_bunny)
 
 # Content
 * [Reduced Order Model][rom]
