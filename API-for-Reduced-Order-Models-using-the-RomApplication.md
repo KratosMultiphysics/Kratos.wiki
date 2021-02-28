@@ -471,7 +471,7 @@ The expected format of the files required to run both ROM and HROM simulations h
 
 
 
-[basis]:https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/Basis.jpg
+[basis]:https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/Basis_complete.jpg
 
 [api_files]:https://github.com/KratosMultiphysics/Examples/blob/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints/rom_files.jpg
 [problem_sketch]:https://github.com/KratosMultiphysics/Examples/blob/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints/shell_rom_sketch.jpg
