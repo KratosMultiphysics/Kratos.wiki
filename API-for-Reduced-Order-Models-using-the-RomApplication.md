@@ -1,35 +1,53 @@
 # Overview
 
-This page presents a tutorial on how to run Reduced Order Model (ROM) simulations using the RomApplication of Kratos. A simple structural example is provided in order to observe the format expected by the RomApplication, as well as the logic of the workflow.
+The objective of this page is to present the format required to run Reduced Order Model (ROM) simulations using the RomApplication of Kratos. A simple structural example is provided in order to ilustrate the logic of the workflow and the characteristics of the files.
 
-things to add: 
-
-installation. basically the same as in the other page
-exaple case. description, link and figures.
-change examples and only add the functions that do certain actions
-description of the hrom part
-change final image in summary
-
-export to word
-as well as the other one (perhaps should update it)
-
-
-
-
-working example demonstrating the workflow is given [here](https://github.com/KratosMultiphysics/Examples/tree/master/rom_application/use_cases/structural/stanford_bunny)
+The reduced order moder technique currently implemented in Kratos consists on an offline-online or training-runing paradigm. Therefore these stages are presented for both, the reduced- and the hyper-reduced order models.
 
 # Content
+* [Setting up][setup]
 * [Problem Definition][problem]
 * [Reduced Order Model][rom]
+    * [Train ROM][trainrom]
+    * [Run ROM][runrom]
 * [Hyper Reduced Order Model][hrom]
+    * [Train HROM][trainhrom]
+    * [Run HROM][runhrom]
 * [Summary][summary]
 
+[setup]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#setting-up
+
 [problem]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#problem-definition
+
 [rom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#reduced-order-model-rom
-[hrom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#hyper-reduced-order-model-hrom
+
+[trainrom]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#train-rom
+
+[runrom]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#run-rom
+
+[hrom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#hyper-reduced-order-model-rom
+
+[trainhrom]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#train-hrom
+
+[runhrom]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#run-hrom
+
 [summary]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#summary
 
+## Setting up
+Make sure to install the applications required. In this example the RomApplication and the StructuralMechanicsApplication are used. Therefore, add both these application to the Kratos configure file. 
 
+Linux:
+```shell
+add_app ${KRATOS_APP_DIR}/StructuralMechanicsApplication
+add_app ${KRATOS_APP_DIR}/RomApplication
+
+```
+
+Windows:
+```shell
+CALL :add_app %KRATOS_APP_DIR%/StructuralMechanicsApplication
+CALL :add_app %KRATOS_APP_DIR%/RomApplication
+```
 
 ## Problem definition
 Due to its small dimensions, a dynamic structural problem using four 3D shell elements has been selected for demonstrating the expected format to use in Kratos for running a ROM simulation. The necessary files for running this example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints) .
@@ -46,6 +64,7 @@ The expected solution for the simulation is shown next
 
 The classical method for constructing a reduced basis is the Proper Orthogonal Decomposition (POD). This method consists on colleting a set of snapshots of the solution of a standard finite element simulation (called full oder model FOM) in a matrix, to which the singular value decompostion (SVD) is applied to obtain a basis onto which the nodal finite element equations are projected.  
 
+### Train ROM
 In the MainKratos.py of the example folder, you can see that the StructuralMechanicsAnalysisMSConstraints class is a derived from  StructuralMechanicsAnalysis. Inside this derived class, let us define a method to collect the nodal solution for all time steps. We do so by calling the FinalizeSolutionStep method and saving the nodal solution on a Python list. Finally, we can define a method to obtain  the snapshots matrix as a Numpy array. 
 
 ~~~python
@@ -87,7 +106,7 @@ This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Bla
 
 ![basis]
 
-This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> should be stored in the form of a JSON file named RomParameters.json which must be located in the same folder as the MainKratos.py and should be in the following format:
+This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> should be stored in the form of a JSON file named RomParameters.json. This JSON file must consist of "rom_settings", which in turn consists of a list with the name of the nodal degrees of freedom saved in "nodal_unknowns", and an integer stating the number of columns of the basis, stored in "number_of_rom_dofs". Moreover, the rows of <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> are stored nodally in "nodal_modes" by assigning a list of lists to the corresponding node id. 
 
 ~~~json
 {
@@ -100,12 +119,12 @@ This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Bla
       "DISPLACEMENT_Y",
       "DISPLACEMENT_Z"
     ],
-    "number_of_rom_dofs": 2
+    "number_of_rom_dofs": 2 
   },
   "nodal_modes": {
     "1": [
       [
-        -0.0274537391332258,
+        -0.0274537391332258, 
         -0.07127529747459013
       ],
       [
@@ -341,79 +360,87 @@ This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Bla
 }
 ~~~ 
 
-An example on how to save in the expected format the truncated matrix of left singular vectors obtained from a structural mechanics simulation is the following:
+An example on how to save in the expected format the truncated matrix of left singular vectors obtained from a structural mechanics simulation is shown next
 
 ~~~python
     ### Saving the nodal basis ###
     basis_POD={"rom_settings":{},"nodal_modes":{}}
-    basis_POD["rom_settings"]["nodal_unknowns"] = ["DISPLACEMENT_X","DISPLACEMENT_Y","DISPLACEMENT_Z"]
+    basis_POD["rom_settings"]["nodal_unknowns"] = ["ROTATION_X","ROTATION_Y","ROTATION_Z","DISPLACEMENT_X","DISPLACEMENT_Y","DISPLACEMENT_Z"]
     basis_POD["rom_settings"]["number_of_rom_dofs"] = np.shape(u)[1]
-    number_of_nodal_unknowns = len(basis_POD["rom_settings"]["nodal_unknowns"])
-    N_nodes=np.shape(u)[0]/number_of_nodal_unknowns
+    Dimensions = len(basis_POD["rom_settings"]["nodal_unknowns"])
+    N_nodes=np.shape(u)[0]/Dimensions
     N_nodes = int(N_nodes)
     node_Id=np.linspace(1,N_nodes,N_nodes)
     i = 0
     for j in range (0,N_nodes):
-        basis_POD["nodal_modes"][int(node_Id[j])] = (u[i:i+number_of_nodal_unknowns].tolist())
-        i=i+number_of_nodal_unknowns
-
+        basis_POD["nodal_modes"][int(node_Id[j])] = (u[i:i+Dimensions].tolist())
+        i=i+Dimensions
     with open('RomParameters.json', 'w') as f:
         json.dump(basis_POD,f, indent=2)
-
     print('\n\nNodal basis printed in json format\n\n')
 ~~~
+
+### Run ROM
+
+Once the RomParameters.json has been generated, one can simply call the corresponding ROM analysis. For this structural example, one should call the StructuralMechanicsAnalysisROM with the same parameters used by the original class. 
+
+Notice that even though in the training simulation the MASTER-SLAVE constraints had to be specified, this is no longer necesary because the basis already takes into acount these linear constraints.
+
+
+~~~python
+    with open("ProjectParameters.json",'r') as parameter_file:
+        parameters = KratosMultiphysics.Parameters(parameter_file.read())
+    model = KratosMultiphysics.Model()
+    simulation = StructuralMechanicsAnalysisROM(model,parameters)
+    simulation.Run()
+~~~
+
 
 
 ## Hyper Reduced Order Model HROM
 
+The goal of the training of a hyper-reduced order model is finding a set of elements and corresponding positive weights such that by calculating the contribution to the reduced system of equations of these elements weighted by the corresponding factor, one can obtain an accurate approximation of the origianal reduced system, while drastically reducing the assembly cost of the simulation.
+
+### Train HROM
+
 Given a basis <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> stored in the RomParameters.json file, one can train a Hyper Reduced Order Model by calling the appropriate solving strategy and passing to it the key "EmpiricalCubature". An example of the trainning of an HROM model for a structural mechanics simulation is given next
 
-
 ~~~python
-import KratosMultiphysics
-from KratosMultiphysics.Reduced-Order-Models-using-the-RomApplication.structural_mechanics_analysis_rom import StructuralMechanicsAnalysisROM
-
-if __name__=='__main__':
     with open("ProjectParameters.json",'r') as parameter_file:
         parameters = KratosMultiphysics.Parameters(parameter_file.read())
     model = KratosMultiphysics.Model()
-    simulation = StructuralMechanicsAnalysisROM(model,parameters,"EmpiricalCubature")
+    simulation = StructuralMechanicsAnalysisROM(model,parameters,'EmpiricalCubature')
     simulation.Run()
 ~~~
 
-The ROM simulation will run as usual, but under the hood, the Reduced-Order-Models-using-the-RomApplication will take care of the data management. In particular, the residual projected onto the basis will be stored for every time step. Then, the Empirical Cubature Method element selection algorithm will be called and a set of elements and weights will be saved in a json file with the format expected by the Reduced-Order-Models-using-the-RomApplication, that is, a set of element id's and their corresponding weights will be saved in a file named ElementsAndWeights.json in the folder of the case. An example of the format expected for the list of elements and weights is given next
+The ROM simulation will run as usual, but under the hood, the RomApplication will take care of the data management. In particular, the residual projected onto the basis will be stored for every time step. Then, the Empirical Cubature Method element selection algorithm will be called and a set of elements and weights will be saved in a json file with the format expected by the RomApplication, that is, a set of element id's and their corresponding weights will be saved in a file named ElementsAndWeights.json in the folder of the case. An example of the format expected for the list of elements and weights is given next (For this example with 4 elemets and 1 condition, all of them have been selected with a weight of 1). 
 
 ~~~json
 {
   "Elements": {
-    "19": 98.76197487016131,
-    "111": 12.35587830629587,
-    "0": 1.6964300178580751,
-    "109": 3.215225164057611
+    "0": 1.0000000000000002,
+    "1": 1.0000000000000002,
+    "2": 1.0,
+    "3": 1.0
   },
   "Conditions": {
-    "44": 5.46693015619285,
-    "3": 2.082100300544515,
-    "5": 2.352164557080633,
-    "41": 3.452696643566744,
-    "1": 1.4889188993327456,
-    "21": 0.289576306957473,
-    "40": 0.1746545599135535
+    "0": 1.0
   }
 }
-
 ~~~
 
-for this example, 11 Elements (4 Elements and 7 Conditions in Kratos nomenclature) have been selected.
+Moreover, a hyper-reduced modelpart in MDPA format is generated. Each of the original submodelparts are now a submodelpart of the COMPUTE_HROM submodelpart. The COMPUTE_HROM submodelpart includes only the elements selected by the Empirical Cubature Method. 
 
-To run an HROM simulation, one should call the ModifyInitialGeometry method in a class derived from an appropriate ROM solving strategy, and import the weights to the selected elements. An example is given next
+On the other hand, the VISUALIZE_HROM submodel part will contains all of the elements on which the solution is to be printed for visualization porpuses. By default, the VISUALIZE_HROM consists of all the CONDITIONS of the original modelpart. This can be costumazied by modifing the _CreateHyperReducedModelPart method in the EmpiricalCubatureMethod class.
+
+![hrom_modelpart]
+
+
+### Run HROM
+
+Running a hyper-reduced order model required to derive a class from the appropriate ROM analysis, and import the weights to the selected elements. This can be done by calling the ModifyInitialGeometry method, an example is given next
 
 ~~~python
-import KratosMultiphysics
-import KratosMultiphysics.Reduced-Order-Models-using-the-RomApplication as romapp
-from KratosMultiphysics.Reduced-Order-Models-using-the-RomApplication.structural_mechanics_analysis_rom import StructuralMechanicsAnalysisROM
-import json
-
 class RunHROM(StructuralMechanicsAnalysisROM):
 
     def ModifyInitialGeometry(self):
@@ -434,7 +461,6 @@ if __name__=='__main__':
     model = KratosMultiphysics.Model()
     simulation = RunHROM(model,parameters)
     simulation.Run()
-
 ~~~
 
 ## Summary
@@ -447,6 +473,8 @@ The expected format of the files required to run both ROM and HROM simulations h
 
 [basis]:https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/Basis.jpg
 
-[api_files]:https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/How_to_interact_with_a_simulation_to_visualize_results_in_real_time/ROM_API_files_required.jpg
+[api_files]:https://github.com/KratosMultiphysics/Examples/blob/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints/rom_files.jpg
 [problem_sketch]:https://github.com/KratosMultiphysics/Examples/blob/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints/shell_rom_sketch.jpg
 [problem_animation]:https://github.com/KratosMultiphysics/Examples/blob/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints/shell_rom.gif
+[hrom_modelpart]:https://github.com/KratosMultiphysics/Examples/blob/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints/modelpart_hrom.jpg
+
