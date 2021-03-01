@@ -79,9 +79,6 @@ This is the script that instantiates the fluid dynamics analysis and calls the `
 
 
 ```python
-
-from __future__ import print_function, absolute_import, division #makes KratosMultiphysics backward compatible with python 2.6 and 2.7
-
 import KratosMultiphysics
 from KratosMultiphysics.FluidDynamicsApplication.fluid_dynamics_analysis import FluidDynamicsAnalysis
 
@@ -91,12 +88,12 @@ import time
 class FluidDynamicsAnalysisWithFlush(FluidDynamicsAnalysis):
 
     def __init__(self,model,project_parameters,flush_frequency=10.0):
-        super(FluidDynamicsAnalysisWithFlush,self).__init__(model,project_parameters)
+        super().__init__(model,project_parameters)
         self.flush_frequency = flush_frequency
         self.last_flush = time.time()
 
     def FinalizeSolutionStep(self):
-        super(FluidDynamicsAnalysisWithFlush,self).FinalizeSolutionStep()
+        super().FinalizeSolutionStep()
 
         if self.parallel_type == "OpenMP":
             now = time.time()
@@ -130,7 +127,7 @@ will fetch the sub-modelpart and gives access to the entities (nodes, conditions
 
 ```python
 def Initialize(self):
-    super(CustomFluidDynamicsAnalysis, self).Initialize()
+    super().Initialize()
     self.inlet_sub_modelpart = self.model['FluidModelPart.AutomaticInlet2D_Inlet']
 
 ```
@@ -142,7 +139,7 @@ Since the inlet boundary condition is changing every time step, the magnitude is
 
 ```python
     def InitializeSolutionStep(self):
-        super(CustomFluidDynamicsAnalysis, self).InitializeSolutionStep()
+        super().InitializeSolutionStep()
         for node in self.inlet_sub_modelpart.Nodes:
             #x = node.X
             y = node.Y
