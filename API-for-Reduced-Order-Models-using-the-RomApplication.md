@@ -2,7 +2,7 @@
 
 The objective of this page is to present the format required to run Reduced Order Model (ROM) simulations using the RomApplication of Kratos. A simple structural example is provided in order to ilustrate the logic of the workflow and the characteristics of the files.
 
-The reduced order moder technique currently implemented in Kratos consists on an offline-online or training-runing paradigm. Therefore these stages are presented for both, the reduced- and the hyper-reduced order models.
+The reduced order model technique currently implemented in Kratos consists on an offline-online or training-runing paradigm. Therefore, these stages are presented for both, the reduced- and the hyper-reduced order models.
 
 # Content
 * [Setting up][setup]
@@ -34,7 +34,7 @@ The reduced order moder technique currently implemented in Kratos consists on an
 [summary]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#summary
 
 ## Setting up
-Make sure to install the applications required. In this example the RomApplication and the StructuralMechanicsApplication are used. Therefore, add both these application to the Kratos configure file. 
+Make sure to install the applications required. In this example, the RomApplication and the StructuralMechanicsApplication are used. Therefore, add both these application to the Kratos configure file. 
 
 Linux:
 ```shell
@@ -50,9 +50,9 @@ CALL :add_app %KRATOS_APP_DIR%/RomApplication
 ```
 
 ## Problem definition
-Due to its small dimensions, a dynamic structural problem using four 3D shell elements has been selected for demonstrating the expected format to use in Kratos for running a ROM simulation. The necessary files for running this example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints) .
+A dynamic structural problem using four 3D shell elements has been selected for shedding light into the expected format to use in Kratos for running a ROM simulation. The necessary files for running this example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints) .
 
-As can be seen in the following sketck. The model part consists of 4 shell elements and 9 nodes. Nodes 1 and 3 have constraints in their displacement degrees of freedom as well as the rotation in the z direction (perpendicular to screen). There is a point load applied in the z direccion on node 9. And there are master-slave constraints between nodes 2-5 and 4-6 in the middle and 8-9 and 7-9 on the top of the part. 
+As can be seen in the following sketch. The model part consists of 4 shell elements and 9 nodes. Nodes 1 and 3 have constraints in their displacement degrees of freedom as well as the rotation in the z direction (perpendicular to screen). There is a point load applied in the z direccion on node 9. And there are master-slave constraints between nodes 2-5 and 4-6 in the middle and 8-9 and 7-9 on the top of the part. 
 
 ![problem_sketch]
 
@@ -65,7 +65,7 @@ The expected solution for the simulation is shown next
 The classical method for constructing a reduced basis is the Proper Orthogonal Decomposition (POD). This method consists on colleting a set of snapshots of the solution of a standard finite element simulation (called full oder model FOM) in a matrix, to which the singular value decompostion (SVD) is applied to obtain a basis onto which the nodal finite element equations are projected.  
 
 ### Train ROM
-In the MainKratos.py of the example folder, you can see that the StructuralMechanicsAnalysisMSConstraints class is a derived from  StructuralMechanicsAnalysis. Inside this derived class, let us define a method to collect the nodal solution for all time steps. We do so by calling the FinalizeSolutionStep method and saving the nodal solution on a Python list. Finally, we can define a method to obtain  the snapshots matrix as a Numpy array. 
+In the MainKratos.py of the example folder, you can see that the StructuralMechanicsAnalysisMSConstraints class is a derived from  [StructuralMechanicsAnalysis](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/StructuralMechanicsApplication/python_scripts/structural_mechanics_analysis.py). Inside this derived class, let us define a method to collect the nodal solution for all time steps. We do so by calling the FinalizeSolutionStep method and saving the nodal solution in a Python list. Finally, we can define a method to obtain  the snapshots matrix as a Numpy array. 
 
 ~~~python
     def FinalizeSolutionStep(self):
@@ -88,7 +88,7 @@ In the MainKratos.py of the example folder, you can see that the StructuralMecha
         return SnapshotMatrix
 ~~~
 
-Given this numpy matrix containing the nodal solution of a set of simulation scenarios, the RandomizedSingularValueDecomposition class RomApplication returns the required basis. This basis is the truncated matrix of left singular vectors of the svd.
+Given this Numpy array containing the nodal solution of a set of simulation scenarios, the [RandomizedSingularValueDecomposition](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/randomized_singular_value_decomposition.py) returns the required basis. This basis is the truncated matrix of left singular vectors of the svd.
 
 ~~~python
 
@@ -102,11 +102,13 @@ Given this numpy matrix containing the nodal solution of a set of simulation sce
     plt.show()
 ~~~
 
-This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> has as many rows as degrees of freedom  by the number of nodes (for this example there are 6 dofs per node: 3 displacements and 3 rotations). Moreover, the basis has as many columns as representative "modes" or "rom_dofs" are returned by the truncation of the svd.
+![basis] 
 
-![basis]
+<a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> has as many rows as degrees of freedom  by the number of nodes (for this example there are 6 dofs per node: 3 displacements and 3 rotations), and it has as many columns as representative "modes" or "rom_dofs" are returned after the truncation.
 
-This basis matrix <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> should be stored in the form of a JSON file named RomParameters.json. This JSON file must consist of "rom_settings", which in turn consists of a list with the name of the nodal degrees of freedom saved in "nodal_unknowns", and an integer stating the number of columns of the basis, stored in "number_of_rom_dofs". Moreover, the rows of <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> are stored nodally in "nodal_modes" by assigning a list of lists to the corresponding node id. 
+Moreover, <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> should be stored in the form of a JSON file named RomParameters.json. This JSON file must consist of "rom_settings", which in turn consists of a list with the name of the nodal degrees of freedom saved in "nodal_unknowns", and an integer stating the number of columns of the basis, stored in "number_of_rom_dofs". 
+
+Furthermore, the rows of <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> are stored as lists of lists in "nodal_modes". The key for every list of lists is its corresponding node id. 
 
 ~~~json
 {
@@ -382,7 +384,7 @@ An example on how to save in the expected format the truncated matrix of left si
 
 ### Run ROM
 
-Once the RomParameters.json has been generated, one can simply call the corresponding ROM analysis. For this structural example, one should call the StructuralMechanicsAnalysisROM with the same parameters used by the original class. 
+Once the RomParameters.json has been generated, one can simply call the corresponding ROM analysis. For this structural example, one should call the [StructuralMechanicsAnalysisROM](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/structural_mechanics_analysis_rom.py) with the same parameters used by the original class. 
 
 Notice that even though in the training simulation the MASTER-SLAVE constraints had to be specified, this is no longer necesary because the basis already takes into acount these linear constraints.
 
@@ -399,7 +401,7 @@ Notice that even though in the training simulation the MASTER-SLAVE constraints 
 
 ## Hyper Reduced Order Model HROM
 
-The goal of the training of a hyper-reduced order model is finding a set of elements and corresponding positive weights such that by calculating the contribution to the reduced system of equations of these elements weighted by the corresponding factor, one can obtain an accurate approximation of the origianal reduced system, while drastically reducing the assembly cost of the simulation.
+The goal of the training of a hyper-reduced order model is finding a set of elements and corresponding positive weights such that by calculating the contribution to the reduced system of equations of these elements weighted by the corresponding factor, one can obtain an accurate approximation of the original reduced system, incurring a small fraction of its assembly cost.
 
 ### Train HROM
 
@@ -413,7 +415,7 @@ Given a basis <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\
     simulation.Run()
 ~~~
 
-The ROM simulation will run as usual, but under the hood, the RomApplication will take care of the data management. In particular, the residual projected onto the basis will be stored for every time step. Then, the Empirical Cubature Method element selection algorithm will be called and a set of elements and weights will be saved in a json file with the format expected by the RomApplication, that is, a set of element id's and their corresponding weights will be saved in a file named ElementsAndWeights.json in the folder of the case. An example of the format expected for the list of elements and weights is given next (For this example with 4 elemets and 1 condition, all of them have been selected with a weight of 1). 
+The ROM simulation will run as usual, but under the hood, the RomApplication will take care of the data management. In particular, the residual projected onto the basis will be stored for every time step. Then, the [Empirical Cubature Method](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/empirical_cubature_method.py)  element selection algorithm will be called and a set of elements and weights will be saved in a json file named ElementsAndWeights.json in the folder of the case. For the example case at hand, all of 4 elemets and 1 condition been selected with a weight of 1. 
 
 ~~~json
 {
@@ -431,14 +433,13 @@ The ROM simulation will run as usual, but under the hood, the RomApplication wil
 
 Moreover, a hyper-reduced modelpart in MDPA format is generated. Each of the original submodelparts are now a submodelpart of the COMPUTE_HROM submodelpart. The COMPUTE_HROM submodelpart includes only the elements selected by the Empirical Cubature Method. 
 
-On the other hand, the VISUALIZE_HROM submodel part will contains all of the elements on which the solution is to be printed for visualization porpuses. By default, the VISUALIZE_HROM consists of all the CONDITIONS of the original modelpart. This can be costumazied by modifing the _CreateHyperReducedModelPart method in the EmpiricalCubatureMethod class.
+On the other hand, the VISUALIZE_HROM submodel part contains all of the elements on which the solution is to be printed for visualization purposes. By default, the VISUALIZE_HROM consists of all the CONDITIONS of the original modelpart. This can be costumazied by modifing the _CreateHyperReducedModelPart method in the [Empirical Cubature Method](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/empirical_cubature_method.py) class.
 
 ![hrom_modelpart]
 
 
 ### Run HROM
-
-Running a hyper-reduced order model required to derive a class from the appropriate ROM analysis, and import the weights to the selected elements. This can be done by calling the ModifyInitialGeometry method, an example is given next
+For running a hyper-reduced order model, it is necessary to derive a class from the appropriate ROM analysis, and import the weights to the selected elements. This can be done by calling the ModifyInitialGeometry method. An example is given next
 
 ~~~python
 class RunHROM(StructuralMechanicsAnalysisROM):
@@ -465,7 +466,13 @@ if __name__=='__main__':
 
 ## Summary
 
-The expected format of the files required to run both ROM and HROM simulations has been presented. In summary, it can be said that a ROM simulation requires a basis stored in a file named RomParameters.json. On top of this, an HROM simulation requires also the set of selected elements and weights, which are stored in a file named ElementsAndWeights.json. 
+The expected format of the files required for running both ROM and HROM simulations has been presented. In summary, it can be said that a ROM simulation requires:
+* A basis stored in a file named RomParameters.json. 
+* Calling the correct analysis strategy (for example StructuralMechanicsAnalysisROM)
+
+On top of this, an HROM simulation also requires:
+* The set of selected elements and weights, which can be stored in a file named ElementsAndWeights.json. (the weights should be imported in a derived class)
+* A hyper-reduced modelpart, which only includes the necessary elements for calculation and plotting (of course, one should slightly modify the ProjectParameter.json to load this hyper-reduced model part, as well as pre-pending the COMPUTE_HROM submodel part to all the applied conditions)
 
 ![api_files]
 
