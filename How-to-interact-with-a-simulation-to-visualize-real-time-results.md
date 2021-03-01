@@ -27,11 +27,11 @@ This tutorial introduces one alternative for effectively interacting with a Krat
 # Installation
 The following section guides the user toward the setting up of the Kratos applications and installation of vedo to run the example case. 
 
-This example uses an earlier version of the vedo module. Therefore, please install using the command provided below, and not the one for the latest version of vedo in vedo's repository. 
+Install vedo by doing
 
 ~~~sh
-# installing earlier version of vedo (previously known as vtkplotter)
-pip3 install vtkplotter==2020.0.1
+# installing vedo
+pip3 install vedo
 ~~~
 
 Make sure to install the applications required. In this example the RomApplication and the StructuralMechanicsApplication are used. Therefore, add both these application to the Kratos configure file. 
@@ -66,12 +66,12 @@ The original model from which this Reduced Order Model was obtained contained 30
 
 Thanks to the Python interface of Kratos, the vedo module can be used by simply calling it inside a derived class in the original MainKratos.py.
 
-We start now analyzing how vedo is defined inside our code. First of all we observe the import statement (notice vedo's old version is called vtkplotter):
+We start now analyzing how vedo is defined inside our code. First of all we observe the import statement
 
 
 ~~~python
 #Import visualization tool
-import vtkplotter
+import vedo
 ~~~
 
 In order to change the magnitude of the load applied, we will use an on-screen slider; for which we define the slider class. Notice that we are going to apply this pressure in MPa, but Kratos is expecting a pressure in Pa, therefore we take into account the 1e6 factor here.
@@ -88,12 +88,12 @@ class Slider():
 ~~~
 
 
-Inside a class derived from StructuralMechanicsAnalysisROM and which we have called InteractiveSimulation in this example, we define the Plotter object as an attribute of InteractiveSimulation. Moreover we add to it the slider for modifying the pressure.
+Inside a class derived from [StructuralMechanicsAnalysisROM](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/structural_mechanics_analysis_rom.py) and which we have called InteractiveSimulation in this example, we define the Plotter object as an attribute of InteractiveSimulation. Moreover we add to it the slider for modifying the pressure.
 
 ~~~python
-    self.slider1 = Slider(0)
-    self.Plot = vtkplotter.Plotter(title="Simulation Results",interactive=False)
-    self.Plot.addSlider2D(self.slider1.GenericSlider, -200, 400 , value = 0, pos=3, title="Pressure (MPa)")
+        self.Plot = vedo.Plotter(title="Simulation Results",interactive=False)
+        self.Plot.addSlider2D(self.slider1.GenericSlider, -200, 400 , value = 0, pos=3, title="Pressure (MPa)")
+        self.Plot += vedo.Text2D('Move the slider to change the Pressure on the Face of the Bunny', s=1.2)
 ~~~
 
 The method ApplyBoundaryConditions will capture the current position of the slider before each solve step, and will apply the corresponding pressure to the simulation by employing the AssignScalarVariableToConditionsProcess.
@@ -118,7 +118,6 @@ The method ApplyBoundaryConditions will capture the current position of the slid
 Vedo allows the definition of generic buttons to perform some action on the visualization. For this example, we define 2 buttons: for pausing-continuing and for stoping the simulation.
 
 ~~~python
-
         self.PauseButton = self.Plot.addButton(
                 self.PauseButtonFunc,
                 pos=(0.9, .9),  # x,y fraction from bottom left corner
@@ -142,47 +141,44 @@ Vedo allows the definition of generic buttons to perform some action on the visu
                 bold=True,
                 italic=False,
                 )
-
+        self.Plot.show()
 
     def PauseButtonFunc(self):
-        vtkplotter.printc(self.PauseButton.status(), box="_", dim=True)
+        vedo.printc(self.PauseButton.status(), box="_", dim=True)
         if self.PauseButton.status() == "PAUSE":
             self.Plot.interactive = True
         else:
             self.Plot.interactive = False
         self.PauseButton.switch() # change to next status
 
-
     def StopButtonFunc(self):
-        vtkplotter.printc(self.StopButton.status(), box="_", dim=True)
+        vedo.printc(self.StopButton.status(), box="_", dim=True)
         if self.StopButton.status() == "STOP":
             self.Finalize()
             self.Continue = False
 
 ~~~
 
-Finally, the results to plot are retrived from the vtk_output folder after each solve step by calling the FinalizeSolutionStep method. In this method a mesh object of vedo has been defined (stored in self.a), and to this vedo mesh object, the new displacements are added in order to visualize the deformed configuration.  
+Finally, the results to plot are retrived from the vtk_output folder after each solve step by calling the FinalizeSolutionStep method. In this method a mesh object of vedo has been defined (stored in self.a_mesh), and to this vedo mesh object, the new displacements are added in order to visualize the deformed configuration.  
 
 ~~~python
     def FinalizeSolutionStep(self):
         super().FinalizeSolutionStep()
         if self.timestep>1.5:
             if self.timestep==2:
-                self.a = vtkplotter.load(f'./vtk_output/VISUALIZE_HROM_0_{self.timestep}.vtk')
-                displs = self.a.getPointArray("DISPLACEMENT")
+                self.a_mesh = vedo.load(f'./vtk_output/VISUALIZE_HROM_0_{self.timestep}.vtk').tomesh(fill=True, shrink=1)
+                displs = self.a_mesh.getPointArray("DISPLACEMENT")
 
             if self.timestep>2:
-                b = vtkplotter.load(f'./vtk_output/VISUALIZE_HROM_0_{self.timestep}.vtk')
-                newpoints = b.points()
-                displs = b.getPointArray("DISPLACEMENT")
-                self.a.points(newpoints+displs)
+                b_mesh = vedo.load(f'./vtk_output/VISUALIZE_HROM_0_{self.timestep}.vtk').tomesh(fill=True, shrink=1)
+                newpoints = b_mesh.points()
+                displs = b_mesh.getPointArray("DISPLACEMENT")
+                self.a_mesh.points(newpoints+displs)
 
-            self.a.pointColors(vtkplotter.mag(displs), cmap='jet').addScalarBar(vmin = 0, vmax = 0.009)
-            self.a.show(axes=1, viewup='z')
+            self.a_mesh.pointColors(vedo.mag(displs), cmap='jet',vmin = 0, vmax = 0.009).addScalarBar()
+            self.a_mesh.show(axes=1, viewup='z')
         self.timestep +=1
 ~~~
-
-
 
 ## Changing boundary conditions in real time
 
