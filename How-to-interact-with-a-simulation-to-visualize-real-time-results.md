@@ -88,7 +88,7 @@ class Slider():
 ~~~
 
 
-Inside a class derived from [StructuralMechanicsAnalysisROM](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/structural_mechanics_analysis_rom.py) and which we have called InteractiveSimulation in this example, we define the Plotter object as an attribute of InteractiveSimulation. Moreover we add to it the slider for modifying the pressure.
+Inside a class derived from [StructuralMechanicsAnalysisROM](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/structural_mechanics_analysis_rom.py) and which we have called InteractiveSimulation in this example, we define the Plotter object as an attribute of InteractiveSimulation. Moreover, we add to it the slider for modifying the pressure.
 
 ~~~python
         self.Plot = vedo.Plotter(title="Simulation Results",interactive=False)
@@ -115,7 +115,7 @@ The method ApplyBoundaryConditions will capture the current position of the slid
         AssignScalarVariableToConditionsProcess(self.model, PressureSettings).ExecuteInitializeSolutionStep()
 ~~~
 
-Vedo allows the definition of generic buttons to perform some action on the visualization. For this example, we define 2 buttons: for pausing-continuing and for stoping the simulation.
+Vedo allows the definition of generic buttons to perform some action on the visualization. For this example, we define 2 buttons: for pausing-continuing and for stopping the simulation.
 
 ~~~python
         self.PauseButton = self.Plot.addButton(
