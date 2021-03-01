@@ -110,6 +110,8 @@ Moreover, <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold
 
 Furthermore, the rows of <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> are stored as lists of lists in "nodal_modes". The key for every list of lists is its corresponding node id. 
 
+A valid RomParameters.json for the problem at hand is shown next, in which for brevity only 2 columns of the basis <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\bold{{\Phi}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\color{Black}\bold{{\Phi}}" title="\color{Black}\bold{{\Phi}}" /></a> have been retained. For a truncation tolerance of 1e-8, around 26 columns are kept.
+
 ~~~json
 {
   "rom_settings": {
