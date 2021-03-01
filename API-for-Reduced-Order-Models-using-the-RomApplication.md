@@ -1,8 +1,10 @@
 # Overview
 
-The objective of this page is to present the format required to run Reduced Order Model (ROM) simulations using the RomApplication of Kratos. A simple structural example is provided in order to ilustrate the logic of the workflow and the characteristics of the files.
+The objective of this report is to present the format required to run Reduced Order Model (ROM) simulations using the RomApplication of Kratos. A simple structural example is provided to illustrate the logic of the workflow and the characteristics of the files.
 
-The reduced order model technique currently implemented in Kratos consists on an offline-online or training-runing paradigm. Therefore, these stages are presented for both, the reduced- and the hyper-reduced order models.
+The reduced order model technique currently implemented in Kratos consists of an offline-online or training-running paradigm. Therefore, these stages are presented for both, the reduced- and the hyper-reduced order models.
+
+
 
 # Content
 * [Setting up][setup]
@@ -52,7 +54,7 @@ CALL :add_app %KRATOS_APP_DIR%/RomApplication
 ## Problem definition
 A dynamic structural problem using four 3D shell elements has been selected for shedding light into the expected format to use in Kratos for running a ROM simulation. The necessary files for running this example can be found [here](https://github.com/KratosMultiphysics/Examples/tree/master/rom_application/use_cases/structural/shell_elements_with_master_slave_constraints) .
 
-As can be seen in the following sketch. The model part consists of 4 shell elements and 9 nodes. Nodes 1 and 3 have constraints in their displacement degrees of freedom as well as the rotation in the z direction (perpendicular to screen). There is a point load applied in the z direccion on node 9. And there are master-slave constraints between nodes 2-5 and 4-6 in the middle and 8-9 and 7-9 on the top of the part. 
+As can be seen in the following sketch. The model part consists of 4 shell elements and 9 nodes. Nodes 1 and 3 have constraints in their displacement degrees of freedom as well as the rotation in the z direction (perpendicular to screen). There is a point load applied in the z direction on node 9. And there are master-slave constraints between nodes 2-5 and 4-6 in the middle and 8-9 and 7-9 on the top of the part. 
 
 ![problem_sketch]
 
@@ -62,7 +64,7 @@ The expected solution for the simulation is shown next
 
 ## Reduced Order Model ROM
 
-The classical method for constructing a reduced basis is the Proper Orthogonal Decomposition (POD). This method consists on colleting a set of snapshots of the solution of a standard finite element simulation (called full oder model FOM) in a matrix, to which the singular value decompostion (SVD) is applied to obtain a basis onto which the nodal finite element equations are projected.  
+The classical method for constructing a reduced basis is the Proper Orthogonal Decomposition (POD). This method consists on colleting a set of snapshots of the solution of a standard finite element simulation (called full order model FOM) in a matrix, to which the singular value decomposition (SVD) is applied to obtain a basis onto which the nodal finite element equations are projected.
 
 ### Train ROM
 In the MainKratos.py of the example folder, you can see that the StructuralMechanicsAnalysisMSConstraints class is a derived from  [StructuralMechanicsAnalysis](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/StructuralMechanicsApplication/python_scripts/structural_mechanics_analysis.py). Inside this derived class, let us define a method to collect the nodal solution for all time steps. We do so by calling the FinalizeSolutionStep method and saving the nodal solution in a Python list. Finally, we can define a method to obtain  the snapshots matrix as a Numpy array. 
@@ -388,7 +390,7 @@ An example on how to save in the expected format the truncated matrix of left si
 
 Once the RomParameters.json has been generated, one can simply call the corresponding ROM analysis. For this structural example, one should call the [StructuralMechanicsAnalysisROM](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/structural_mechanics_analysis_rom.py) with the same parameters used by the original class. 
 
-Notice that even though in the training simulation the MASTER-SLAVE constraints had to be specified, this is no longer necesary because the basis already takes into acount these linear constraints.
+Notice that even though in the training simulation the MASTER-SLAVE constraints had to be specified, this is no longer necessary because the basis already takes into account these linear constraints.
 
 
 ~~~python
@@ -417,7 +419,7 @@ Given a basis <a href="https://www.codecogs.com/eqnedit.php?latex=\color{Black}\
     simulation.Run()
 ~~~
 
-The ROM simulation will run as usual, but under the hood, the RomApplication will take care of the data management. In particular, the residual projected onto the basis will be stored for every time step. Then, the [Empirical Cubature Method](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/empirical_cubature_method.py)  element selection algorithm will be called and a set of elements and weights will be saved in a json file named ElementsAndWeights.json in the folder of the case. For the example case at hand, all of 4 elemets and 1 condition been selected with a weight of 1. 
+The ROM simulation will run as usual, but under the hood, the RomApplication will take care of the data management. In particular, the residual projected onto the basis will be stored for every time step. Then, the [Empirical Cubature Method](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/RomApplication/python_scripts/empirical_cubature_method.py)  element selection algorithm will be called and a set of elements and weights will be saved in a json file named ElementsAndWeights.json in the folder of the case. For the example case at hand, all of 4 elements and 1 condition been selected with a weight of 1. 
 
 ~~~json
 {
