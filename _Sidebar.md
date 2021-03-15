@@ -83,6 +83,7 @@
 * [How to run multiple cases using PyCOMPSs][multiple-cases-pycompss]
 * [How to apply a function to a list of variables](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-apply-a-function-to-a-list-of-variables)
 * [How to use Kratos Native sparse linear algebra](https://github.com/KratosMultiphysics/Kratos/wiki/Sparse-Linear-Algebra-(native-Kratos-implementation))
+* [How to interact with a simulation to visualize real time results](https://github.com/KratosMultiphysics/Kratos/wiki/How-to-interact-with-a-simulation-to-visualize-real-time-results)
 
 **Utilities**
 * [MMG remeshing process][mmgprocess]
@@ -94,6 +95,9 @@
 
 **Kratos Structural Mechanics API**
 * [Documentation about the Constitutive Laws][StructuralCL]
+
+**Kratos ROM API**
+* [API for Reduced Order Models using the RomApplication][RomAPI]
 
 [wiki]: https://github.com/KratosMultiphysics/Kratos/wiki
 [cotire]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-Cotire
@@ -139,6 +143,7 @@
 [inputdata]: https://github.com/KratosMultiphysics/Kratos/wiki/Input-data
 [StructuralCL]: https://github.com/KratosMultiphysics/Kratos/wiki/%5BKratosStructuralMechanicsAPI%5D-Constitutive-laws-in-Structural-Mechanics-Application
 [mpc]: https://github.com/KratosMultiphysics/Kratos/wiki/[KratosAPI]-MultiPoint-Constraint-(MPC)-interface
+[RomAPI]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication
 [multiple-cases-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs
 [global_pointer_comm]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-PointerCommunicator
 [pointer_map_comm]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-use-PointerMapCommunicator
