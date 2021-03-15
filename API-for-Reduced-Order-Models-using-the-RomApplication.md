@@ -27,7 +27,7 @@ The reduced order model technique currently implemented in Kratos consists of an
 
 [runrom]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#run-rom
 
-[hrom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#hyper-reduced-order-model-rom
+[hrom]: https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#hyper-reduced-order-model-hrom
 
 [trainhrom]:https://github.com/KratosMultiphysics/Kratos/wiki/API-for-Reduced-Order-Models-using-the-RomApplication#train-hrom
 
