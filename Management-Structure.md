@@ -44,9 +44,9 @@ who will establish the exact conditions.
 ### Current composition
 * Pooyan Dadvand (native member)
 * Riccardo Rossi (native member)
-* Miguel Angel Celigueta (elected 2017)
-* Jordi Cotela (elected 2017)
-* Carlos Roig (elected 2017)
+* Philipp Bucher (elected 2019)
+* Rubén Zorrilla (elected 2019)
+* Carlos Roig (elected 2017, reelected 2019)
 
 
 
