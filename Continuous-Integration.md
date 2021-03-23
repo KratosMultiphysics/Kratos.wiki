@@ -1,6 +1,8 @@
 The continuous integration in Kratos is done with [Github Actions](https://github.com/features/actions).
 
 # Current configurations
+Different configurations are compiled and tested, e.g. with GCC and CLANG under Linux and MSVC under Windows
+For details please check the [workflows folder](https://github.com/KratosMultiphysics/Kratos/tree/master/.github/workflows)
 
 # CI check before merging pull requests
 - Compiled in 
@@ -23,9 +25,13 @@ So applications which want to be part of the CI can create a PR adding the appli
 
 
 # FAQ
-- How to restart a build?
+- How to restart a build? https://docs.github.com/en/actions/managing-workflow-runs/re-running-a-workflow
 
-- How to check a branch without opening a pull request
+- How to check a branch without opening a pull request https://docs.github.com/en/actions/managing-workflow-runs/manually-running-a-workflow
+=> currently supports CI and Nightly Build
+
+- Cancelling (redundant) builds
+Also mention: https://docs.github.com/en/actions/managing-workflow-runs/canceling-a-workflow
 
 - Checks are failing even though I didn't modify this part of the code
 
