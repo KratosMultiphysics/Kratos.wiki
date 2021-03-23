@@ -5,9 +5,8 @@
 ### Installation
 * Overview.md
 * [Linux build](Linux-Build)
-* [Linux build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build.md)
-* [MacOS build](https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-install.mediawiki)
-* [Example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD.md)
+* [MacOS build](MacOS-install)
+* [Example from GiD](Running-an-example-from-GiD)
 
 Getting-Kratos-binaries-(via-GiD).md
 Getting-Kratos-Binaries-for-Linux.md
