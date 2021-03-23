@@ -3,22 +3,20 @@
 ## Users, Getting started, Examples, Python
 
 ### Installation
-* (Overview)
+* [Overview](Overview)
 * [Linux build](Linux-Build)
 * [MacOS build](MacOS-install)
 * [Example from GiD](Running-an-example-from-GiD)
-
-Getting-Kratos-binaries-(via-GiD).md
-Getting-Kratos-Binaries-for-Linux.md
-Getting-Kratos-Binaries-for-Windows.md
-
-Windows-Install-(MinGW).md
-Windows-Install.md
-KRATOS_API-for-Windows-Compilation.md
+* [Getting-Kratos-binaries-(via-GiD)](Getting-Kratos-binaries-(via-GiD))
+* [Getting-Kratos-Binaries-for-Linux](Getting-Kratos-Binaries-for-Linux)
+* [Getting-Kratos-Binaries-for-Windows](Getting-Kratos-Binaries-for-Windows)
+* [Windows-Install-(MinGW)](Windows-Install-(MinGW))
+* [Windows-Install](Windows-Install)
+* [KRATOS_API-for-Windows-Compilation](KRATOS_API-for-Windows-Compilation)
 
 ### Mesh
 
-Input-data.md (MDPA description)
+* Input-data.md (MDPA description)
 
 Examples
 --------
