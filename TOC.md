@@ -8,9 +8,9 @@ Users, Getting started, Examples, Python
 Installation
 ------------
 Overview.md
-Linux-Build.md
-MacOS-install.mediawiki
-Running-an-example-from-GiD.md
+[Linux build](Linux-Build.md)
+[MacOS build](MacOS-install.mediawiki)
+[Example from GiD](Running-an-example-from-GiD.md)
 Getting-Kratos-binaries-(via-GiD).md
 Getting-Kratos-Binaries-for-Linux.md
 Getting-Kratos-Binaries-for-Windows.md
