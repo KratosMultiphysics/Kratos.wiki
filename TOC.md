@@ -3,11 +3,11 @@
 ## Users, Getting started, Examples, Python
 
 ### Installation
-
-Overview.md
-[Linux build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build.md)
-[MacOS build](https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-install.mediawiki)
-[Example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD.md)
+* Overview.md
+* [Linux build][Linux-Build]
+* [Linux build](https://github.com/KratosMultiphysics/Kratos/wiki/Linux-Build.md)
+* [MacOS build](https://github.com/KratosMultiphysics/Kratos/wiki/MacOS-install.mediawiki)
+* [Example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD.md)
 
 Getting-Kratos-binaries-(via-GiD).md
 Getting-Kratos-Binaries-for-Linux.md
