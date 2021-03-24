@@ -1,8 +1,14 @@
-The continuous integration in Kratos is done with [Github Actions](https://github.com/features/actions).
+Continuous integration means that changes in a software are frequently committed to a shared repository. This has many advantages such as detecting errors sooner, less possibilities for conflicts and others. For a more detailed explanation it is recommended to take a look at the corresponding [GitHub page](https://docs.github.com/en/actions/guides/about-continuous-integration#about-continuous-integration).
+
+In order to avoid the introduction of errors from the commits, the code is continuously checked. This can include compiling, testing, but also other things like linting or code coverage checks.
+
+In Kratos every pull request has to pass a set of tests in order to be merged. Those checks are the compilation and testing of the Core and several Applications on different systems (e.g. Linux, Windows) with different compilers (e.g. MSVC, GCC, CLANG, Intel).
+If a required check fails, the pull request cannot be merged, even if it was approved!
+Most of those checks are done with [Github Actions](https://github.com/features/actions). It is a (for open source projects) free service provided by GitHub to automate tasks related to software development.
 
 # Current configurations
 Different configurations are compiled and tested, e.g. with GCC and CLANG under Linux and MSVC under Windows
-For details please check the [workflows folder](https://github.com/KratosMultiphysics/Kratos/tree/master/.github/workflows)
+For details please check the [actions configuration files in the workflows folder](https://github.com/KratosMultiphysics/Kratos/tree/master/.github/workflows)
 
 # CI check before merging pull requests
 - Compiled in 
@@ -35,7 +41,7 @@ Also mention: https://docs.github.com/en/actions/managing-workflow-runs/cancelin
 
 - Checks are failing even though I didn't modify this part of the code
 
-# For developers
+# Further information (not only for developers)
 - Where to find the files? [here](https://github.com/KratosMultiphysics/Kratos/tree/master/.github/workflows)
 - [Reference Documentation](https://docs.github.com/en/actions/reference)
 - [Supported runners and hardware resources](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners#supported-runners-and-hardware-resources)
