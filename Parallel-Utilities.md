@@ -23,7 +23,7 @@ The user should refer to the C++11 documentation or to some tutorial to understa
 A limitation of using C++11 is that the type of iterator must be specified explicitly in the lambda function. Once we eventually switch to C++14, the former will simplify to:
 
 ~~~
-     block_for_each(model_part.Nodes(), [&](auto  rNode){
+     block_for_each(model_part.Nodes(), [&](auto& rNode){
             noalias(rNode.FastGetSolutionStepValue(rVariable)) = value;
         });
 ~~~
@@ -31,9 +31,9 @@ A limitation of using C++11 is that the type of iterator must be specified expli
 This type of loops is good for implementing simple cases, in which no `firstprivate` or `private` functions are needed. The point here is that passing a private value to the lambda can be trivially achieved 
 by simply capturing the relevant call by argument. For example we could have made a local copy of value by doing (which would imply capturing by value the variable with the same name)
 ~~~
-     block_for_each(model_part.Nodes(), [value](auto it)
+     block_for_each(model_part.Nodes(), [value](auto& it)
         {
-            noalias(it->FastGetSolutionStepValue(rVariable)) = value;
+            noalias(it.FastGetSolutionStepValue(rVariable)) = value;
         }
      );
 ~~~
