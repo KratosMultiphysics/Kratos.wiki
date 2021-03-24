@@ -56,7 +56,7 @@
 * [Creating unitary tests][unittest]
 * [Using ThreadSanitizer to detect OMP data race bugs][data_race]
 * [Debugging Memory with ASAN][asan]
-* [Continuous Integration](https://github.com/KratosMultiphysics/Kratos/wiki/Continuous-Integration)
+* [Continuous Integration (CI)](https://github.com/KratosMultiphysics/Kratos/wiki/Continuous-Integration)
 
 **HOW TOs**
 * [How to create applications](https://github.com/KratosMultiphysics/Kratos/wiki/Creating-a-base-application)
