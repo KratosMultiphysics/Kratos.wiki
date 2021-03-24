@@ -73,7 +73,7 @@ block_for_each(model_part.Elements(), tls_matrix, [](Element& rElement, Matrix& 
 ~~~
 
 ## Simple Reductions
-The proposed functions also provide the essential tools to allow reductions:
+The proposed functions also provide the essential tools to allow reductions (see the [reduction_utilities for what is currently available](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/utilities/reduction_utilities.h)):
 
 The idea is that:
 * reduction type is specified by the template parameter
@@ -83,7 +83,7 @@ let's imagine that we want to find the maximum value of a given input "data_vect
 ~~~c++
 std::vector<double> data_vector(100000);
 double max_value = block_for_each<MaxReduction<double>>(data_vector, [](double& item){
-    return item; // NOTE THAT THE RETURN THE VALUE TO BE REDUCED!
+    return item; // note that the value to be reduced should be returned
 });
 ~~~ 
 
@@ -158,7 +158,22 @@ IndexPartition<unsigned int>(data_vector.size()).for_each([&](unsigned int i){
 
 This feature is important since it also opens the way to the definition of "parallel" sections (one could take the number of partitions to be equal to the number of threads to be used in total)
 
+# Synchronization
+Synchronization is necessary when a resource is modified in parallel, e.g. if two threads want to add to a variable at the same time.
+
+Currently atomic operations are provided in the [atomic_utilities](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/utilities/atomic_utilities.h).
+In the future also critical sections will be supported
+
+
+# Switch from OpenMP based parallelizationto C++ based parallelization
+The CMake flag `KRATOS_SHARED_MEMORY_PARALLELIZATION` can be used to select the mechanism that is used for the shared memory parallelization. The following options are available:
+- "OpenMP" (currently the default)
+- "C++11"
+- "None" : disables shared memory parallelization, this can be useful on systems that don't have OpenMP or when Kratos is only used in MPI on the cluster to avoid issue from interaction between shared and distributed (aka hybrid) parallelization
+
 ## TODO: 
 some features that will (well, let's say "may", also depending on requests) be added in a future are
-* Add a proxy for "atomic" operations
-* possibility to switch between OpenMP-based and c++11-based implementation depending on compilation macro => https://github.com/KratosMultiphysics/Kratos/pull/7262
+* Port the `BuilderAndSolver`s (here the `nowait` makes it tricky)
+* add interface for dynamic scheduling
+* Finish implementation of `GlobalLock` that can be used for critical sections
+* porting of omp loops to parallel_utilities
