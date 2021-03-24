@@ -4,22 +4,20 @@ In order to avoid the introduction of errors from the commits, the code is conti
 
 In Kratos every pull request has to pass a set of tests in order to be merged. Those checks are the compilation and testing of the Core and several Applications on different systems (e.g. Linux, Windows) with different compilers (e.g. MSVC, GCC, CLANG, Intel).
 If a required check fails, the pull request cannot be merged, even if it was approved!
-Most of those checks are done with [Github Actions](https://github.com/features/actions). It is a (for open source projects) free service provided by GitHub to automate tasks related to software development.
+Most of these checks are done with [Github Actions](https://github.com/features/actions). It is a (for open source projects) free service provided by GitHub to automate tasks related to software development.
 
 # Current configurations
 Different configurations are compiled and tested, e.g. with GCC and CLANG under Linux and MSVC under Windows
 For details please check the [actions configuration files in the workflows folder](https://github.com/KratosMultiphysics/Kratos/tree/master/.github/workflows)
 
 # CI check before merging pull requests
-- Compiled in 
-- Required checks
-- Not required checks
-
-- Skipping workflow runs
-
-    See the [official documentation](https://docs.github.com/en/actions/guides/about-continuous-integration#skipping-workflow-runs)
+Opening a pull request automatically triggers the checks. Their status can be seen either at the end of the page or in the `Checks` tab. There all the configurations are listed. Each check has several steps (e.g. building, testing). The current status of each check can be observed by clicking the corresponding step.
+If a step fails, the following steps also abort and the check didn't pass. If the check is marked as `required` then it must pass before merging is possible. By checking the log of the failed step the error can be seen.
+Note that the "small" suite of the tests is run in the CI (max runtime: 1 min per Application, if it takes longer the test will be passed and marked as failed)
 
 # Nightly build
+In addition to the CI builds, the nightly build runs every night with a different test suite, namely the "nightly" suite. Those tests can take up to 15 min per Application.
+Note that the status of the nightly build is also shown with a badge on the main page of Kratos. Hence failing nightly builds will have a negative effect on the reputation of Kratos and must be fixed as soon as possible.
 
 # Rules for adding an application to the CI
 For adding a new application to the CI, the Technical Committee decided that the following is required ([see here](https://github.com/KratosMultiphysics/Kratos/issues/6412#issuecomment-590281954)):
@@ -40,6 +38,13 @@ So applications which want to be part of the CI can create a PR adding the appli
 Also mention: https://docs.github.com/en/actions/managing-workflow-runs/canceling-a-workflow
 
 - Checks are failing even though I didn't modify this part of the code
+
+# Possible future extensions:
+- Add MacOS build
+- Add build with Intel compiler
+- Runs tests with Valgrind
+- Use [Sanitizers](https://github.com/google/sanitizers)
+- ...
 
 # Further information (not only for developers)
 - Where to find the files? [here](https://github.com/KratosMultiphysics/Kratos/tree/master/.github/workflows)
