@@ -3,7 +3,9 @@ Continuous integration means that changes in a software are frequently committed
 In order to avoid the introduction of errors from the commits, the code is continuously checked. This can include compiling, testing, but also other things like linting or code coverage checks.
 
 In Kratos every pull request has to pass a set of tests in order to be merged. Those checks are the compilation and testing of the Core and several Applications on different systems (e.g. Linux, Windows) with different compilers (e.g. MSVC, GCC, CLANG, Intel).
+
 If a required check fails, the pull request cannot be merged, even if it was approved!
+
 Most of these checks are done with [Github Actions](https://github.com/features/actions). It is a (for open source projects) free service provided by GitHub to automate tasks related to software development.
 
 # Current configurations
@@ -12,11 +14,14 @@ For details please check the [actions configuration files in the workflows folde
 
 # CI check before merging pull requests
 Opening a pull request automatically triggers the checks. Their status can be seen either at the end of the page or in the `Checks` tab. There all the configurations are listed. Each check has several steps (e.g. building, testing). The current status of each check can be observed by clicking the corresponding step.
+
 If a step fails, the following steps also abort and the check didn't pass. If the check is marked as `required` then it must pass before merging is possible. By checking the log of the failed step the error can be seen.
+
 Note that the "small" suite of the tests is run in the CI (max runtime: 1 min per Application, if it takes longer the test will be passed and marked as failed)
 
 # Nightly build
 In addition to the CI builds, the nightly build runs every night with a different test suite, namely the "nightly" suite. Those tests can take up to 15 min per Application.
+
 Note that the status of the nightly build is also shown with a badge on the main page of Kratos. Hence failing nightly builds will have a negative effect on the reputation of Kratos and must be fixed as soon as possible.
 
 # Rules for adding an application to the CI
