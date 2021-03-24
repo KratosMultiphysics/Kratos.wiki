@@ -34,10 +34,9 @@ So applications which want to be part of the CI can create a PR adding the appli
 - How to check a branch without opening a pull request https://docs.github.com/en/actions/managing-workflow-runs/manually-running-a-workflow
 => currently supports CI and Nightly Build
 
-- Cancelling (redundant) builds
-Also mention: https://docs.github.com/en/actions/managing-workflow-runs/canceling-a-workflow
+- Cancelling (redundant) builds is done automatically (i.e. if a newer commit is pushed before the checks of the previous commit finished)
 
-- Checks are failing even though I didn't modify this part of the code
+- For canceling workflow manually check here: https://docs.github.com/en/actions/managing-workflow-runs/canceling-a-workflow
 
 # Possible future extensions:
 - Add MacOS build
