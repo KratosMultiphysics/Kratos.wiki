@@ -43,6 +43,8 @@ So applications which want to be part of the CI can create a PR adding the appli
 
 - For canceling workflow manually check here: https://docs.github.com/en/actions/managing-workflow-runs/canceling-a-workflow
 
+- Viewing logs: https://docs.github.com/en/actions/managing-workflow-runs/using-workflow-run-logs
+
 # Possible future extensions:
 - Add MacOS build
 - Add build with Intel compiler
