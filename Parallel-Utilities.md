@@ -165,7 +165,7 @@ Currently atomic operations are provided in the [atomic_utilities](https://githu
 In the future also critical sections will be supported
 
 
-# Switch from OpenMP based parallelizationto C++ based parallelization
+# Switch from OpenMP based parallelization to C++ based parallelization
 The CMake flag `KRATOS_SHARED_MEMORY_PARALLELIZATION` can be used to select the mechanism that is used for the shared memory parallelization. The following options are available:
 - "OpenMP" (currently the default)
 - "C++11"
