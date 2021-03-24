@@ -1,5 +1,5 @@
 # Parallel Utilities
-The landscape of parallelization within C++ is currently undergoing a change, as since C++11 the language has asquireda set of standard extensions which aim to rival with OpenMP, namely [thread class](https://en.cppreference.com/w/cpp/thread/thread).
+The landscape of parallelization within C++ is currently undergoing a change, as since C++11 the language has asquireda set of standard extensions which aim to rival with OpenMP, namely the [thread class](https://en.cppreference.com/w/cpp/thread/thread).
 A number of utilities which should simplify the parallelization of loops by using C++11 _lambda_ syntax exist.
 Some advantages of the functions are the following:
 * direct iteration over containers with random access.
