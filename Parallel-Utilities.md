@@ -81,8 +81,9 @@ The idea is that:
 
 let's imagine that we want to find the maximum value of a given input "data_vector". This is achieved by
 ~~~c++
+std::vector<double> data_vector(100000);
 double max_value = block_for_each<MaxReduction<double>>(data_vector, [](double& item){
-    return item; //NOTE THAT THE RETURN THE VALUE TO BE REDUCED!
+    return item; // NOTE THAT THE RETURN THE VALUE TO BE REDUCED!
 });
 ~~~ 
 
@@ -92,10 +93,10 @@ the same interface also allows multiple reductions to be combined at the same ti
 // here we define how to combine more than one reductions at once
 using MultipleReduction = CombinedReduction< 
                               SumReduction<double>,
-                              MaxReduction<double>; 
+                              MaxReduction<double>>; 
 
 double sum_value,max_value;
-std::tie(sum_value,max_value) = block_for_each<MultipleReduction>(data_vector,  [&](unsigned int i){
+std::tie(sum_value,max_value) = block_for_each<MultipleReduction>(data_vector, [&](unsigned int i){
     double to_sum = data_vector[i];
     double to_max = data_vector[i];
     return std::make_tuple(to_sum, to_max); // note that these may have different types
@@ -115,7 +116,7 @@ An example of implementation for computing at once the reduction of the max_valu
 class CustomReducer{
     public:
         using value_type = std::tuple<double,double>;
-        double max_value = -std::numeric_limits<double>::max();
+        double max_value = std::numeric_limits<double>::lowest();
         double max_abs = 0.0;
 
         value_type GetValue()
@@ -148,7 +149,7 @@ The last relevant feature is the possibility of providing parallelization "by in
 A very simple example, in which we elevate to the power 0.01 every entry in a given vector is 
 
 ~~~c++
-std::vector<double> data_vector(100000)
+std::vector<double> data_vector(100000);
 // here we partition the index span of data vector, and then use [i] access
 IndexPartition<unsigned int>(data_vector.size()).for_each([&](unsigned int i){
     output[i] = std::pow(data_vector[i], 0.01);
