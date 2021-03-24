@@ -7,9 +7,11 @@ Some advantages of the functions are the following:
 * will (in a future) allow switching to pure-c++ implementation (no openmp), which will **allow handling exceptions in parallel!!**
 
 ## Basic, statically scheduled, for loop 
-the implementation is divided, under the hood, in a partitioner class and a "for" function, both contained in the header ["parallel_utilities.h"](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/utilities/parallel_utilities.h)
+the implementation is divided, under the hood, in a partitioner class and a "for" function, both contained in the header ["parallel_utilities.h"](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/utilities/parallel_utilities.h).
 
-to make an example, making a parallel for loop over some nodes to set the value of a variable to a prescribed value would look in the user code as:
+See also the [tests of the parallel utilities](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/tests/cpp_tests/utilities/test_parallel_utilities.cpp) for more details.
+
+To make an example, making a parallel for loop over some nodes to set the value of a variable to a prescribed value would look in the user code as:
 
 ~~~c++
 block_for_each(model_part.Nodes(), [&](Node<3>& rNode){
