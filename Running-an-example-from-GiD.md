@@ -11,7 +11,7 @@ Since the aim of this Workshop course is to learn the basics Kratos Multiphysics
 First of all **it is needed to have GiD installed in your machine**. If you have not installed it yet, the installer of Windows and Linux official versions can be downloaded from this [link](https://www.gidhome.com/download/official-versions/).
 
 After this, you need to **ask for a license** in this [link](https://www.gidhome.com/purchase/passwords/). **You can ask for a maximum of three one month free licenses**. To do that, you need to fill the first three tabs with the next options:
-* GiD Version: GiD 14
+* GiD Version: GiD 15
 * Type of version: Local
 * Period of time: One Month (Free)
 
