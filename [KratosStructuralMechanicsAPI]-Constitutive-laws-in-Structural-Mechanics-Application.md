@@ -26,6 +26,7 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 5. [ViscoElasticity (3D)](#)
 6. [ViscoPlasticity (3D)](#)
 7. [d+d- Damage Model](#d+d-damage-model)
+8. [Adding an initial state: Initial Strain/Stress/F](#initial-strain-stress)
 
 A description of the previous models will be done in the following paragraphs.
 
@@ -428,6 +429,12 @@ In this case we were seeking a constitutive law that allows the material to deve
 The spring damper scheme for this methodology is shown below and allows the material to plastify and, in a viscous way, relax the stress along time.
 
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/viscoplas.png)
+
+# Adding an initial state: initial strain/stress/F
+
+
+
+
 
 # Appendix
 
