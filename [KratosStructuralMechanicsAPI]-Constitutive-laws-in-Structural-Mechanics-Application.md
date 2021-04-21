@@ -432,9 +432,54 @@ The spring damper scheme for this methodology is shown below and allows the mate
 
 # Adding an initial state: initial strain/stress/F
 
+Currently, there is the option to add an initial state at each integration point of the model. This can be done in several ways depending of your needs. **If the constitutive law used has this capability** (some of them have it currently, see [this CL](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/StructuralMechanicsApplication/custom_constitutive/elastic_isotropic_3d.cpp) as an example) the only thing that has to be done is:
 
+1. Option one: use the **.mdpa**
 
+In order to apply this initial strain/stress we have used the `mdpa` feature of
 
+~~~json
+Begin ElementalData INITIAL_STRESS_VECTOR
+1 [6] (0,0,1e6,0,0,0)
+2 [6] (0,0,1e6,0,0,0)
+3 [6] (0,0,1e6,0,0,0)
+4 [6] (0,0,1e6,0,0,0)
+End ElementalData
+~~~
+
+~~~json
+Begin ElementalData INITIAL_STRAIN_VECTOR
+1 [6] (0.01,0.01,0.01,0,0,0)
+2 [6] (0.01,0.01,0.01,0,0,0)
+3 [6] (0.01,0.01,0.01,0,0,0)
+4 [6] (0.01,0.01,0.01,0,0,0)
+End ElementalData
+~~~
+And in this way the element geometry (and each constitutive law) will have access and the possibility to apply it.
+
+1. Option two: use the python process `set_initial_state_process.py`
+
+In this approach you only have to add in your `ProjectParameters.json` the following block in processes:
+
+~~~json
+{
+{
+            "python_module" : "set_initial_state_process",
+            "kratos_module" : "KratosMultiphysics",
+            "process_name"  : "set_initial_state_process",
+            "Parameters"    : {
+                    "mesh_id"         : 0,
+                    "model_part_name" : "Structure",
+                    "dimension"       : 2,
+                    "imposed_strain"  : [0.0,0.00,0],
+                    "imposed_stress"  : [1000000,0,0],
+                    "imposed_deformation_gradient"  : [[1,0],[0,1]],
+                    "interval"        : [0.0, 1e30]
+                    }
+        }
+~~~
+
+And the constitutive law will do the rest :).
 
 # Appendix
 
