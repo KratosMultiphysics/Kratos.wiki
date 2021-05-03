@@ -165,7 +165,11 @@ In regular loops [`continue`](https://en.cppreference.com/w/cpp/language/continu
 ~~~c++
 for (...) {
     // this is always executed
-    if (some_condition) continue; // if "some_condition" is true, then the execution of the remaining loop body is skipped
+    if (some_condition) {
+        // if "some_condition" is true, then the execution 
+        // of the remaining loop body is skipped
+        continue;
+    }
     // everything from here is only executed if "some_condition" was false
 }
 ~~~
@@ -174,7 +178,11 @@ The `continue` keyword cannot be used when using the parallel utilities, as a la
 ~~~c++
 block_for_each(..., [](i){
     // this is always executed
-    if (some_condition) return; // if "some_condition" is true, then the execution of the remaining loop body is skipped
+    if (some_condition) {
+        // if "some_condition" is true, then the execution 
+        // of the remaining loop body is skipped
+        return;
+    }
     // everything from here is only executed if "some_condition" was false
 });
 ~~~
