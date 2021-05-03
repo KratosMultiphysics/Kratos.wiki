@@ -160,6 +160,27 @@ IndexPartition<unsigned int>(data_vector.size()).for_each([&](unsigned int i){
 
 This feature is important since it also opens the way to the definition of "parallel" sections (one could take the number of partitions to be equal to the number of threads to be used in total)
 
+## Skipping iterations
+In regular loops [`continue`](https://en.cppreference.com/w/cpp/language/continue) skips the execution of the remaining loop body for the current iteration:
+~~~c++
+for (...) {
+    // this is always executed
+    if (some_condition) continue; // if "some_condition" is true, then the execution of the remaining loop body is skipped
+    // everything from here is only executed if "some_condition" was false
+}
+~~~
+
+The `continue` keyword cannot be used when using the parallel utilities, as a lambda is passed to the functions (the lambda is called once per loop iteration). In order to skip part of a loop body, the `return` keyword has to be used:
+~~~c++
+block_for_each(..., [](i){
+    // this is always executed
+    if (some_condition) return; // if "some_condition" is true, then the execution of the remaining loop body is skipped
+    // everything from here is only executed if "some_condition" was false
+});
+~~~
+
+See also [here](https://stackoverflow.com/questions/56232059/skip-iteration-in-stdfor-each-on-specific-condition), the same applies to standard library algorithms such as `std::for_each`.
+
 # Synchronization
 Synchronization is necessary when a resource is modified in parallel, e.g. if two threads want to add to a variable at the same time.
 
