@@ -1,10 +1,10 @@
 # Overview
 
-The node ordering followed by *Kratos* is the very same considered by the pre/post-processor [*GiD*](www.gidhome.com). You can see the notation considered by them [here](http://www-opale.inrialpes.fr/Aerochina/info/en/html-version/gid_11.html).
+The node ordering followed by *Kratos* is the very same considered by the pre/post-processor [*GiD*](www.gidhome.com). You can see the notation considered by them [here]http://www-opale.inrialpes.fr/Aerochina/info/en/html-version/gid_11.html#SEC187).
 
 # Node ordering 
 
-Following the documentation structure used in [*GMSH*](http://gmsh.info//doc/texinfo/gmsh.html#MSH-ASCII-file-format) we represent the node ordering considered in *Kratos*.
+Following the documentation structure used in [*GMSH*](http://gmsh.info//doc/texinfo/gmsh.html#Node-ordering) we represent the node ordering considered in *Kratos*.
 
 Additionally everything related with geometry implementation can be directly consulted on the geometries [code](https://github.com/KratosMultiphysics/Kratos/tree/master/kratos/geometries).
 
