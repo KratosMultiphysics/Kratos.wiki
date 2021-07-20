@@ -91,30 +91,6 @@ Windows
 Kratos/scripts/configure.sh
 ~~~
 
-Once Kratos is compiled, you will have to tell the OS where to find the libraries. You can do that by executing this command.
-
-Linux
-```Shell
-echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/my/src/folder/mmg/build/lib" >> $HOME/.bashrc
-```
-
-Windows:
-
-If the MMG folder was written to "C://Program Files/" you won't need to add it to the environment variables.
-
-Otherwise:
-
-In a Command Prompt:
-```cmd
-set PATH=%PATH%;C:/path/to/mmg/libs
-```
-In Windows Powershell:
-```cmd
-$Env:PATH+=";C:/path/to/mmg/libs"
-```
-
-Or set them permanently using the **Edit the system environment variables option** in the Control panel
-
 # Once it is compiled
 
 Go to the folder tests in the `MeshingApplication` and run:
