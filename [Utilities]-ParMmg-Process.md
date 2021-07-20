@@ -4,7 +4,7 @@ ParMMG is the MPI parallel version of the remeshing library MMG. In order to use
 
 [MMG remeshing process install guide](https://github.com/KratosMultiphysics/Kratos/wiki/%5BUtilities%5D-MMG-Process)
 
-As of now, ParMMG is separate library that depends on MMG and it therefore requires another installation. ParMmg does not have all functionalities from MMG, but it currently features:
+As of now, ParMMG is a separate library that depends on MMG and it therefore requires another installation. ParMmg does not have all functionalities from MMG, but it currently features:
 * 3D volume remeshing of tetrahedras
 
 # How to install
@@ -62,9 +62,3 @@ Where we have set the path to ParMmg build folder with the flag `-DPMMG_ROOT`. N
     -DINCLUDE_PMMG=ON                                             \
     -DPMMG_INCLUDE_DIR=/path/to/custom/parmmg/build/include/      \
     -DPMMG_LIBRARY=/path/to/custom/parmmg/build/lib/libparmmg.so  \
-
-Lastly, remember to add the `/lib` folder to  your LD_LIBRARY_PATH:
-
-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/parmmg/build/lib
-
-You can add this command to your `.bashrc` to have it always on login. 
