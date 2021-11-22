@@ -1,10 +1,11 @@
 # Parallel Utilities
-The landscape of parallelization within C++ is currently undergoing a change, as since C++11 the language has asquireda set of standard extensions which aim to rival with OpenMP, namely the [thread class](https://en.cppreference.com/w/cpp/thread/thread).
+The landscape of parallelization within C++ is currently undergoing a change, as since C++11 the language has acquired a set of standard extensions which aim to rival with OpenMP, namely the [thread class](https://en.cppreference.com/w/cpp/thread/thread).
 A number of utilities which should simplify the parallelization of loops by using C++11 _lambda_ syntax exist.
 Some advantages of the functions are the following:
 * direct iteration over containers with random access.
 * allow defining custom reductions, a feature that we were currently prevented from using due to limitations of OpenMP support in MSVC.
-* will (in a future) allow switching to pure-c++ implementation (no openmp), which will **allow handling exceptions in parallel!!**
+* will (in a future) allow switching to pure-c++ implementation (no openmp)
+* exception handling in parallel regions
 
 ## Basic, statically scheduled, for loop 
 the implementation is divided, under the hood, in a partitioner class and a "for" function, both contained in the header ["parallel_utilities.h"](https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/utilities/parallel_utilities.h).
