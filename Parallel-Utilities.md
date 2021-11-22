@@ -199,13 +199,12 @@ In the future also critical sections will be supported
 
 # Switch from OpenMP based parallelization to C++ based parallelization
 The CMake flag `KRATOS_SHARED_MEMORY_PARALLELIZATION` can be used to select the mechanism that is used for the shared memory parallelization. The following options are available:
-- "OpenMP" (currently the default)
-- "C++11"
-- "None" : disables shared memory parallelization, this can be useful on systems that don't have OpenMP or when Kratos is only used in MPI on the cluster to avoid issue from interaction between shared and distributed (aka hybrid) parallelization
+- `OpenMP` (currently the default)
+- `C++11`
+- `None` : disables shared memory parallelization, this can be useful on systems that don't have OpenMP or when Kratos is only used in MPI on a cluster to avoid issues from interaction between shared and distributed (aka hybrid) parallelization
 
 ## TODO: 
 some features that will (well, let's say "may", also depending on requests) be added in a future are
 * Port the `BuilderAndSolver`s (here the `nowait` makes it tricky)
 * add interface for dynamic scheduling
-* Finish implementation of `GlobalLock` that can be used for critical sections
 * porting of omp loops to parallel_utilities
