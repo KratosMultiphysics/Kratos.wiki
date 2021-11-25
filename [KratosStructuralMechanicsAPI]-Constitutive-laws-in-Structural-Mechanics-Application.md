@@ -827,9 +827,9 @@ Knowing that the energy fracture (gf) is the area under the stress-strain curve 
 The minimum fracture energy can be obtained as:
 
 ![Fracture_energy_min.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Fracture_energy_min.png)
-
-![Fracture_energy.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Fracture_energy.png)
  
+![Fracture_energy.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Fracture_energy.png)
+
 **Tangent operator estimation**
 
 The following numerical techniques have been developed to obtain the tangent constitutive matrix.
