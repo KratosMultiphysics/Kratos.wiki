@@ -8,25 +8,39 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 
 1. [Isotropic Elasticity (2D, 3D, Axisymmetric, truss, beam)](#isotropic-elasticity)
 2. [HyperElasticity (2D, 3D)](#hyperelasticity)
-	1. [Kirchhoff Material](#kirchhoff-material)
-	2. [Neo-Hookean Material](#neo-hookean-material)
+	1. [Common properties](#Common-properties)
+	2. [Kirchhoff Material](#kirchhoff-material)
+	3. [Neo-Hookean Material](#neo-hookean-material)
 3. [Isotropic Plasticity (3D)](#isotropic-plasticity)
 	1. [Brief summary of the modualr design](#brief-summary-of-the-modular-design)
 		1. [Introduction](#introduction)
 		2. [Yield Surface](#yield-surface)
-		3. [Plastic Potential](#plastic-potential)
-			1. [Flow Rules](#flow-rules)
+			1. [Plastic Potential](#plastic-potential)
+			2. [Flow Rules](#flow-rules)
 	2. [Small Strain Plasticity](#small-strain-plasticity)
 		1. [General description](#general-description)
 		2. [Constitutive Law Integrator](#constitutive-law-integrator)
 	3. [Finite Strain Plasticity](#finite-strain-plasticity)
 		1. [General description](#general-description)
-4. [Kinematic Plasticity (3D)]
-4. [Isotropic Damage (3D)](#isotropic-damage)
-5. [ViscoElasticity (3D)](#)
-6. [ViscoPlasticity (3D)](#)
-7. [d+d- Damage Model](#d+d-damage-model)
-8. [Adding an initial state: Initial Strain/Stress/F](#initial-strain-stress)
+		2. [How to use it?](#How-to-use-it)
+4. [Small Strain Isotropic Damage](#Small-Strain-Isotropic-Damage)
+	1. [General description](#general-description)
+	2. [How to use it?](#How-to-use-it)
+5. [Small Strain d+d- Damage](#Small-Strain-d+d-Damage)
+	1. [General description](#general-description)
+	2. [How to use it?](#How-to-use-it)
+6. [ViscoElasticity](#ViscoElasticity)
+	1. [General Description](#General-Description)
+	2. [Generalized Maxwell Model](#Generalized-Maxwell-Model)
+		1. [How to use it?](#How-to-use-it)
+7. [ViscoPlasticity](#ViscoPlasticity)
+8. [Parallel Rule of Mixtures](#Parallel-Rule-of-Mixtures)
+9. [Serial Parallel Rule of Mixtures](#Serial-Parallel-Rule-of-Mixtures)
+11. [Adding an initial state: initial strain/stress/F](#Adding-an-initial-state-initial-strainstressF)
+12. [Appendix](#Appendix)
+	1. [The Mohr-Coulomb modified yield surface](#The-Mohr-Coulomb-modified-yield-surface)
+	2. [Non Linear Simulation Tips](#Non-Linear-Simulation-Tips)
+13. [References](#References)
 
 A description of the previous models will be done in the following paragraphs.
 
@@ -144,9 +158,7 @@ We have implemented a plasticity algorithm that allows the following evolution l
 
 The previous curves can be seen in the following graph:
 
-![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/evolutionplast.PNG)
-
-![Plasticity_Curves.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Plasticity_Curves.png)
+![Plasticity_Curves.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Plasticity_Curves.png) 
 
 The Initial Hardening Exponential Softening is a parabolic hardening. To use it, it is necessary to include the following variables:
 * `MAXIMUM_STRESS`
@@ -157,9 +169,9 @@ The fitting hardening describes the stress-strain curve by diving and defining i
 
 To define the first region, it is necessary to add the following parameter:
 
-* “CURVE_FITTING_PARAMETERS”: It is a vector that must be noted [ a0,a1,…,an] where n is the polynomial degree that tries to describe the 1st region of the stress-strain curve.
+* `CURVE_FITTING_PARAMETERS`: It is a vector that must be noted **[ a0,a1,…,an]** where **n** is the polynomial degree that tries to describe the 1st region of the stress-strain curve.
 
-> y= a0 +a 1x+ …+ anxn
+![Polinomio_plasticity.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Polinomio_plasticity.PNG) 
 
 It is not recommendable to use high degrees’ polynomials.
 
@@ -167,9 +179,9 @@ It is not recommendable to use high degrees’ polynomials.
 
 The second section is linear and to define it, the following parameters must be included:
 
-* “TANGENCY_REGION2”: It defines the step from region 1 to 2 and can be horizontal (0) or sloping (1).
+* `TANGENCY_REGION2`: It defines the step from region **1** to **2** and can be horizontal (0) or sloping (1).
 
-* “PLASTIC_STRAIN_INDICATOR”:  The vector [Ep1, Ep2] defines the beginning (Ep1) and end (Ep2) points of the second region.
+* `PLASTIC_STRAIN_INDICATOR`:  The vector **[Ep1, Ep2]** defines the beginning (Ep1) and end (Ep2) points of the second region.
 
 **Region 3**
 
@@ -177,8 +189,7 @@ Final section of the curve with exponential softening.
 
 The linear exponential softening combines both behaviours. To use it, the following parameter must be added:
 
-* “PLASTIC_DISSIPATION_LIMIT_LINEAR_SOFTENING”: It can take values from 0 to 1. The closer to 0 the softening will have a more exponential behaviour and the closer to 1 it will be more linear.
-
+* `PLASTIC_DISSIPATION_LIMIT_LINEAR_SOFTENING`: It can take values from 0 to 1. The closer to 0 the softening will have a more exponential behaviour and the closer to 1 it will be more linear.
 
 ## Small Strain Plasticity
 
@@ -224,7 +235,7 @@ The crucial difference between the discretisation of the large strain problem an
 
 ![exp.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/exp.png)
 
-## How to use it?
+### How to use it?
 
 This Constitutive law has some checks in order to verify that all the parameters are provided but, very briefly, we are going to describe those parameters in order to perform a calculation. The generic StructuralMaterials.json has the following structure:
 
@@ -274,7 +285,7 @@ Continuum damage mechanics is a branch of continuum mechanics that describes the
 
 The structure of the damage constitutive law is analogous to the plasticity case. Indeed, the damage constitutive law (generic_small_strain_isotropic_plasticity.cpp) has a template of an integrator that calculates the damage internal variable and computes the integrated or real stress according to the degradation of the material. This damage CL uses the Yield Surfaces previously described in an identical way as the plasticity. If you want more information about the template structure I recommend you to see the plasticity chapter where it is detailed.
 
-## How to use it?
+# How to use it?
 
 The general StructuralMaterials.json have the following structure:
 
@@ -311,14 +322,7 @@ The parameters are the following (use International System):
 * `FRICTION_ANGLE`: Defines the friction angle value in degrees
 * `SOFTENING_TYPE`: Defines the softening type (linear softening=0, exponential softening=1)
 
-The case is composed by the following files:
-
--	ProjectParameters.json
--	MainKratos.py
--	Example.mdpa
--	StructuralMaterials.json
-
-The generic StructuralMaterials.json has the following structure:
+Another example of the file is shown below. 
 
 ~~~json
 {
@@ -350,13 +354,13 @@ D:\Kratos\applications\ConstitutiveLawsApplication\constitutive_laws_application
 
 The basic variables that the StructuralMaterials.json file must contain are listed and described below. 
 
-* "DENSITY": 
-* "YOUNG_MODULUS": 
-* "POISSON_RATIO": 
-* "YIELD_STRESS": 
-* "FRACTURE_ENERGY":
-* "SOFTENING_TYPE": 
-* "TANGENT_OPERATOR_ESTIMATION": (not mandatory to run the case. View section Non-Linear Simulations tips)
+* `DENSITY`: 
+* `YOUNG_MODULUS`: 
+* `POISSON_RATIO`: 
+* ` YIELD_STRESS`: 
+* `FRACTURE_ENERGY`:
+* `SOFTENING_TYPE`: 
+* `TANGENT_OPERATOR_ESTIMATION`: (not mandatory to run the case. View section Non-Linear Simulations tips)
 
 **Fracture energy**
 
@@ -366,8 +370,10 @@ View (Part Non-Linear Simulations tips) to choose the most suitable value.
 
 Three different softenings have been implemented: linear hardening (0), exponential hardening (1) and hardening damage (2). 
 
+![Damage_curves.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Damage_curves.png)
+
 The hardening damage simulates a parabolic hardening. To use it, it is necessary to include the following variables in the file:
-* "MAXIMUM_STRESS"
+*` MAXIMUM_STRESS`
 
 # Small Strain d+d- Damage 
 
@@ -603,6 +609,8 @@ In order to describe both procedures, an example of a block of composite materia
 
 As shown in the figure the micro-model geometry of the composite has been generated considering the fibre and matrix separately.
 
+![SPvsMicro.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/SPvsMicro.PNG)
+
 The case is composed by the following files:
 
 * ProjectParameters.json
@@ -806,7 +814,7 @@ The values of the **K**i and the parameters required can be seen in the figures 
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/MMC2.PNG)
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/MMC3.PNG)
 
-# Non Linear Simulation Tips
+## Non Linear Simulation Tips
 
 * Fracture energy
 
@@ -814,13 +822,13 @@ Elegir la energía de fractura más adecuada es importante para asegurar una bue
 
 Knowing that the energy fracture (gf) is the area under the stress-strain curve in damage or plasticity and that the fracture energy (Gf) of the material is:
 
-[ADD FORMULA]
+![FRACTURE_ENERGY_formula.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/FRACTURE_ENERGY_formula.PNG)
 
 The minimum fracture energy can be obtained as:
 
-[ADD FORMULA]
+![Fracture_energy_min.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Fracture_energy_min.png)
 
-[ADD GRAPH]
+![Fracture_energy.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Fracture_energy.png)
  
 **Tangent operator estimation**
 
@@ -858,6 +866,8 @@ The description of the numerical techniques can be found in A.Cornejo. A fully L
 
 [5] "Non-linear Finite Elements for continua and structures" by Ted Belytschko, Wing Kam Liu, Brian Moran and Khalil I. Elkhodary
 
+[6]"A fully Lagrangian formulation for fluid-structure interaction problems with free-surface flows and fracturing solids" by Alejandro Cornejo, Alessandro Franci, Francisco Zárate and Eugenio Oñate. 
+
 # Contact us!
 
-If you have any doubts about the Constitutive Laws in the Structural Mechanics Application do not hesitate to contact us at acornejo@cimne.upc.edu and vmataix@cimne.upc.edu.
+If you have any doubts about the Constitutive Laws in the Structural Mechanics Application do not hesitate to contact us at acornejo@cimne.upc.edu, vmataix@cimne.upc.edu and balcayde@cimne.upc.edu.
