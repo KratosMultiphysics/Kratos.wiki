@@ -133,17 +133,52 @@ It is important to mention that the Tresca, Modified Mohr-Coulomb and the classi
 
 #### Flow Rules
 
-We have implemented a plasticity algorithm that allows the following evolution laws of the yield surface:
+We have implemented a plasticity algorithm that allows the following evolution laws of the yield surface: linear hardening (0), exponential hardening (1), initial hardening exponential softening (2), perfect plasticity (3), fitting hardening (4) and linear exponential softening (5).
 
-1. Linear Softening
-2. Exponential Softening
-3. Hardening + Softening
-4. Perfect Plasticity
-5. Curve fitting hardening
+1. Linear Softening (0)
+2. Exponential Hardening (1)
+3. Initial Hardening Exponential Softening (2)
+4. Perfect Plasticity (3)
+5. Curve Fitting Hardening (4)
+6. Linear Exponential Softening (5)
 
 The previous curves can be seen in the following graph:
 
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/evolutionplast.PNG)
+
+![Plasticity_Curves.](https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/CL%20StructuralMech/Plasticity_Curves.png)
+
+The Initial Hardening Exponential Softening is a parabolic hardening. To use it, it is necessary to include the following variables:
+* `MAXIMUM_STRESS`
+* `MAXIMUM_STRESS_POSITION`: Value between 0 and 1. Recommended values are between 0.2-0.6. Defines the fit to the fracture energy 
+The fitting hardening describes the stress-strain curve by diving and defining it in three regions as shown in the previous figure. It has only been developed for Von Mises.
+
+**Region 1**
+
+To define the first region, it is necessary to add the following parameter:
+
+* “CURVE_FITTING_PARAMETERS”: It is a vector that must be noted [ a0,a1,…,an] where n is the polynomial degree that tries to describe the 1st region of the stress-strain curve.
+
+> y= a0 +a 1x+ …+ anxn
+
+It is not recommendable to use high degrees’ polynomials.
+
+**Region 2**
+
+The second section is linear and to define it, the following parameters must be included:
+
+* “TANGENCY_REGION2”: It defines the step from region 1 to 2 and can be horizontal (0) or sloping (1).
+
+* “PLASTIC_STRAIN_INDICATOR”:  The vector [Ep1, Ep2] defines the beginning (Ep1) and end (Ep2) points of the second region.
+
+**Region 3**
+
+Final section of the curve with exponential softening.
+
+The linear exponential softening combines both behaviours. To use it, the following parameter must be added:
+
+* “PLASTIC_DISSIPATION_LIMIT_LINEAR_SOFTENING”: It can take values from 0 to 1. The closer to 0 the softening will have a more exponential behaviour and the closer to 1 it will be more linear.
+
 
 ## Small Strain Plasticity
 
@@ -266,8 +301,8 @@ The general StructuralMaterials.json have the following structure:
         }
 }
 ~~~
-
 The parameters are the following (use International System):
+
 * _yield_surface_ : Defines the yield surface to use
 * _plastic_potential_ : Defines the plastic potential to use (not used in damage)
 * `FRACTURE_ENERGY`: Defines the maximum energy that the system can dissipate at each integration point
@@ -275,6 +310,64 @@ The parameters are the following (use International System):
 * `YIELD_STRESS_TENSION`: Maximum yield strength in tension
 * `FRICTION_ANGLE`: Defines the friction angle value in degrees
 * `SOFTENING_TYPE`: Defines the softening type (linear softening=0, exponential softening=1)
+
+The case is composed by the following files:
+
+-	ProjectParameters.json
+-	MainKratos.py
+-	Example.mdpa
+-	StructuralMaterials.json
+
+The generic StructuralMaterials.json has the following structure:
+
+~~~json
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Parts_Solid_Solid_Auto1",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "SmallStrainIsotropicDamage3DVonMisesVonMises"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7850.0,
+                "YOUNG_MODULUS" : 206900000000.0,
+                "POISSON_RATIO" : 0.29,
+				"YIELD_STRESS"  : 3E6,
+				"FRACTURE_ENERGY" : 40,
+				"SOFTENING_TYPE" : 1,
+				"TANGENT_OPERATOR_ESTIMATION" : 2	
+            },
+            "Tables"           : {}
+        }
+    }]
+}
+~~~
+
+The names of the constitutive laws are described in the correspondent section and all the names can be found in the following file:
+
+D:\Kratos\applications\ConstitutiveLawsApplication\constitutive_laws_application.cpp
+
+The basic variables that the StructuralMaterials.json file must contain are listed and described below. 
+
+* "DENSITY": 
+* "YOUNG_MODULUS": 
+* "POISSON_RATIO": 
+* "YIELD_STRESS": 
+* "FRACTURE_ENERGY":
+* "SOFTENING_TYPE": 
+* "TANGENT_OPERATOR_ESTIMATION": (not mandatory to run the case. View section Non-Linear Simulations tips)
+
+**Fracture energy**
+
+View (Part Non-Linear Simulations tips) to choose the most suitable value.
+
+**Softening type**
+
+Three different softenings have been implemented: linear hardening (0), exponential hardening (1) and hardening damage (2). 
+
+The hardening damage simulates a parabolic hardening. To use it, it is necessary to include the following variables in the file:
+* "MAXIMUM_STRESS"
 
 # Small Strain d+d- Damage 
 
@@ -430,6 +523,213 @@ The spring damper scheme for this methodology is shown below and allows the mate
 
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/viscoplas.png)
 
+# Parallel Rule of Mixtures
+
+The case is composed by the following files:
+
+* ProjectParameters.json
+* MainKratos.py
+* Example.mdpa
+* StructuralMaterials.json
+
+The generic StructuralMaterials.json has the following structure:
+
+~~~json
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Parts_Solid_Solid_Auto1",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+				"name" : "ParallelRuleOfMixturesLaw3D",
+                "combination_factors"      : [0.5, 0.5]
+            },
+            "Variables"        : {
+			    "DENSITY"         : 7850.0,
+                "LAYER_EULER_ANGLES": [0,0,0,0,0,0]
+            },
+            "Tables"           : {}
+        },
+        "sub_properties" : [{
+            "properties_id"   : 11,
+            "Material"        : {
+                "constitutive_law" : {
+					"name"  : "LinearElastic3DLaw"
+				},
+					"Variables"        : {
+					"DENSITY"       : 7850.0,
+					"YOUNG_MODULUS" : 31E9,
+					"POISSON_RATIO" : 0.35
+				},
+                "Tables"           : {}
+            }
+        },{
+            "properties_id"   : 12,
+            "Material"        : {
+                "constitutive_law" : {
+					"name" : "SmallStrainIsotropicDamage3DVonMisesVonMises"				
+                },
+				"Variables"        : {
+					"DENSITY"       : 7850.0,
+					"YOUNG_MODULUS" : 35E9,
+					"POISSON_RATIO" : 0.2,
+					"YIELD_STRESS"  : 1.5E6,
+					"FRACTURE_ENERGY" : 70,
+					"SOFTENING_TYPE" : 1,
+					"TANGENT_OPERATOR_ESTIMATION" : 2
+                },
+                "Tables"           : {}
+            }
+        }]
+}]
+}
+~~~
+
+Notice that the file is divided into the general properties of the solid and the sub_properties of the components. Then, there will be a constitutive law applied to the solid (in this case is ParallelRuleOfMixturesLaw3D) and different constitutive laws applied to the "sub_properties". 
+The combination_factors variable is a vector composed by the volumetric participations of fibre and matrix. As known, the total of the volumetric participations must be 1.
+
+The orientation of the fibres is defined as a vector in the parameter LAYER_EULER_ANGLES and must be expressed in degrees.
+
+The variables that the sub_properties contain depend on the constitutive law.
+Following this division of the file into solid and components, the properties_id is a reference order to the object that is going to be described. It is recommendable to use one single number to describe the solid (1, 2, 3, …, etc.)  and combinations to describe the components (11, 12, 1,3, …, 21, 22, 23, …, etc.).
+
+# Serial Parallel Rule of Mixtures
+
+The simulation of a composite can be carried out in two ways depending on whether the model is understood as a whole solid (SerialParallel) or as each of its components separately (Micromodel).
+
+In order to describe both procedures, an example of a block of composite material formed by a single layer with the fibres oriented at 900 will be followed.
+
+**Micromodel**
+
+As shown in the figure the micro-model geometry of the composite has been generated considering the fibre and matrix separately.
+
+The case is composed by the following files:
+
+* ProjectParameters.json
+* MainKratos.py
+* Example.mdpa
+* StructuralMaterials.json
+
+The generic StructuralMaterials.json has the following structure:
+
+~~~json
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Parts_Solid_Solid_Auto1",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "SmallStrainIsotropicDamage3DVonMisesVonMises"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7850.0,
+				"YOUNG_MODULUS" : 1.3E7,
+				"POISSON_RATIO" : 0.325,
+				"YIELD_STRESS"  : 4.3323E7,
+				"FRACTURE_ENERGY" : 1000E5,
+				"SOFTENING_TYPE" : 1,
+				"TANGENT_OPERATOR_ESTIMATION" : 2
+            },
+            "Tables"           : {}
+        }
+    },{
+        "model_part_name" : "Structure.Parts_Solid_Solid_Auto2",
+        "properties_id"   : 2,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "LinearElastic3DLaw"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7850.0,
+                "YOUNG_MODULUS" : 23.9551E7,
+                "POISSON_RATIO" : 0.0
+            },
+            "Tables"           : {}
+        }
+    }]
+}
+~~~
+
+As it can be noticed, the properties of each solid are described separately as a regular case.
+
+**Serial Parallel model**
+
+As shown in the figure, the Parallel Series model geometry that has been generated is a single block.
+
+The case is composed by the following files:
+
+* ProjectParameters.json
+* MainKratos.py
+* Example.mdpa
+* StructuralMaterials.json
+
+The generic StructuralMaterials.json has the following structure:
+
+~~~json
+
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Parts_Solid_Solid_Auto1",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "SerialParallelRuleOfMixturesLaw",
+                "combination_factors"          : [0.88, 0.12],
+                "parallel_behaviour_directions" : [0,1,0,0,0,0]
+            },
+            "Variables"        : {
+            },
+            "Tables"           : {}
+        },
+		"sub_properties" : [{
+            "properties_id"   : 11,
+            "Material"        : {
+                "constitutive_law" : {
+                    "name" : "SmallStrainIsotropicDamage3DVonMisesVonMises"
+                },
+                "Variables"        : {
+                    "DENSITY"       : 7850.0,
+					"YOUNG_MODULUS" : 1.3E7,
+					"POISSON_RATIO" : 0.325,
+					"YIELD_STRESS"  : 4.3323E7,
+					"FRACTURE_ENERGY" : 1000E5,
+					"SOFTENING_TYPE" : 1,
+					"TANGENT_OPERATOR_ESTIMATION" : 2
+                },
+                "Tables"           : {}
+            }
+        },{
+            "properties_id"   : 12,
+            "Material"        : {
+                "constitutive_law" : {
+                    "name" : "LinearElastic3DLaw"
+                },
+                "Variables"        : {
+                    "DENSITY"       : 7850.0,
+					"YOUNG_MODULUS" : 23.9551E7,
+					"POISSON_RATIO" : 0.0
+                },
+                "Tables"           : {}
+            }
+        }]
+	}]
+}
+~~~
+
+For this procedure it is necessary to use the constitutive law SerialParallelRuleOfMixturesLaw indicating in the parameter combination_factors the volumetric participations of the fiber and the matrix. The total must be 1.
+
+The parameter "parallel_behavior_directions" is a six component vector that indicates the direction in which the fibers of the composite are oriented, assigning the value 1 to the direction.
+
+The parameters necessary to describe the properties of the fibre and the matrix will be those required by the constitutive law used.
+
+In the case of having different layers, it is necessary to add the following parameters:
+
+* "combination_factors": vector of two components that indicates the volumetric participation of each layer of composite. The total be 1.
+
+* "LAYER_EULER_ANGLES": vector of six components that indicates the orientation of the layer.
+
+In the case of having fibres with orientations other than 0 and 90, the fibres oriented at 00 should be considered and rotate the entire layer adding the necessary parameters for more than one layer. 
+
 # Adding an initial state: initial strain/stress/F
 
 Currently, there is the option to add an initial state at each integration point of the model. This can be done in several ways depending of your needs. **If the constitutive law used has this capability** (some of them have it currently, see [this CL](https://github.com/KratosMultiphysics/Kratos/blob/master/applications/StructuralMechanicsApplication/custom_constitutive/elastic_isotropic_3d.cpp) as an example) the only thing that has to be done is:
@@ -505,6 +805,47 @@ The values of the **K**i and the parameters required can be seen in the figures 
 
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/MMC2.PNG)
 ![plasti.](https://raw.githubusercontent.com/KratosMultiphysics/Documentation/master/Wiki_files/CL%20StructuralMech/MMC3.PNG)
+
+# Non Linear Simulation Tips
+
+* Fracture energy
+
+Elegir la energía de fractura más adecuada es importante para asegurar una buena convergencia de la simulación.
+
+Knowing that the energy fracture (gf) is the area under the stress-strain curve in damage or plasticity and that the fracture energy (Gf) of the material is:
+
+[ADD FORMULA]
+
+The minimum fracture energy can be obtained as:
+
+[ADD FORMULA]
+
+[ADD GRAPH]
+ 
+**Tangent operator estimation**
+
+The following numerical techniques have been developed to obtain the tangent constitutive matrix.
+  
+* Analytic (0)
+* FirstOrderPerturbation (1)
+* SecondOrderPerturbation (2)
+* Secant (3): 
+* SecondOrderPerturbationV2 (4)
+
+The secant type is the most robust but slower option.
+
+Other alternative options (1,2,4) are based on the derivatives approximation via finite differences. An approximation of the tangent constitutive tensor can be obtained by defining small perturbations of the strain tensor to obtain stress tensor increments. Type 1 operates forward whereas 2 operates with central differences. 
+
+Second order perturbation is set by default.
+
+The tangent tensor obtained via perturbation method achieves an average slope close to the expected quadratic behaviour whereas the classical secant tensor reduces linearly with the number of iterations performed.
+
+The implementation can be found in:
+tangent_operator_calculator_utility.h
+
+This procedure is only called in loading conditions. Otherwise, secant type(damage) or analytic(plasticity) constitutive tensor must be used.
+
+The description of the numerical techniques can be found in A.Cornejo. A fully Langrangian formulation for fluid-structure interaction between free-surface flows and multi-fracturing solids and structures.
 
 # References
 [1] "Dinámica no lineal" by S. Oller.
