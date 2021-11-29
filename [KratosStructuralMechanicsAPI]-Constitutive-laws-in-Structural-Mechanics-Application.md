@@ -37,10 +37,11 @@ At this point, there are some Constitutive Laws (CL from now on) that are availa
 8. [Parallel Rule of Mixtures](#Parallel-Rule-of-Mixtures)
 9. [Serial Parallel Rule of Mixtures](#Serial-Parallel-Rule-of-Mixtures)
 11. [Adding an initial state: initial strain/stress/F](#Adding-an-initial-state-initial-strainstressF)
-12. [Appendix](#Appendix)
+12. [High Cycle Fatigue](#High-Cycle-Fatigue)
+13. [Appendix](#Appendix)
 	1. [The Mohr-Coulomb modified yield surface](#The-Mohr-Coulomb-modified-yield-surface)
 	2. [Non Linear Simulation Tips](#Non-Linear-Simulation-Tips)
-13. [References](#References)
+14. [References](#References)
 
 A description of the previous models will be done in the following paragraphs.
 
@@ -746,7 +747,7 @@ Currently, there is the option to add an initial state at each integration point
 
 In order to apply this initial strain/stress we have used the `mdpa` feature of
 
-~~~json
+~~~mdpa
 Begin ElementalData INITIAL_STRESS_VECTOR
 1 [6] (0,0,1e6,0,0,0)
 2 [6] (0,0,1e6,0,0,0)
@@ -755,7 +756,7 @@ Begin ElementalData INITIAL_STRESS_VECTOR
 End ElementalData
 ~~~
 
-~~~json
+~~~mdpa
 Begin ElementalData INITIAL_STRAIN_VECTOR
 1 [6] (0.01,0.01,0.01,0,0,0)
 2 [6] (0.01,0.01,0.01,0,0,0)
@@ -788,6 +789,101 @@ In this approach you only have to add in your `ProjectParameters.json` the follo
 ~~~
 
 And the constitutive law will do the rest :).
+
+# High Cycle Fatigue
+
+The implementation of the constitutive la can be found in: 
+
+* `generic_small_strain_high_cycle_fatigue_law.h `
+* `generic_small_strain_high_cycle_fatigue_law.cpp`
+* `high_cycle_fatigue_law_integrator.h`
+
+Four files are needed to run a HCF case with Kratos:
+
+*  `.mdpa` - contains the geometrical information of the finite element mesh used and the groups created to be assign for BC / imp disp / imp loads
+*  `material.json` - contains the material(s) properties.
+*  `parameters.json` - contains the information of the case to be run (BC, imp. disp, imp. loads, advance in time strategy, output variables, etc.)
+*  `MainKratos.py` - executable file; here the analysis_stage that is runned is selected.
+
+Examples for all of them (except for `.mdpa` which does not change from other cases) are shown.
+
+The generic `StructuralMaterials.json` has the following structure:
+
+~~~json
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Parts_Solid_Solid_Auto1",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "SmallStrainHighCycleFatigue3DLawVonMisesVonMises"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7850.0,
+                "YOUNG_MODULUS" : 2.1E11,
+                "POISSON_RATIO" : 0.29,
+		"YIELD_STRESS"  : 200E6,
+		"FRACTURE_ENERGY" : 10E5,
+		"SOFTENING_TYPE" : 1, 
+	"HIGH_CYCLE_FATIGUE_COEFFICIENTS": [0.41807, 1.575, 0.6, 0.00226, 5.58, 0.0003, 0.002]
+            },
+            "Tables"           : {}
+        }
+    }]
+}
+~~~
+
+The name of the constitutive law follows the structure:
+
+`“SmallStrainHighCycleFatigue3DLawYieldSurfaceName”`
+
+As shown in the previous example, the variable `“HIGH_CYCLE_FATIGUE_COEFFICIENTS”` must be added. This variable is an array of seven components `[Su, STHR1, STHR2, ALFAF, BETAF, AUXR1, AUXR2]`.
+
+The following block must be added to the `ProjectParameters.json` script. 
+
+~~~json
+"fatigue": {
+	"advancing_strategy"		: true, 
+	"advancing_strategy_cycles"	: 1.0e12,
+	"advancing_strategy_time"	: 1.0e12,
+"constraints_process_list"	: ["Structure.DISPLACEMENT_Displacement_Auto1", "Structure. DISPLACEMENT_Displacement_Auto2"],
+	"loads_process_list"		: [],
+	"advancing_strategy_damage"	: 600.0,
+	"element_gausspoint_print"	: [1, 0],
+	"node_print"			: 1
+}
+~~~
+
+The `MainKratos.py` must be modified following:
+
+~~~py
+from __future__ import print_function, absolute_import, division
+
+import KratosMultiphysics
+from KratosMultiphysics.ConstitutiveLawsApplication.high_cycle_fatigue_analysis import HighCycleFatigueAnalysis
+
+"""
+For user-scripting it is intended that a new class is derived
+from StructuralMechanicsAnalysis to do modifications
+"""
+
+if __name__ == "__main__":
+
+    with open("ProjectParameters.json", 'r') as parameter_file:
+        parameters = KratosMultiphysics.Parameters(parameter_file.read())
+
+    model = KratosMultiphysics.Model()
+    simulation = HighCycleFatigueAnalysis(model,parameters)
+    simulation.Run()
+
+~~~
+
+**Post files** 
+
+In addition to the `“.gid/.vtk”` output obtained from the calculation, from the HCF calculation two extra files are obtained.
+
+*  `PlotNode.txt` - Info: Time vs Displacement at a node of the FE mesh.
+*  `PlotElement.txt` - Info: main variables of the problem for a GP of the FE mesh.
 
 # Appendix
 
