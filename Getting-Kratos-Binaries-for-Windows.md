@@ -30,5 +30,5 @@ kratos MainKratos.py
 
 ```Python
 import KratosMultiphysics as KM
-import KratosMultiphysics.LinearSolversApplication as ESA
+import KratosMultiphysics.LinearSolversApplication as LSA
 ```
