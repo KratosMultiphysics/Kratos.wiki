@@ -4,7 +4,7 @@ It is the committee in charge of fostering the use and development of Kratos Mul
 * Eugenio Oñate (UPC, CIMNE)
 * Pooyan Dadvand (Altair, UPC)
 * Riccardo Rossi (UPC, CIMNE)
-* Roland Wüchner (TUM, CIMNE)
+* Roland Wüchner (TU-Braunschweig, CIMNE)
 
 # Technical Committee
 The Kratos Technical Committee (TC) is the maximum technical body of the Kratos project. It either acts on its own initiative or by
@@ -44,9 +44,12 @@ who will establish the exact conditions.
 ### Current composition
 * Pooyan Dadvand (native member)
 * Riccardo Rossi (native member)
+* Rubén Zorrilla (elected 2019, reelected 2021)
+* Carlos Roig (elected 2017, reelected 2019, reelected 2021)
+* Suneth Warnakulasuriya (elected 2021)
+
+### Previous members
 * Philipp Bucher (elected 2019)
-* Rubén Zorrilla (elected 2019)
-* Carlos Roig (elected 2017, reelected 2019)
 
 
 
