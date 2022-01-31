@@ -13,7 +13,9 @@ This tutorial gives a brief but exhaustive overview about the integration of PyC
 * [Important observations][observations]
 
 [what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#what-is-pycompss
-[how-to-install]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-to-install-pycompss
+[how-to-install-pip]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-to-install-pycompss-using-pip
+[how-to-install]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-to-install-pycompss-using-sources
+[install-problems]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#common-install-problems
 [how-to-use]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-can-i-use-this-library
 [problem-def]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#problem-definition
 [integration-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#integration-of-pycompss
@@ -27,7 +29,14 @@ COMP Superscalar [(COMPSs)](https://www.bsc.es/research-and-development/software
 Exploiting this structure, the developer can program following the sequential programming paradigm and avoid considering parallelization, distribution, data distribution, etc.
 PyCOMPSs is the python library required in order to use COMPSs in a python environment.
 
-# How to install PyCOMPSs?
+# Installing PyCOMPSs using pip
+To install PyCOMPSs please execute the following command as sudo:
+
+```
+sudo -E python3 -m pip install pycompss -v
+```
+
+# How to install PyCOMPSs using sources
 The following section guides the user toward the installation of the PyCOMPSs library.
 Check the presence of `apt-get` and all the usual Ubuntu installers. In general these commands should not be needed.
 ~~~sh
@@ -78,11 +87,6 @@ sudo -E ./buildlocal -M -A
 cd -
 ~~~
 
-In case of problem during the installation, try to add the flag `-K (stream backend)` to the `buildlocal`. In other words, use:
-~~~sh
-sudo -E ./buildlocal -M -A -K
-~~~
-
 In addition to the previous steps, we need to be able to `ssh` to localhost without password in the local machine we run compss. We already have this in a cluster but in local it is not always the case. The steps to follow are the followings.
 Check if we already have a ssh key:
 ~~~sh
@@ -103,6 +107,22 @@ A small observation now: in case you are compiling again, so it is not the first
 cp: cannot stat '"${compss_path}"/builders/tmp/compss/runtime/adaptors/agent/master/*.jar': No such file or directory
 ~~~
 then you need to checkout the whole software on a different folder and run again the compilation.
+
+# Common Install Problems
+In case of problem during the installation, try to add the flag `-K (stream backend)` to the `buildlocal`. In other words, use:
+~~~sh
+sudo -E ./buildlocal -M -A -K
+~~~
+
+If the installation cannot find MPI related dependencies, please indicate the locations using the following env variables:
+- EXTRAE_MPI_PATH
+- EXTRAE_MPI_HEADERS
+- EXTRAE_MPI_LIBS
+
+If the installation cannot find the OpenMP headers in your computer, please install them using:
+```
+libgmp-dev
+```
 
 # How can I use this library?
 The PyCOMPSs library can be used inside a python environment to run a distributed simulation, thus it allows to launch multiple simulations, as we will see.
