@@ -3,8 +3,8 @@ This tutorial gives a brief but exhaustive overview about the integration of PyC
 
 # Content
 * [What is PyCOMPSs?][what]
-* [How to install PyCOMPSs?][how-to-install-pip]
-* [How to install PyCOMPSs?][how-to-install-sources]
+* [How to install PyCOMPSs using Pip][how-to-install-pip]
+* [How to install PyCOMPSs using sources][how-to-install-sources]
 * [Installation Problems][install-problems]
 * [How can I use this library?][how-to-use]
 	* [Problem definition][problem-def]
@@ -15,6 +15,7 @@ This tutorial gives a brief but exhaustive overview about the integration of PyC
 * [Important observations][observations]
 
 [what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#what-is-pycompss
+[dependencies]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#Dependencies
 [how-to-install-pip]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#installing-pycompss-using-pip
 [how-to-install-sources]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#how-to-install-pycompss-using-sources
 [install-problems]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#common-install-problems
@@ -30,6 +31,13 @@ This tutorial gives a brief but exhaustive overview about the integration of PyC
 COMP Superscalar [(COMPSs)](https://www.bsc.es/research-and-development/software-and-apps/software-list/comp-superscalar) is a framework developed at Barcelona Supercomputing Center ([BSC](https://www.bsc.es/)) whose aim is to ease the running of applications in distributed environments.
 Exploiting this structure, the developer can program following the sequential programming paradigm and avoid considering parallelization, distribution, data distribution, etc.
 PyCOMPSs is the python library required in order to use COMPSs in a python environment.
+
+# Dependencies:
+PyCOMPSs needs several libraries installed in your system. Please before proceeding to install, ensure this are present in your system:
+
+```
+sudo apt-get install -y openjdk-8-jdk graphviz xdg-utils libtool automake build-essential python python-dev libpython2.7 python3 python3-dev libboost-serialization-dev libboost-iostreams-dev  libxml2 libxml2-dev csh gfortran libgmp3-dev flex bison texinfo python3-pip libpapi-dev
+``` 
 
 # Installing PyCOMPSs using pip
 To install PyCOMPSs please execute the following command as sudo:
@@ -49,19 +57,6 @@ COMPSs needs Java 8, with other versions does not work. So we uninstall any exis
 ~~~sh
 # remove any Java version
 dpkg-query -W -f='${binary:Package}\n' | grep -E -e '^(ia32-)?(sun|oracle)-java' -e '^openjdk-' -e '^icedtea' -e '^(default|gcj)-j(re|dk)' -e '^gcj-(.*)-j(re|dk)' | xargs sudo apt-get -y remove
-~~~
-Install all the dependencies.
-~~~sh
-# install basic COMPSs dependencies
-sudo apt-get -y --no-install-recommends install openjdk-8-jre openjdk-8-jdk
-sudo apt-get -y --no-install-recommends install python
-sudo apt-get -y --no-install-recommends install maven subversion
-sudo apt-get -y --no-install-recommends install graphviz xdg-utils
-sudo apt-get -y --no-install-recommends install libtool automake build-essential
-sudo bash -c "export DEBIAN_FRONTEND=noninteractive && apt-get install -y --no-install-recommends openssh-server openssh-client"
-sudo apt-get -y --no-install-recommends install libxml2 libxml2-dev gfortran libpapi-dev papi-tools
-sudo apt-get -y --no-install-recommends install openmpi-bin openmpi-doc libopenmpi-dev uuid-runtime curl bc git
-sudo apt-get install libboost-dev
 ~~~
 Download and install COMPSs.
 ~~~sh
@@ -121,7 +116,7 @@ If the installation cannot find MPI related dependencies, please indicate the lo
 - EXTRAE_MPI_HEADERS
 - EXTRAE_MPI_LIBS
 
-If the installation cannot find the OpenMP headers in your computer, please install them using:
+If the installation cannot find the OpenMP headers in your computer after installing `libgmp3-dev`, please install them using:
 ```
 libgmp-dev
 ```
