@@ -3,7 +3,9 @@ This tutorial gives a brief but exhaustive overview about the integration of PyC
 
 # Content
 * [What is PyCOMPSs?][what]
-* [How to install PyCOMPSs?][how-to-install]
+* [How to install PyCOMPSs?][how-to-install-pip]
+* [How to install PyCOMPSs?][how-to-install-sources]
+* [Installation Problems][install-problems]
 * [How can I use this library?][how-to-use]
 	* [Problem definition][problem-def]
 	* [Integration of PyCOMPSs][integration-pycompss]
@@ -12,17 +14,17 @@ This tutorial gives a brief but exhaustive overview about the integration of PyC
 		* [Running with PyCOMPSs][runcompss]
 * [Important observations][observations]
 
-[what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#what-is-pycompss
-[how-to-install-pip]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-to-install-pycompss-using-pip
-[how-to-install]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-to-install-pycompss-using-sources
-[install-problems]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#common-install-problems
-[how-to-use]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#how-can-i-use-this-library
-[problem-def]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#problem-definition
-[integration-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#integration-of-pycompss
-[task]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#task-definition
-[compss_wait_on]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#use-and-abuse-of-compss_wait_on
-[runcompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#running-with-pycompss
-[observations]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-using-PyCOMPSs#important-observations
+[what]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#what-is-pycompss
+[how-to-install-pip]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#installing-pycompss-using-pip
+[how-to-install-sources]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#how-to-install-pycompss-using-sources
+[install-problems]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#common-install-problems
+[how-to-use]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#how-can-i-use-this-library
+[problem-def]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#problem-definition
+[integration-pycompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#integration-of-pycompss
+[task]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#task-definition
+[compss_wait_on]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#use-and-abuse-of-compss_wait_on
+[runcompss]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#running-with-pycompss
+[observations]: https://github.com/KratosMultiphysics/Kratos/wiki/How-to-run-multiple-cases-in-parallel-using-PyCOMPSs#important-observations
 
 # What is PyCOMPSs?
 COMP Superscalar [(COMPSs)](https://www.bsc.es/research-and-development/software-and-apps/software-list/comp-superscalar) is a framework developed at Barcelona Supercomputing Center ([BSC](https://www.bsc.es/)) whose aim is to ease the running of applications in distributed environments.
