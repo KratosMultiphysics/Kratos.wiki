@@ -55,7 +55,8 @@ who will establish the exact conditions.
 * Miguel Ángel Celigueta
 * Jordi Cotela Dalmau
 
-# Implementation Committee
+# Implementation SubCommittee
+The implementation subcommittee works in close collaboration with the KTC and aims at helping the community by giving support in the discussion and development of new, potentially advanced, features. The implementation subcommittee members are chosen by the KTC after each  KTC elections by promoting the most experienced and proactive developers of Kratos.
 
 ### Current composition
 * Alejandro Cornejo
