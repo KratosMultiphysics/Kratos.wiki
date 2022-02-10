@@ -49,8 +49,11 @@ who will establish the exact conditions.
 * Suneth Warnakulasuriya (elected 2021)
 
 ### Previous members
-* Philipp Bucher (elected 2019)
-
+* Philipp Bucher
+* Josep Maria Carbonell
+* Antonia Larese De Tetto
+* Miguel Ángel Celigueta
+* Jordi Cotela Dalmau
 
 
 
