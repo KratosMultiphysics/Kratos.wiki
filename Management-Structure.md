@@ -55,5 +55,11 @@ who will establish the exact conditions.
 * Miguel Ángel Celigueta
 * Jordi Cotela Dalmau
 
+# Implementation Committee
 
+### Current composition
+* Alejandro Cornejo
+* Miguel Masó Sotomayor
+* Daniel Díez
+* Iñigo López
 
