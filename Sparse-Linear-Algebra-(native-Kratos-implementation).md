@@ -32,6 +32,10 @@ The graphs offer 3 type of "AddMethods"
 * **AddEntries(list_of_ids)** which adds all the entries in the positions list_of_ids(i),list_of_ids(j) for any i and j within the size of list_of_ids
 * **AddEntries(row_ids,column_ids)** similar to the previous but for rectangular matrices
 
+A method **Has(I,J)** allows querying if a given I,J is present in the graph
+
+The method **Size()** returns the number of rows in the graph.
+
 Graphs can be iterated to obtain the "I","J" positions of the nonzeros in c++ by a code of the type
 
 ~~~cpp
@@ -69,9 +73,18 @@ The class implements the 3 entry points:
 * **Assemble(square_matrix,positions)** "standard" FEM assembly of a square_matrix
 * **Assemble(rectangual_matrix,row_ids,col_ids)** assembling of a rectangular matrix
 
-
-
-
+Useful methods are:
+* **size1()** number of rows
+* **size2()** number of columns
+* **nnz()**   number of nonzeros
+* **index1_data()**   gives access to the underlying vector of row pointers
+* **index2_data()**   gives access to the underlying vector of column indices
+* **value_data()**   gives access to the underlying vector of values
+* **SpMV(x,y)**  implements y += A*x
+* **SpMV(alpha,x,beta,y)**  implements y = alpha*y + beta*A*x
+* **TransposeSpMV(x,y)**  implements y += A^T*x
+* **TransposeSpMV(alpha,x,beta,y)**  implements y = alpha*y + beta*A^T*x
+* **ToMap()** returns a dictionary of type { (I,J) : value }
 
 ## MPI case
 
