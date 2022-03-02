@@ -8,6 +8,8 @@ A classical challenge for the construction of CSR matrices is that the graph of 
 The kratos implementation provides a "graph" object designed to allow the sparse insertion of items. CSR matrices can be constructing by providing such a graph.
 
 ## SMP case
+
+### Graph objects
 in the SMP case, two "graph-type" objects are implemented with slightly different properties:
 
 * SparseGraph which allows constructing a graph for which neither the number of rows nor the number of columns is known
@@ -47,6 +49,25 @@ A "csr-type" representation of the graphs can be obtained by the function **Expo
 
 A very compact "single vector" representation of the graph into a single array can be obtained by the function **ExportSingleVectorRepresentation**. Such representation can also be used for a fast reconstruction of the graph or for serialization purposes
 
+__CSR matrix__
+A native implementation of a CSR (Compressed Sparse Row) matrix, optimized to ease finite element assembly is also available.
+**CsrMatrix** objects are **threadsafe" and are designed to be constructed from a Graph, and to be built by fem assemble. An example of construction is as follows:
+
+~~~cpp
+    CsrMatrix<double> A(Agraph); //construct from an existing graph
+
+    A.BeginAssemble(); //this call need to be performed at the beginning of the assembly phase
+    for(const auto& equation_ids : connectivities) //this loop CAN happen in parallel
+    {   
+        A.Assemble(local_matrix,equation_ids ); //this assembles a SQUARE local_matrix into the positions contained in equation_ids 
+    }
+    A.FinalizeAssemble(); //this call need to be performed at the end of the assembly phase
+~~~
+
+The class implements the 3 entry points:
+* **Assemble(value,I,J)** assembling the single scalar "value" into I,J (I,J needs to be in the graph)
+* **Assemble(square_matrix,positions)** "standard" FEM assembly of a square_matrix
+* **Assemble(rectangual_matrix,row_ids,col_ids)** assembling of a rectangular matrix
 
 
 
