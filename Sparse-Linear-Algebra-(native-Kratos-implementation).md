@@ -87,6 +87,75 @@ Useful methods are:
 * **ToMap()** returns a dictionary of type { (I,J) : value }
 
 ## MPI case
+### Graph objects
+The __distributed__ case attempts to mimic as closely as possible the SMP behaviour. This is achieved by introducting
+one distributed "graph-type" object with an interface similar to the one in SMP:
+
+* DistributedSparseGraph.
+
+The graph can be constructed while running in mpi, by a loop of the type
+
+~~~cpp
+    DataCommunicator& rComm=... //get the proper DataCommunicator, for example by name or from a modelpart
+    DistributedSparseGraph< IndexType> Agraph(local_size, rComm); //local_size is the number of locally_owned rows
+
+    for(const auto& c : connectivities) //connectivities are the LOCAL connectivities in terms of **global** equation ids
+        Agraph.AddEntries(c);  
+    Agraph.Finalize();  //all MPI communications happen here internally
+~~~
+
+The same 3 type of "AddMethods" as for the SMP case are offered
+
+* **AddEntry(I,J)** which adds the single entry I,J
+* **AddEntries(list_of_ids)** which adds all the entries in the positions list_of_ids(i),list_of_ids(j) for any i and j within the size of list_of_ids
+* **AddEntries(row_ids,column_ids)** similar to the previous but for rectangular matrices
+
+A method **Has(I,J)** allows querying if a given I,J is present in the graph
+
+The method **Size()** returns the number of rows in the graph.
+
+Similiarly to the SMP case, DistribuedGraphs can be iterated to obtain the "I","J" positions of the nonzeros, except that only the "locally_owned" entries, that is the rows that are stored locally, can be iterated. This is achieved by a c++ by a code of the type
+
+~~~cpp
+    for(auto it=rAgraph.GetLocalGraph().begin(); it!=rAgraph.GetLocalGraph().end(); ++it)
+    {
+        const auto I = it.GetRowIndex();
+        for(auto J : *it )
+        {
+            //do something
+        }
+    }
+~~~
+
+__Distributed CSR matrix__
+Similarly a distributed CSR (Compressed Sparse Row) matrix, optimized to ease finite element assembly is implemented.
+**DistributedCsrMatrix** objects are **threadsafe" and are designed to be constructed from a DistributedGraph, and to be built by fem assemble. An example of construction is as follows:
+
+~~~cpp
+    DistributedCsrMatrix<double, IndexType> A(Agraph); //construct from an existing distributed graph. MPI communications happen here
+
+    A.BeginAssemble();  //MPI communications can happen in here
+    for(const auto& equation_ids : connectivities) //this loop CAN happen in parallel. connectivities are in terms of global equation_ids
+    {   
+        A.Assemble(local_matrix,equation_ids ); //this assembles a SQUARE local_matrix into the positions contained in equation_ids 
+    }
+    A.FinalizeAssemble(); //MPI communications can happen in here
+~~~
+
+even if the basic SMP interface is mimicked closely, 
+* **local_size1()** __LOCAL__ number of rows 
+* **size2()** number of columns
+* **SpMV(x,y)**  implements y += A*x
+* **SpMV(alpha,x,beta,y)**  implements y = alpha*y + beta*A*x
+* **TransposeSpMV(x,y)**  implements y += A^T*x
+* **TransposeSpMV(alpha,x,beta,y)**  implements y = alpha*y + beta*A^T*x
+* **ToMap()** returns a dictionary of type { (I,J) : value }
+
+the interface is richer, to account for local and nonlocal entries
+
+In particular one should understand that the DitributedCSR stores only the entries of the matrix which are "local", that is, whose row index falls in a certain range which is the one "owned" by the MPI rank we are on.
+The "locally owned" entries, are further subdivided between entries belonging to a "DiagonalBlock", whose column global ids correspond to a "local" range and "OffDiagonalBlock" containing the columns which are not local.
+The range of locally owned rows is stored in a helper object "RowNumbering" while the columns belonging to the diagonal or off diagonal blocks are identified by the "ColNumbering" object.
 
 # Construction and assembly of Vectors (system vectors)
 While the construction of Vectors ready for FEM assembly provides no difficulty in the SMP case, the effective use in a MPI context requires storing the communication patterns. The exact 
