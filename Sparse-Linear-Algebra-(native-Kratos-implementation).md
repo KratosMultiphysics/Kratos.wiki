@@ -149,13 +149,37 @@ even if the basic SMP interface is mimicked closely,
 * **SpMV(alpha,x,beta,y)**  implements y = alpha*y + beta*A*x
 * **TransposeSpMV(x,y)**  implements y += A^T*x
 * **TransposeSpMV(alpha,x,beta,y)**  implements y = alpha*y + beta*A^T*x
-* **ToMap()** returns a dictionary of type { (I,J) : value }
 
 the interface is richer, to account for local and nonlocal entries
 
-In particular one should understand that the DitributedCSR stores only the entries of the matrix which are "local", that is, whose row index falls in a certain range which is the one "owned" by the MPI rank we are on.
-The "locally owned" entries, are further subdivided between entries belonging to a "DiagonalBlock", whose column global ids correspond to a "local" range and "OffDiagonalBlock" containing the columns which are not local.
-The range of locally owned rows is stored in a helper object "RowNumbering" while the columns belonging to the diagonal or off diagonal blocks are identified by the "ColNumbering" object.
+In particular one should understand that the DistributedCSR stores only the entries of the matrix which are **"local"**, that is, whose row index falls in a certain range which is the one "owned" by the MPI rank we are on.
+The "locally owned" entries, are further subdivided between entries belonging to a **"DiagonalBlock"**, whose column global ids correspond to a "local" range and **"OffDiagonalBlock"** containing the columns which are not local.
+The range of locally owned rows is stored in a helper object **"RowNumbering"** while the columns belonging to the diagonal or off diagonal blocks are identified by the **"ColNumbering"** object. Such objects will be described in detail in a later section.
+
+The following interface is provided to access to Diagonal and OffDiagonal blocks
+
+* GetDiagonalBlock -> returns a "serial" CSRMatrix object with the entries in the DiagonalBlock in LOCAL numbering
+* GetOffDiagonalBlock -> returns a "serial" CSRMatrix object in LOCAL numbering with the OffDiagonalTerms
+
+for the diagonal block Ids are consecutive and can be retrieved usingthe RowNumbering and ColNumbering objects (everything is local!)
+
+The situation is slightly more involved for the off diagonal block indices. Here row_indices are local but column indices are not.
+A number of auxiliary functions is provided here to help with that: 
+
+* GetOffDiagonalLocalIds" -> returns a map, such that        local_id = GetOffDiagonalLocalIds()[global_id]
+* GetOffDiagonalGlobalIds -> returns a vector, such that        global_id = GetOffDiagonalLocalIds()[local_id]
+* GetOffDiagonalBlockLocalId -> returns an index, such that        local_id = GetOffDiagonalLocalIds(global_id)
+* GetOffDiagonalBlockGlobalId", -> returns an index, such that     global_id = GetOffDiagonalLocalIds()[local_id]
+
+For low level functions, it is possible to obtain the index2_data arrays in global indices instead of in local indices (as they can be retrieved from the csr_array). Helper functions to this end are:
+
+* GetDiagonalIndex2DataInGlobalNumbering", &DistributedCsrMatrix<double,IndexType>::GetDiagonalIndex2DataInGlobalNumbering)
+* GetOffDiagonalIndex2DataInGlobalNumbering", &DistributedCsrMatrix<double,IndexType>::GetOffDiagonalIndex2DataInGlobalNumbering)
+        
+The use of those functions is needed if someone wants to implement "manually" SpMV-like operations.
+
+
+
 
 # Construction and assembly of Vectors (system vectors)
 While the construction of Vectors ready for FEM assembly provides no difficulty in the SMP case, the effective use in a MPI context requires storing the communication patterns. The exact 
