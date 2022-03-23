@@ -173,8 +173,8 @@ A number of auxiliary functions is provided here to help with that:
 
 For low level functions, it is possible to obtain the index2_data arrays in global indices instead of in local indices (as they can be retrieved from the csr_array). Helper functions to this end are:
 
-* GetDiagonalIndex2DataInGlobalNumbering", &DistributedCsrMatrix<double,IndexType>::GetDiagonalIndex2DataInGlobalNumbering)
-* GetOffDiagonalIndex2DataInGlobalNumbering", &DistributedCsrMatrix<double,IndexType>::GetOffDiagonalIndex2DataInGlobalNumbering)
+* GetDiagonalIndex2DataInGlobalNumbering
+* GetOffDiagonalIndex2DataInGlobalNumbering
         
 The use of those functions is needed if someone wants to implement "manually" SpMV-like operations.
 
