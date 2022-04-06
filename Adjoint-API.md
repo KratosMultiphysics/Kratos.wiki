@@ -93,3 +93,5 @@ Calculates the gradient of the response function with respect to second derivati
 UpdateSensitivities()
 ```
 Updates the sensitivities for the design variables based on the most recent adjoint solution. The design variables are specified in the json parameters of the response function.
+
+# Schemes
