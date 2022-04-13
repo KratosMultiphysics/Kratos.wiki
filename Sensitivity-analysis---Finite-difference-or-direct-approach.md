@@ -1,0 +1,17 @@
+To calculate the sensitivity of an objective function F to a modification of the design parameters **s**, we start from 
+
+![f1]
+
+where **u** are the state variables that depend on **s** and **S** is the set of state equations of the system. Applying the chain rule of differentiation and operating, this yields:
+
+![f2]
+
+The evaluation of the partial derivatives is problem-specific. In most cases, they are calculated following a finite differences scheme:
+
+![f3]
+
+This method is extremely inefficient when the number of degrees of freedom greatly exceeds the number of functions to be evaluated, as is usually the case in shape optimization problems. Therefore, this approach is not recommended except for simple cases.
+
+[f1]: https://latex.codecogs.com/png.image?\inline&space;\dpi{110}\bg{white}\begin{align*}&space;F&=F(\mathbf{s},\mathbf{u}(\mathbf{s}))&space;\\&space;\mathbf{S}&=\mathbf{S}(\mathbf{s},\mathbf{u}(\mathbf{s}))&space;\end{align*}
+[f2]:https://latex.codecogs.com/png.image?\inline&space;\dpi{110}\bg{white}\frac{dF}{d\mathbf{s}}=F_s-F_u\mathbf{S}_u^{-1}\mathbf{S}_s
+[f3]: https://latex.codecogs.com/png.image?\inline&space;\dpi{110}\bg{white}\dfrac{df}{dx_i}=\dfrac{f(x_i&plus;\Delta&space;x_i)-f(x_i)}{\Delta&space;x_i}
