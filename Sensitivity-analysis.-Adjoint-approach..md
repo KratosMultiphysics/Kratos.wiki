@@ -1,8 +1,8 @@
-On the contrary to the direct approach, the adjoint approach starts from the Lagrangian formulation of the optimization problem:
+On the contrary to the direct approach, the adjoint approach starts from the Lagrangian formulation of the unconstrained optimization problem:
 
 ![f1]
 
-where **u**<sup>*</sup> are the discrete adjoint variables of the state variables acting as Lagrangian multipliers. Differentiating and solving for the adjoint variables, we obtain
+where F is the objective function, S is the set of state equations and **u**<sup>*</sup> are the discrete adjoint variables of the state variables acting as Lagrangian multipliers. Differentiating and solving for the adjoint variables, we obtain
 
 ![f2]
 
