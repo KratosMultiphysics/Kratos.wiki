@@ -2,7 +2,7 @@ Constrained optimization takes into consideration the inequality (G) and equalit
 
 ## Penalized methods
 
-Penalized methods weakly enforce the inequality constraint, transforming a constrained problem to an unconstrained one. This is done by including the constraint in the objective function through a penalization function. The choice of this function determines the characteristics of the objective function and if the constraint is enforced such that the resulting solution must be located inside the initial feasible domain or not.
+Penalized methods weakly enforce the inequality constraint, transforming a constrained problem to an unconstrained one. This is done by including the constraint in the objective function through a penalization function. The choice of this function determines the characteristics of the objective function and whether the constraint is enforced such that the resulting solution must be located inside the initial feasible domain or not.
 
 ## Augmented Lagrange methods
 
