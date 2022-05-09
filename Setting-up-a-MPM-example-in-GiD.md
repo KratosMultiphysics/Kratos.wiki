@@ -4,7 +4,7 @@
 This tutorial is intended to give an overview on how to set up an example for a simulation with the material point method (MPM) in [GiD](https://www.gidhome.com/). 
 
 
-## 2.Set a material point method problem
+## 2.Set up a Material Point Method problem
 ### 2.1 Load the MPM GUI
 First of all open GiD. Then we need to load the Kratos GiD GUI. Therefore click on **`Data` &rightarrow; `Problem type` &rightarrow; `Kratos`** in the top toolbar. In the opening window, the Kratos Application Market, select then the **MPM** application. 
 
@@ -19,12 +19,12 @@ First of all open GiD. Then we need to load the Kratos GiD GUI. Therefore click 
 
 Subsequently another window is going to appear where one has to choose the dimensions of the MPM problem that is to be modelled. For this example we choose **2D** by clicking on the left field.
 
-### 2.2 Load the "falling sandball" - 2D example
-In order to load the predefined falling sandball example, click on the list button that is indicated in the picture below. 
+### 2.2 Load the "falling sand ball" - 2D example
+In order to load the predefined falling sand ball example, click on the list button that is indicated in the picture below. 
 
 ![predefined_examples](https://user-images.githubusercontent.com/51473791/167380579-8ef492d8-ff3d-4e01-aa8c-1f930742e2e3.png)
 
-In the now appearing window we can already see the predefinded falling sandball example. Select it by clicking on it. 
+In the now appearing window we can already see the predefinded falling sand ball example. Select it by clicking on it. 
 
 ![falling_sandball](https://user-images.githubusercontent.com/51473791/167381278-41b4d561-a9cf-4a51-b074-47bd3c5b5a2e.png)
 
@@ -38,10 +38,18 @@ In the sidebar with the title 'Particle mechanics' on the left, we can adjust di
 - **Parts:** In the parts section the domains for the body and the grid are chosen and the corresponding material and numerical parameter are defined. **Solid** contains the geometry information and parameters for the body mesh, whereas **Grid** contains the data for the background mesh.
 - **Boundary conditions:** Here we can assign displacement boundary conditions to the problem domain. In the example the lower edge of the rectangle represents a fixed boundary. The vertical ones describe slip boundaries.
 
-### 2.3 Meshing 
+### 2.3 Meshing and running the problem
 Before meshing, it is recommended to save the project. This is done by clicking on `Files` &rightarrow; `Save`. 
 
-For the Meshing we click on `Mesh`. Then a dropdown menu opens with different meshing options. For simplification the predefined example already contains meshing parameters. So we can mesh the problem directly by clicking on `Mesh` &rightarrow; `Generate Mesh`. 
+For the Meshing we click on `Mesh` in the upper toolbar. Then a dropdown menu opens with different meshing options. For simplification the predefined example already contains meshing parameters. So we can mesh the problem directly by clicking on `Mesh` &rightarrow; `Generate Mesh`. A pop-up window asking for the mesh size will appear. As we have the predefined mesh sizes, any number can be entered in this window as such predefined values prevail over it.  
+
+//Enter image of meshed problem
+
+
+After the problem was meshed, we can run it. Therefore...
+
+## 3. Post-Processing
+
  
 
 
