@@ -7,8 +7,8 @@ This tutorial is intended to give an overview on how to set up an example for a 
 ## 2.Set a material point method problem
 First of all open GiD. Then we need to load the Kratos GiD GUI. Therefore click on **`Data` &rightarrow; `Problem type` &rightarrow; `Kratos`** in the top toolbar. In the opening window, the Kratos Application Market, select then the **MPM** application. 
 
+![Kratos_Application_Market](https://user-images.githubusercontent.com/51473791/167376588-366ee16a-1ecc-4c00-8b0c-77e903fead76.png)
 
-![Kratos_Application_Market](https://user-images.githubusercontent.com/51473791167375311-61660521-3a93-456c-8bf6-7c194efbcd02.png)
 
 
 <p align="center">
