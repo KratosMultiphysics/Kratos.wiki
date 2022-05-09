@@ -17,7 +17,7 @@ First of all open GiD. Then we need to load the Kratos GiD GUI. Therefore click 
 </p>
 
 
-Subsequent another window is going to appear where one has to choose the dimensions of the MPM problem that is to be modelled. For this example we choose **2D** by clicking on the left field.
+Subsequently another window is going to appear where one has to choose the dimensions of the MPM problem that is to be modelled. For this example we choose **2D** by clicking on the left field.
 
 ### 2.2 Load the "falling sandball" - 2D example
 In order to load the predefined falling sandball example, click on the list button that is indicated in the picture below. 
@@ -28,8 +28,21 @@ In the now appearing window we can already see the predefinded falling sandball 
 
 ![falling_sandball](https://user-images.githubusercontent.com/51473791/167381278-41b4d561-a9cf-4a51-b074-47bd3c5b5a2e.png)
 
-Now the problem is loaded automatically. 
+Now the problem is loaded automatically and we can see the problem geometry.
 
-![problem_geometry](https://user-images.githubusercontent.com/51473791/167383538-8a9b4773-3fe2-42f1-bf30-f7631a1c6fc8.png)
+![problem_geometry_white](https://user-images.githubusercontent.com/51473791/167386730-b6b74ad0-cbe3-4c8e-b547-ea9503008c5c.png)
 
-First of all, the regarded problem is a dynamic problem. So we set the solver type in the sidebar on the left to **Dynamic**. The circle, idealizing the sandball in 2D, is located within a rectangle. The rectangle depicts the domain of the background mesh. The sandball consequently shows the domain of the body mesh.
+In the sidebar with the title 'Particle mechanics' on the left, we can adjust different parameters for the solution of the problem. The most important are:
+
+- **Solver Type:** Since the regarded problem is dynamic, the corresponding solver type is already selected.
+- **Parts:** In the parts section the domains for the body and the grid are chosen and the corresponding material and numerical parameter are defined. **Solid** contains the geometry information and parameters for the body mesh, whereas **Grid** contains the data for the background mesh.
+- **Boundary conditions:** Here we can assign displacement boundary conditions to the problem domain. In the example the lower edge of the rectangle represents a fixed boundary. The vertical ones describe slip boundaries.
+
+### 2.3 Meshing 
+Before meshing, it is recommended to save the project. This is done by clicking on `Files` &rightarrow; `Save`. 
+
+For the Meshing we click on `Mesh`. Then a dropdown menu opens with different meshing options. For simplification the predefined example already contains meshing parameters. So we can mesh the problem directly by clicking on `Mesh` &rightarrow; `Generate Mesh`. 
+ 
+
+
+
