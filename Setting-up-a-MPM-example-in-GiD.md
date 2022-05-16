@@ -3,6 +3,7 @@
 ## 1.Introduction
 This tutorial is intended to give an overview on how to pre- and postprocess an example problem with the material point method (MPM) in [GiD](https://www.gidhome.com/). To achieve this we will go through a predefined example of a falling sand ball in 2D.
 
+Bild von Cantilever-Beispiel einfügen
 
 ## 2.Set up a Material Point Method problem
 ### 2.1 Load the MPM GUI
@@ -55,6 +56,10 @@ With the mouse that has now a different cursor, a little quadrat with a dot insi
 Then leave the selection of areas by clicking `ESC` and confirm your choice by clicking `OK`. The same procedure we repeat with the background domain. We start by clicking on `Grid`. In the opening menu we click on `Select` and choose now the inner purple rectangle of the larger rectangle. Then we hit the `ESC` and confirm our choice by clicking `OK`. Now we assigned element formulations, material parameters and the domains to our problem geometry. In the next step we will deal with the boundary conditions.
 
 ### 2.2 Definition of the boundary conditions
+The cantilever has a fixed support on the left. So we set there all displacements to 0. On the right side we want the cantilever to be able to move, so we assign there a slip condition. To impose the Dirichlet boundary condition on the left side, we click on `Boundary Conditions` &rightarrow; `Displacements`. 
+
+
+Afterwards a new menu opens above the command line. 
 
 
 
