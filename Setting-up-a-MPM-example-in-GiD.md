@@ -58,14 +58,19 @@ Then leave the selection of areas by clicking `ESC` and confirm your choice by c
 ### 2.2 Definition of the boundary conditions
 The cantilever has a fixed support on the left. So we set there all displacements to 0. On the right side we want the cantilever to be able to move, so we assign there a slip condition. To impose the Dirichlet boundary condition on the left side, we click on `Boundary Conditions` &rightarrow; `Displacements`. 
 
+![boundary_conditions_1](https://user-images.githubusercontent.com/51473791/168562248-1d489f1d-8568-4d42-9d8f-311de289f60f.png)
 
-Afterwards a new menu opens above the command line. 
+Afterwards a new menu opens above the command line. Here we choose, as already indicated in the picture, line conditions. We click again on `Select` and choose the left edge of the large rectangle. This edge changes its color from blue to red, then we end the selection by hitting `ESC` and clicking `OK`. 
 
+Since we want the left side of the cantilever to be non fixed, we assign a slip condition on the right side of background rectangle. To do this click on `Loads and other conditions`&rightarrow;`Slip`. Then select the right edge of the background rectangle in the same way as we selected the left edge.
 
+![slip_condition_0](https://user-images.githubusercontent.com/51473791/168569047-bff933b0-34fe-4b1e-b686-887462e28324.png)
+![slip_condition_2](https://user-images.githubusercontent.com/51473791/168569055-f3b825a3-aded-4542-b231-819ef7d9b77e.png)
+![slip_condition_3](https://user-images.githubusercontent.com/51473791/168569067-07b22ece-c5db-40e3-994c-e3048376e851.png)
 
+With this step, we imposed all the necessary boundary conditions on the example problem. Here the boundary conditions were imposed on the background mesh. In MPM it is also possible to impose boundary conditions on the body mesh. 
 
-
-
+The next step is to add loads to the model. As in this case we regard the cantilever beam under dead load, we don't have to add any forces on the structure since GiD resp. KRATOS takes them automatically into account. 
 
 
 
