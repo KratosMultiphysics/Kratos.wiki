@@ -1,7 +1,7 @@
 # Setting up a MPM example in GiD
 
 ## 1.Introduction
-This tutorial is intended to give an overview on how to pre- and postprocess an example problem with the material point method (MPM) in [GiD](https://www.gidhome.com/). To achieve this we will go th a predefined example of a falling sand ball in 2D 
+This tutorial is intended to give an overview on how to pre- and postprocess an example problem with the material point method (MPM) in [GiD](https://www.gidhome.com/). To achieve this we will go through a predefined example of a falling sand ball in 2D.
 
 
 ## 2.Set up a Material Point Method problem
@@ -10,13 +10,48 @@ The very first step is to open GiD. Then we need to load the Kratos GiD GUI. The
 
 ![Kratos_Application_Market](https://user-images.githubusercontent.com/51473791/167376588-366ee16a-1ecc-4c00-8b0c-77e903fead76.png)
 
-
-
 <p align="center">
 <img src="https://user-images.githubusercontent.com/51473791167375311-61660521-3a93-456c-8bf6-7c194efbcd02.png" alt="Kratos application Market" title="Kratos application market"/>
 </p>
 
 Subsequently another window is going to appear where one has to choose the dimensions of the MPM problem that is to be modelled. For this example we choose **2D** by clicking on the left field.
+
+### 2.2 Set up the example geometry
+In our example we will regard a cantilever beam under gravity forces. Therefore we choose for the solver type **static**.
+
+![solver_type](https://user-images.githubusercontent.com/51473791/168533840-d34fe920-3875-4e0d-9f21-74ea0d273021.png)
+
+In order to set up the geometry of the problem, two domains have to be defined: one for the brackground grid and one for the body domain. To do this, we define at first the background domain. By clicking on the **create object**-icon and choosing a rectangle, we define the background domain. In the next step we define a further, smaller rectangle that represents the cantilever. 
+
+![creat_object_button](https://user-images.githubusercontent.com/51473791/168536054-7b5c7da7-5a03-4560-b7d3-ff004c6cd9a6.png)
+
+After clicking on the indicated button a menu opens. To create a rectangle click on the indicated rectangle.
+
+![create_rectangle](https://user-images.githubusercontent.com/51473791/168536228-06f41dd0-c3c3-4b2a-a960-ddb174aadf03.png)
+
+Now follow the instructions given in the command line: 
+
+![command_window](https://user-images.githubusercontent.com/51473791/168536298-cd9e5c8a-f9cd-4e5c-b959-950cf53b4fd7.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### 2.2 Load the "falling sand ball" - 2D example
 In order to load the predefined falling sand ball example, click on the list button that is indicated in the picture below. 
