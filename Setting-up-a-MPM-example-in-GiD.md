@@ -17,6 +17,12 @@ The very first step is to open GiD. Then we need to load the Kratos GiD GUI. The
 
 Subsequently another window is going to appear where one has to choose the dimensions of the MPM problem that is to be modelled. For this example we choose **2D** by clicking on the left field.
 
+In the sidebar with the title 'Particle mechanics' on the left, we can adjust different parameters for the solution of the problem. The most important are:
+
+- **Solver Type:** Since the regarded problem is dynamic, the corresponding solver type is already selected.
+- **Parts:** In the parts section the domains for the body and the grid are chosen and the corresponding material and numerical parameter are defined. **Solid** contains the geometry information and parameters for the body mesh, whereas **Grid** contains the data for the background mesh.
+- **Boundary conditions:** Here we can assign displacement boundary conditions to the problem domain. In the example the lower edge of the rectangle represents a fixed boundary. The vertical ones describe slip boundaries.
+
 ### 2.2 Set up the example geometry
 In our example we will regard a cantilever beam under gravity forces. Therefore we choose for the solver type **static**.
 
@@ -70,52 +76,20 @@ Since we want the left side of the cantilever to be non fixed, we assign a slip 
 
 With this step, we imposed all the necessary boundary conditions on the example problem. Here the boundary conditions were imposed on the background mesh. In MPM it is also possible to impose boundary conditions on the body mesh. 
 
-The next step is to add loads to the model. As in this case we regard the cantilever beam under dead load, we don't have to add any forces on the structure since GiD resp. KRATOS takes them automatically into account. 
+The next step is to add loads to the model. As in this case we regard the cantilever beam under dead load, we don't have to add any forces on the structure since GiD resp. KRATOS takes them automatically into account.
+
+### 3. Meshing
+Before we start the meshing of the problem, we save our project by clicking on `Files`&rightarrow;`Save` in the top toolbar. 
+ 
+For the Meshing we click on `Mesh` in the upper toolbar. Then a dropdown menu opens with different meshing options. In MPM the background grid and the body have different meshes, so two meshes are to be defined. For the body mesh we choose a structured mesh of quadrilaterals with a mesh size of 0.2. To assign it to the body, one clicks on on `Mesh`&rightarrow;`Structured`&rightarrow;`Surfaces`&rightarrow;`Assign sizes`.
+
+![meshing_body_1](https://user-images.githubusercontent.com/51473791/168579778-bdfe1818-7df6-4ace-8f56-429f9f1c7d7d.png)
+![meshing_body_2](https://user-images.githubusercontent.com/51473791/168579780-862fa4b5-2a4c-4921-a2fa-31bd11965103.png)
+![meshing_body_3](https://user-images.githubusercontent.com/51473791/168579782-88078840-9746-4c0c-9190-82bb18da5f5d.png)
+![meshing_body_4](https://user-images.githubusercontent.com/51473791/168579775-07c35257-944a-4ab9-9205-09473ba28d83.png)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 2.2 Load the "falling sand ball" - 2D example
-In order to load the predefined falling sand ball example, click on the list button that is indicated in the picture below. 
-
-![predefined_examples](https://user-images.githubusercontent.com/51473791/167380579-8ef492d8-ff3d-4e01-aa8c-1f930742e2e3.png)
-
-In the now appearing window we can already see the predefinded falling sand ball example. Select it by clicking on it. 
-
-![falling_sandball](https://user-images.githubusercontent.com/51473791/167381278-41b4d561-a9cf-4a51-b074-47bd3c5b5a2e.png)
-
-Now the problem is loaded automatically and we can see the problem geometry.
-
-![problem_geometry_white](https://user-images.githubusercontent.com/51473791/167386730-b6b74ad0-cbe3-4c8e-b547-ea9503008c5c.png)
-
-In the sidebar with the title 'Particle mechanics' on the left, we can adjust different parameters for the solution of the problem. The most important are:
-
-- **Solver Type:** Since the regarded problem is dynamic, the corresponding solver type is already selected.
-- **Parts:** In the parts section the domains for the body and the grid are chosen and the corresponding material and numerical parameter are defined. **Solid** contains the geometry information and parameters for the body mesh, whereas **Grid** contains the data for the background mesh.
-- **Boundary conditions:** Here we can assign displacement boundary conditions to the problem domain. In the example the lower edge of the rectangle represents a fixed boundary. The vertical ones describe slip boundaries.
-
-### 2.3 Meshing and running the problem
-Before meshing, it is recommended to save the project. This is done by clicking on `Files` &rightarrow; `Save`. 
-
-For the Meshing we click on `Mesh` in the upper toolbar. Then a dropdown menu opens with different meshing options. For simplification the predefined example already contains meshing parameters. So we can mesh the problem directly by clicking on `Mesh` &rightarrow; `Generate Mesh`. A pop-up window asking for the mesh size will appear. As we have the predefined mesh sizes, any number can be entered in this window as such predefined values prevail over it.  
-
-//Enter image of meshed problem
-
-
-After the problem was meshed, we can run it. Therefore...
-
-## 3. Post-Processing
+## 4. Post-Processing
 
  
 
