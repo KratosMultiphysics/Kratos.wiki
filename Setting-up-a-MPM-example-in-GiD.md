@@ -37,14 +37,14 @@ We create two rectangles: the first one has its corner points at (0,0) and (5,5)
 
 ![rectangles_created](https://user-images.githubusercontent.com/51473791/168546530-d956725a-7de4-4f34-9cb8-05336fe940d9.png)
 
-Subsequently we assign the geometries to the different domains, choose element formulations and specify the material parameters of the structures. We start with the body structure. Click on 'solid', then a menu opens above the command line. 
+Subsequently we assign the geometries to the different domains, choose element formulations and specify the material parameters of the structures. We start with the body structure. Click on `Solid`, then a menu opens above the command line. 
 
 ![solid_1](https://user-images.githubusercontent.com/51473791/168551778-89cefe5a-cb50-4bde-ae09-fc29cdd57579.png)
 
 ![menu_above_command_line](https://user-images.githubusercontent.com/51473791/168551845-64139237-cb73-4ef6-8c8d-c4651b7b6e52.png)
 
 Here we enter our material parameters. The cantilever in our problem is made of steel, so we enter the corresponding material parameters.
-Then we have to assign the parameters and choices that we just entered to a domain of our problem. This step is very important and error prone. To assign our entered data to the rectangle that represents the cantilever beam click on 'select'.
+Then we have to assign the parameters and choices that we just entered to a domain of our problem. This step is very important and error prone. To assign our entered data to the rectangle that represents the cantilever beam click on `Select`.
 
 ![solid_2](https://user-images.githubusercontent.com/51473791/168553975-58a59c4b-4044-4ede-972b-1c96d268e095.png)
 
@@ -52,15 +52,12 @@ With the mouse that has now a different cursor, a little quadrat with a dot insi
 
 ![solid_3](https://user-images.githubusercontent.com/51473791/168553023-5f7ce196-a7c1-4775-bd8a-d9ab0e5ebd8f.png)
 
-Then leave the selection of areas by clicking 'esc' and confirm your choice by clicking 'OK'. The same procedure we repeat with the background domain. 
+Then leave the selection of areas by clicking `ESC` and confirm your choice by clicking `OK`. The same procedure we repeat with the background domain. We start by clicking on `Grid`. In the opening menu we click on `Select` and choose now the inner purple rectangle of the larger rectangle. Then we hit the `ESC` and confirm our choice by clicking `OK`. Now we assigned element formulations, material parameters and the domains to our problem geometry. In the next step we will deal with the boundary conditions.
+
+### 2.2 Definition of the boundary conditions
 
 
 
-
-
-
-
-Now that we set up the geometry of our problem, we have to define boundary conditions, loads and the mesh in the next steps.
 
 
 
