@@ -66,32 +66,44 @@ With the mouse that has now a different cursor, a little quadrat with a smaller 
 Then leave the selection of areas by clicking `ESC` and confirm your choice by clicking `OK`. The same procedure we repeat with the background domain. We start by clicking on `Grid`. In the opening menu we click on `Select` and choose now the inner purple rectangle of background rectangle. Then we hit `ESC` and confirm our choice by clicking `OK`. Now we assigned element formulations, material parameters and the domains to our problem geometry. In the next step we will deal with the boundary conditions.
 
 ### 2.2 Definition of the boundary conditions
-The cantilever has a fixed support on the left. So we set there all displacements to 0. On the right side we want the cantilever to be able to move, so we assign there a slip condition. To impose the Dirichlet boundary condition on the left side, we click on `Boundary Conditions` &rightarrow; `Displacements`. 
+The cantilever has a fixed support on the left. So we set there all displacements to 0. On the right side the cantilever can deflect freely, so we assign there a slip condition. To impose the Dirichlet boundary condition on the left side, we click on `Boundary Conditions` &rightarrow; `Displacements`. 
 
-![boundary_conditions_1](https://user-images.githubusercontent.com/51473791/168562248-1d489f1d-8568-4d42-9d8f-311de289f60f.png)
+![boundary_conditions_1_new_wa](https://user-images.githubusercontent.com/51473791/168780032-7d0650fe-5d81-4c9a-a31c-b04a36c93a30.png)
+
 
 Afterwards a new menu opens above the command line. Here we choose, as already indicated in the picture, line conditions. We click again on `Select` and choose the left edge of the large rectangle. This edge changes its color from blue to red, then we end the selection by hitting `ESC` and clicking `OK`. 
 
-Since we want the left side of the cantilever to be non fixed, we assign a slip condition on the right side of background rectangle. To do this click on `Loads and other conditions`&rightarrow;`Slip`. Then select the right edge of the background rectangle in the same way as we selected the left edge.
+To assign a slip condition on the right side of the background rectangle, click on `Loads and other conditions`&rightarrow;`Slip`. Then select the right edge of the background rectangle in the same way as we selected the left edge.
 
-![slip_condition_0](https://user-images.githubusercontent.com/51473791/168569047-bff933b0-34fe-4b1e-b686-887462e28324.png)
-![slip_condition_2](https://user-images.githubusercontent.com/51473791/168569055-f3b825a3-aded-4542-b231-819ef7d9b77e.png)
-![slip_condition_3](https://user-images.githubusercontent.com/51473791/168569067-07b22ece-c5db-40e3-994c-e3048376e851.png)
+![slip_cond_1_wa](https://user-images.githubusercontent.com/51473791/168783010-dbfb2fe0-d351-4648-877d-1ba725e1005d.png)
 
-With this step, we imposed all the necessary boundary conditions on the example problem. Here the boundary conditions were imposed on the background mesh. In MPM it is also possible to impose boundary conditions on the body mesh. 
+Now we imposed all the necessary boundary conditions on the example problem. Note that the boundary conditions were imposed in this case on the background mesh. In MPM it is also possible to impose boundary conditions on the body mesh. 
 
 The next step is to add loads to the model. As in this case we regard the cantilever beam under dead load, we don't have to add any forces on the structure since GiD resp. KRATOS takes them automatically into account.
 
 ### 3. Meshing
 Before we start the meshing of the problem, we save our project by clicking on `Files`&rightarrow;`Save` in the top toolbar. 
  
-For the Meshing we click on `Mesh` in the upper toolbar. Then a dropdown menu opens with different meshing options. In MPM the background grid and the body have different meshes, so two meshes are to be defined. For the body mesh we choose a structured mesh of quadrilaterals with a mesh size of 0.2. To assign it to the body, one clicks on on `Mesh`&rightarrow;`Structured`&rightarrow;`Surfaces`&rightarrow;`Assign sizes`.
+For the Meshing we click on `Mesh` in the upper toolbar. Then a dropdown menu opens with different meshing options. In MPM the background grid and the body have different meshes, so two meshes are to be defined. For the body mesh we choose a structured mesh of quadrilaterals with a mesh size of 0.2. To assign it to the body, one clicks on `Mesh`&rightarrow;`Structured`&rightarrow;`Surfaces`&rightarrow;`Assign sizes`.
 
-![meshing_body_1](https://user-images.githubusercontent.com/51473791/168579778-bdfe1818-7df6-4ace-8f56-429f9f1c7d7d.png)
-![meshing_body_2](https://user-images.githubusercontent.com/51473791/168579780-862fa4b5-2a4c-4921-a2fa-31bd11965103.png)
-![meshing_body_3](https://user-images.githubusercontent.com/51473791/168579782-88078840-9746-4c0c-9190-82bb18da5f5d.png)
-![meshing_body_4](https://user-images.githubusercontent.com/51473791/168579775-07c35257-944a-4ab9-9205-09473ba28d83.png)
+![assign_body_mesh_1](https://user-images.githubusercontent.com/51473791/168785222-28198d44-991a-4d50-9c42-892504e7b806.png)
 
+
+In a first step, we assign a structured mesh to the cantilever. Therefore select the area of the cantilever by clicking on the purple rectangle within it that changes its color from purple to red as a consequence. One can see this in the picture above. Afterwards a pop-up window appears where we have to enter the mesh size of lines. Here we enter in our example **0.2**. 
+
+![assign_body_mesh_11](https://user-images.githubusercontent.com/51473791/168787212-de5a83b8-7c5a-4da3-b870-349ddf3d6294.png)
+
+As we assign a strucutured mesh to the area of the cantilever we also have specify edges of the area to create the structure of the mesh. The mesh size of the assigned lines creates the mesh size of the area. In the example we choose for the cantilever its the upper and lower edge. Usually one should provide four edges for a good mesh generation, but in this case the outer edges of cantilever area are part of the background rectangle. So we can't select them.
+
+![assign_body_mesh_2](https://user-images.githubusercontent.com/51473791/168787234-3f996da7-f688-449b-a7e3-5703debf3888.png)
+
+The background grid is created in an analogous manner. Instead of the area of the cantilever we choose the area of the background domain and here we can assign a size to the four edges of the rectangle for the mesh generation. For a stable calculation process, it is recommended to choose the size of the body mesh half as large as the size of the background mesh. So we assign a mesh size of **0.4** to the edges of the background domain.
+
+When we are done with setting up the meshing parameters, we create the mesh by clicking on `Mesh`&rightarrow;`Generate Mesh`. Another pop-up window will appear that asks for a mesh size. 
+
+![generate_mesh_1](https://user-images.githubusercontent.com/51473791/168788863-66d50217-3464-4a06-9467-4221f8817bfb.png)
+
+The meshing parameters we defined in the step before override the size that is displayed in the window. So we can click `Ok`. A further pop-up window informs us about the number of elements, etc. that were generated. Afterwards the meshed geometry is displayed.
 
 ## 4. Post-Processing
 
