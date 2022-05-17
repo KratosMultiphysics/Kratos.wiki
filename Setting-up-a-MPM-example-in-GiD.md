@@ -1,12 +1,10 @@
 # Setting up a MPM example in GiD
 
 ## 1.Introduction
-This tutorial is intended to give an overview on how to pre- and postprocess an example problem with the material point method (MPM) in [GiD](https://www.gidhome.com/). The general procedure how to set up a problem geometry, specify the boundary conditions, generate the mesh, calculate the solution and display the results is explained subsequently by going through an example. Therefore a cantilever beam is regarded:
+This tutorial is intended to give an overview on how to pre- and postprocess a problem with the material point method (MPM) in [GiD](https://www.gidhome.com/). The general procedure how to set up a problem geometry, specify the boundary conditions, generate the mesh, calculate the solution and display the results is explained subsequently by going through an example. Therefore a cantilever beam under dead load is regarded. Its geometry and cross-sectional properties are displayed in the picture below:
 
 ![Structural system](https://user-images.githubusercontent.com/51473791/168762544-750d2f29-6ed7-409d-8205-a6257e6a72ac.png) 
 
-
-Bild von Cantilever-Beispiel einfügen
 
 ## 2.Set up a Material Point Method problem
 ### 2.1 Load the MPM GUI
@@ -22,30 +20,33 @@ Subsequently another window is going to appear where one has to choose the dimen
 
 In the sidebar with the title 'Particle mechanics' on the left, we can adjust different parameters for the solution of the problem. The most important are:
 
-- **Solver Type:** Since the regarded problem is dynamic, the corresponding solver type is already selected.
-- **Parts:** In the parts section the domains for the body and the grid are chosen and the corresponding material and numerical parameter are defined. **Solid** contains the geometry information and parameters for the body mesh, whereas **Grid** contains the data for the background mesh.
-- **Boundary conditions:** Here we can assign displacement boundary conditions to the problem domain. In the example the lower edge of the rectangle represents a fixed boundary. The vertical ones describe slip boundaries.
+- **Solver Type:** Since the regarded problem is static, we select the corresponding solver type.
+- **Parts:** Within parts the domains for the body mesh (particles) and the background grid are chosen and important parameters are defined. **Solid** contains the geometry information and parameters for the body mesh, whereas **Grid** contains the data for the background mesh.
+- **Boundary conditions:** Here we can assign Dirichlet boundary conditions to the problem domain.
+- **Loads and other conditions:** In this section can different types of loads and slip conditions be defined.
+
+![GUI_GiD_wa](https://user-images.githubusercontent.com/51473791/168768013-80e01bcd-c7c1-44a9-afd0-337247c7f060.png)
+
 
 ### 2.2 Set up the example geometry
-In our example we will regard a cantilever beam under gravity forces. Therefore we choose for the solver type **static**.
-
-![solver_type](https://user-images.githubusercontent.com/51473791/168533840-d34fe920-3875-4e0d-9f21-74ea0d273021.png)
+In our example we will regard a cantilever beam under gravity forces. As already mentioned above, we choose therefore the solver type **static**.
 
 In order to set up the geometry of the problem, two domains have to be defined: one for the brackground grid and one for the body domain. To do this, we define at first the background domain. By clicking on the **create object**-icon and choosing a rectangle, we define the background domain. In the next step we define a further, smaller rectangle that represents the cantilever. 
 
-![creat_object_button](https://user-images.githubusercontent.com/51473791/168536054-7b5c7da7-5a03-4560-b7d3-ff004c6cd9a6.png)
+![create_object_classic_wa](https://user-images.githubusercontent.com/51473791/168771191-6eb60514-6000-40bf-8399-0d094f1a8a4d.png)
 
 After clicking on the indicated button a menu opens. To create a rectangle click on the indicated rectangle.
 
-![create_rectangle](https://user-images.githubusercontent.com/51473791/168536228-06f41dd0-c3c3-4b2a-a960-ddb174aadf03.png)
+![create_rectangle_classic_wa](https://user-images.githubusercontent.com/51473791/168771227-7d563d15-f525-48ef-aafe-0a11675a52f6.png)
 
 Now follow the instructions given in the command line: 
 
-![command_window](https://user-images.githubusercontent.com/51473791/168536298-cd9e5c8a-f9cd-4e5c-b959-950cf53b4fd7.png)
+![command_window_classic_wa](https://user-images.githubusercontent.com/51473791/168772080-2eee839d-3416-49ae-87e8-69133f5573b9.png)
 
-We create two rectangles: the first one has its corner points at (0,0) and (5,5) and represents the background domain. The second one has its corner points at (0,2) and (5,3) and represents the cantilever beam. This will become clearer when we add the boundary conditions to our problem.
+We create two rectangles by entering the coordinates of the first corner point and its diagonal opposite. We enter the coordinates in the format shown in the image above and confirm them by pressing `Enter`. The first rectangle that is going to represent the background domain has its corner points at (0,0) and (5,2). The second one that represents the cantilever has its corner points at (0, 0.5) and (5,1.5). Now the geometry should be 
+displayed in GiD's main window as in the picture below:
 
-![rectangles_created](https://user-images.githubusercontent.com/51473791/168546530-d956725a-7de4-4f34-9cb8-05336fe940d9.png)
+![rectangles_created](https://user-images.githubusercontent.com/51473791/168774252-b19afebe-cd08-4105-80ad-6165e43714aa.png)
 
 Subsequently we assign the geometries to the different domains, choose element formulations and specify the material parameters of the structures. We start with the body structure. Click on `Solid`, then a menu opens above the command line. 
 
@@ -56,13 +57,13 @@ Subsequently we assign the geometries to the different domains, choose element f
 Here we enter our material parameters. The cantilever in our problem is made of steel, so we enter the corresponding material parameters.
 Then we have to assign the parameters and choices that we just entered to a domain of our problem. This step is very important and error prone. To assign our entered data to the rectangle that represents the cantilever beam click on `Select`.
 
-![solid_2](https://user-images.githubusercontent.com/51473791/168553975-58a59c4b-4044-4ede-972b-1c96d268e095.png)
+![solid_1_new_wa](https://user-images.githubusercontent.com/51473791/168775682-e3298c63-9d94-4897-bfa3-b1059c2bd094.png)
 
-With the mouse that has now a different cursor, a little quadrat with a dot inside, click on the purple rectangle that lies within the area of the smaller rectangle. After clicking on it, this inner purple line should change its color to red, as indicated in the image below. 
+With the mouse that has now a different cursor, a little quadrat with a smaller quadrat inside, click on the purple rectangle that lies within the area of the "cantilever-rectangle". After clicking on it, this inner purple line should change its color to red, as indicated in the image below. 
 
-![solid_3](https://user-images.githubusercontent.com/51473791/168553023-5f7ce196-a7c1-4775-bd8a-d9ab0e5ebd8f.png)
+![solid_3_new_wa](https://user-images.githubusercontent.com/51473791/168777223-ce0e9b92-0889-480e-b822-56c64f730ef2.png)
 
-Then leave the selection of areas by clicking `ESC` and confirm your choice by clicking `OK`. The same procedure we repeat with the background domain. We start by clicking on `Grid`. In the opening menu we click on `Select` and choose now the inner purple rectangle of the larger rectangle. Then we hit the `ESC` and confirm our choice by clicking `OK`. Now we assigned element formulations, material parameters and the domains to our problem geometry. In the next step we will deal with the boundary conditions.
+Then leave the selection of areas by clicking `ESC` and confirm your choice by clicking `OK`. The same procedure we repeat with the background domain. We start by clicking on `Grid`. In the opening menu we click on `Select` and choose now the inner purple rectangle of background rectangle. Then we hit `ESC` and confirm our choice by clicking `OK`. Now we assigned element formulations, material parameters and the domains to our problem geometry. In the next step we will deal with the boundary conditions.
 
 ### 2.2 Definition of the boundary conditions
 The cantilever has a fixed support on the left. So we set there all displacements to 0. On the right side we want the cantilever to be able to move, so we assign there a slip condition. To impose the Dirichlet boundary condition on the left side, we click on `Boundary Conditions` &rightarrow; `Displacements`. 
