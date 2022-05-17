@@ -97,7 +97,9 @@ As we assign a strucutured mesh to the area of the cantilever we also have speci
 
 ![assign_body_mesh_2](https://user-images.githubusercontent.com/51473791/168787234-3f996da7-f688-449b-a7e3-5703debf3888.png)
 
-The background grid is created in an analogous manner. Instead of the area of the cantilever we choose the area of the background domain and here we can assign a size to the four edges of the rectangle for the mesh generation. For a stable calculation process, it is recommended to choose the size of the body mesh half as large as the size of the background mesh. So we assign a mesh size of **0.4** to the edges of the background domain.
+The background grid is created in an analogous manner. Instead of the area of the cantilever we choose the area of the background domain and here we can assign a size to the four edges of the rectangle for the mesh generation.
+
+[For a stable calculation process, it is recommended to choose the size of the body mesh half as large as the size of the background mesh. So we assign a mesh size of **0.4** to the edges of the background domain.] noch nicht fertig
 
 When we are done with setting up the meshing parameters, we create the mesh by clicking on `Mesh`&rightarrow;`Generate Mesh`. Another pop-up window will appear that asks for a mesh size. 
 
@@ -105,7 +107,14 @@ When we are done with setting up the meshing parameters, we create the mesh by c
 
 The meshing parameters we defined in the step before override the size that is displayed in the window. So we can click `Ok`. A further pop-up window informs us about the number of elements, etc. that were generated. Afterwards the meshed geometry is displayed.
 
-## 4. Post-Processing
+![meshed_geometry](https://user-images.githubusercontent.com/51473791/168790908-22e3b59b-2ef8-4346-8035-031df06e0639.png)
+
+## 4. Calculation
+
+## 5. Post-Processing
+After the calculation has been carried out, also the results can be regarded in GiD. Therefore...
+
+ 
 
  
 
