@@ -54,7 +54,7 @@ Subsequently we assign the geometries to the different domains, choose element f
 
 ![menu_above_command_line](https://user-images.githubusercontent.com/51473791/168551845-64139237-cb73-4ef6-8c8d-c4651b7b6e52.png)
 
-Here we enter our material parameters. The cantilever in our problem is made of steel, so we enter the corresponding material parameters.
+Here we enter the material parameters. The cantilever in our problem is made of steel, so we enter the corresponding material parameters.
 Then we have to assign the parameters and choices that we just entered to a domain of our problem. This step is very important and error prone. To assign our entered data to the rectangle that represents the cantilever beam click on `Select`.
 
 ![solid_1_new_wa](https://user-images.githubusercontent.com/51473791/168775682-e3298c63-9d94-4897-bfa3-b1059c2bd094.png)
@@ -99,7 +99,7 @@ As we assign a strucutured mesh to the area of the cantilever we also have speci
 
 The background grid is created in an analogous manner. Instead of the area of the cantilever we choose the area of the background domain and here we can assign a size to the four edges of the rectangle for the mesh generation.
 
-[For a stable calculation process, it is recommended to choose the size of the body mesh half as large as the size of the background mesh. So we assign a mesh size of **0.4** to the edges of the background domain.] noch nicht fertig
+_[For a stable calculation process, it is recommended to choose the size of the body mesh half as large as the size of the background mesh. So we assign a mesh size of **0.4** to the edges of the background domain.] noch nicht fertig_
 
 When we are done with setting up the meshing parameters, we create the mesh by clicking on `Mesh`&rightarrow;`Generate Mesh`. Another pop-up window will appear that asks for a mesh size. 
 
@@ -110,11 +110,44 @@ The meshing parameters we defined in the step before override the size that is d
 ![meshed_geometry](https://user-images.githubusercontent.com/51473791/168790908-22e3b59b-2ef8-4346-8035-031df06e0639.png)
 
 ## 4. Calculation
+By now, the setup of the model for the cantilever is complete. To calculate the displacement of the cantilever click in the top toolbar on `Calculate`&rightarrow;`Calculate`, as shown in the image below.
+
+![calculate_cantilever_wa](https://user-images.githubusercontent.com/51473791/170933305-179a5ab5-c8ff-4b6d-b4f9-6f6c4f8965aa.png)
+
+Then the calculation of the problem is carried out. In the corresponding project folder on can then find among others the following files:
+- MainKratos.py
+- ProjectParamters.json
+- ParticleMaterials.json
+- project_name_Body.mpda
+- project_name_Grid.mpda
+- project_name_Body.post.res
+- project_name_Grid.post.bin 
+
+The files 'MainKratos.py'-'project_name_Grid.mdpa' contain the necessary information for the calculation of the problem with KRATOS. The last two files 'project_name_Body.post.res' and 'project_name_Grid.post.bin' contain essential results of the calculation and are used in the postprocessing.
 
 ## 5. Post-Processing
-After the calculation has been carried out, also the results can be regarded in GiD. Therefore...
+After the calculation has finished, we examine the results in the post-processing section of GiD. For this goal, navigate in windows explorer to the folder that contains your project files. Then select the file 'project_name_Body.post.res' and had it via 'Drag and Drop'over to GiD (drop it over the main window of GiD, e.g. over the meshed problem).
 
+![drag_and_drop_wa](https://user-images.githubusercontent.com/51473791/170936451-6f8caa41-a339-4d8c-b251-561a813525fa.png)
+
+Then GiD automatically switches to its post-processing surface and loads the results file.
+
+![results_particles](https://user-images.githubusercontent.com/51473791/170936811-77ba39c9-a142-4a19-8921-2aaa48345643.png)
+
+Now, we can see the particles that we assigned to the domain of the cantilever in a previous step. Often it is useful to compare the behaviour of the particles with the geometry of the background mesh. To add the background mesh to the post-processing, click on `Files`&rightarrow;`Merge` and select the file 'project_name_Grid.post.bin' to open.
  
+![merge](https://user-images.githubusercontent.com/51473791/170937564-ecc48ed7-73ee-419c-83d9-fbf9e31c105d.png)
+
+![merge2](https://user-images.githubusercontent.com/51473791/170937565-e41df791-0ad3-4935-b6ea-f32418f62ac7.png)
+
+Then we can see the particles as well as the background mesh.
+
+![results_2_wa](https://user-images.githubusercontent.com/51473791/170946323-d54778cd-3a37-4a92-b249-2be14f58be64.png)
+
+To adapt the depiction of the background mesh, we click in the right toolbar in the line of the backgroundmesh on the yellow quadrat that contains a black cross. Subsequently, another dropdown menue opens and we click on the first entry, as depicted in the image below. 
+
+![right_toolbar_wa](https://user-images.githubusercontent.com/51473791/170946238-f77bdc44-1705-4bdb-bdc9-e2fbc28b3a98.png)
+
 
  
 
