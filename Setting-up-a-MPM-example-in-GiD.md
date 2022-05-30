@@ -121,8 +121,8 @@ After the calculation, one can find in the project folder of our project the fol
 - MainKratos.py
 - ProjectParamters.json
 - ParticleMaterials.json
-- project_name_Body.mpda
-- project_name_Grid.mpda
+- project_name_Body.mdpa
+- project_name_Grid.mdpa
 
 - project_name_Body.post.res
 - project_name_Grid.post.bin 
