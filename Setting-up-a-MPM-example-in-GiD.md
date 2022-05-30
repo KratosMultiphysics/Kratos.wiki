@@ -3,11 +3,18 @@
 ## 1.Introduction
 This tutorial is intended to give an overview on how to pre- and post-process a problem with the material point method (MPM) in [GiD](https://www.gidhome.com/). The general procedure how to set up a problem geometry, specify the boundary conditions, generate the mesh, calculate the solution and display the results, is explained subsequently by going through an example. For this purpose a cantilever beam under dead load is regarded. The corresponding geometric and cross-sectional properties are displayed in the picture below. For the calculation of the problem [KRATOS Multiphysics](https://github.com/KratosMultiphysics/Kratos) is called internally from GiD.
 
+### Contents
+1.2 [Problem set-up](https://github.com/KratosMultiphysics/Kratos/wiki/Setting-up-a-MPM-example-in-GiD/_edit#12-problem-set-up)
+2. [Set up a Material Point Method problem in GiD](
+
+
+
+### 1.2 Problem set-up
 ![Structural system](https://user-images.githubusercontent.com/51473791/168762544-750d2f29-6ed7-409d-8205-a6257e6a72ac.png) 
 
 
 
-## 2.Set up a Material Point Method problem
+## 2.Set up a Material Point Method problem in GiD
 ### 2.1 Load the MPM GUI
 The very first step is to open GiD. Then we need to load the Kratos GiD GUI. Therefore click on **`Data` &rightarrow; `Problem type` &rightarrow; `Kratos`** in the top toolbar. In the opening window, the Kratos Application Market, select then the **MPM** application. 
 
