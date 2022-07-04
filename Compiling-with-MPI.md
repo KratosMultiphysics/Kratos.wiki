@@ -1,6 +1,5 @@
 # Compiling dependencies
 ## Getting and building GKlib
-
 ```bash
 export WORK=${HOME}/Projects
 #
@@ -23,3 +22,38 @@ cmake . \
 make install
 ```
 
+
+
+## Getting and building METIS
+```bash
+export WORK=${HOME}/Projects
+#
+# METIS
+# - Last tested on July 1st 2022. Commit 94c03a6
+#
+
+# Download
+cd ${WORK}
+curl -LJO https://github.com/KarypisLab/METIS/archive/refs/heads/master.zip
+unzip METIS-master.zip
+mv METIS-master METIS
+
+# Compile
+cd METIS/libmetis
+echo "include_directories(.)" > CMakeLists.txt
+echo "" >> CMakeLists.txt
+echo "file(GLOB metis_sources *.c)" >> CMakeLists.txt
+echo "" >> CMakeLists.txt
+echo "add_library(metis \${METIS_LIBRARY_TYPE} \${metis_sources})" >> CMakeLists.txt
+echo "target_link_libraries(metis PUBLIC GKlib)" >> CMakeLists.txt
+echo "" >> CMakeLists.txt
+echo "if(METIS_INSTALL)" >> CMakeLists.txt
+echo "  install(TARGETS metis" >> CMakeLists.txt
+echo "    LIBRARY DESTINATION lib" >> CMakeLists.txt
+echo "    RUNTIME DESTINATION lib" >> CMakeLists.txt
+echo "    ARCHIVE DESTINATION lib)" >> CMakeLists.txt
+echo "endif()" >> CMakeLists.txt
+cd ..
+make config shared=1 prefix=${WORK}/METIS/build gklib_path=${WORK}/GKlib/build
+make install
+```
