@@ -116,3 +116,41 @@ cmake \
 $WORK/Trilinos
 make install
 ```
+
+
+## Update environment variables
+```bash
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build-intel/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/GKlib/build/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/METIS/build/lib
+```
+
+## Kratos building script
+```bash
+
+# Load modules required for compilation
+module purge
+module load boost
+module switch gcc gcc/10.2.0
+module load python
+module load git
+module load intel/oneapi2021/mkl/2021.1.1
+module load intel/oneapi2021/mpi/2021.1.1
+
+# Set applications to compile
+export KRATOS_APPLICATIONS=
+add_app ${KRATOS_APP_DIR}/FluidDynamicsApplication
+add_app ${KRATOS_APP_DIR}/TrilinosApplication
+add_app ${KRATOS_APP_DIR}/MetisApplication
+
+# Configure
+cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -std=c++14" \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} " \
+-DUSE_MPI=ON \
+-DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
+-DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build-intel" \
+-DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
+
+export MAKEFLAGS=
+```
