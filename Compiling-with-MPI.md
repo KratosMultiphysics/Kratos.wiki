@@ -154,3 +154,72 @@ cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
 
 export MAKEFLAGS=
 ```
+
+### Example
+```bash
+#!/bin/bash
+
+# Function to add apps
+add_app () {
+        export KRATOS_APPLICATIONS="${KRATOS_APPLICATIONS}$1;"
+}
+
+# Load modules required for compilation
+module purge
+module load boost
+module switch gcc gcc/10.2.0
+module load python
+module load git
+module load intel/oneapi2021/mkl/2021.1.1
+module load intel/oneapi2021/mpi/2021.1.1
+
+# Set compiler
+#export CC=/usr/bin/clang-9
+#export CXX=/usr/bin/clang++-9
+
+# Set variables
+KRATOS_BRANCH="mpi-intel"
+export KRATOS_SOURCE="${KRATOS_SOURCE:-"$( cd "$(dirname "$0")" ; pwd -P )"/..}"
+KRATOS_BIN="${KRATOS_SOURCE}/bin/${KRATOS_BRANCH}"
+export KRATOS_BUILD="${KRATOS_SOURCE}/build/${KRATOS_BRANCH}"
+export KRATOS_APP_DIR="${KRATOS_SOURCE}/applications"
+export KRATOS_INSTALL_PYTHON_USING_LINKS=ON
+
+# Set basic configuration
+export KRATOS_BUILD_TYPE=${KRATOS_BUILD_TYPE:-"RelWithDebInfo"}
+
+# Set applications to compile
+export KRATOS_APPLICATIONS=
+#add_app ${KRATOS_APP_DIR}/LinearSolversApplication
+#add_app ${KRATOS_APP_DIR}/ConstitutiveLawsApplication
+#add_app ${KRATOS_APP_DIR}/StructuralMechanicsApplication
+#add_app ${KRATOS_APP_DIR}/MultiscaleROMApplication
+add_app ${KRATOS_APP_DIR}/TrilinosApplication
+add_app ${KRATOS_APP_DIR}/MetisApplication
+
+# Clean
+rm -rf "${KRATOS_BUILD}/cmake_install.cmake"
+rm -rf "${KRATOS_BUILD}/CMakeCache.txt"
+rm -rf "${KRATOS_BUILD}/CMakeFiles"
+
+# Configure
+cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -std=c++14" \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} " \
+-DUSE_MPI=ON \
+-DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
+-DKRATOS_BUILD_TESTING=OFF \
+-DINSTALL_RUNKRATOS=OFF \
+-DCMAKE_INSTALL_PREFIX="${KRATOS_BIN}" \
+-DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build-intel" \
+-DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
+
+
+export MAKEFLAGS=
+
+# Buid
+cmake --build "${KRATOS_BUILD}" --target install -- -j 20
+
+# Set current install
+ln -sfn ${KRATOS_BRANCH} ${KRATOS_SOURCE}/bin/current
+```
