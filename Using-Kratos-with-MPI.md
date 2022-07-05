@@ -7,12 +7,11 @@ We are assuming that they all are cloned and built in a `WORK` directory, here d
 ```bash 
 export WORK=${HOME}/Projects
 ```
+Tested with `cmake v3.24`, `gcc v10.2`
 
 ## Step 1. Getting and building GKlib
 `GKlib` is a dependency of `METIS`, so it has to be built first.
 The key step for building is to add the flag below to avoid compilation errors.
-
-Tested with `gcc` v8.3 and up.
 
 ```bash
 # GKlib
@@ -62,34 +61,25 @@ make config shared=1 prefix=${WORK}/METIS/build gklib_path=${WORK}/GKlib/build
 make install
 ```
 
+## Step 3. Getting and building Trilinos
+The following script builds Trilinos with only the packages required by the TrilinosApplication.
+Building requires LAPACK and an installation of MPI (OpenMPI in this case.)
+Intel's MKL is only used to provide BLAS and LAPACK.
 
-
-## Getting and building Trilinos
 ```bash
-
-#
 # Trilinos
 # - Last tested on July 4st 2022
 # - Commit 9c03d9b97b8508687a5d71516c5774852551517e
-#
 
-# Download a tagged version (not compiling at the moment)
-#TAG=trilinos-release-13-0-1
-#TAG=trilinos-release-13-2-0
-#TAG=trilinos-release-13-4-0
-#curl -LO https://github.com/trilinos/Trilinos/archive/refs/tags/${TAG}.zip
-#unzip ${TAG}.zip
-#rm -rf Trilinos
-#mv Trilinos-${TAG} Trilinos
-
-# Download current master (working so far)
+# Clone
 git clone git@github.com:trilinos/Trilinos.git
 
-# Compile (Intel)
-module load intel/oneapi2021/mkl/2021.1.1
-module load intel/oneapi2021/mpi/2021.1.1
+# Build
+module load intel/oneapi2021/mkl/2021.1.1  # provides LAPACK
+module load openmpi  # provides MPI
+
 cd Trilinos
-rm -rf CMakeCache.txt CMakeFiles/
+rm -rf CMakeCache.txt CMakeFiles/ cmake_install.cmake
 mkdir build
 cd build
 export MAKEFLAGS=
@@ -106,11 +96,11 @@ cmake \
 -D Trilinos_ENABLE_ML=ON \
 -D Trilinos_ENABLE_Amesos=ON \
 -D Trilinos_ENABLE_ALL_OPTIONAL_PACKAGES=OFF \
+-D TPL_ENABLE_MKL=OFF \
 -D BLAS_LIBRARY_DIRS="${MKLROOT}/lib/intel64" \
 -D BLAS_LIBRARY_NAMES="mkl_rt" \
 -D LAPACK_LIBRARY_DIRS="${MKLROOT}/lib/intel64" \
 -D LAPACK_LIBRARY_NAMES="mkl_rt" \
--D TPL_ENABLE_MKL=ON \
 -D MKL_LIBRARY_DIRS="${MKLROOT}/lib/intel64" \
 -D MKL_LIBRARY_NAMES="mkl_rt" \
 -D MKL_INCLUDE_DIRS="${MKLROOT}/include" \
@@ -118,45 +108,49 @@ $WORK/Trilinos
 make install
 ```
 
-
-## Update environment variables
+## Step 4. Update environment variables
+Make sure the built libraries are in the `LD_LIBRARY_PATH` environment variable:
 ```bash
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build-intel/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/GKlib/build/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/METIS/build/lib
 ```
 
-## Kratos building script
+## Step 5. Kratos building script
+
+The script for building Kratos must contain:
+
+- Make Lapack and MPI libraries available:
 ```bash
-
-# Load modules required for compilation
-module purge
-module load boost
-module switch gcc gcc/10.2.0
-module load python
-module load git
+...
 module load intel/oneapi2021/mkl/2021.1.1
-module load intel/oneapi2021/mpi/2021.1.1
+module load openmpi
+...
+```
 
-# Set applications to compile
+- Add TrilinosApplication and MetisApplication to the list of applications to compile:
+```bash
 export KRATOS_APPLICATIONS=
-add_app ${KRATOS_APP_DIR}/FluidDynamicsApplication
+...
 add_app ${KRATOS_APP_DIR}/TrilinosApplication
 add_app ${KRATOS_APP_DIR}/MetisApplication
+```
 
-# Configure
-cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -std=c++14" \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} " \
+- Enable MPI and OpenMP parallelization, and hint cmake the location of Trilinos and Metis libraries:
+```bash
+cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" \
+...
 -DUSE_MPI=ON \
 -DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
--DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build-intel" \
+-DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build" \
 -DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
-
+```
+TODO: Check if this line is still valid:
+```bash
 export MAKEFLAGS=
 ```
 
-### Example
+### Complete example
 ```bash
 #!/bin/bash
 
@@ -168,20 +162,18 @@ add_app () {
 # Load modules required for compilation
 module purge
 module load boost
-module switch gcc gcc/10.2.0
 module load python
 module load git
 module load intel/oneapi2021/mkl/2021.1.1
-module load intel/oneapi2021/mpi/2021.1.1
+module load openmpi
+module switch gcc gcc/10.2.0
 
-# Set compiler
-#export CC=/usr/bin/clang-9
-#export CXX=/usr/bin/clang++-9
+# Set branch
+export KRATOS_BRANCH="mpi-gcc"
 
 # Set variables
-KRATOS_BRANCH="mpi-intel"
 export KRATOS_SOURCE="${KRATOS_SOURCE:-"$( cd "$(dirname "$0")" ; pwd -P )"/..}"
-KRATOS_BIN="${KRATOS_SOURCE}/bin/${KRATOS_BRANCH}"
+export KRATOS_BIN="${KRATOS_SOURCE}/bin/${KRATOS_BRANCH}"
 export KRATOS_BUILD="${KRATOS_SOURCE}/build/${KRATOS_BRANCH}"
 export KRATOS_APP_DIR="${KRATOS_SOURCE}/applications"
 export KRATOS_INSTALL_PYTHON_USING_LINKS=ON
@@ -191,21 +183,18 @@ export KRATOS_BUILD_TYPE=${KRATOS_BUILD_TYPE:-"RelWithDebInfo"}
 
 # Set applications to compile
 export KRATOS_APPLICATIONS=
-#add_app ${KRATOS_APP_DIR}/LinearSolversApplication
-#add_app ${KRATOS_APP_DIR}/ConstitutiveLawsApplication
-#add_app ${KRATOS_APP_DIR}/StructuralMechanicsApplication
-#add_app ${KRATOS_APP_DIR}/MultiscaleROMApplication
+add_app ${KRATOS_APP_DIR}/FluidDynamicApplication
 add_app ${KRATOS_APP_DIR}/TrilinosApplication
 add_app ${KRATOS_APP_DIR}/MetisApplication
 
-# Clean
+# Clean cmake cache
 rm -rf "${KRATOS_BUILD}/cmake_install.cmake"
 rm -rf "${KRATOS_BUILD}/CMakeCache.txt"
 rm -rf "${KRATOS_BUILD}/CMakeFiles"
 
 # Configure
 cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -std=c++14" \
+-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS}" \
 -DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} " \
 -DUSE_MPI=ON \
 -DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
@@ -215,10 +204,8 @@ cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
 -DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build-intel" \
 -DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
 
-
-export MAKEFLAGS=
-
 # Buid
+export MAKEFLAGS=
 cmake --build "${KRATOS_BUILD}" --target install -- -j 20
 
 # Set current install
