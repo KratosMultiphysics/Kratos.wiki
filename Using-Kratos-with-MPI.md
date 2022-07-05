@@ -1,22 +1,28 @@
 # Compiling dependencies
+This is a set of scrips for compiling [`GKlib`](https://github.com/KarypisLab/GKlib), [`METIS`](https://github.com/KarypisLab/METIS) and [`Trilinos`](https://github.com/trilinos/Trilinos), which are required to compile and run Kratos with MPI support.
+These scripts are just a guideline, most likely to need to be adapted.
+The three packages are cloned from their respective repositories in GitHub (with date and commit hash annotated.)
 
-
-
-## Getting and building GKlib
-```bash
+We are assuming that they all are cloned and built in a `WORK` directory, here defined as 
+```bash 
 export WORK=${HOME}/Projects
-#
-# GKlib (dependency of METIS)
-# - Last tested on July 1st 2022. Commit a7f8172
-#
+```
 
-# Download
+## Step 1. Getting and building GKlib
+`GKlib` is a dependency of `METIS`, so it has to be built first.
+The key step for building is to add the flag below to avoid compilation errors.
+
+Tested with `gcc` v8.3 and up.
+
+```bash
+# GKlib
+# - Last tested on July 5th, 2022. Commit a7f8172
+
+# Clone
 cd ${WORK}
-curl -LJO https://github.com/KarypisLab/GKlib/archive/refs/heads/master.zip
-unzip GKlib-master.zip
-mv GKlib-master GKlib
+git clone git@github.com:KarypisLab/GKlib.git
 
-# Compile
+# Build
 cd GKlib
 cmake . \
 -DBUILD_SHARED_LIBS=ON \
@@ -25,21 +31,16 @@ cmake . \
 make install
 ```
 
+## Step 2. Getting and building METIS
+Building `METIS` requires patching `CMakeLists.txt` file.
 
-
-## Getting and building METIS
 ```bash
-export WORK=${HOME}/Projects
-#
 # METIS
-# - Last tested on July 1st 2022. Commit 94c03a6
-#
+# - Last tested on July 5th, 2022. Commit 94c03a6
 
 # Download
 cd ${WORK}
-curl -LJO https://github.com/KarypisLab/METIS/archive/refs/heads/master.zip
-unzip METIS-master.zip
-mv METIS-master METIS
+git clone git@github.com:KarypisLab/METIS.git 
 
 # Compile
 cd METIS/libmetis
