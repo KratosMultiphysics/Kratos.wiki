@@ -68,8 +68,8 @@ Intel's MKL is only used to provide BLAS and LAPACK.
 
 ```bash
 # Trilinos
-# - Last tested on July 4st 2022
-# - Commit 9c03d9b97b8508687a5d71516c5774852551517e
+# - Last tested on July 4th, 2022
+# - Commit 9c03d9b
 
 # Clone
 git clone git@github.com:trilinos/Trilinos.git
@@ -79,9 +79,10 @@ module load intel/oneapi2021/mkl/2021.1.1  # provides LAPACK
 module load openmpi  # provides MPI
 
 cd Trilinos
-rm -rf CMakeCache.txt CMakeFiles/ cmake_install.cmake
-mkdir build
+mkdir -p build
 cd build
+rm -rf CMakeCache.txt CMakeFiles/ cmake_install.cmake
+
 export MAKEFLAGS=
 cmake \
 -D CMAKE_INSTALL_PREFIX=$WORK/Trilinos/build \
@@ -101,14 +102,11 @@ cmake \
 -D BLAS_LIBRARY_NAMES="mkl_rt" \
 -D LAPACK_LIBRARY_DIRS="${MKLROOT}/lib/intel64" \
 -D LAPACK_LIBRARY_NAMES="mkl_rt" \
--D MKL_LIBRARY_DIRS="${MKLROOT}/lib/intel64" \
--D MKL_LIBRARY_NAMES="mkl_rt" \
--D MKL_INCLUDE_DIRS="${MKLROOT}/include" \
 $WORK/Trilinos
-make install
+make -j 6 install
 ```
 
-## Step 4. Update environment variables
+## Step 4. Update library path environment variables
 Make sure the built libraries are in the `LD_LIBRARY_PATH` environment variable:
 ```bash
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build-intel/lib
@@ -144,10 +142,6 @@ cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" \
 -DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
 -DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build" \
 -DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
-```
-TODO: Check if this line is still valid:
-```bash
-export MAKEFLAGS=
 ```
 
 ### Complete example
@@ -194,8 +188,6 @@ rm -rf "${KRATOS_BUILD}/CMakeFiles"
 
 # Configure
 cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
--DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS}" \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} " \
 -DUSE_MPI=ON \
 -DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
 -DKRATOS_BUILD_TESTING=OFF \
@@ -205,7 +197,6 @@ cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
 -DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
 
 # Buid
-export MAKEFLAGS=
 cmake --build "${KRATOS_BUILD}" --target install -- -j 20
 
 # Set current install
