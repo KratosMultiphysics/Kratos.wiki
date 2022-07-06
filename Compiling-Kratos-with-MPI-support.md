@@ -59,7 +59,7 @@ export WORK=${HOME}/Projects
 ```
 Tested with `cmake v3.24`, `gcc v10.2`
 
-**NOTE:** As of July 6, 2022, there are a couple of files requiring a C++ standard >= 14 to compile. We won't fix this issue as Kratos is transitioning C++17 at the moment, which will solve the problem automatically.
+**NOTE:** As of July 6, 2022, there are a couple of files requiring a C++ standard >= 14 to compile. We won't fix this issue as Kratos is transitioning to C++17 at the moment, which will solve the problem automatically.
 
 ### Step 1. Getting and building GKlib
 `GKlib` is a dependency of `METIS`, so it has to be built first.
