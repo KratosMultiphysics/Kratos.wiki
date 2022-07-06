@@ -29,7 +29,6 @@ cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" \
 ...
 -DUSE_MPI=ON \
 -DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
--DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
 -DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build" \
 -DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
 ```
@@ -39,12 +38,28 @@ Also, don't forget to [[add the libraries path|https://github.com/KratosMultiphy
 ## Getting dependencies from packages
 The easiest way to get the required libraries is by the Linux distribution's package repository.
 
-Ubuntu: 
+For example, for Ubuntu: 
 ```bash
 sudo apt install metis-dev
 sudo apt install trilinos-all-dev
 ```
-**TODO:** confirm packages names, and add other systems.
+will install all of the Trilinos packages.
+To install only the Trilinos packages required by the TrilinosApplication:
+```bash
+sudo apt install \
+        libtrilinos-amesos-dev \
+        libtrilinos-amesos2-dev \
+        libtrilinos-aztecoo-dev \
+        libtrilinos-epetra-dev \
+        libtrilinos-epetraext-dev \
+        libtrilinos-ifpack-dev \
+        libtrilinos-ml-dev \
+        libtrilinos-teuchos-dev \
+        libtrilinos-tpetra-dev \
+        libtrilinos-kokkos-dev \
+        libtrilinos-kokkos-kernels-dev \
+        libtrilinos-shylu-dev
+```
 
 ## Compiling dependencies
 In some cases (e.g., no admin permissions, no packages or modules present, outdated versions) there may be necessary to build the libraries. This is a set of scrips for compiling [`GKlib`](https://github.com/KarypisLab/GKlib), [`METIS`](https://github.com/KarypisLab/METIS) and [`Trilinos`](https://github.com/trilinos/Trilinos) libraries and their dependencies.
@@ -148,6 +163,7 @@ cmake \
 -D Trilinos_ENABLE_Ifpack=ON \
 -D Trilinos_ENABLE_ML=ON \
 -D Trilinos_ENABLE_Amesos=ON \
+-D Trilinos_ENABLE_Amesos2=ON \
 -D Trilinos_ENABLE_ALL_OPTIONAL_PACKAGES=OFF \
 -D TPL_ENABLE_MKL=OFF \
 -D BLAS_LIBRARY_DIRS="${MKLROOT}/lib/intel64" \
