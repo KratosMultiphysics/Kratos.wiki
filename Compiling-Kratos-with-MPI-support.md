@@ -1,19 +1,65 @@
-Running Kratos with MPI support requires the compiling and enabling:
-* [METIS Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/MetisApplication#readme)
-* [Trilinos Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/TrilinosApplication#readme)
+# Compiling Kratos with MPI support
 
-# Compiling dependencies
-This is a set of scrips for compiling [`GKlib`](https://github.com/KarypisLab/GKlib), [`METIS`](https://github.com/KarypisLab/METIS) and [`Trilinos`](https://github.com/trilinos/Trilinos), which are required to compile and run Kratos with MPI support.
-These scripts are just a guideline, most likely to need to be adapted.
-The three packages are cloned from their respective repositories in GitHub (with date and commit hash annotated.)
+Running Kratos with MPI support requires compiling and enabling:
+* Kratos' [METIS Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/MetisApplication#readme), which provides an interface to the [`METIS`](https://github.com/KarypisLab/METIS) graph partitioning library, to generate mesh partitions for MPI runs.
+* Kratos' [Trilinos Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/TrilinosApplication#readme), which adapts components of the [`Trilinos`](https://github.com/trilinos/Trilinos) project, providing distributed-memory matrix and vector classes and linear solvers.
 
-We are assuming that they all are cloned and built in a `WORK` directory, here defined as 
+Once these dependencies are installed (either by [[downloading|https://github.com/KratosMultiphysics/Kratos/wiki/Compiling-Kratos-with-MPI-support#getting-dependencies-from-packages]] or by compiling them), building Kratos itself requires the following tweaks in the building script, as shown in the following snippets.
+
+- Make Lapack and MPI libraries available:
+```bash
+# Load modules required for compilation
+...
+module load intel/oneapi2021/mkl/2021.1.1
+module load openmpi
+...
+```
+
+- Add TrilinosApplication and MetisApplication to the list of applications to compile:
+```bash
+export KRATOS_APPLICATIONS=
+...
+add_app ${KRATOS_APP_DIR}/TrilinosApplication
+add_app ${KRATOS_APP_DIR}/MetisApplication
+```
+
+- Enable MPI and OpenMP parallelization, and hint cmake the location of Trilinos and Metis libraries (highly dependent on the system setup):
+```bash
+cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" \
+...
+-DUSE_MPI=ON \
+-DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
+-DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build" \
+-DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
+```
+A complete working script can be found below.
+
+## Getting dependencies from packages
+The easiest way to get the required libraries is by the Linux distribution's package repository.
+
+Ubuntu: 
+```bash
+sudo apt install metis-dev
+sudo apt install trilinos-all-dev
+```
+**TODO:** confirm packages names, and add other systems.
+
+## Compiling dependencies
+In some cases (e.g., no admin permissions, no packages or modules present, outdated versions) there may be necessary to build the libraries. This is a set of scrips for compiling [`GKlib`](https://github.com/KarypisLab/GKlib), [`METIS`](https://github.com/KarypisLab/METIS) and [`Trilinos`](https://github.com/trilinos/Trilinos) libraries and their dependencies.
+Following the building instructions of their documentation is not enough for compiling them successfully for Kratos, as at the moment there are some workarounds the need to be applied.
+
+The following scripts are just guidelines, and most likely they need to be adapted to each individual setup.
+For each package, a specific commit hash tag is cloned from its repository in GitHub, to allow reproducibility of the compilation.
+
+We are assuming that they all are cloned and built in a `WORK` directory, for example:
 ```bash 
 export WORK=${HOME}/Projects
 ```
 Tested with `cmake v3.24`, `gcc v10.2`
 
-## Step 1. Getting and building GKlib
+**NOTE:** As of July 6, 2022, there are a couple of files requiring a C++ standard >= 14 to compile. We won't fix this issue as Kratos is transitioning C++17 at the moment, which will solve the problem automatically.
+
+### Step 1. Getting and building GKlib
 `GKlib` is a dependency of `METIS`, so it has to be built first.
 The key step for building is to add the flag below to avoid compilation errors.
 
@@ -34,7 +80,7 @@ cmake . \
 make install
 ```
 
-## Step 2. Getting and building METIS
+### Step 2. Getting and building METIS
 Building `METIS` requires patching `CMakeLists.txt` file.
 
 ```bash
@@ -65,7 +111,7 @@ make config shared=1 prefix=${WORK}/METIS/build gklib_path=${WORK}/GKlib/build
 make install
 ```
 
-## Step 3. Getting and building Trilinos
+### Step 3. Getting and building Trilinos
 The following script builds Trilinos with only the packages required by the TrilinosApplication.
 Building requires LAPACK and an installation of MPI (OpenMPI in this case.)
 Intel's MKL is only used to provide BLAS and LAPACK.
@@ -108,44 +154,6 @@ cmake \
 -D LAPACK_LIBRARY_NAMES="mkl_rt" \
 $WORK/Trilinos
 make -j 6 install
-```
-
-## Step 4. Update library path environment variables
-Make sure the built libraries are in the `LD_LIBRARY_PATH` environment variable:
-```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build-intel/lib
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/GKlib/build/lib
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/METIS/build/lib
-```
-
-## Step 5. Kratos building script
-
-The script for building Kratos must contain:
-
-- Make Lapack and MPI libraries available:
-```bash
-...
-module load intel/oneapi2021/mkl/2021.1.1
-module load openmpi
-...
-```
-
-- Add TrilinosApplication and MetisApplication to the list of applications to compile:
-```bash
-export KRATOS_APPLICATIONS=
-...
-add_app ${KRATOS_APP_DIR}/TrilinosApplication
-add_app ${KRATOS_APP_DIR}/MetisApplication
-```
-
-- Enable MPI and OpenMP parallelization, and hint cmake the location of Trilinos and Metis libraries:
-```bash
-cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" \
-...
--DUSE_MPI=ON \
--DKRATOS_SHARED_MEMORY_PARALLELIZATION="OpenMP" \
--DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build" \
--DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
 ```
 
 ### Complete example
@@ -205,4 +213,14 @@ cmake --build "${KRATOS_BUILD}" --target install -- -j 20
 
 # Set current install
 ln -sfn ${KRATOS_BRANCH} ${KRATOS_SOURCE}/bin/current
+```
+
+
+### Step 4. Update library path environment variables
+Before executing Kratos, make sure that the built libraries are in the
+`LD_LIBRARY_PATH` environment variable:
+```bash
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build-intel/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/GKlib/build/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/METIS/build/lib
 ```
