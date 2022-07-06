@@ -4,7 +4,7 @@ Running Kratos with MPI support requires compiling and enabling:
 * Kratos' [METIS Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/MetisApplication#readme), which provides an interface to the [`METIS`](https://github.com/KarypisLab/METIS) graph partitioning library, to generate mesh partitions for MPI runs.
 * Kratos' [Trilinos Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/TrilinosApplication#readme), which adapts components of the [`Trilinos`](https://github.com/trilinos/Trilinos) project, providing distributed-memory matrix and vector classes and linear solvers.
 
-Once these dependencies are installed (either by [[downloading|https://github.com/KratosMultiphysics/Kratos/wiki/Compiling-Kratos-with-MPI-support#getting-dependencies-from-packages]] or by compiling them), building Kratos itself requires the following tweaks in the building script, as shown in the following snippets.
+Once these dependencies are installed (either by [[downloading|https://github.com/KratosMultiphysics/Kratos/wiki/Compiling-Kratos-with-MPI-support#getting-dependencies-from-packages]] or by [[compiling|https://github.com/KratosMultiphysics/Kratos/wiki/Compiling-Kratos-with-MPI-support#compiling-dependencies]] them), building Kratos itself requires the following tweaks in the building script, as shown in the following snippets.
 
 - Make Lapack and MPI libraries available:
 ```bash
@@ -32,7 +32,8 @@ cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" \
 -DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build" \
 -DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
 ```
-A complete working script can be found below.
+A complete working script can be found [[below|https://github.com/KratosMultiphysics/Kratos/wiki/Compiling-Kratos-with-MPI-support#compiling-kratos]].
+Also, don't forget to [[add the libraries path|https://github.com/KratosMultiphysics/Kratos/wiki/Compiling-Kratos-with-MPI-support#update-library-path-environment-variables]] to the environment variables before executing Kratos.
 
 ## Getting dependencies from packages
 The easiest way to get the required libraries is by the Linux distribution's package repository.
@@ -156,7 +157,9 @@ $WORK/Trilinos
 make -j 6 install
 ```
 
-### Complete example
+## Compiling Kratos
+This is a working script that build Kratos using the Trilinos and METIS libraries compiled as shown in the previous section.
+
 ```bash
 #!/bin/bash
 
@@ -205,7 +208,7 @@ cmake -H"${KRATOS_SOURCE}" -B"${KRATOS_BUILD}" -GNinja \
 -DKRATOS_BUILD_TESTING=OFF \
 -DINSTALL_RUNKRATOS=OFF \
 -DCMAKE_INSTALL_PREFIX="${KRATOS_BIN}" \
--DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build-intel" \
+-DTRILINOS_ROOT="${HOME}/Projects/Trilinos/build" \
 -DMETIS_ROOT_DIR="${HOME}/Projects/METIS/build" \
 
 # Buid
@@ -216,11 +219,13 @@ ln -sfn ${KRATOS_BRANCH} ${KRATOS_SOURCE}/bin/current
 ```
 
 
-### Step 4. Update library path environment variables
+## Update library path environment variables
+This step in not necessary for compiling, but for running.
 Before executing Kratos, make sure that the built libraries are in the
-`LD_LIBRARY_PATH` environment variable:
+`LD_LIBRARY_PATH` environment variable, so the system can find the libraries:
+
 ```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build-intel/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/GKlib/build/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/METIS/build/lib
 ```
