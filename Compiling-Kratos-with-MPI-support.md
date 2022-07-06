@@ -1,3 +1,7 @@
+Running Kratos with MPI support requires the compiling and enabling:
+* [METIS Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/MetisApplication#readme)
+* [Trilinos Application](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/TrilinosApplication#readme)
+
 # Compiling dependencies
 This is a set of scrips for compiling [`GKlib`](https://github.com/KarypisLab/GKlib), [`METIS`](https://github.com/KarypisLab/METIS) and [`Trilinos`](https://github.com/trilinos/Trilinos), which are required to compile and run Kratos with MPI support.
 These scripts are just a guideline, most likely to need to be adapted.
