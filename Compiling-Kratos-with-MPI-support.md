@@ -108,15 +108,23 @@ make install
 Building `METIS` requires patching `CMakeLists.txt` file.
 
 ```bash
-# METIS
-# - Last tested on July 5th, 2022. Commit 94c03a6
+#! /usr/bin/sh
 
-# Download
-cd ${WORK}
-git clone git@github.com:KarypisLab/METIS.git 
+ROOT=${HOME}/Projects
+
+###############################################
+# METIS
+# - Last tested on July 5th, 2022
+COMMIT=94c03a6e2d1860128c2d0675cbbb86ad4f261256
+
+# Clone and checkout that specific commit
+cd ${ROOT}
+git clone --depth 1 git@github.com:KarypisLab/METIS.git 
+cd METIS
+git checkout ${COMMIT}
 
 # Compile
-cd METIS/libmetis
+cd libmetis
 echo "include_directories(.)" > CMakeLists.txt
 echo "" >> CMakeLists.txt
 echo "file(GLOB metis_sources *.c)" >> CMakeLists.txt
@@ -131,9 +139,8 @@ echo "    RUNTIME DESTINATION lib" >> CMakeLists.txt
 echo "    ARCHIVE DESTINATION lib)" >> CMakeLists.txt
 echo "endif()" >> CMakeLists.txt
 cd ..
-make config shared=1 prefix=${WORK}/METIS/build gklib_path=${WORK}/GKlib/build
-make install
-```
+make config shared=1 prefix=${ROOT}/METIS/build gklib_path=${ROOT}/GKlib/build
+make install```
 
 ### Step 3. Getting and building Trilinos
 The following script builds Trilinos with only the packages required by the TrilinosApplication.
