@@ -36,14 +36,14 @@ A complete working script can be found [[below|https://github.com/KratosMultiphy
 Also, don't forget to [[add the libraries path|https://github.com/KratosMultiphysics/Kratos/wiki/Compiling-Kratos-with-MPI-support#update-library-path-environment-variables]] to the environment variables before executing Kratos.
 
 ## Getting dependencies from packages
-The easiest way to get the required libraries is by the Linux distribution's package repository.
+The easiest way to get the required libraries is by the Linux distribution's package manager.
 
 For example, for Ubuntu: 
 ```bash
 sudo apt install metis-dev
 sudo apt install trilinos-all-dev
 ```
-will install all of the Trilinos packages.
+will install all the Trilinos packages.
 To install only the Trilinos packages required by the TrilinosApplication:
 ```bash
 sudo apt install \
