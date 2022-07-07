@@ -141,7 +141,8 @@ echo "    ARCHIVE DESTINATION lib)" >> CMakeLists.txt
 echo "endif()" >> CMakeLists.txt
 cd ..
 make config shared=1 prefix=${ROOT}/METIS/build gklib_path=${ROOT}/GKlib/build
-make install```
+make install
+```
 
 ### Step 3. Getting and building Trilinos
 The following script builds Trilinos with only the packages required by the TrilinosApplication.
