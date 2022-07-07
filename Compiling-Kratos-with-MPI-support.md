@@ -85,6 +85,7 @@ The key step for building is to add the compilation flag below to avoid compilat
 
 ROOT=${HOME}/Projects
 
+###############################################
 # GKlib
 # - Last tested on July 5th, 2022
 COMMIT=a7f8172703cf6e999dd0710eb279bba513da4fec
