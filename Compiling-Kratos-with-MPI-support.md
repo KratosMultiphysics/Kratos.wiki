@@ -68,9 +68,9 @@ Following the building instructions of their documentation is not enough for com
 The following scripts are just guidelines, and most likely they need to be adapted to each individual setup.
 For each package, a specific commit hash tag is cloned from its repository in GitHub, to allow reproducibility of the compilation.
 
-We are assuming that they all are cloned and built in a `WORK` directory, for example:
+We are assuming that they all are cloned and built in a `ROOT` directory, for example:
 ```bash 
-export WORK=${HOME}/Projects
+export ROOT=${HOME}/Projects
 ```
 Tested with `cmake v3.24`, `gcc v10.2`
 
@@ -78,22 +78,29 @@ Tested with `cmake v3.24`, `gcc v10.2`
 
 ### Step 1. Getting and building GKlib
 `GKlib` is a dependency of `METIS`, so it has to be built first.
-The key step for building is to add the flag below to avoid compilation errors.
+The key step for building is to add the compilation flag below to avoid compilation errors in some systems.
 
 ```bash
+#! /usr/bin/sh
+
+ROOT=${HOME}/Projects
+
 # GKlib
-# - Last tested on July 5th, 2022. Commit a7f8172
+# - Last tested on July 5th, 2022
+COMMIT=a7f8172703cf6e999dd0710eb279bba513da4fec
 
 # Clone
-cd ${WORK}
-git clone git@github.com:KarypisLab/GKlib.git
+cd ${ROOT}
+git clone --depth 1 git@github.com:KarypisLab/GKlib.git
+cd GKlib
+git checkout ${COMMIT}
 
 # Build
-cd GKlib
-cmake . \
+cmake \
 -DBUILD_SHARED_LIBS=ON \
--DCMAKE_INSTALL_PREFIX=${WORK}/GKlib/build \
--DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -D_POSIX_C_SOURCE=199309L"
+-DCMAKE_INSTALL_PREFIX=${ROOT}/GKlib/build \
+-DCMAKE_C_FLAGS="${CMAKE_C_FLAGS} -D_POSIX_C_SOURCE=199309L" \
+.
 make install
 ```
 
