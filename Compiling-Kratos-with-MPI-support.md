@@ -40,7 +40,7 @@ The easiest way to get the required libraries is by the Linux distribution's pac
 
 For example, for Ubuntu: 
 ```bash
-sudo apt install metis-dev
+sudo apt install libmetis-dev
 sudo apt install trilinos-all-dev
 ```
 will install all the Trilinos packages.
