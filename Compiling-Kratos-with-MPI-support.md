@@ -262,3 +262,15 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/Trilinos/build/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/GKlib/build/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$WORK/METIS/build/lib
 ```
+
+Also, don't forget to specify `MPI` as the parallel scheme when setting the parameters of the project in `ProjectParameters.json`:
+```bash
+{
+    "problem_data": {
+        ...
+        "parallel_type": "MPI",
+        ...
+    },
+    ...
+}
+```
