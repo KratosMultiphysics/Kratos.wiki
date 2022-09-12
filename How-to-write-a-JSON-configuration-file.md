@@ -42,7 +42,6 @@ The typical structure of a JSON file is like the following:
         "time_stepping"  : {
             "time_step"       : 1.1
         },
-        "line_search"                        : false,
         "convergence_criterion"              : "residual_criterion",
         "displacement_relative_tolerance"    : 0.0001,
         "displacement_absolute_tolerance"    : 1e-9,
@@ -50,7 +49,7 @@ The typical structure of a JSON file is like the following:
         "residual_absolute_tolerance"        : 1e-9,
         "max_iteration"                      : 10,
         "linear_solver_settings"             : {
-            "solver_type" : "Super_LU",
+            "solver_type" : "Sparse_LU",
             "scaling"     : false,
             "verbosity"   : 0
         },
@@ -108,7 +107,7 @@ The typical structure of a JSON file is like the following:
                         },
                         "file_label"          : "step",
                         "output_control_type" : "step",
-                        "output_frequency"    : 4,
+                        "output_interval"     : 4,
                         "body_output"         : true,
                         "node_output"         : false,
                         "skin_output"         : false,
