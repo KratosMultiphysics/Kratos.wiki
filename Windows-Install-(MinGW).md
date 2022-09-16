@@ -6,7 +6,7 @@ _Please notice that this guide is introductory and many of the steps and softwar
 
 ## MSYS2
 
-First we download *MSYS2* in the following [link](https://www.msys2.org/). This will install MinGW, which allows to easiy install packages *a la* Arch-Linux (Pacman package manager). We install it, and with it the first thing we do is to update as follows (in the MSYS2 bash):
+First we download *MSYS2* in the following [link](https://www.msys2.org/). This will install MinGW, which allows to easiy install packages *a la* Arch-Linux (Pacman package manager). We install it, and with it the first thing we do is to update as follows (in the *MSYS2* bash):
 
 ```Shell
 pacman -Syu
@@ -38,7 +38,7 @@ git clone https://github.com/KratosMultiphysics/Kratos Kratos
  * Get Fortran compiler
  * Get LIBBLAS and LIBLAPACK 
 
-You will need a series of packages with some *Kratos* dependencies. The command below will install all the packages needed. It will allow you to compile with python2 or python3 so you will be able to chose later ( we recommend python3 )
+You will need a series of packages with some *Kratos* dependencies. The command below will install all the packages needed.
 
 ```Shell
 pacman -S mingw64/mingw-w64-x86_64-lapack mingw64/mingw-w64-x86_64-openblas mingw64/mingw-w64-x86_64-cmake mingw64/mingw-w64-x86_64-clang mingw64/mingw-w64-x86_64-gcc mingw64/mingw-w64-x86_64-gcc-fortran mingw-w64-x86_64-make mingw64/mingw-w64-x86_64-openmp mingw64/mingw-w64-x86_64-dlfcn
@@ -49,19 +49,19 @@ pacman -S mingw64/mingw-w64-x86_64-lapack mingw64/mingw-w64-x86_64-openblas ming
 - Objectives:
 	- Install Python3
 
-You will need any version of python in your computer in order to compile *Kratos*. We strongly recommend *Python* 3, at least 3.3.4 or higher. You can download python from its official webpage:
+You will need any version of python in your computer in order to compile *Kratos*. We strongly recommend *Python* 3, at least 3.7 or higher. You can download python from its official webpage:
 
 [Python](http://www.python.org/downloads/)
 
-Please, take special care to download a installer that suits your desired architecture <span style="color:red">x86 for 32 bits</span>  compilations and <span style="color:red">x86_64 for 64 bits</span>  compilations. Otherwise it won't work.
+Please, take special care to download an installer that suits your desired architecture <span style="color:red">x86 for 32 bits</span>  compilations and <span style="color:red">x86_64 for 64 bits</span> compilations. Otherwise, it won't work.
 
-Unfortunately we cannot use right now MSYS2 directly, as the development files are not available (python3-dev equivalent to Linux).
+Unfortunately, we cannot use right now *MSYS2* directly, as the development files are not available (`python3-dev` equivalent to *GNU/Linux*).
 
 ## Boost
 * Objectives:
  * Download Boost
 
-The next step will consist in downloading Boost. For that we will use pacman again:
+The next step will consist in downloading Boost. For that, we will use `pacman` again:
 
 ```Shell
 pacman -S mingw64/mingw-w64-x86_64-boost
