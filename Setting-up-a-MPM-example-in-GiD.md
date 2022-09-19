@@ -91,15 +91,24 @@ For the Meshing we click on **`Mesh`** in the upper toolbar. Then a dropdown men
 
 In a first step, we assign a structured mesh to the cantilever (body mesh). Therefore select the area of the cantilever by clicking on the purple rectangle within it that changes its color from purple to red as a consequence. One can see this in the picture above. Thereafter, a pop-up window appears where we have to enter the mesh size of lines. Here we enter in our example **0.2**. 
 
-![assign_body_mesh_11](https://user-images.githubusercontent.com/51473791/168787212-de5a83b8-7c5a-4da3-b870-349ddf3d6294.png)
+![bodymesh_enter_sizes](https://user-images.githubusercontent.com/51473791/190982875-1f429811-e53a-4a4b-922d-5c6cf90f971b.jpg)
 
 As we assign a strucutured mesh to the area of the cantilever we also have specify edges of the area to create the structure of the mesh. The mesh size of the assigned lines creates the mesh size of the area. In the example we choose for the cantilever its the upper and lower edge. Usually one should provide four edges for a good mesh generation, but in this case the outer edges of cantilever area are part of the background rectangle. So we can't select them.
 
-![assign_body_mesh_2](https://user-images.githubusercontent.com/51473791/168787234-3f996da7-f688-449b-a7e3-5703debf3888.png)
+![bodymesh_enter_surrounding_lines_1](https://user-images.githubusercontent.com/51473791/190982938-9ef6c034-8e67-4285-a5f0-618f5e35f735.jpg)
+
+![size_on_lines](https://user-images.githubusercontent.com/51473791/190984462-62ce162e-6d29-4b18-9f6b-b3aee81425da.jpg)
+
 
 The background grid is created in an analogous manner. Instead of the area of the cantilever we choose the area of the background domain and here we can assign a size to the four edges of the rectangle for the mesh generation.
 
+![final_lines](https://user-images.githubusercontent.com/51473791/190984513-c9ec0784-9a15-4f43-a60a-284ac843646f.jpg)
+
+![bodymesh_enter_surrounding_lines_2](https://user-images.githubusercontent.com/51473791/190982954-2f58b405-66e1-45ad-80f3-7eb9483f4e19.jpg)
+
 **Note:** Altough we chose in this example the same size for body- and background mesh, it is generally recommended to choose the size of the body mesh half as large as the size of the background mesh. This leads to more meaningful results and enhances the stability of the calculation process. 
+
+![bodymesh_enter_surrounding_lines_3](https://user-images.githubusercontent.com/51473791/190982986-ed7ac381-e9f8-4671-8f36-a7b717db49a5.jpg)
 
 When we are done with adjusting the meshing parameters, we create the mesh by clicking on **`Mesh`&rightarrow;`Generate Mesh`**. Another pop-up window will appear that asks for a mesh size. 
 
@@ -107,7 +116,8 @@ When we are done with adjusting the meshing parameters, we create the mesh by cl
 
 The meshing parameters we defined in the previous step override the size that is displayed in the pop-up window. So we simply click **`Ok`**. A further pop-up window informs us about the number of elements, etc. that were generated. Thereafter, the meshed geometry is displayed.
 
-![meshed_geometry](https://user-images.githubusercontent.com/51473791/168790908-22e3b59b-2ef8-4346-8035-031df06e0639.png)
+![refined_mesh](https://user-images.githubusercontent.com/51473791/190984054-c23a9b75-371b-4347-b004-c84ebc1d1fcc.jpg)
+
 
 ## 4. Calculation
 By now, the setup of the model of the cantilever is complete. To calculate the displacement of the cantilever, click in the top toolbar on **`Calculate`&rightarrow;`Calculate`**, as shown in the image below. 
@@ -132,11 +142,12 @@ The files 'MainKratos.py'-'project_name_Grid.mdpa' contain the necessary data fo
 ## 5. Post-Processing
 When the calculation finished, we examine the results in the post-processing mode of GiD. For this purpose, navigate in windows explorer to the folder that contains your project files. Then select the file 'project_name_Body.post.res' and had it via 'Drag and Drop'over to GiD (drop it over the main window of GiD, e.g. over the meshed problem).
 
-![drag_and_drop_wa](https://user-images.githubusercontent.com/51473791/170936451-6f8caa41-a339-4d8c-b251-561a813525fa.png)
+![drag_and_drop](https://user-images.githubusercontent.com/51473791/190993773-bd58206b-a5ff-4c8f-9591-7f411916ecff.jpg)
+
 
 Then GiD automatically switches to its post-processing surface and loads the results file.
 
-![results_particles](https://user-images.githubusercontent.com/51473791/170936811-77ba39c9-a142-4a19-8921-2aaa48345643.png)
+![updated_particles_result](https://user-images.githubusercontent.com/51473791/190993829-0a32d698-038c-4deb-a980-ea12e896ab28.jpg)
 
 Now, we can see the particles that we assigned to the domain of the cantilever in a previous step. Often it is useful to compare the behaviour of the particles with the geometry of the background mesh. To add the background mesh to the post-processing, click on **`Files`&rightarrow;`Merge`** and select the file 'project_name_Grid.post.bin' to open.
  
@@ -146,7 +157,7 @@ Now, we can see the particles that we assigned to the domain of the cantilever i
 
 Then we can see the particles as well as the background mesh.
 
-![results_2_wa](https://user-images.githubusercontent.com/51473791/170946323-d54778cd-3a37-4a92-b249-2be14f58be64.png)
+![merged_result_files](https://user-images.githubusercontent.com/51473791/190993887-72c795f9-c4d3-463b-8122-9b70c3c60883.jpg)
 
 To adapt the depiction of the background mesh, we click in the right toolbar in the line of the backgroundmesh on the yellow quadrat that contains a black cross. Subsequently, another dropdown menue opens and we click on the first entry, as depicted in the image below. 
 
@@ -156,10 +167,15 @@ Now we can see the particles within the outer edges of the background mesh:
 
 ![results_3](https://user-images.githubusercontent.com/51473791/170947386-106bd57f-40d2-491b-a2bd-f5b7695354e3.png)
 
+![deformed_structure](https://user-images.githubusercontent.com/51473791/190995668-4b21da90-b2f4-498d-94ef-c454efebab72.jpg)
+
 To see the deformation of the particles due to the dead load of the structure, one has to select the depiction of the displacement of the 
 material points (particles). This is done by clicking on the following symbol and selecting **`MP Displacement`**.
 
 ![results_4_wa](https://user-images.githubusercontent.com/51473791/170948919-06811936-7dd6-4c78-844b-534ca7dc3bfc.png)
+
+![deformed_structure](https://user-images.githubusercontent.com/51473791/190995668-4b21da90-b2f4-498d-94ef-c454efebab72.jpg)
+
 
 Subsequently, another pop-up window opens where we have to specify the deformation (scaling) factor. In this example, the real deformation is so small that it cannot be seen with a scaling of 1. Therefore we choose a deformation factor of 100. To do this, we click on `1x` and enter in the next pop-up window a scaling factor of 100.
 
@@ -172,7 +188,8 @@ Then we can finally see the deformation of the cantilever beam:
 
 In some cases it may be useful to see the change of the deformation over the time (e.g. for a dynamic problem). To see the change of deformation over time, click on the play button in the upper toolbar, as shown in the following picture:
 
-![results_6_wa](https://user-images.githubusercontent.com/51473791/170952039-65d49339-d936-4aab-8f3b-2331f5d38f91.png)
+![show_video_button](https://user-images.githubusercontent.com/51473791/190995834-88570b1a-3a17-420a-ab1f-e4ae021e079b.jpg)
+
 
 Note: Since we calculated here a static example, only the initial state of the system and the final displacement are depicted within the deformation over time depiction.
 
