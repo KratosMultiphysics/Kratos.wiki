@@ -131,11 +131,12 @@ The meshing parameters, which were defined in the previous step, override the si
 ## 4. Calculation
 By now, the setup of the model of the cantilever is complete. To calculate the displacement of the cantilever, click in the top toolbar on **`Calculate`&rightarrow;`Calculate`**, as shown in the image below. 
 
-![calculate_cantilever_wa](https://user-images.githubusercontent.com/51473791/170933305-179a5ab5-c8ff-4b6d-b4f9-6f6c4f8965aa.png)
+![calculation_refined_mesh](https://user-images.githubusercontent.com/51473791/191244080-393633b9-19c8-4123-969d-c9c4ef4431aa.jpg)
+
 
 Then the calculation of the problem is carried out. As already mentioned in the first paragraph, the calculation is done within the [KRATOS Multiphysics](https://github.com/KratosMultiphysics/Kratos) framework. More information on the material point method and its implementation within KRATOS is available under [ParticleMechanicsApplication](https://github.com/KratosMultiphysics/Kratos/tree/master/applications/ParticleMechanicsApplication).
 
-After the calculation, one can find in the project folder of our project the following files, among others:
+After the calculation, one can find in the project folder the following files (among others):
 
 - MainKratos.py
 - ProjectParamters.json
@@ -146,7 +147,10 @@ After the calculation, one can find in the project folder of our project the fol
 - project_name_Body.post.res
 - project_name_Grid.post.bin 
 
-The files 'MainKratos.py'-'project_name_Grid.mdpa' contain the necessary data for the calculation of the problem with KRATOS. The last two files 'project_name_Body.post.res' and 'project_name_Grid.post.bin' contain essential results of the calculation and are used in the post-processing.
+The files *MainKratos.py*, *ProjectParamters.json*, *ParticleMaterials.json*, *project_name_Body.mdpa* and *project_name_Grid.mdpa* contain the data  that is required for the calculation of the problem with KRATOS. 
+<br/><br/>
+The last two files *project_name_Body.post.res* and *project_name_Grid.post.bin* contain essential results of the calculation and are used in the post-processing.
+
 
 ## 5. Post-Processing
 When the calculation finished, we examine the results in the post-processing mode of GiD. For this purpose, navigate in windows explorer to the folder that contains your project files. Then select the file 'project_name_Body.post.res' and had it via 'Drag and Drop'over to GiD (drop it over the main window of GiD, e.g. over the meshed problem).
