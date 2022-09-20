@@ -84,39 +84,48 @@ The next step is to add loads to the model. As we regard the cantilever beam und
 ## 3. Meshing
 Before we start the meshing of the problem, we save our project by clicking on **`Files`&rightarrow;`Save`** in the top toolbar. 
  
-For the Meshing we click on **`Mesh`** in the upper toolbar. Then a dropdown menu opens with different meshing options. In MPM the background grid and the body have different meshes, so two meshes are to be defined. For the body mesh we choose a structured mesh of quadrilaterals with a mesh size of **0.2**. To assign it to the body, one clicks on **`Mesh`&rightarrow;`Structured`&rightarrow;`Surfaces`&rightarrow;`Assign sizes`**.
+For the Meshing we click on **`Mesh`** in the upper toolbar. Then a dropdown menu opens with different meshing options. In MPM the background grid and the body have different meshes, so two meshes are to be defined. For the body mesh we choose a structured mesh of quadrilaterals with a mesh size of **0.05**. To assign it to the body, one clicks on **`Mesh`&rightarrow;`Structured`&rightarrow;`Surfaces`&rightarrow;`Assign sizes`**. Subsequently, select the area of the cantilever by clicking on the purple rectangle within it. The inner rectangle of the cantilever changes its color from purple to red once it is selected. This can be seen in the picture below.
 
 ![assign_body_mesh_1](https://user-images.githubusercontent.com/51473791/168785222-28198d44-991a-4d50-9c42-892504e7b806.png)
 
 
-In a first step, we assign a structured mesh to the cantilever (body mesh). Therefore select the area of the cantilever by clicking on the purple rectangle within it that changes its color from purple to red as a consequence. One can see this in the picture above. Thereafter, a pop-up window appears where we have to enter the mesh size of lines. Here we enter in our example **0.2**. 
+Then a pop-up window appears where we have to enter the mesh size of lines. Here we enter **0.05**, too (the mesh size of the assigned lines creates the mesh size of the area). 
 
-![bodymesh_enter_sizes](https://user-images.githubusercontent.com/51473791/190982875-1f429811-e53a-4a4b-922d-5c6cf90f971b.jpg)
+![bodymesh_enter_sizes](https://user-images.githubusercontent.com/51473791/190999754-934c1ee9-e118-4ddc-b9b7-828a5fe6ae1a.jpg)
 
-As we assign a strucutured mesh to the area of the cantilever we also have specify edges of the area to create the structure of the mesh. The mesh size of the assigned lines creates the mesh size of the area. In the example we choose for the cantilever its the upper and lower edge. Usually one should provide four edges for a good mesh generation, but in this case the outer edges of cantilever area are part of the background rectangle. So we can't select them.
+To assign a structured mesh to the area of the cantilever, we have to specify the edges of the area. Therefore, we click firstly on one of the horizontal (blue) lines of the area of the cantilever.
 
-![bodymesh_enter_surrounding_lines_1](https://user-images.githubusercontent.com/51473791/190982938-9ef6c034-8e67-4285-a5f0-618f5e35f735.jpg)
+![bodymesh_enter_surrounding_lines_1](https://user-images.githubusercontent.com/51473791/191000193-4f8d1395-8570-4e1f-8e28-db843173b354.jpg)
 
-![size_on_lines](https://user-images.githubusercontent.com/51473791/190984462-62ce162e-6d29-4b18-9f6b-b3aee81425da.jpg)
+To select the vertical lines of the cantilever, draw a rectangle (click into the drawing plane, hold the left button of the mouse and move the pointer), as indicated in the picture below, over the area of the cantilever. 
 
+![bodymesh_enter_surrounding_lines_2](https://user-images.githubusercontent.com/51473791/191000262-fe2cf0a1-5b6e-4d56-a8cb-376a54a54359.jpg)
 
-The background grid is created in an analogous manner. Instead of the area of the cantilever we choose the area of the background domain and here we can assign a size to the four edges of the rectangle for the mesh generation.
+As the vertical edges of the larger and the smaller rectangle (boundaries of the background- and body-domain) lie above each other, both of them are selected by the created rectangle. However, since only the edges of the smaller one belong to the inner surface, an error-message appears:
 
-![final_lines](https://user-images.githubusercontent.com/51473791/190984513-c9ec0784-9a15-4f43-a60a-284ac843646f.jpg)
+![bodymesh_enter_surrounding_lines_3](https://user-images.githubusercontent.com/51473791/191000297-1a883ceb-d3c1-4782-a969-edf62fad323c.jpg)
 
-![bodymesh_enter_surrounding_lines_2](https://user-images.githubusercontent.com/51473791/190982954-2f58b405-66e1-45ad-80f3-7eb9483f4e19.jpg)
+After confirming the error-message, the following lines should be selected (in case the horizontal lines aren't red anymore, just select them again):
 
-**Note:** Altough we chose in this example the same size for body- and background mesh, it is generally recommended to choose the size of the body mesh half as large as the size of the background mesh. This leads to more meaningful results and enhances the stability of the calculation process. 
+![final_lines](https://user-images.githubusercontent.com/51473791/191000366-28d219af-b8ae-470c-8dde-bc3379175dba.jpg)
 
-![bodymesh_enter_surrounding_lines_3](https://user-images.githubusercontent.com/51473791/190982986-ed7ac381-e9f8-4671-8f36-a7b717db49a5.jpg)
+Subsequently, press *'ESC'* and assign the mesh size **0.05** to the surrounding lines. 
 
-When we are done with adjusting the meshing parameters, we create the mesh by clicking on **`Mesh`&rightarrow;`Generate Mesh`**. Another pop-up window will appear that asks for a mesh size. 
+![size_on_lines](https://user-images.githubusercontent.com/51473791/191000597-291537e2-2b47-46c7-b10e-9c0450828c9d.jpg)
+
+The background grid is created in an analogous manner. Instead of selecting the area of the cantilever, select now the area of the background domain (large purple rectangle). Assign a mesh size of **0.2** to the area and the surrounding edges of the background domain.
+
+**Note:** It is generally recommended to choose the size of the body mesh smaller than half the size of the background mesh. This leads to more meaningful results and enhances the stability of the calculation process. 
+
+After adjusting the meshing parameters, create the mesh by clicking on **`Mesh`&rightarrow;`Generate Mesh`**. Another pop-up window will appear that asks for a mesh size. 
 
 ![generate_mesh_1](https://user-images.githubusercontent.com/51473791/168788863-66d50217-3464-4a06-9467-4221f8817bfb.png)
 
-The meshing parameters we defined in the previous step override the size that is displayed in the pop-up window. So we simply click **`Ok`**. A further pop-up window informs us about the number of elements, etc. that were generated. Thereafter, the meshed geometry is displayed.
+The meshing parameters, which were defined in the previous step, override the size that is displayed in the pop-up window. So simply click **`Ok`**. A further pop-up window shows the number of nodes, elements, etc. that were generated. Finally, the meshed geometry is displayed.
 
-![refined_mesh](https://user-images.githubusercontent.com/51473791/190984054-c23a9b75-371b-4347-b004-c84ebc1d1fcc.jpg)
+![refined_mesh](https://user-images.githubusercontent.com/51473791/191000975-fb7b4628-4276-4f12-8e06-6d0c055f22f0.jpg)
+
+
 
 
 ## 4. Calculation
