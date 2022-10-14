@@ -17,7 +17,7 @@ Organizations contributing to Kratos:
   <td>Chair of Structural Analysis<br>
 Technical University of Munich
 </td>
-  <td>Institute für Statik und Dynamic<br>
+  <td>Institute of Structural Analysis<br>
 Technische Universität Braunschweig
 </td>
 </tr>
