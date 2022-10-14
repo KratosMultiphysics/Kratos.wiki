@@ -10,11 +10,15 @@ Organizations contributing to Kratos:
 <tr>
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/CIMNE_logo.png" width="128"></td>
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/TUM_Logo.png" width="128"></td>
+  <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/tu_braunschweig_isd_logo.png" width="256"></td>
 </tr>
 <tr>
   <td>International Center for Numerical Methods in Engineering</td>
   <td>Chair of Structural Analysis<br>
 Technical University of Munich
+</td>
+  <td>Institute für Statik und Dynamic<br>
+Technische Universität Braunschweig
 </td>
 </tr>
 </table>
