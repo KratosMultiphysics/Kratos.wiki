@@ -32,3 +32,5 @@ In case you need to execute the command (open CMD window):
 python.exe -m pip install --upgrade --force-reinstall --no-cache-dir KratosMultiphysics-all
 
 It is recommended to use python version 3.9. Note that the full path to the pyhton executable must be included if it is not an environment variable.
+
+Any comment contact Alejandro Cornejo (acornejo@cimne.upc.edu) 
