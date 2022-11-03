@@ -2,6 +2,9 @@ Welcome to [Video](https://youtu.be/mXMTE66_Isg) 0 of the teaching support list 
 
 This video contains the following chapters:
 
+![imagen](https://user-images.githubusercontent.com/26402605/199762223-c4bdb0ae-8fbb-406b-88f6-6f33ca746460.png)
+
+
 00:00 - Introduction
 
 00:31 - Install GiD
