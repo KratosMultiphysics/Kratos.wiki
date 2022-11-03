@@ -9,3 +9,6 @@ Chapters:
 * 05:40 - Loading Kratos Problemtype
 * 09:50 - Mesh generation
 * 11:25 - Calculation and results
+
+
+Any comment contact Alejandro Cornejo (acornejo@cimne.upc.edu) 
