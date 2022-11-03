@@ -4,8 +4,8 @@ Welcome to [Video ](https://youtu.be/4gUJPMRJnIc)5 of the teaching support list 
 
 
 Chapters:
-00:00 - Introduction
-00:30 - Creating the geometry
-06:52 - Loading Kratos Problemtype
-12:52 - Mesh generation
-13:26 - Calculation and results
+* 00:00 - Introduction
+* 00:30 - Creating the geometry
+* 06:52 - Loading Kratos Problemtype
+* 12:52 - Mesh generation
+* 13:26 - Calculation and results
