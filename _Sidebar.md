@@ -16,13 +16,14 @@
 
 
 
-## Workshop 2019 tutorials
+## Tutorials
 * [Running an example from GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Running-an-example-from-GiD)
 * [Kratos input files and I/O](https://github.com/KratosMultiphysics/Kratos/wiki/Kratos-input-files-and-IO)
 * [Data management](https://github.com/KratosMultiphysics/Kratos/wiki/Data-management)
 * [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Solving-strategies)
 * [Manipulating solution values](https://github.com/KratosMultiphysics/Kratos/wiki/Manipulating-solution-values)
 * [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Multiphysics-example)
+* Other tutorials
 
 ## Developers
 * [Style Guide](Style-Guide)
