@@ -27,7 +27,7 @@
     * [Introduction to GiD](https://github.com/KratosMultiphysics/Kratos/wiki/intro-GiD-kratos)
     * [2D Elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Elasticity)
     * [Axysymmetric elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/axysymm)
-    * [3D elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/3d-elast)
+    * [3D elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/3D-Elasticity)
     * [Shells](https://github.com/KratosMultiphysics/Kratos/wiki/shells)
     * [Dynamic calculations](https://github.com/KratosMultiphysics/Kratos/wiki/dynamic)
     * [Coupled calculations](https://github.com/KratosMultiphysics/Kratos/wiki/coupled)
