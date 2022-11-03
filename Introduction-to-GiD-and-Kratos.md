@@ -1,5 +1,8 @@
 Welcome to [Video](https://youtu.be/mXMTE66_Isg) 0 of the teaching support list for the course of Structural Engineering. This video contains the following chapters:
 
+![imagen](https://user-images.githubusercontent.com/26402605/199765575-cf3794d2-5ec5-4141-87c2-2f5ca3767e3f.png)
+
+
 Chapters:
 * 00:00 - Introduction
 * 00:31 - Install GiD
