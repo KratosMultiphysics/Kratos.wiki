@@ -25,6 +25,13 @@
 * [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Multiphysics-example)
 * Other tutorials
     * [Introduction to GiD](https://github.com/KratosMultiphysics/Kratos/wiki/intro-GiD)
+    * [2D Elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Elasticity)
+    * [Axysymmetric elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/axysymm)
+    * [3D elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/3d-elast)
+    * [Shells](https://github.com/KratosMultiphysics/Kratos/wiki/shells)
+    * [Dynamic calculations](https://github.com/KratosMultiphysics/Kratos/wiki/dynamic)
+    * [Coupled calculations](https://github.com/KratosMultiphysics/Kratos/wiki/coupled)
+    * [Constitutive non-linearity](https://github.com/KratosMultiphysics/Kratos/wiki/damage)
 
 ## Developers
 * [Style Guide](Style-Guide)
