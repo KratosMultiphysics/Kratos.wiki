@@ -1,4 +1,7 @@
-Welcome to video 2 of the teaching support list for Structural Engineering. This video contains the following chapters:
+Welcome to [Video ](https://youtu.be/WT0Cg19bE64) 2 of the teaching support list for Structural Engineering. This video contains the following chapters:
+
+![imagen](https://user-images.githubusercontent.com/26402605/199766931-17682e39-e101-484c-ba5a-3931d5ed7a01.png)
+
 
 Chapters:
 * 00:00 - Introduction
