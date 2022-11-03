@@ -23,7 +23,7 @@
 * [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Solving-strategies)
 * [Manipulating solution values](https://github.com/KratosMultiphysics/Kratos/wiki/Manipulating-solution-values)
 * [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Multiphysics-example)
-* Other tutorials
+* **Video **tutorials
     * [Introduction to GiD](https://github.com/KratosMultiphysics/Kratos/wiki/Introduction-to-GiD-and-Kratos-Problemtype)
     * [2D Elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/2D-Elasticity)
     * [Axysymmetric elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/Axysymmetric)
