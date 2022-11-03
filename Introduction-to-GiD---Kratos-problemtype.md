@@ -22,6 +22,5 @@ Chapters:
 24:12 - Structured meshes
 26:38 - Three-dimensional meshes
 
-Translated with www.DeepL.com/Translator (free version)
 
-https://youtu.be/mXMTE66_Isg
+[Video](https://youtu.be/mXMTE66_Isg)
