@@ -17,8 +17,6 @@ Chapters:
 21:46 - Calculate and results
 
 
-Any comment contact Alejandro Cornejo (acornejo@cimne.upc.edu) 
-
 35:41 - Plane deformation
 
 36:55 - Geometry creation
@@ -28,3 +26,5 @@ Any comment contact Alejandro Cornejo (acornejo@cimne.upc.edu)
 42:30 - Mesh creation
 
 42:45 - Calculate and results
+
+Any comment contact Alejandro Cornejo (acornejo@cimne.upc.edu) 
