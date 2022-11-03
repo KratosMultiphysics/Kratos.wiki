@@ -23,7 +23,8 @@
 * [Solving strategies](https://github.com/KratosMultiphysics/Kratos/wiki/Solving-strategies)
 * [Manipulating solution values](https://github.com/KratosMultiphysics/Kratos/wiki/Manipulating-solution-values)
 * [Multiphysics](https://github.com/KratosMultiphysics/Kratos/wiki/Multiphysics-example)
-* [Other tutorials](https://github.com/KratosMultiphysics/Kratos/wiki/other-examples)
+* Other tutorials
+    * [Introduction to GiD](https://github.com/KratosMultiphysics/Kratos/wiki/intro-GiD)
 
 ## Developers
 * [Style Guide](Style-Guide)
