@@ -1,5 +1,8 @@
 Welcome to [Video](https://youtu.be/UipyVcfsDsQ) 1 of the teaching support list for Structural Engineering. This video contains the following chapters:
 
+![imagen](https://user-images.githubusercontent.com/26402605/199764502-c2d5d7da-2f3d-42ec-8d3a-ddab98c4666f.png)
+
+
 Chapters:
 00:00 - Introduction
 
