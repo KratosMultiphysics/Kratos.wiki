@@ -29,9 +29,9 @@
     * [Axysymmetric elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/Axysymmetric)
     * [3D elasticity](https://github.com/KratosMultiphysics/Kratos/wiki/3D-Elasticity)
     * [Shells](https://github.com/KratosMultiphysics/Kratos/wiki/shells)
-    * [Dynamic calculations](https://github.com/KratosMultiphysics/Kratos/wiki/dynamic)
-    * [Coupled calculations](https://github.com/KratosMultiphysics/Kratos/wiki/coupled)
-    * [Constitutive non-linearity](https://github.com/KratosMultiphysics/Kratos/wiki/damage)
+    * [Dynamic calculations](https://github.com/KratosMultiphysics/Kratos/wiki/Dynamic-calculations)
+    * [Coupled calculations](https://github.com/KratosMultiphysics/Kratos/wiki/Coupled-calculations)
+    * [Constitutive non-linearity](https://github.com/KratosMultiphysics/Kratos/wiki/Constitutive-non-linearity)
 
 ## Developers
 * [Style Guide](Style-Guide)
