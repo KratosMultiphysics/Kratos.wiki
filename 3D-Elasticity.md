@@ -9,3 +9,5 @@ Chapters:
 * 00:50 - Creating the geometry
 * 13:11 - Loading Kratos Problemtype
 * 18:24 - Mesh generation, calculation and analysis of results
+
+Any comment contact Alejandro Cornejo (acornejo@cimne.upc.edu) 
