@@ -1,11 +1,7 @@
-Welcome to video 0 of the teaching support list for the course of Structural Engineering. This video contains the following chapters:
+Welcome to [Video](https://youtu.be/mXMTE66_Isg) 0 of the teaching support list for the course of Structural Engineering in the Politechnical University of Catalonia. 
 
+This video contains the following chapters:
 
-
-Welcome to [Video](https://youtu.be/mXMTE66_Isg) 0 of the teaching support list for the course of Structural Engineering. This video contains the following chapters:
-
-Chapters:
-Chapters:
 00:00 - Introduction
 
 00:31 - Install GiD
