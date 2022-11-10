@@ -44,11 +44,11 @@ A small working example of the steps above, going from the initial definition of
 ### 1. Install required programs and libraries
 #### Gmsh
 
-This step dependens on your system.
+This step depends on your system.
 
 #### `meshio`
 
-The official repository of `meshio` does not have the last version of the mdpa module yet.
+The official repository of `meshio` does not have the last version of the MDPA module yet.
 For now, you can clone our [forked repository](https://github.com/marandra/meshio).
 We'll update these instructions when/if the module makes it into the official repository.
 
