@@ -5,36 +5,36 @@ Besides the geometry, MDPA format also includes data which is not available in t
 
 1. MDPA distinguishes two types of cells: *elements* and *conditions*
 
-meshio's mdpa module will categorize cells into *elements* or *conditions* (the cells on which the boundary conditions are applied)
+`meshio`'s mdpa module will categorize cells into *elements* or *conditions* (the cells on which the boundary conditions are applied)
 based on their dimension, i.e., 3D cells are considered *elements* and any other cell is considered a *condition*.
 
 2. Each *element* or *condition* in the MDPA file does not only represent the geometry of the cell, but also its physics.
 
-After conversion, meshio will return a cell types based only on their geometry.
+After conversion, `meshio` will return cell types based only on their geometry.
 The user may need to edit the MDPA file and rename the elements and conditions accordingly to the name required by its application.
 This step can added to the conversion script.
 
-List of possible cell names returned by meshio:
-*Line3D2
-*Triangle3D3
-*Quadrilateral3D4
-*Tetrahedra3D4
-*Hexahedra3D8
-*Prism3D6
-*Line3D3
-*Triangle3D6
-*Quadrilateral3D9
-*Tetrahedra3D10
-*Hexahedra3D27
-*Point3D
-*Quadrilateral3D8
-*Hexahedra3D20
+List of possible cell names returned by `meshio`:
+* Line3D2
+* Triangle3D3
+* Quadrilateral3D4
+* Tetrahedra3D4
+* Hexahedra3D8
+* Prism3D6
+* Line3D3
+* Triangle3D6
+* Quadrilateral3D9
+* Tetrahedra3D10
+* Hexahedra3D27
+* Point3D
+* Quadrilateral3D8
+* Hexahedra3D20
 
 ## Summary of the pipeline
 
 1. Create your .geo gmsh geometry, defining physical volumes and surfaces
 2. Generate its .msh mesh
-3. Use meshio to convert .msh to .mdpa
+3. Use `meshio` to convert .msh to .mdpa
 4. Rename elements and conditions
 
 ## Step by step tutorial
@@ -42,13 +42,13 @@ List of possible cell names returned by meshio:
 A small working example of the steps above, going from the initial definition of the geometry file until the final .mdpa file.
 
 ### 1. Install required programs and libraries
-####Gmsh
+#### Gmsh
 
 This step dependens on your system.
 
-####meshio
+#### `meshio`
 
-The official repository of meshio does not have the last version of the mdpa module yet.
+The official repository of `meshio` does not have the last version of the mdpa module yet.
 For now, you can clone our [forked repository](https://github.com/marandra/meshio).
 We'll update these instructions when/if the module makes it into the official repository.
 
@@ -61,8 +61,7 @@ export PYTHONPATH=/path/to/meshio/src:$PYTHONPATH
 ```
 
 ### 2. Definition of the geometry
-Create a file `cylinder.geo`
-
+Create a file `cylinder.geo`:
 ```
 // geometry:
 //          Lx
@@ -124,7 +123,7 @@ That generates the following mesh:
 ![mesh](https://user-images.githubusercontent.com/6945220/201156609-6c269a4d-ad6b-43ee-bc12-af1e9485950c.png)
 
 ### 4. Convert the mesh
-Create a simple python script `msh2mdpa.py`, for calling meshio:
+Create a simple python script `msh2mdpa.py`, for calling `meshio`:
 ```python
 import sys
 import meshio
@@ -172,7 +171,7 @@ Begin Elements Tetrahedra3D4  // GUI group identifier: Fluid
 End Elements
 ...
 ```
-The name of elements and condition describe only their geometry.
+The name of elements and conditions describe only their geometry.
 It is necessary to change their names to the actual elements and conditions required in the project.
 An example of the MDPA file after renaming:
 ```
