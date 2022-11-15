@@ -11,7 +11,7 @@ Organizations contributing to Kratos:
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/CIMNE_logo.png" width="128"></td>
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/TUM_Logo.png" width="128"></td>
   <td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/tu_braunschweig_isd_logo.png" width="256">
-<td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/logo_unipd.png" width="256"></td>
+<td><img src="https://github.com/KratosMultiphysics/Documentation/blob/master/Wiki_files/Logos/logo_UNIPD.svg" width="256"></td>
 </tr>
 <tr>
   <td>International Center for<br> Numerical Methods in Engineering</td>
