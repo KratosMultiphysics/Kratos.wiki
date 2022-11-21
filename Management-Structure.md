@@ -59,8 +59,8 @@ who will establish the exact conditions.
 The implementation subcommittee works in close collaboration with the KTC and aims at helping the community by giving support in the discussion and development of new, potentially advanced, features. The implementation subcommittee members are chosen by the KTC after each  KTC elections by promoting the most experienced and proactive developers of Kratos.
 
 ### Current composition
-* Alejandro Cornejo
-* Miguel Masó Sotomayor
-* Daniel Díez
-* Iñigo López
+* Alejandro Cornejo (@AlejandroCornejo)
+* Daniel Díez (@ddiezrod)
+* Vicente Mataix (@loumalouomega)
+* Máté Kelemen (@matekelemen)
 
