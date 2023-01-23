@@ -1,6 +1,6 @@
 # Overview
 
-The node ordering followed by *Kratos* is the very same considered by the pre/post-processor [*GiD*](https://www.gidhome.com/). You can see the notation considered by them [here](https://www.gidhome.com/cgi-bin/referencemanual/PREPROCESSING/Mesh%20Menu/Element%20type).
+The node ordering followed by *Kratos* is the very same considered by the pre/post-processor [*GiD*](https://www.gidsimulation.com/). You can see the notation considered by them [here](https://gidsimulation.atlassian.net/wiki/spaces/GRM/pages/2385547733/Element+type).
 
 # Node ordering 
 
