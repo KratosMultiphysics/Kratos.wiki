@@ -11,29 +11,29 @@ Additionally everything related with geometry implementation can be directly con
 ## Line 
 
 ~~~html
-Line2D2/                   Line2D3/   
-Line3D2:                   Line3D3:   
+Line2D2/                   Line2D3/                   Line2D4/                   Line2D5/   
+Line3D2:                   Line3D3:                   Line3D4:                   Line3D5:   
                                                 
-0----------1 --> u      0-----2----1
+0----------1 --> u      0-----2-----1               0---2---3---1              0--2--3--4--1
 
 ~~~
 
 ## Triangle
 
 ~~~html
-Triangle2D3/               Triangle2D6/     
-Triangle3D3:               Triangle3D6:     
+Triangle2D3/               Triangle2D6/               Triangle2D10/               Triangle2D15/     
+Triangle3D3:               Triangle3D6:               Triangle3D10:               Triangle3D15:     
 
 v                                                              
-^                                                               
-|                                                              
-2                       2                    
-|`\                     |`\              
-|  `\                   |  `\           
-|    `\                 5    `4           
-|      `\               |      `\          
-|        `\             |        `\          
-0----------1 --> u      0-----3----1   
+^                                                                                 2
+|                                                                                 |`\
+2                       2                             2                           9  8
+|`\                     |`\                           |`\                         |   `\
+|  `\                   |  `\                         7   6                      10 14  7
+|    `\                 5    `4                       |    `\                     |      `\
+|      `\               |      `\                     8   9   5                  11 12 13  6
+|        `\             |        `\                   |        `\                 |         `\
+0----------1 --> u      0-----3----1                  0---3---4---1               0--3--4--5--2
              
 ~~~
 
