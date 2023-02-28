@@ -40,7 +40,7 @@
 * [How to configure clang-format][clangformat]
 * [How to use smart pointer in Kratos][smart_ptr]
 * [How to define adjoint elements and response functions][adjoint_api]
-* [KRATOS_API for Windows Compilation](https://github.com/KratosMultiphysics/Kratos/wiki/KRATOS_API-for-Windows-Compilation)
+* [Visibility and Exposure](https://github.com/KratosMultiphysics/Kratos/wiki/Class-Visibility-and-Exposure)
 
 **Kratos structure**
 * [General Structure][generalstructure]
