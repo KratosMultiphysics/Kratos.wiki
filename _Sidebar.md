@@ -41,6 +41,7 @@
 * [How to use smart pointer in Kratos][smart_ptr]
 * [How to define adjoint elements and response functions][adjoint_api]
 * [Visibility and Exposure](https://github.com/KratosMultiphysics/Kratos/wiki/Class-Visibility-and-Exposure)
+* [Namespaces and Static Classes](https://github.com/KratosMultiphysics/Kratos/wiki/Namespaces-vs-Static-Classes)
 
 **Kratos structure**
 * [General Structure][generalstructure]
