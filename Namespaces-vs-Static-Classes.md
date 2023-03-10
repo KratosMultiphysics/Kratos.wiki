@@ -1,5 +1,3 @@
-Description
-
 In PR https://github.com/KratosMultiphysics/Kratos/pull/7039 a discussion started about exporting to python free functions as part of new user specified namespaces.
 
 After discussion in https://github.com/orgs/KratosMultiphysics/teams/technical-committee we reached the consensus to keep the current usage, that is, to have static methods exported as members of classes and not as free functions within specific namespaces
