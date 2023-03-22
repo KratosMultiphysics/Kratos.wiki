@@ -2,7 +2,7 @@
 
 ## Model Setup for Restart Capability
 
-Before even launching the simulation it is important to activate the restart capability so that Kratos is saving the restart files in the desired intervals. To do this open the "Results"-tab where the "Restart-Output"-option is found. Here the restart output can be enabled (it is enabled by default) and the output frequency can be defined. The output frequency can be set based on the number of time steps or the time between outputs.
+Before even launching the simulation it is important to activate the restart capability so that Kratos is saving the restart files in the desired intervals. To do this, inside GiD when using the Kratos problemtype, open the "Results"-tab where the "Restart-Output"-option is found. Here the restart output can be enabled (it is enabled by default) and the output frequency can be defined. The output frequency can be set based on the number of time steps or the time between outputs.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/73847250/226877047-838d9888-850e-4754-ab9b-fe3479b94c07.jpg" alt="GiD-Interface" title="GiD-Interface" width="300"/>
