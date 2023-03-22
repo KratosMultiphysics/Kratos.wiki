@@ -1,13 +1,5 @@
 # How to restart a simulation in MPM
 
-## Introduction
-
-This tutorial is intended on showing how to restart a MPM simulation. The Example is based on the [Granular Flow Validation test](https://github.com/KratosMultiphysics/Examples/tree/master/particle_mechanics/validation/granular_flow_2D). A picture of this test can be seen below.
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/73847250/226873509-0d3320b3-a148-4d05-bb2f-619e83e90eba.png" alt="Granular Flow Example" title="Granular Flow Example" width="500"/>
-</p>
-
 ## Model Setup for Restart Capability
 
 Before even launching the simulation it is important to activate the restart capability so that Kratos is saving the restart files in the desired intervals. To do this open the "Results"-tab where the "Restart-Output"-option is found. Here the restart output can be enabled (it is enabled by default) and the output frequency can be defined. The output frequency can be set based on the number of time steps or the time between outputs.
