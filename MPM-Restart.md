@@ -18,7 +18,7 @@ At this point, the simulation can be launched normally and Kratos will write the
 
 ## Restarting a simulation
 
-Once a simulation has been launched and the restart files have been written, the simulation can be restarted from any of the existing restart files. To do this open the "ProjectParameters.json" and modify the `model_import_settings`. The only value that needs to be modified is the `restart_load_file_label` entry. This entry should contain the label of the restart file to be used, i.e. the time step or the time that is given in the `MPM_Material_{time step/time}.rest` name to be used. **It is important to write this number as a string!**
+Once a simulation has been launched and the restart files have been written, the simulation can be restarted from any of the existing restart files. To do this open the `ProjectParameters.json` and modify the `model_import_settings`. The only value that needs to be modified is the `restart_load_file_label` entry. This entry should contain the label of the restart file to be used, i.e. the time step or the time that is given in the `MPM_Material_{time step/time}.rest` name to be used. **It is important to write this number as a string!**
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/73847250/226901374-6313dedc-d2a6-4136-bc96-fe5203e6558c.png" alt="restart_entry" title="Restart label" width="400"/>
