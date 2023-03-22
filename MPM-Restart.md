@@ -1,6 +1,6 @@
 # How to restart a simulation in MPM
 
-## Model Setup for Restart Capability
+## 1. Model Setup for Restart Capability
 
 Before even launching the simulation it is important to activate the restart capability so that Kratos is saving the restart files in the desired intervals. To do this, inside GiD when using the Kratos problemtype, open the `Results`-tab where the `Restart-Output`-option is found. Here the restart output can be enabled (it is enabled by default) and the output frequency can be defined. The output frequency can be set based on the number of time steps or the time between outputs.
 
@@ -16,7 +16,7 @@ After generating the calculation files the following entries can be found in the
 
 At this point, the simulation can be launched normally and Kratos will write the restart files into a folder called `MPM_Material__restart_files`. The restart files will be named `MPM_Material_{time step/time}.rest`. These files can then be used to restart the simulation if necessary.
 
-## Restarting a simulation
+## 2. Restarting a simulation
 
 Once a simulation has been launched and the restart files have been written, the simulation can be restarted from any of the existing restart files. To do this open the `ProjectParameters.json` and modify the `model_import_settings`. The only value that needs to be modified is the `restart_load_file_label` entry. This entry should contain the label of the restart file to be used, i.e. the time step or the time that is given in the `MPM_Material_{time step/time}.rest` name to be used. **It is important to write this number as a string!**
 
