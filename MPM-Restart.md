@@ -14,7 +14,7 @@ After generating the calculation files the following entries can be found in the
 <img src="https://user-images.githubusercontent.com/73847250/226880575-23828e0e-f850-414f-a68d-71b5428dd6a6.png" alt="json_entry" title="Restart .json entry" width="400"/>
 </p>
 
-At this point, the simulation can be launched normally and Kratos will write the restart files into a folder called "MPM__Material__restart_files". The restart files will be named "MPM_Material_{time step/time}.rest". These files can then be used to restart the simulation if necessary.
+At this point, the simulation can be launched normally and Kratos will write the restart files into a folder called "MPM_Material__restart_files". The restart files will be named "MPM_Material_{time step/time}.rest". These files can then be used to restart the simulation if necessary.
 
 ## Restarting a simulation
 
