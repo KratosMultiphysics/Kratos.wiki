@@ -150,14 +150,9 @@ int PointSourceCondition::Check(const ProcessInfo& rCurrentProcessInfo) const
     int ierr = Condition::Check(rCurrentProcessInfo);
     if(ierr != 0) return ierr;
 
-    // Check that all required variables have been registered
-    KRATOS_CHECK_VARIABLE_KEY(TEMPERATURE)
-    KRATOS_CHECK_VARIABLE_KEY(POINT_HEAT_SOURCE)
-
     // Check that the element's nodes contain all required SolutionStepData and Degrees of freedom
     const unsigned int number_of_points = GetGeometry().size();
-    for ( unsigned int i = 0; i < number_of_points; i++ )
-    {
+    for ( unsigned int i = 0; i < number_of_points; i++ ) {
         auto &rnode = this->GetGeometry()[i];
         KRATOS_CHECK_VARIABLE_IN_NODAL_DATA(TEMPERATURE,rnode)
         KRATOS_CHECK_DOF_IN_NODE(TEMPERATURE,rnode)
