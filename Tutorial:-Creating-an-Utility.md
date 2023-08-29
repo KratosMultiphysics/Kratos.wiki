@@ -2,21 +2,21 @@
 
 Utilities are useful tools to perform arbitrary actions. Furthermore, it is possible to create the solver to your specific problems and avoid using the builder and solver, for example to create a new edge based builder. For educational purposes, we will create here a simple utility that calculates the mean temperature inside the domain once the solution has been obtained. 
 
-## Modifying add_custom_utilites_to_python.cpp
+## Modifying `add_custom_utilites_to_python.cpp`
 
-To begin with we have to tell Kratos that we have an Utility. Doing so is straightforward since we only need to edit the file **custom_python/add_custom_utilities_to_python.cpp** , including the source of our utility and some lines that serve as an interfase between the **C++** functions and python. Once you've done this Kratos knows you have a new utility and the functions you've declared in this file can be called directly from python. Have in mind that in the constructor you must write the input arguments, while in all the other functions you just type the name of them. 
+To begin with we have to tell Kratos that we have an Utility. Doing so is straightforward since we only need to edit the file `custom_python/add_custom_utilities_to_python.cpp` , including the source of our utility and some lines that serve as an interfase between the **C++** functions and python. Once you've done this Kratos knows you have a new utility and the functions you've declared in this file can be called directly from python. Have in mind that in the constructor you must write the input arguments, while in all the other functions you just type the name of them. 
 
-~~~c
+~~~cpp
 //    |  /           |
 //    ' /   __| _` | __|  _ \   __|
 //    . \  |   (   | |   (   |\__ `
 //   _|\_\_|  \__,_|\__|\___/ ____/
 //                   Multi-Physics 
 //
-//  License:		 BSD License 
-//					 Kratos default license: kratos/license.txt
+//  License:         BSD License
+//                   Kratos default license: kratos/license.txt
 //
-//  Main authors:    YOUR_NAME_HERE
+//  Main authors:    HERE_YOUR_NAME
 //
 
 // System includes
@@ -51,7 +51,7 @@ using namespace pybind11;
 
 ~~~
 
-## Creating custom_utilities/calculate_mean_temp.h
+## Creating `custom_utilities/calculate_mean_temp.h`
 
 ~~~cpp
 //    |  /           |
@@ -61,13 +61,12 @@ using namespace pybind11;
 //                   Multi-Physics
 //
 //  License:         BSD License
-//  Kratos default license: kratos/license.txt
+//                   Kratos default license: kratos/license.txt
 //
-//  Main authors:    YOUR_NAME_HERE
+//  Main authors:    HERE_YOUR_NAME
 //
 
-#if !defined(KRATOS_CALCUALTE_MEAN_TEMP_UTILITY_INCLUDED )
-#define  KRATOS_CALCUALTE_MEAN_TEMP_UTILITY_INCLUDED
+#pragma once
 
 // System includes
 #include <string>
@@ -139,8 +138,6 @@ namespace Kratos
     };
 
 }  // namespace Kratos.
-
-#endif // KRATOS_CALCUALTE_MEAN_TEMP_UTILITY_INCLUDED  defined
 ~~~
 
 And that's it, this is all you need, to use it you must first call the constructor and then execute it. 
