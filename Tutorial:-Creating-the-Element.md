@@ -16,14 +16,14 @@ In our case we will not use the CalculateRightHandSide, but the idea is basicall
 
 The application generator will provide us both header and source templates for the element. The header template contains the standard operations declaration, so we won't need to edit the header. We only need to edit the definition of mandatory operations in the source file:
 
-* [EquationIdVector](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#equationidvector)
-* [GetDofList](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#getdoflist)
-* [CalculateLocalSystem](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#calculatelocalsystem)
-* [Check](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#check)
+* [`EquationIdVector`](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#equationidvector)
+* [`GetDofList`](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#getdoflist)
+* [`CalculateLocalSystem`](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#calculatelocalsystem)
+* [`Check`](https://github.com/KratosMultiphysics/Kratos/wiki/Tutorial:-Creating-the-Element#check)
 
 The first lines inlcudes the license and the main authors. Do not forget to include the `geometry_utilities.h` and the `checks.h` files at the beginning of `my_laplacian_element.cpp`:
 
-~~~c
+~~~cpp
 //    |  /           |
 //    ' /   __| _` | __|  _ \   __|
 //    . \  |   (   | |   (   |\__ `
@@ -51,9 +51,9 @@ The first lines inlcudes the license and the main authors. Do not forget to incl
 ~~~
 
 
-### EquationIdVector
+### `EquationIdVector`
 
-~~~c
+~~~cpp
 /**
  * this determines the elemental equation ID vector for all elemental DOFs
  * @param rResult: the elemental equation ID vector
@@ -70,9 +70,9 @@ void MyLaplacianElement::EquationIdVector(EquationIdVectorType& rResult, const P
 ~~~
 
 
-### GetDofList
+### `GetDofList`
 
-~~~c
+~~~cpp
 /**
  * determines the elemental list of DOFs
  * @param ElementalDofList: the list of DOFs
@@ -89,9 +89,9 @@ void MyLaplacianElement::GetDofList(DofsVectorType& rElementalDofList, const Pro
 ~~~
 
 
-### CalculateLocalSystem
+### `CalculateLocalSystem`
 
-~~~c
+~~~cpp
 /**
  * this is called during the assembling process in order
  * to calculate all elemental contributions to the global system
@@ -148,9 +148,9 @@ void MyLaplacianElement::CalculateLocalSystem(
 ~~~
 
 
-### Check
+### `Check`
 
-~~~c
+~~~cpp
 /**
  * This method provides the place to perform checks on the completeness of the input
  * and the compatibility with the problem options as well as the contitutive laws selected
