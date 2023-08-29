@@ -23,14 +23,7 @@ The first lines are just the typical legal issues related to the Kratos license.
 In order to avoid class redefinition, you have to define a label for your application definition, as follows: 
 
 ~~~c
-#if !defined(KRATOS_MY_LAPLACIAN_APPLICATION_H_INCLUDED )
-#define KRATOS_MY_LAPLACIAN_APPLICATION_H_INCLUDED
-~~~
-
-the `#endif` is at the end of the code (the rest of the lines must be included between these ones): 
-
-~~~c
-#endif // KRATOS_MY_LAPLACIAN_APPLICATION_H_INCLUDED defined
+#pragma once
 ~~~
 
 We will need to add the "include" files, such as the element and condition:
