@@ -1,8 +1,8 @@
 ## Overview
 
-In the main files of our application: my_laplacian_application.h and my_laplacian_application.cpp we will have to include the code describing our element and condition and tell _Kratos_ how to use it. The original files created in the previous section require some minor modifications, which are explained below: 
+In the main files of our application: `my_laplacian_application.h` and `my_laplacian_application.cpp` we will have to include the code describing our element and condition and tell _Kratos_ how to use it. The original files created in the previous section require some minor modifications, which are explained below: 
 
-## Header file: my_laplacian_application.h
+## Header file: `my_laplacian_application.h`
 
 The first lines are just the typical legal issues related to the Kratos license. Just add your name as the main author of this application.
 
@@ -13,10 +13,10 @@ The first lines are just the typical legal issues related to the Kratos license.
 //   _|\_\_|  \__,_|\__|\___/ ____/
 //                   Multi-Physics
 //
-//  License:		 BSD License
-//					 Kratos default license: kratos/license.txt
+//  License:         BSD License
+//                   Kratos default license: kratos/license.txt
 //
-//  Main authors:    @{KRATOS_APP_AUTHOR}
+//  Main authors:    HERE_YOUR_NAME
 //
 ~~~
 
@@ -63,8 +63,8 @@ First of all, remember to customize the header and add the include files. The el
 //   _|\_\_|  \__,_|\__|\___/ ____/
 //                   Multi-Physics
 //
-//  License:		 BSD License
-//					 Kratos default license: kratos/license.txt
+//  License:         BSD License
+//                   Kratos default license: kratos/license.txt
 //
 //  Main authors:    HERE_YOUR_NAME
 //
@@ -88,8 +88,8 @@ namespace Kratos {
 
 KratosMyLaplacianApplication::KratosMyLaplacianApplication():
     KratosApplication("MyLaplacianApplication"),
-    mMyLaplacianElement( 0, Element::GeometryType::Pointer( new Triangle2D3<Node<3>>( Element::GeometryType::PointsArrayType (3) ) ) ),
-    mPointSourceCondition( 0, Element::GeometryType::Pointer( new Point2D  <Node<3>>( Element::GeometryType::PointsArrayType (1) ) ) )
+    mMyLaplacianElement( 0, Element::GeometryType::Pointer( new Triangle2D3<Node>( Element::GeometryType::PointsArrayType (3) ) ) ),
+    mPointSourceCondition( 0, Element::GeometryType::Pointer( new Point2D  <Node>( Element::GeometryType::PointsArrayType (1) ) ) )
     {}
 
 void KratosMyLaplacianApplication::Register() {
@@ -123,7 +123,7 @@ Finally, we will need to add the new sources to the cmake file (only the .cpp ar
 
 This is currently done automatically with the commands. Check that you have these lines in your CMakeLists.txt. 
 
-~~~txt
+~~~cmake
 ## MyLaplacian Core sources
 file(GLOB_RECURSE KRATOS_MY_LAPLACIAN_APPLICATION_CORE
     ${CMAKE_CURRENT_SOURCE_DIR}/my_laplacian_application.cpp
