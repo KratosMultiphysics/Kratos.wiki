@@ -30,8 +30,8 @@ The first lines inlcudes the license and the main authors. Do not forget to incl
 //   _|\_\_|  \__,_|\__|\___/ ____/
 //                   Multi-Physics
 //
-//  License:		 BSD License
-//					 Kratos default license: kratos/license.txt
+//  License:         BSD License
+//                   Kratos default license: kratos/license.txt
 //
 //  Main authors:    HERE_YOUR_NAME
 //
