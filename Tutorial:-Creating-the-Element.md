@@ -168,7 +168,7 @@ int MyLaplacianElement::Check(const ProcessInfo& rCurrentProcessInfo) const {
       int ierr = Element::Check(rCurrentProcessInfo);
       if(ierr != 0) return ierr;
 
-      unsigned const int number_of_points = GetGeometry().size();  //added cornejo
+      const unsigned int number_of_points = GetGeometry().size();  //added cornejo
       // Check that the element's nodes contain all required SolutionStepData and Degrees of freedom
       for ( unsigned int i = 0; i < number_of_points; i++ )
       {
