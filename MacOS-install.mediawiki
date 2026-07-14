@@ -116,7 +116,7 @@ export KRATOS_INSTALL_PYTHON_USING_LINKS=ON
 
 # Set basic configuration
 export KRATOS_BUILD_TYPE=${KRATOS_BUILD_TYPE:-"Release"}
-export BOOST_ROOT=${BOOST_ROOT:-"/Users/janchauncey/Documents/Repos/boost_1_89_0"}
+export BOOST_ROOT=${BOOST_ROOT:-"/full/path/to/boost_1_89_0"}
 export PYTHON_EXECUTABLE=${PYTHON_EXECUTABLE:-"/Library/Frameworks/Python.framework/Versions/3.14/bin/python3"}
 
 # Set applications to compile
@@ -156,7 +156,7 @@ Note that for an old Intel Mac the configuration file could be:
 #   - https://github.com/KratosMultiphysics/Kratos
 
 # Optional parameters:
-# You can find a list will all the compiation options in INSTALL.md or here:
+# You can find a list with all the compilation options in INSTALL.md or here:
 #   - https://github.com/KratosMultiphysics/Kratos/wiki/Compilation-options
 
 # Function to add apps
@@ -176,8 +176,8 @@ export KRATOS_INSTALL_PYTHON_USING_LINKS=ON
 
 # Set basic configuration
 export KRATOS_BUILD_TYPE=${KRATOS_BUILD_TYPE:-"Release"}
-export PYTHON_EXECUTABLE=${PYTHON_EXECUTABLE:-"/Library/Frameworks/Python.framework/Versions/3.7/bin/python3"}
 export BOOST_ROOT=${BOOST_ROOT:-"/full/path/to/boost_1_71_0"}
+export PYTHON_EXECUTABLE=${PYTHON_EXECUTABLE:-"/Library/Frameworks/Python.framework/Versions/3.7/bin/python3"}
 
 # Set applications to compile
 export KRATOS_APPLICATIONS=
