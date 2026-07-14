@@ -144,7 +144,7 @@ rm -rf "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}/CMakeFiles"
 /Applications/CMake.app/Contents/bin/cmake --build "${KRATOS_BUILD}/${KRATOS_BUILD_TYPE}" --target install -- -j$(sysctl -n hw.physicalcpu)
 ```
 
-for an old Intel Mac the configuration file could be:
+Note that for an old Intel Mac the configuration file could be:
 
 ```console
  #!/bin/bash
